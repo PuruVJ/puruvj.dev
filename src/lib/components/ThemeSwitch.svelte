@@ -346,4 +346,17 @@
 			--c: 28px;
 		}
 	}
+	/* a finger needs more than the chip's 24px: each cell takes taps from a little above and below */
+	@media (pointer: coarse) {
+		.auto,
+		.stop {
+			position: relative;
+		}
+		.auto::after,
+		.stop::after {
+			content: '';
+			position: absolute;
+			inset: -10px 0;
+		}
+	}
 </style>

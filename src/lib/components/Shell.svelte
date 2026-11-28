@@ -240,4 +240,14 @@
 			grid-column: 1 / -1;
 		}
 	}
+	/* a finger needs a bigger target than a word: the nav links take taps 10px above and below,
+	   and the row gives up that much of its own padding, so it stays the same height */
+	@media (pointer: coarse) and (max-width: 1100px) {
+		.top-nav {
+			padding-block: 4px;
+		}
+		.top-nav a {
+			padding-block: 10px;
+		}
+	}
 </style>
