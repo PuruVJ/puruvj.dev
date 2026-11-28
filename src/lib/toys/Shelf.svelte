@@ -212,7 +212,7 @@
 		outline: 1.5px solid var(--ink);
 		outline-offset: 2px;
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.toys {
 			height: 88px;
 		}

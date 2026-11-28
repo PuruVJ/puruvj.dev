@@ -162,6 +162,8 @@
 }
 html {
 	-webkit-text-size-adjust: 100%;
+	/* no grey flash over a link on tap on a phone; the link's own hover and focus styles show */
+	-webkit-tap-highlight-color: transparent;
 	background: var(--paper);
 }
 body {
@@ -388,7 +390,7 @@ a.ext::after {
 	--night: url(/clay/banana-dark.webp);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 	:root {
 		--pad: 20px;
 		--sheet: 10px;

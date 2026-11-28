@@ -130,7 +130,7 @@
 		color: var(--ink);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.count {
 			grid-column: 1 / -1;

@@ -708,7 +708,7 @@
 		opacity: calc(var(--n, 0) * var(--veil));
 		mix-blend-mode: multiply;
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 1100px) {
 		/* on a phone the mountain sits above the name, not behind it */
 		.mtn,
 		.hand {
@@ -720,6 +720,13 @@
 		.art {
 			/* no hard floor under the hills: their feet melt into the page */
 			mask-image: linear-gradient(to bottom, #000 62%, transparent);
+		}
+	}
+	/* a tablet has the room for a bigger mountain over the name */
+	@media (min-width: 761px) and (max-width: 1100px) {
+		.mtn,
+		.hand {
+			height: 340px;
 		}
 	}
 </style>

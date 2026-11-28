@@ -413,7 +413,7 @@
 	}
 
 
-	@media (min-width: 761px) and (max-height: 860px) {
+	@media (min-width: 1101px) and (max-height: 860px) {
 		.b {
 			--pad: 24px;
 		}
@@ -446,7 +446,7 @@
 			font-size: 12px;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 1100px) {
 		.home {
 			height: auto;
 			grid-template-columns: 1fr;
@@ -483,12 +483,33 @@
 		.b-map {
 			height: 780px;
 		}
+		.posts {
+			gap: 10px;
+		}
 		.posts .t {
-			font-size: 19px;
+			font-size: 17px;
+			white-space: normal;
+			text-wrap: pretty;
 		}
 		.mail {
 			font-size: 20px;
 			padding-bottom: 40px;
+		}
+	}
+	/* a tablet, or a phone on its side: the phone's order, with the short lists two by two */
+	@media (min-width: 761px) and (max-width: 1100px) {
+		.home {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-areas: 'id id' 'map map' 'work career' 'write mail' 'shelf shelf';
+		}
+		.b-id {
+			min-height: 660px;
+		}
+		.b-id h1 {
+			font-size: 96px;
+		}
+		.b-map {
+			height: 720px;
 		}
 	}
 </style>

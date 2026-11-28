@@ -341,7 +341,7 @@
 	:global(:root[data-pref-theme='auto']:not([data-pref-hour], .theme-move)) .row .stop {
 		color: var(--ink-3);
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.chip {
 			--c: 28px;
 		}

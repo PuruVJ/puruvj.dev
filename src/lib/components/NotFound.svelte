@@ -362,7 +362,7 @@
 			transition: none;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.wall,
 		.side {
 			grid-column: 1 / -1;

@@ -1381,11 +1381,12 @@
 			left: 5.5px;
 			bottom: -2px;
 		}
+		/* up by the tag, so it clears the hindi word beside the title */
 		.intro > .me {
 			position: absolute;
 			right: 4px;
-			top: 60px;
-			width: 110px;
+			top: 4px;
+			width: 96px;
 			margin: 0;
 		}
 		.intro h1 {

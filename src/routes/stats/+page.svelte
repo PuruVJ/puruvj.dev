@@ -175,7 +175,7 @@
 		color: var(--ink-3);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.hero,
 		.cell {
 			grid-column: 1 / -1;
@@ -183,6 +183,17 @@
 		.big {
 			margin-top: 64px;
 			font-size: 56px;
+		}
+		/* the curve sits under the words, not through them */
+		.hero {
+			padding-bottom: 104px;
+		}
+		.hero :global(.graph) {
+			width: 100%;
+			height: 92px;
+		}
+		.soon .spark {
+			display: none;
 		}
 		.projects li {
 			grid-template-columns: minmax(0, 1fr) auto;

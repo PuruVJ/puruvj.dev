@@ -183,13 +183,31 @@
 		max-width: 38ch;
 	}
 
+	/* a tablet, or a phone on its side: the nav gets its own full-width row under the name, and
+	   only the nav stays pinned, as on a phone */
 	@media (min-width: 761px) and (max-width: 1100px) {
+		.top-id {
+			grid-column: 1 / 3;
+		}
+		.top-meta {
+			grid-column: 3;
+			justify-content: flex-end;
+		}
 		.top-nav {
-			gap: 16px;
-			font-size: 14px;
+			grid-column: 1 / -1;
+			grid-row: 2;
+			padding-block: 14px;
+		}
+		.top {
+			top: -62px;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (min-width: 761px) and (max-width: 900px) {
+		.top-meta :global(.clock) {
+			display: none;
+		}
+	}
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.page {
 			grid-template-columns: minmax(0, 1fr) auto;
 			grid-template-rows: auto 1fr;
@@ -203,6 +221,11 @@
 		}
 		.top-meta :global(.clock) {
 			display: none;
+		}
+		/* on a phone the whole header is a third of the screen: the name and the theme row scroll
+		   away, and only the nav stays pinned */
+		.top {
+			top: -62px;
 		}
 		.top-nav {
 			grid-column: 1 / -1;

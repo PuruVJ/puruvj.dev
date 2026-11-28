@@ -206,7 +206,7 @@
 		background: linear-gradient(to right, var(--ink) 70%, transparent);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.note {
 			grid-column: 1 / -1;
