@@ -1,5 +1,5 @@
 ---
-title: 'neotraverse 1.0: I accidentally built lodash for object trees'
+title: 'neotraverse 1.0: lodash for objects'
 description: How neotraverse 1.0 turned a class into a tree-shakeable toolbelt of ~50 helpers, survived a deep security audit, and grew a stack-safe neotraverse/safe entry for the deep, untrusted trees recursion can't handle.
 cover_image: ./cover.png
 lines: [neo, js]
