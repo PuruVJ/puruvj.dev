@@ -191,40 +191,47 @@ export function orbit(arc: Arc = ARC) {
 }
 
 /**
- * holding the sun turns a wheel whose hub is the circle's centre, under the horizon: the pointer's
- * angle round the hub is the time. inside the arc's two feet the held body rides the arc under the
- * pointer. past them (the pointer pulled down below the horizon) the held body has set, and the
- * other one crosses the sky: the night if the sun is held, the day if the moon is.
+ * holding the sun turns a wheel whose hub is the circle's centre, under the horizon. the sun and
+ * the moon sit at opposite ends of it, half a turn apart: drag the sun down past the horizon and
+ * the moon comes up on the far side, and the other way round. the wheel's turn is the time. where
+ * the arc is less than half the circle there is a short stretch, round each horizon, where both
+ * are down: the time waits there at sunset (or just before sunrise) until the other one rises.
  */
 const deg = (a: number) => (a * 180) / Math.PI;
+const mod = (a: number, n: number) => ((a % n) + n) % n;
 
 /** the angle (degrees, counterclockwise from the right, y up) of a viewBox point around the hub */
 export function angle_of(x: number, y: number, arc: Arc = ARC) {
 	return deg(Math.atan2(arc.cy - y, x - arc.cx));
 }
 
-export type Hand = 'sun' | 'moon';
-
-/** the loop phase for a pointer at angle `a`, holding `hand` */
-export function phase_at(a: number, hand: Hand, arc: Arc = ARC): number {
-	const A0 = deg(arc.from);
-	const A1 = deg(arc.to);
-	a = A1 + ((((a - A1) % 360) + 360) % 360);
-	const up = a <= A0;
-	let u = up ? (A0 - a) / (A0 - A1) : (A1 + 360 - a) / (A1 + 360 - A0);
-	u = Math.min(1, Math.max(0, u));
-	const day = hand === 'sun' ? up : !up;
-	return day ? u * DAY : DAY + u * (1 - DAY);
+/** the point on the circle at angle `a` (degrees) */
+export function on_circle(a: number, arc: Arc = ARC) {
+	const r = (a * Math.PI) / 180;
+	return { x: arc.cx + Math.cos(r) * arc.r, y: arc.cy - Math.sin(r) * arc.r };
 }
 
-/** where `hand` is on the wheel at phase `p`: the inverse of phase_at */
-export function angle_at(p: number, hand: Hand, arc: Arc = ARC): number {
+export type Hand = 'sun' | 'moon';
+
+/** the sun's angle on the wheel at loop phase `p`. the moon is always 180 degrees on from it. */
+export function wheel_at(p: number, arc: Arc = ARC): number {
 	const A0 = deg(arc.from);
-	const A1 = deg(arc.to);
+	const S = A0 - deg(arc.to);
 	const day = p < DAY;
 	const u = day ? p / DAY : (p - DAY) / (1 - DAY);
-	const up = hand === 'sun' ? day : !day;
-	return up ? A0 - u * (A0 - A1) : A1 + 360 - u * (A1 + 360 - A0);
+	return A0 - u * S - (day ? 0 : 180);
+}
+
+/** the loop phase for the sun at wheel angle `w`: the inverse of wheel_at */
+export function phase_of(w: number, arc: Arc = ARC): number {
+	const A0 = deg(arc.from);
+	const S = A0 - deg(arc.to);
+	// how far the sun has gone round, clockwise, from where it rises
+	const t = mod(A0 - w, 360);
+	if (t <= S) return (t / S) * DAY;
+	if (t < 180) return t < (S + 180) / 2 ? DAY - 1e-9 : DAY;
+	if (t <= 180 + S) return DAY + ((t - 180) / S) * (1 - DAY);
+	return t < (S + 540) / 2 ? 1 - 1e-9 : 0;
 }
 
 /** the loop as a clock: the sun comes up at six */

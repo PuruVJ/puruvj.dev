@@ -6,8 +6,9 @@
 		arc_for,
 		orbit,
 		angle_of,
-		angle_at,
-		phase_at,
+		on_circle,
+		wheel_at,
+		phase_of,
 		clock,
 		SILHOUETTE,
 		CYCLE,
@@ -26,14 +27,19 @@
 	const moon = body('moon');
 	const s0 = sky(STILL);
 	const path0 = orbit();
-	// the same painting in each hour's tones (night, sunrise, day, sunset), each with its own filter
-	// ids. a copy is only made the first time the sun is held into its hour, and fades in over the
-	// reader's own painting as the page follows the sun.
-	const copy_paint = (h: Hour) => painting.replace(/(id="|url\(#)oil-/g, `$1o${h}-`);
-	const copy_style = (h: Hour) =>
-		Object.entries(oil_of(h))
-			.map(([n, v]) => `${n}: ${v}`)
-			.join('; ');
+	// the same painting in each hour's tones (night, sunrise, day, sunset), as an image with the
+	// tones baked in. a copy is only made the first time the sun is held into its hour, and fades in
+	// over the reader's own painting as the page follows the sun. an image, not inline svg: its
+	// thousand brush strokes then live in a document of their own, so the page's colours changing on
+	// every frame of a drag never has to restyle them.
+	const copy_paint = (h: Hour) => {
+		const o: Record<string, string> = oil_of(h);
+		const art = painting
+			.replace(/class="tone-(\w+)"/g, (_, t) => `flood-color="${o[`--oil-${t}`]}"`)
+			.replace(/class="sheen"/g, `lighting-color="${o['--oil-sheen']}"`);
+		const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMaxYMax meet">${art}</svg>`;
+		return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+	};
 
 	/**
 	 * the sky loop lives outside reactivity: it writes straight to the dom, never to $state.
@@ -41,7 +47,9 @@
 	 * a css transform. that is compositor work only: the painted filters are never redrawn.
 	 *
 	 * the sun can be held. while it is, the loop stops, the sun follows the pointer round its arc,
-	 * the arc shows as a dotted line, and the whole page takes the colours of that time of day. let
+	 * the arc shows as a dotted line, and the whole page takes the colours of that time of day. the
+	 * sun and the moon then ride one wheel, half a turn apart: whichever is held is under the
+	 * pointer, and the other is opposite it, down under the horizon or up in the sky. let
 	 * go and the page eases back to its own theme, and the sun waits a moment, then travels on from
 	 * where it was left.
 	 */
@@ -50,14 +58,61 @@
 		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
 		const root = document.documentElement;
 		const block = mtn.closest<HTMLElement>('.b');
-		const svg = mtn.querySelector<SVGSVGElement>('.sky')!;
-		const sunG = svg.querySelector<SVGGElement>('.sun')!;
-		const moonG = svg.querySelector<SVGGElement>('.moon')!;
+		const svg = mtn.querySelector<HTMLElement>('.sky')!;
+		const sunS = svg.querySelector<SVGSVGElement>('.sun')!;
+		const moonS = svg.querySelector<SVGSVGElement>('.moon')!;
 		const own = mtn.querySelector<SVGSVGElement>('.paint')!;
 		const veil = mtn.querySelector<SVGSVGElement>('.veil')!;
+		// the copies, stacked over the reader's own painting and under the veil. each shows once its
+		// image is ready
 		const copies = new Map(
-			HOURS.map((h) => [h, mtn.querySelector<SVGSVGElement>(`.copy[data-hour='${h}']`)!]),
+			HOURS.map((h) => {
+				const im = document.createElement('img');
+				im.className = 'paint copy';
+				im.alt = '';
+				im.hidden = true;
+				im.decoding = 'async';
+				im.onload = () => (im.hidden = false);
+				veil.before(im);
+				return [h, im] as const;
+			}),
 		);
+		const wake = (h: Hour) => {
+			const im = copies.get(h)!;
+			if (!im.src) im.src = copy_paint(h);
+		};
+		// the reader's own painting as an image too (the copy in their own hour's tones), laid just
+		// over it. while the sun is held it stands in for the inline painting, which is taken out of
+		// the page, so the colours changing on every frame never restyle its thousand strokes
+		const mine = document.createElement('img');
+		mine.className = 'paint copy';
+		mine.alt = '';
+		mine.hidden = true;
+		mine.decoding = 'async';
+		own.after(mine);
+		let mine_hour: Hour | null = null;
+		let mine_ok = false;
+		mine.onload = () => {
+			mine_ok = true;
+			mine.hidden = false;
+		};
+		const wake_own = () => {
+			const h = own_hour();
+			wake(h);
+			if (mine_hour === h) return;
+			mine_hour = h;
+			mine_ok = false;
+			mine.hidden = true;
+			mine.src = copies.get(h)!.src;
+		};
+		// css values written last, so a frame only touches what has changed
+		const wrote = new Map<string, string>();
+		const put = (el: ElementCSSInlineStyle, n: string, v: string) => {
+			const key = (el === root ? 'r' : el === svg ? 's' : el === veil ? 'v' : 'b') + n;
+			if (wrote.get(key) === v) return;
+			wrote.set(key, v);
+			el.style.setProperty(n, v);
+		};
 		const grip = mtn.nextElementSibling!.querySelector<HTMLElement>('.grip')!;
 		const ring = mtn.querySelector<SVGPathElement>('.orbit path')!;
 		const head = block?.querySelector<HTMLElement>(':scope > .h');
@@ -97,10 +152,13 @@
 		let t0 = performance.now() - STILL * CYCLE;
 		let day = s0.day;
 		let behind = false;
+		// are both bodies out on the wheel (while held), or only the one the sky loop carries?
+		let both = false;
 		// after a release the sun waits here until this time
 		let rest = 0;
-		// what is holding the sun: a pointer (its id), the keyboard, or nothing
-		let held: { by: number | 'key'; hand: Hand; off: number } | null = null;
+		// what is holding the sun: a pointer (its id), the keyboard, or nothing. `w` is the wheel's
+		// turn (the sun's angle round the hub, in degrees), and `hand` the body under the pointer
+		let held: { by: number | 'key'; hand: Hand; off: number; w: number } | null = null;
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
 		let k = 0;
@@ -122,45 +180,77 @@
 				k = t >= 1 ? k_to : k_from + (k_to - k_from) * (1 - Math.pow(1 - t, 3));
 			}
 			draw();
+			if (held && p !== said) say();
 			if (k > 0) theme();
 			else if (themed) untheme();
 			if (!still || k !== k_to) kick();
 		}
 
+		// each body is its own layer, slid with a css transform from where the server painted it: the
+		// compositor moves it, and its painted filter is never drawn again
+		const slide = (el: Element & ElementCSSInlineStyle, x: number, y: number) =>
+			(el.style.transform = `translate(${((x - s0.x) * s).toFixed(1)}px, ${((y - s0.y) * s).toFixed(1)}px)`);
+
 		function draw() {
 			const b = sky(p, arc);
-			if (b.day !== day) {
-				day = b.day;
-				sunG.style.display = day ? '' : 'none';
-				moonG.style.display = day ? 'none' : '';
+			let at: { x: number; y: number } = b;
+			if (held) {
+				// both bodies out on the wheel, half a turn apart. the sky is clipped at the horizon
+				// while held, so the one under it is hidden
+				if (!both) {
+					both = true;
+					sunS.style.display = '';
+					moonS.style.display = '';
+				}
+				const sp = on_circle(held.w, arc);
+				const mp = on_circle(held.w + 180, arc);
+				slide(sunS, sp.x, sp.y);
+				slide(moonS, mp.x, mp.y);
+				at = held.hand === 'sun' ? sp : mp;
+			} else {
+				if (both) {
+					both = false;
+					day = !b.day;
+				}
+				if (b.day !== day) {
+					day = b.day;
+					sunS.style.display = day ? '' : 'none';
+					moonS.style.display = day ? 'none' : '';
+				}
+				slide(day ? sunS : moonS, b.x, b.y);
 			}
-			svg.style.transform = `translate(${((b.x - s0.x) * s).toFixed(1)}px, ${((b.y - s0.y) * s).toFixed(1)}px)`;
-			grip.style.transform = `translate(${(ox + b.x * s).toFixed(1)}px, ${(oy + b.y * s).toFixed(1)}px)`;
-			block?.style.setProperty('--n', b.night.toFixed(3));
-			const hid = pen.isPointInPath(hill, b.x, b.y);
+			grip.style.transform = `translate(${(ox + at.x * s).toFixed(1)}px, ${(oy + at.y * s).toFixed(1)}px)`;
+			if (block) put(block, '--n', b.night.toFixed(3));
+			const hid = !held && pen.isPointInPath(hill, b.x, b.y);
 			if (hid !== behind) grip.classList.toggle('behind', (behind = hid));
 		}
 
 		const own_hour = () => hour_of(root.getAttribute('data-pref-theme'), dark_mq.matches);
 
 		function theme() {
+			// every token of the page is written here, once a frame, and only if it has changed
 			const L = look(own_hour(), hour_at(p), k);
-			for (const [n, v] of L.vars) root.style.setProperty(n, v);
-			for (const [n, v] of L.body) (n === '--m-dusk' ? veil : svg).style.setProperty(n, v);
-			veil.style.setProperty('--veil', L.veil.toFixed(3));
-			root.style.colorScheme = L.dark ? 'dark' : 'light';
+			for (const [n, v] of L.vars) put(root, n, v);
+			for (const [n, v] of L.body) put(n === '--m-dusk' ? veil : svg, n, v);
+			put(veil, '--veil', L.veil.toFixed(3));
+			put(root, 'color-scheme', L.dark ? 'dark' : 'light');
 			// the low light along the bottom of the window: it darkens a light page, lights a dark one
-			root.style.setProperty('--glow-blend', L.dark ? 'screen' : 'multiply');
-			root.classList.add('glow');
+			put(root, '--glow-blend', L.dark ? 'screen' : 'multiply');
+			if (!themed) root.classList.add('glow', 'sun-led');
 			// the copies are stacked over the reader's own painting, and each is faded so that what
 			// shows of it is its weight. a layer that is mostly covered fades out under the ones above
 			// it, so where they thin to nothing at the left edge, its tones do not show through.
 			let sum = L.own;
-			own.style.opacity = Math.min(1, 2 * sum).toFixed(3);
+			const o_own = Math.min(1, 2 * sum).toFixed(3);
+			// while held, the image of the reader's own painting stands in for it
+			const swap = !!held && mine_ok && mine_hour === own_hour();
+			if (swap !== (own.style.display === 'none')) own.style.display = swap ? 'none' : '';
+			own.style.opacity = o_own;
+			mine.style.opacity = swap ? o_own : '0';
 			for (const h of HOURS) {
 				const w = L.weights[h] ?? 0;
 				const el = copies.get(h)!;
-				if (w > 0.001 && !el.firstChild) el.innerHTML = copy_paint(h);
+				if (w > 0.001) wake(h);
 				sum += w;
 				const o = sum > 0 ? (w / sum) * Math.min(1, 2 * sum) : 0;
 				el.style.opacity = o.toFixed(3);
@@ -173,27 +263,32 @@
 			for (const n of BODY_KEYS) svg.style.removeProperty(n);
 			veil.style.removeProperty('--m-dusk');
 			veil.style.removeProperty('--veil');
-			root.style.colorScheme = '';
+			root.style.removeProperty('color-scheme');
 			root.style.removeProperty('--glow-blend');
-			root.classList.remove('glow');
+			root.classList.remove('glow', 'sun-led');
 			for (const el of copies.values()) el.style.opacity = '';
 			own.style.opacity = '';
+			own.style.display = '';
+			mine.style.opacity = '';
+			for (const key of [...wrote.keys()]) if (key[0] !== 'b') wrote.delete(key);
 			themed = false;
 		}
 
 		// the copies for the hours either side of where the sun is now, so the first move is smooth
 		function wake_twin() {
 			const h = hour_at(p);
-			for (const x of [h.a, h.b]) {
-				const el = copies.get(x)!;
-				if (!el.firstChild) el.innerHTML = copy_paint(x);
-			}
+			wake(h.a);
+			wake(h.b);
+			wake_own();
 		}
 
-		function hold(by: number | 'key', off = 0) {
+		// the body the sky shows at phase p: the sun by day, the moon by night
+		const lead = (): Hand => (sky(p, arc).day ? 'sun' : 'moon');
+
+		function hold(by: number | 'key', hand: Hand = lead(), off = 0) {
 			wake_twin();
 			const was = held;
-			held = { by, hand: sky(p, arc).day ? 'sun' : 'moon', off };
+			held = { by, hand, off, w: held && by !== 'key' ? held.w : wheel_at(p, arc) };
 			if (was) return;
 			mtn.classList.add('held');
 			block?.classList.add('sun-held');
@@ -211,6 +306,8 @@
 			mtn.classList.remove('held');
 			block?.classList.remove('sun-held');
 			grip.classList.remove('held');
+			// the reader's own painting comes back first, under the copies, before they fade
+			own.style.display = '';
 			const now = performance.now();
 			rest = now + 700;
 			t0 = rest - p * CYCLE;
@@ -223,7 +320,9 @@
 		const angle = (e: PointerEvent) =>
 			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s, arc);
 
+		let said = STILL;
 		function say() {
+			said = p;
 			grip.setAttribute('aria-valuenow', String(Math.round(p * 100)));
 			grip.setAttribute('aria-valuetext', clock(p));
 		}
@@ -238,14 +337,17 @@
 			e.preventDefault();
 			grip.setPointerCapture(e.pointerId);
 			box = mtn.getBoundingClientRect();
-			const hand: Hand = sky(p, arc).day ? 'sun' : 'moon';
-			// hold it where it was grabbed, so it does not jump to the pointer
-			hold(e.pointerId, angle_at(p, hand, arc) - angle(e));
+			// the grip sits on the body the sky shows; hold it where it was grabbed, so it does not
+			// jump to the pointer
+			const hand = held ? held.hand : lead();
+			const w = held ? held.w : wheel_at(p, arc);
+			hold(e.pointerId, hand, w + (hand === 'sun' ? 0 : 180) - angle(e));
 		});
 		on('pointermove', (e) => {
 			if (!held || held.by !== e.pointerId) return;
-			p = phase_at(angle(e) + held.off, held.hand, arc);
-			say();
+			// the held body is under the pointer; the sun is that, or half a turn from it
+			held.w = angle(e) + held.off - (held.hand === 'sun' ? 0 : 180);
+			p = phase_of(held.w, arc);
 			kick();
 		});
 		const up = (e: PointerEvent) => held?.by === e.pointerId && release();
@@ -261,6 +363,9 @@
 			e.preventDefault();
 			if (!held) hold('key');
 			p = (((p + dir * step) % 1) + 1) % 1;
+			// the keys turn the wheel by the clock; the grip follows whichever body is up
+			held!.w = wheel_at(p, arc);
+			held!.hand = lead();
 			say();
 			kick();
 		});
@@ -271,6 +376,11 @@
 		kick();
 		return () => {
 			ac.abort();
+			for (const im of copies.values()) {
+				if (im.src) URL.revokeObjectURL(im.src);
+				im.remove();
+			}
+			mine.remove();
 			block?.classList.remove('sun-held');
 			cancelAnimationFrame(raf);
 			ro.disconnect();
@@ -283,20 +393,21 @@
 	<!-- back to front: the sky (sun or moon), the guide it rides on, the painting (and its copies in
 	     each hour's tones), and a veil that dims it all at night. while the sun is held, the sky and the
 	     guide rise over everything in the block, the words and the paint too -->
-	<svg class="sky" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-		<g class="sun" transform="translate({s0.x.toFixed(2)} {s0.y.toFixed(2)})" style:display={s0.day ? null : 'none'}>
-			{@html sun}
-		</g>
-		<g class="moon" transform="translate({s0.x.toFixed(2)} {s0.y.toFixed(2)})" style:display={s0.day ? 'none' : null}>
-			{@html moon}
-		</g>
-	</svg>
+	<!-- the sun and the moon, each in a layer of its own. while held, the sky is cut off at the
+	     horizon, so whichever is under it is hidden -->
+	<div class="sky" aria-hidden="true">
+		<div class="horizon">
+			<svg class="sun" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" style:display={s0.day ? null : 'none'}>
+				<g transform="translate({s0.x.toFixed(2)} {s0.y.toFixed(2)})">{@html sun}</g>
+			</svg>
+			<svg class="moon" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" style:display={s0.day ? 'none' : null}>
+				<g transform="translate({s0.x.toFixed(2)} {s0.y.toFixed(2)})">{@html moon}</g>
+			</svg>
+		</div>
+	</div>
 	<svg class="orbit" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={path0} /></svg>
 	<div class="art">
 		<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
-		{#each HOURS as h (h)}
-			<svg class="paint copy" data-hour={h} style={copy_style(h)} viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
-		{/each}
 		<svg class="veil" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={SILHOUETTE} /></svg>
 	</div>
 </div>
@@ -428,7 +539,23 @@
 		overflow: visible;
 	}
 	.sky {
+		position: absolute;
+		inset: 0;
+	}
+	/* the horizon is the bottom of the box (the drawing is pinned to it). this box reaches far up and
+	   out to the sides, and down only to there; its svgs sit back where the sky's box is */
+	.horizon {
+		position: absolute;
+		inset: -200vh -200vw 0 -200vw;
+	}
+	.horizon svg {
+		inset: 200vh 200vw 0 200vw;
+		width: calc(100% - 400vw);
+		height: calc(100% - 200vh);
 		will-change: transform;
+	}
+	.mtn:global(.held) .horizon {
+		overflow: hidden;
 	}
 	/* the path the sun rides, shown only while it is held, over the paint and the words */
 	.orbit {
@@ -448,8 +575,27 @@
 	}
 	/* each hour's tones (set on the copy from dusk.ts), faded in as the page follows the sun: an
 	   opacity, never a repaint */
-	.copy {
+	.art :global(.copy) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
 		opacity: 0;
+		pointer-events: none;
+	}
+	.art :global(.copy[hidden]) {
+		display: none;
+	}
+	/* the images hold no colours of the page's own, so a light/dark flip need not redraw them */
+	.art :global(.copy) {
+		color-scheme: only light;
+	}
+	/* while the page follows the sun its colours change on every frame, and it follows the sun
+	   directly: an eased colour on a link or a line of the map would only lag behind, and restart
+	   its transition every frame */
+	:global(:root.sun-led *:not(.mtn, .mtn *)) {
+		transition: none !important;
 	}
 	.grip {
 		position: absolute;
@@ -483,7 +629,7 @@
 		}
 	}
 	/* its own layer, so the sun sliding behind it never asks it to be painted again */
-	.paint {
+	.art :global(.paint) {
 		will-change: transform;
 	}
 	.mtn :global(.tone-back) {
