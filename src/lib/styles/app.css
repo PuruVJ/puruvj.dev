@@ -102,6 +102,13 @@
 	background: radial-gradient(120% 100% at 50% 100%, var(--glow), transparent 70%);
 	mix-blend-mode: var(--glow-blend);
 }
+/* a phone's browser ends the window above its own bar, and the page goes on under it: there the
+   band fades back out before that edge, or it would stop in a hard line */
+@media (pointer: coarse) {
+	:root:is([data-pref-theme='sunrise'], [data-pref-theme='sunset'], .glow) body::before {
+		mask-image: linear-gradient(to top, transparent, #000 140px);
+	}
+}
 
 /* stand-ins sized like the real faces, so nothing moves when the web fonts swap in.
    measured against arial / menlo / courier new over a line of the site's own text. */

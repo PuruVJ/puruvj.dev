@@ -145,14 +145,14 @@ export type Arc = { cx: number; cy: number; r: number; from: number; to: number 
 
 /**
  * the circle through two feet on the horizon, at x `left` and `right`, that crests at y `top`. it
- * never bulges past its feet: at most it is a half circle.
+ * never bulges past its feet: at most it is a half circle. `foot` is the horizon's y.
  */
-export function arc_for(left: number, right: number, top: number): Arc {
+export function arc_for(left: number, right: number, top: number, foot = VH): Arc {
 	const c = (right - left) / 2;
-	const h = Math.max(1, Math.min(VH - top, c));
+	const h = Math.max(1, Math.min(foot - top, c));
 	const r = (c * c + h * h) / (2 * h);
-	const cy = VH - h + r;
-	const b = Math.atan2(cy - VH, c);
+	const cy = foot - h + r;
+	const b = Math.atan2(cy - foot, c);
 	return { cx: left + c, cy, r, from: Math.PI - b, to: b };
 }
 

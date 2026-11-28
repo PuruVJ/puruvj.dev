@@ -42,9 +42,7 @@
 		<h1 class="display">
 			puru<Img of={me} class="me" layout="fixed" width={72} height={72} priority alt="puru in a dark jacket and sunglasses, smiling, mountains behind" /><br />vijayvargia
 		</h1>
-		<p class="lede intro">
-			engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.
-		</p>
+		<p class="lede intro">engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.</p>
 		<nav class="nav" aria-label="site">
 			<a class="ln" href="/writing">writing</a>
 			<a class="ln" href="/work">work</a>
@@ -116,7 +114,7 @@
 		min-height: 100vh;
 		min-height: 100dvh;
 		grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.62fr) minmax(0, 1fr);
-		grid-template-rows: minmax(min-content, 1fr) auto auto auto;
+		grid-template-rows: minmax(min-content, 1fr) repeat(3, max-content);
 		grid-template-areas: 'id id map' 'work career map' 'write mail map' 'shelf shelf shelf';
 	}
 	.b {
@@ -269,7 +267,25 @@
 	}
 	/* where the window is narrow the mountain runs in behind the words: a soft halo of paper around
 	   each letter keeps them clear of the brush marks, and is invisible on bare paper */
-	.intro,
+	/* it lies under all of the words: safari paints a line's halo over the line above it, so the
+	   tagline's is drawn by a copy of its text behind it, and both sit below the name */
+	.b-id > .intro,
+	.b-id > .nav {
+		z-index: 0;
+	}
+	.intro {
+		isolation: isolate;
+	}
+	.intro::before {
+		content: 'engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.';
+		content: 'engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.' / '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		color: transparent;
+		pointer-events: none;
+	}
+	.intro::before,
 	.nav a {
 		text-shadow:
 			0 0 1px var(--paper),
@@ -281,7 +297,7 @@
 	}
 	/* and a knock-out: each letter is cut out of the paint with a thin rim of paper, the way a
 	   printer keeps type clear of an image behind it */
-	.intro,
+	.intro::before,
 	.nav a {
 		-webkit-text-stroke: 5px var(--paper);
 		paint-order: stroke fill;
@@ -479,6 +495,20 @@
 		.nav {
 			gap: 18px;
 			flex-wrap: wrap;
+		}
+		/* the mountain is above the words here, so they need no halo */
+		.intro::before {
+			content: none;
+		}
+		.nav a {
+			text-shadow: none;
+			-webkit-text-stroke: 0;
+		}
+		/* and no shade while the sun or the chip is held: a phone's own bars cannot take it, so it
+		   reads as a grey box flashing over the page */
+		.home::after,
+		.b-id::after {
+			content: none;
 		}
 		.b-map {
 			height: 780px;

@@ -154,7 +154,15 @@
 		// the circle the sun rides, made to fit the name block as it is laid out right now
 		let arc: Arc | undefined;
 		const narrow = matchMedia('(max-width: 1100px)');
+		// the horizon there, in the painting's units
+		const FOOT = 203;
 		const ro = new ResizeObserver(() => {
+			if (!narrow.matches && sunS.style.opacity) {
+				sunS.style.opacity = moonS.style.opacity = '';
+				day = sky(p, arc).day;
+				sunS.style.display = day ? '' : 'none';
+				moonS.style.display = day ? 'none' : '';
+			}
 			const w = mtn.clientWidth;
 			const h = mtn.clientHeight;
 			s = Math.min(w / VW, h / VH);
@@ -167,12 +175,12 @@
 				const b = block.getBoundingClientRect();
 				const u = (px: number) => px / s;
 				const under = head ? head.getBoundingClientRect().bottom + 12 : b.top + 56;
-				// on a phone or a tablet the block is the whole width of the screen and the peak stands
-				// in the right half of the sky, so feet outside the block would be off the screen and
-				// the afternoon sun behind the rock: there it rises at the block's padding and sets
-				// behind the low shoulder left of the peak, so it is in the open sky until it is down
+				// on a phone or a tablet the block is the whole width of the screen, the peak stands in
+				// the right half of the sky and the name is right under the hills. so the whole arc is
+				// in the open sky: its feet are up at the hilltops, the right one against the slope of
+				// the peak, and neither body ever comes down onto the name
 				arc = narrow.matches
-					? arc_for(u(b.left - m.left - ox + 28), SUMMIT_X - 70, u(under - m.top - oy) + 15)
+					? arc_for(u(b.left - m.left - ox + 28), SUMMIT_X - 87, u(under - m.top - oy) + 15, FOOT)
 					: arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
 				ring.setAttribute('d', orbit(arc));
 			}
@@ -245,10 +253,38 @@
 			(el.style.transform = `translate(${((x - s0.x) * s).toFixed(1)}px, ${((y - s0.y) * s).toFixed(1)}px)`);
 		let n_was = '';
 
+		// on a narrow screen no line hides the body that is down: it fades, and the one that takes
+		// over fades in. at a foot the body that leads is whole, held or let go, so nothing pops
+		const show = (o_sun: number, o_moon: number) => {
+			sunS.style.display = moonS.style.display = '';
+			sunS.style.opacity = o_sun.toFixed(2);
+			moonS.style.opacity = o_moon.toFixed(2);
+		};
+		const unit = (v: number) => Math.min(1, Math.max(0, v));
+
 		function draw() {
 			const b = sky(p, arc);
+			const led = held && held.by !== 'chip' ? held : null;
 			let at: { x: number; y: number } = b;
-			if (held) {
+			if (narrow.matches) {
+				day = b.day;
+				both = false;
+				if (led) {
+					const sp = on_circle(led.w, arc);
+					const mp = on_circle(led.w + 180, arc);
+					slide(sunS, sp.x, sp.y);
+					slide(moonS, mp.x, mp.y);
+					const sun_led = led.hand === 'sun';
+					at = sun_led ? sp : mp;
+					const other = sun_led ? mp : sp;
+					const o_at = unit(1 - (at.y - FOOT) / 18);
+					const o_other = unit((FOOT - other.y) / 30);
+					show(sun_led ? o_at : o_other, sun_led ? o_other : o_at);
+				} else {
+					slide(day ? sunS : moonS, b.x, b.y);
+					show(day ? 1 : 0, day ? 0 : 1);
+				}
+			} else if (led) {
 				// both bodies out on the wheel, half a turn apart. the sky is cut off at the horizon
 				// while held, so the one under it is hidden
 				if (!both) {
@@ -256,11 +292,11 @@
 					sunS.style.display = '';
 					moonS.style.display = '';
 				}
-				const sp = on_circle(held.w, arc);
-				const mp = on_circle(held.w + 180, arc);
+				const sp = on_circle(led.w, arc);
+				const mp = on_circle(led.w + 180, arc);
 				slide(sunS, sp.x, sp.y);
 				slide(moonS, mp.x, mp.y);
-				at = held.hand === 'sun' ? sp : mp;
+				at = led.hand === 'sun' ? sp : mp;
 			} else {
 				if (both) {
 					both = false;
@@ -276,7 +312,7 @@
 			grip.style.transform = `translate(${(ox + at.x * s).toFixed(1)}px, ${(oy + at.y * s).toFixed(1)}px)`;
 			const n = b.night.toFixed(3);
 			if (n !== n_was) block?.style.setProperty('--n', (n_was = n));
-			const hid = !held && pen.isPointInPath(hill, b.x, b.y);
+			const hid = !led && pen.isPointInPath(hill, b.x, b.y);
 			if (hid !== behind) grip.classList.toggle('behind', (behind = hid));
 		}
 
@@ -364,9 +400,13 @@
 			// grab does not restyle its strokes once more (the copy of their own hour stands in)
 			rested = undefined;
 			theme();
-			mtn.classList.add('held');
-			block?.classList.add('sun-held');
-			grip.classList.add('held');
+			// only a hand on the sun lifts it over the paint and the words, with the arc it rides. led
+			// by the chip it travels as it always does, behind the mountain
+			if (by !== 'chip') {
+				mtn.classList.add('held');
+				block?.classList.add('sun-held');
+				grip.classList.add('held');
+			}
 			k_from = k;
 			k_to = 1;
 			k_at = performance.now();
@@ -815,6 +855,15 @@
 		.art {
 			/* no hard floor under the hills: their feet melt into the page */
 			mask-image: linear-gradient(to bottom, #000 62%, transparent);
+		}
+	}
+	@media (max-width: 1100px) {
+		/* the bodies fade at the hilltops instead (see draw) */
+		.horizon svg {
+			transition: opacity 0.18s ease;
+		}
+		.mtn:global(.held) .horizon {
+			overflow: visible;
 		}
 	}
 	/* a tablet has the room for a bigger mountain over the name */

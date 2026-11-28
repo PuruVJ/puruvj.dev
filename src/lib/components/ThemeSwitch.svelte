@@ -43,11 +43,12 @@
 				x = null;
 				return then();
 			}
-			const ms = Math.min(520, 140 + 150 * d);
+			const ms = Math.min(760, 240 + 200 * d);
 			const t0 = performance.now();
 			const step = (t: number) => {
 				const u = Math.min(1, (t - t0) / ms);
-				const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+				// a gentle ease: a steep one rushes the light to dark turn, half way, into a flash
+				const e = 0.5 - Math.cos(Math.PI * u) / 2;
 				x = from + (to - from) * e;
 				if (u < 1) {
 					preview(x);
