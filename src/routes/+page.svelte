@@ -133,16 +133,55 @@
 		--sky: color-mix(in srgb, var(--paper), var(--night) calc(var(--n, 0) * 100%));
 		background: var(--sky);
 	}
+	/* while the sun is held it is the top layer: a light shade falls over the rest of the page (the
+	   sheet's veil, under the name block) and over the rest of the name block (the block's own veil,
+	   under the raised sun). the block steps up over the sheet's veil while this lasts. */
+	.home::after,
+	.b-id::after {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: 5;
+		background: var(--scrim);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.25s ease;
+	}
+	.b-id::after {
+		position: absolute;
+		z-index: 4;
+	}
+	.home:has(:global(.sun-held))::after,
+	.b-id:global(.sun-held)::after {
+		opacity: 1;
+	}
+	.b-id {
+		transition: z-index 0s 0.25s;
+	}
+	.b-id:global(.sun-held) {
+		z-index: 6;
+		transition: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.home::after,
+		.b-id::after,
+		.b-id {
+			transition: none;
+		}
+	}
 	:global(:root) {
 		--night: #e2e0d9;
+		--scrim: rgb(0 0 0 / 0.08);
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-pref-theme='light'])) {
 			--night: #060606;
+			--scrim: rgb(0 0 0 / 0.22);
 		}
 	}
 	:global(:root[data-pref-theme='dark']) {
 		--night: #060606;
+		--scrim: rgb(0 0 0 / 0.22);
 	}
 	.b-id > :not(:global(.mtn), :global(.hand), .clay, .ridge) {
 		position: relative;

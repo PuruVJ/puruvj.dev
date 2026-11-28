@@ -3,16 +3,18 @@
 		terrain,
 		body,
 		sky,
+		arc_for,
+		orbit,
 		angle_of,
 		angle_at,
 		phase_at,
 		clock,
 		SILHOUETTE,
-		ORBIT,
 		CYCLE,
 		STILL,
 		VW,
 		VH,
+		type Arc,
 		type Hand,
 	} from './mountain.ts';
 	import { dusk, theme_vars, body_vars, THEME_KEYS, BODY_KEYS } from './dusk.ts';
@@ -23,6 +25,7 @@
 	const sun = body('sun');
 	const moon = body('moon');
 	const s0 = sky(STILL);
+	const path0 = orbit();
 	// the same painting in the other theme's greys, with its own filter ids. it is only made the
 	// first time someone reaches for the sun, and fades in over the first as the page follows it.
 	const twin_paint = () => painting.replace(/(id="|url\(#)oil-/g, '$1oiz-');
@@ -48,6 +51,8 @@
 		const own = mtn.querySelector<SVGSVGElement>('.paint')!;
 		const twin = mtn.querySelector<SVGSVGElement>('.twin')!;
 		const grip = mtn.nextElementSibling!.querySelector<HTMLElement>('.grip')!;
+		const ring = mtn.querySelector<SVGPathElement>('.orbit path')!;
+		const head = block?.querySelector<HTMLElement>(':scope > .h');
 		// is the sun behind the mountain? then it cannot be picked up
 		const hill = new Path2D(SILHOUETTE);
 		const pen = document.createElement('canvas').getContext('2d')!;
@@ -57,12 +62,24 @@
 		let s = 1;
 		let ox = 0;
 		let oy = 0;
+		// the circle the sun rides, made to fit the name block as it is laid out right now
+		let arc: Arc | undefined;
 		const ro = new ResizeObserver(() => {
 			const w = mtn.clientWidth;
 			const h = mtn.clientHeight;
 			s = Math.min(w / VW, h / VH);
 			ox = w - VW * s;
 			oy = h - VH * s;
+			if (block) {
+				// in the painting's units: the feet sit 20px outside the block's sides, and the top
+				// of the arc leaves the whole sun clear under the header
+				const m = mtn.getBoundingClientRect();
+				const b = block.getBoundingClientRect();
+				const u = (px: number) => px / s;
+				const under = head ? head.getBoundingClientRect().bottom + 12 : b.top + 56;
+				arc = arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
+				ring.setAttribute('d', orbit(arc));
+			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
 			kick();
 		});
@@ -103,7 +120,7 @@
 		}
 
 		function draw() {
-			const b = sky(p);
+			const b = sky(p, arc);
 			if (b.day !== day) {
 				day = b.day;
 				sunG.style.display = day ? '' : 'none';
@@ -152,9 +169,10 @@
 		function hold(by: number | 'key', off = 0) {
 			wake_twin();
 			const was = held;
-			held = { by, hand: sky(p).day ? 'sun' : 'moon', off };
+			held = { by, hand: sky(p, arc).day ? 'sun' : 'moon', off };
 			if (was) return;
 			mtn.classList.add('held');
+			block?.classList.add('sun-held');
 			grip.classList.add('held');
 			k_from = k;
 			k_to = 1;
@@ -167,6 +185,7 @@
 			held = null;
 			box = null;
 			mtn.classList.remove('held');
+			block?.classList.remove('sun-held');
 			grip.classList.remove('held');
 			const now = performance.now();
 			rest = now + 700;
@@ -178,7 +197,7 @@
 		}
 
 		const angle = (e: PointerEvent) =>
-			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s);
+			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s, arc);
 
 		function say() {
 			grip.setAttribute('aria-valuenow', String(Math.round(p * 100)));
@@ -195,13 +214,13 @@
 			e.preventDefault();
 			grip.setPointerCapture(e.pointerId);
 			box = mtn.getBoundingClientRect();
-			const hand: Hand = sky(p).day ? 'sun' : 'moon';
+			const hand: Hand = sky(p, arc).day ? 'sun' : 'moon';
 			// hold it where it was grabbed, so it does not jump to the pointer
-			hold(e.pointerId, angle_at(p, hand) - angle(e));
+			hold(e.pointerId, angle_at(p, hand, arc) - angle(e));
 		});
 		on('pointermove', (e) => {
 			if (!held || held.by !== e.pointerId) return;
-			p = phase_at(angle(e) + held.off, held.hand);
+			p = phase_at(angle(e) + held.off, held.hand, arc);
 			say();
 			kick();
 		});
@@ -228,6 +247,7 @@
 		kick();
 		return () => {
 			ac.abort();
+			block?.classList.remove('sun-held');
 			cancelAnimationFrame(raf);
 			ro.disconnect();
 			if (themed) untheme();
@@ -237,7 +257,8 @@
 
 <div class="mtn" {@attach sky_loop}>
 	<!-- back to front: the sky (sun or moon), the guide it rides on, the painting (and its twin in the
-	     other theme), and a veil that dims it all at night -->
+	     other theme), and a veil that dims it all at night. while the sun is held, the sky and the
+	     guide rise over everything in the block, the words and the paint too -->
 	<svg class="sky" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 		<g class="sun" transform="translate({s0.x.toFixed(2)} {s0.y.toFixed(2)})" style:display={s0.day ? null : 'none'}>
 			{@html sun}
@@ -246,10 +267,12 @@
 			{@html moon}
 		</g>
 	</svg>
-	<svg class="orbit" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={ORBIT} /></svg>
-	<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
-	<svg class="paint twin" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
-	<svg class="veil" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={SILHOUETTE} /></svg>
+	<svg class="orbit" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={path0} /></svg>
+	<div class="art">
+		<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
+		<svg class="paint twin" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
+		<svg class="veil" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={SILHOUETTE} /></svg>
+	</div>
 </div>
 <!-- the handle: an invisible ring round the sun that follows it, in a layer of its own over the
      words (the name runs the full width of the block). it wakes with the island. -->
@@ -282,6 +305,9 @@
 	.hand {
 		z-index: 2;
 	}
+	:global(.sun-held) > .hand {
+		z-index: 6;
+	}
 	/* paint tones: greys on paper by day, charcoal greys in the dark. each is rgb(v, v-1, v-4). */
 	.mtn {
 		--oil-back: rgb(228 227 224);
@@ -293,7 +319,30 @@
 		--oil-sheen: #fff;
 		--m-dusk: #8f8d86;
 		--veil: 0.26;
+	}
+	/* the painting is a layer of its own, so the night veil only darkens the paint under it. the
+	   box round it all (.mtn) is not one: that lets the sky and the guide step out over the words
+	   while the sun is held, and back under the paint when it is let go */
+	.art {
+		position: absolute;
+		inset: 0;
 		z-index: 0;
+		isolation: isolate;
+	}
+	.sky,
+	.orbit {
+		z-index: 0;
+		/* on letting go they wait for the guide to fade, then drop back behind the paint */
+		transition:
+			opacity 0.25s ease,
+			z-index 0s 0.25s;
+	}
+	.mtn:global(.held) .sky,
+	.mtn:global(.held) .orbit {
+		z-index: 5;
+		transition:
+			opacity 0.25s ease,
+			z-index 0s;
 	}
 	@media (prefers-color-scheme: dark) {
 		:global(:root:not([data-pref-theme='light'])) .mtn {
@@ -331,11 +380,9 @@
 	.sky {
 		will-change: transform;
 	}
-	/* the path the sun rides, shown only while it is held. it lies under the paint, so the mountain
-	   hides it wherever it runs behind */
+	/* the path the sun rides, shown only while it is held, over the paint and the words */
 	.orbit {
 		opacity: 0;
-		transition: opacity 0.5s ease;
 	}
 	.orbit path {
 		fill: none;
@@ -398,7 +445,10 @@
 		cursor: grabbing;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.orbit {
+		.sky,
+		.orbit,
+		.mtn:global(.held) .sky,
+		.mtn:global(.held) .orbit {
 			transition: none;
 		}
 	}
@@ -442,7 +492,7 @@
 			width: 100%;
 			height: 230px;
 		}
-		.mtn {
+		.art {
 			/* no hard floor under the hills: their feet melt into the page */
 			mask-image: linear-gradient(to bottom, #000 62%, transparent);
 		}

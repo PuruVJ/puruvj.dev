@@ -120,33 +120,59 @@ export function body(kind: 'sun' | 'moon'): string {
 <g${kind === 'moon' ? ` mask="url(#${id('m')})"` : ''}><g clip-path="url(#${id('c')})">${face(id('f'), strokes(-20, 0, 0, R + 1, kind === 'sun' ? 26 : 20, 2.5, 5))}</g></g>`;
 }
 
+// the 1440x900 layout, in the painting's units (1.218px each): the name block's left edge sits at
+// x -240 and its right edge at 400 (the painting is pinned to its right). the feet are 20px outside
+// them, and the top of the arc leaves the sun clear under the block's header.
+const LEFT_1440 = -256.4;
+const RIGHT_1440 = 416.4;
+const TOP_1440 = 33.9;
+
 /** one day and one night every 120s. 56% of the loop is day. */
 export const CYCLE = 120_000;
 const DAY = 0.56;
 
 export type Sky = { day: boolean; x: number; y: number; night: number };
 
-/** where the sun (or moon) is at loop phase `p` (0..1), and how dark the sky is.
- * a wide arc: up from behind the back range on the left, over the summit (its highest point is
- * right above the peak), and down behind the far right shoulder. */
-export function sky(p: number): Sky {
+/**
+ * the path the sun and the moon ride: an arc of a true circle whose centre sits below the horizon
+ * (y 300). `from` and `to` are the angles (radians, counterclockwise from the right, y up) of its
+ * two feet on the horizon: the left one, where it rises, and the right one, where it sets.
+ */
+export type Arc = { cx: number; cy: number; r: number; from: number; to: number };
+
+/**
+ * the circle through two feet on the horizon, at x `left` and `right`, that crests at y `top`. it
+ * never bulges past its feet: at most it is a half circle.
+ */
+export function arc_for(left: number, right: number, top: number): Arc {
+	const c = (right - left) / 2;
+	const h = Math.max(1, Math.min(VH - top, c));
+	const r = (c * c + h * h) / (2 * h);
+	const cy = VH - h + r;
+	const b = Math.atan2(cy - VH, c);
+	return { cx: left + c, cy, r, from: Math.PI - b, to: b };
+}
+
+/**
+ * the arc in the 1440x900 layout, which is what the server paints. the island measures the block
+ * and makes its own (see Mountain.svelte), so it rises and sets just outside the name block in
+ * every window.
+ */
+export const ARC = arc_for(LEFT_1440, RIGHT_1440, TOP_1440);
+
+/** where the sun (or moon) is at loop phase `p` (0..1), and how dark the sky is. it moves round the
+ *  circle at an even angle, so it crosses the top of the sky fast and lingers near the horizon. */
+export function sky(p: number, arc: Arc = ARC): Sky {
 	const day = p < DAY;
 	const u = day ? p / DAY : (p - DAY) / (1 - DAY);
-	// half of a wide ellipse, lying on its long side: it comes up from behind the name, crests over
-	// the middle of the block and goes down just past the panel's right edge. x moves fastest at the
-	// top and slowest at the ends, like a real sun across the sky.
-	const a = Math.PI * (1 - u);
-	const x = (X0 + X1) / 2 + Math.cos(a) * ((X1 - X0) / 2);
-	const y = 300 - Math.sin(a) * 272;
+	const a = arc.from - u * (arc.from - arc.to);
+	const x = arc.cx + Math.cos(a) * arc.r;
+	const y = arc.cy - Math.sin(a) * arc.r;
 	let night = 0;
 	if (!day) night = Math.min(1, u / 0.12, (1 - u) / 0.12);
 	else night = Math.max(0, 1 - Math.min(u, 1 - u) / 0.05) * 0.35;
 	return { day, x, y, night };
 }
-// in the painting's units: the block is wider than the painting, which is pinned to its right, so
-// the name sits at about x -230. the sun rises there and sets just past the panel's edge (400).
-const X0 = -230;
-const X1 = 450;
 
 /** the phase the server paints: mid-morning */
 export const STILL = 0.22;
@@ -154,81 +180,51 @@ export const STILL = 0.22;
 /** the part of the loop that is day */
 export const DAY_PART = DAY;
 
-/** the path both the sun and the moon ride, drawn as a dotted guide while one is held. it is drawn
- *  under the paint, so wherever it runs behind the mountain the paint hides it. */
-export const ORBIT = (() => {
+/** the path both the sun and the moon ride, drawn as a dotted guide while one is held */
+export function orbit(arc: Arc = ARC) {
 	let d = '';
 	for (let i = 0; i <= 96; i++) {
-		const k = sky(Math.min(i / 96, 1 - 1e-9) * DAY);
+		const k = sky(Math.min(i / 96, 1 - 1e-9) * DAY, arc);
 		d += `${i ? 'L' : 'M'}${f1(k.x)} ${f1(k.y)}`;
 	}
 	return d;
-})();
+}
 
 /**
- * holding the sun turns a wheel. the wheel's hub sits inside the arc, low over the mountain; the
- * pointer's angle around the hub is the time. above the arc's two feet the held body rides the arc
- * under the pointer. below them (the pointer down over the mountain) the held body has gone behind
- * it, and the other one crosses the sky: the night if the sun is held, the day if the moon is.
+ * holding the sun turns a wheel whose hub is the circle's centre, under the horizon: the pointer's
+ * angle round the hub is the time. inside the arc's two feet the held body rides the arc under the
+ * pointer. past them (the pointer pulled down below the horizon) the held body has set, and the
+ * other one crosses the sky: the night if the sun is held, the day if the moon is.
  */
-const HX = 315;
-const HY = 200;
-const N = 240;
-const ANG: number[] = [];
-for (let i = 0; i <= N; i++) {
-	const k = sky(Math.min(i / N, 1 - 1e-9) * DAY);
-	let a = angle_of(k.x, k.y);
-	// one unbroken sweep: from the left foot (down-left of the hub) over the top to the right foot
-	if (i && a > ANG[i - 1] + 180) a -= 360;
-	if (i && a < ANG[i - 1] - 180) a += 360;
-	ANG.push(a);
-}
-const A0 = ANG[0];
-const A1 = ANG[N];
-const WEDGE = A1 + 360 - A0;
+const deg = (a: number) => (a * 180) / Math.PI;
 
 /** the angle (degrees, counterclockwise from the right, y up) of a viewBox point around the hub */
-export function angle_of(x: number, y: number) {
-	return (Math.atan2(HY - y, x - HX) * 180) / Math.PI;
+export function angle_of(x: number, y: number, arc: Arc = ARC) {
+	return deg(Math.atan2(arc.cy - y, x - arc.cx));
 }
 
 export type Hand = 'sun' | 'moon';
 
 /** the loop phase for a pointer at angle `a`, holding `hand` */
-export function phase_at(a: number, hand: Hand): number {
+export function phase_at(a: number, hand: Hand, arc: Arc = ARC): number {
+	const A0 = deg(arc.from);
+	const A1 = deg(arc.to);
 	a = A1 + ((((a - A1) % 360) + 360) % 360);
-	let up: boolean;
-	let u: number;
-	if (a <= A0) {
-		up = true;
-		// the sweep runs downhill: binary search for the arc point under the pointer
-		let lo = 0;
-		let hi = N;
-		while (hi - lo > 1) {
-			const m = (lo + hi) >> 1;
-			if (ANG[m] >= a) lo = m;
-			else hi = m;
-		}
-		const t = (ANG[lo] - a) / (ANG[lo] - ANG[hi] || 1);
-		u = (lo + t) / N;
-	} else {
-		up = false;
-		u = (A1 + 360 - a) / WEDGE;
-	}
+	const up = a <= A0;
+	let u = up ? (A0 - a) / (A0 - A1) : (A1 + 360 - a) / (A1 + 360 - A0);
 	u = Math.min(1, Math.max(0, u));
 	const day = hand === 'sun' ? up : !up;
 	return day ? u * DAY : DAY + u * (1 - DAY);
 }
 
 /** where `hand` is on the wheel at phase `p`: the inverse of phase_at */
-export function angle_at(p: number, hand: Hand): number {
+export function angle_at(p: number, hand: Hand, arc: Arc = ARC): number {
+	const A0 = deg(arc.from);
+	const A1 = deg(arc.to);
 	const day = p < DAY;
 	const u = day ? p / DAY : (p - DAY) / (1 - DAY);
 	const up = hand === 'sun' ? day : !day;
-	if (!up) return A1 + 360 - u * WEDGE;
-	const i = Math.min(N - 1, Math.floor(u * N));
-	const t = u * N - i;
-	return ANG[i] + (ANG[i + 1] - ANG[i]) * t;
+	return up ? A0 - u * (A0 - A1) : A1 + 360 - u * (A1 + 360 - A0);
 }
 
 /** the loop as a clock: the sun comes up at six */
