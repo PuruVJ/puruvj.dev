@@ -29,16 +29,20 @@
 	const moon = body('moon');
 	const s0 = sky(STILL);
 	const path0 = orbit();
-	// the same painting in each hour's tones (night, sunrise, day, sunset). a copy is only made the
-	// first time the page is taken into its hour, and fades in over the reader's own painting.
-	// theme-chip: each copy is an image, not inline svg: an image is drawn once and is never styled
+	// the same painting in each hour's tones (night, sunrise, day, sunset). the copies are made once,
+	// a little after the page settles, and fade in over the reader's own painting.
+	// theme-chip: each copy is a picture, not inline svg: it is drawn once and is never styled
 	// again, so the page's tokens changing every frame (a drag of the chip or the sun) never reach its
 	// thousands of brush strokes. its box runs past the left edge, where the back range goes on.
+	// sun-ios: the picture is a canvas, drawn from the svg at the size it shows, pixel for pixel. an
+	// svg image is only drawn the first time it shows, and safari draws its filters on the spot, so
+	// a copy fading in at the grab stalled the page there; a canvas is drawn once, ahead of time.
 	const COPY_X = -240;
-	const copy_src = (h: Hour) => {
+	const COPY_W = VW - COPY_X;
+	const copy_src = (h: Hour, w: number, ht: number) => {
 		const o = oil_of(h);
 		const tones = ['back', 'lit', 'shade', 'snow'].map((t) => `.tone-${t}{flood-color:${o[`--oil-${t}`]}}`).join('');
-		const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${COPY_X} 0 ${VW - COPY_X} ${VH}"><style>${tones}.sheen{lighting-color:${o['--oil-sheen']}}</style>${painting}</svg>`;
+		const doc = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${ht}" viewBox="${COPY_X} 0 ${COPY_W} ${VH}" preserveAspectRatio="none"><style>${tones}.sheen{lighting-color:${o['--oil-sheen']}}</style>${painting}</svg>`;
 		return URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
 	};
 
@@ -81,19 +85,58 @@
 		const own = mtn.querySelector<SVGSVGElement>('.paint')!;
 		const veil = mtn.querySelector<SVGSVGElement>('.veil')!;
 		const copies = new Map(
-			HOURS.map((h) => [h, mtn.querySelector<HTMLImageElement>(`.copy[data-hour='${h}']`)!]),
+			HOURS.map((h) => [h, mtn.querySelector<HTMLCanvasElement>(`.copy[data-hour='${h}']`)!]),
 		);
-		// theme-chip: make an hour's copy (once); is it drawn yet?
-		const make = (h: Hour) => {
-			const el = copies.get(h)!;
-			if (!el.src) {
-				// drawn: paint the look again, with it
-				el.onload = () => ((rested = undefined), kick());
-				el.src = copy_src(h);
-			}
-			return el;
+		// sun-ios: the size each copy was drawn at, and the size it is wanted at now (the canvas's
+		// pixels: its box times the screen's pixel ratio)
+		const drawn = new Map<Hour, string>();
+		const busy = new Set<Hour>();
+		// sun-ios: copies wanted, drawn one at a time with a frame between, so no one frame draws them all
+		const queue: Hour[] = [];
+		let drawing = false;
+		const want = () => {
+			const r = devicePixelRatio || 1;
+			return [Math.round(COPY_W * s * r), Math.round(VH * s * r)];
 		};
-		const ready = (h: Hour) => copies.get(h)!.complete && copies.get(h)!.naturalWidth > 0;
+		// theme-chip: make an hour's copy (once, and again if the box changes size); is it drawn yet?
+		const make = (h: Hour) => {
+			if (!busy.has(h) && !ready(h)) busy.add(h), queue.push(h), pump();
+		};
+		function pump() {
+			const h = queue.shift();
+			if (drawing || !h) return h && queue.unshift(h);
+			const [w, ht] = want();
+			if (!w || !ht) return busy.delete(h);
+			drawing = true;
+			const el = copies.get(h)!;
+			const img = new Image();
+			const src = (img.src = copy_src(h, w, ht));
+			const next = () => {
+				URL.revokeObjectURL(src);
+				busy.delete(h);
+				// the next one once the frame that drew this one has been shown
+				requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => ((drawing = false), pump()), 60)));
+			};
+			img.decode().then(() => {
+				if (ac.signal.aborted) return;
+				const [w2, h2] = want();
+				// the box changed while it loaded: it is drawn again at the new size
+				if (w2 !== w || h2 !== ht) return next(), make(h);
+				el.width = w;
+				el.height = ht;
+				el.getContext('2d')!.drawImage(img, 0, 0, w, ht);
+				drawn.set(h, `${w} ${ht}`);
+				next();
+				// drawn: paint the look again, with it
+				rested = undefined;
+				if (!themed) rest_art();
+				kick();
+			}, next);
+		}
+		const ready = (h: Hour) => {
+			const [w, ht] = want();
+			return drawn.get(h) === `${w} ${ht}`;
+		};
 		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
 		const grip = mtn.nextElementSibling!.querySelector<HTMLElement>('.grip')!;
 		const ring = mtn.querySelector<SVGPathElement>('.orbit path')!;
@@ -127,6 +170,10 @@
 			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
 			mtn.style.setProperty('--ps', s.toFixed(4));
+			// sun-ios: copies drawn at the old size are drawn again at this one
+			for (const h of drawn.keys()) make(h);
+			rested = undefined;
+			if (!themed) rest_art();
 			kick();
 		});
 		ro.observe(mtn);
@@ -149,6 +196,8 @@
 		let ext: number | null = null;
 		// theme-chip: the reader's kept look last painted at rest, so it is painted once, not every frame
 		let rested: string | undefined;
+		// sun-ios: the page's look last written onto it
+		let painted: string | undefined;
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
 		let k = 0;
@@ -229,7 +278,10 @@
 			if (at === rested) return;
 			rested = at;
 			const L = look(own_look(), ext != null ? between_of(ext) : hour_at(p), k);
-			paint(L);
+			// sun-ios: the page is only written when its look has changed (much of the day is one look,
+			// and safari restyles the whole page for every token written)
+			const pv = L.vars.join() + L.dark;
+			if (pv !== painted) paint(L), (painted = pv);
 			if (ext != null) {
 				document.documentElement.classList.add('theme-move');
 				document.documentElement.style.setProperty('--theme-x', ext.toFixed(3));
@@ -264,13 +316,23 @@
 		function untheme() {
 			settle();
 			rested = undefined;
+			painted = undefined;
 			for (const n of BODY_KEYS) svg.style.removeProperty(n);
 			veil.style.removeProperty('--m-dusk');
 			veil.style.removeProperty('--veil');
-			for (const el of copies.values()) el.style.opacity = '';
-			own.style.opacity = '';
-			own.style.display = '';
 			themed = false;
+			rest_art();
+		}
+
+		// sun-ios: at rest, the copy of the reader's own hour (once drawn) stands in for their own
+		// painting, which stays out of the page. it is the same picture, and putting the painting back
+		// (as on letting go of the sun) had safari draw all of its filters again, a long stall
+		function rest_art() {
+			const oh = hour_of(document.documentElement.getAttribute('data-pref-theme'), dark_mq.matches);
+			const swap = ready(oh);
+			for (const [h, el] of copies) el.style.opacity = swap && h === oh ? '1' : '';
+			own.style.opacity = '';
+			own.style.display = swap ? 'none' : '';
 		}
 
 		// a hand near the sun: make every hour's copy now, so none is first drawn mid-drag (until it is,
@@ -360,6 +422,7 @@
 					ext = null;
 					if (held?.by === 'chip') release();
 					rested = undefined;
+					painted = undefined;
 					return kick();
 				}
 				// the sun paints the page for the chip, so the page is written once a frame
@@ -375,6 +438,26 @@
 			},
 			{ signal: ac.signal },
 		);
+
+		// sun-ios: the reader's own hour changes (a theme chosen, the device turning dark): at rest,
+		// the copy that stands in for their painting changes with it
+		const mo = new MutationObserver(() => {
+			rested = painted = undefined;
+			if (!themed) rest_art();
+			kick();
+		});
+		mo.observe(document.documentElement, { attributeFilter: ['data-pref-theme', 'data-pref-hour'] });
+		dark_mq.addEventListener('change', () => (mo.takeRecords(), (rested = painted = undefined), !themed && rest_art(), kick()), {
+			signal: ac.signal,
+		});
+
+		// sun-ios: on a touch screen the hand is only known to be near the sun when it is already
+		// down on it, so the copies are made a little after the page settles, one at a time, the
+		// reader's own hour first
+		const idle = window.setTimeout(() => {
+			const oh = hour_of(document.documentElement.getAttribute('data-pref-theme'), dark_mq.matches);
+			for (const h of [oh, ...HOURS]) make(h);
+		}, 600);
 
 		on('pointerenter', wake_twin);
 		on('pointerdown', (e) => {
@@ -421,6 +504,8 @@
 		kick();
 		return () => {
 			ac.abort();
+			mo.disconnect();
+			clearTimeout(idle);
 			document.documentElement.classList.remove('sun-led');
 			block?.classList.remove('sun-held');
 			cancelAnimationFrame(raf);
@@ -450,7 +535,7 @@
 	<div class="art">
 		<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
 		{#each HOURS as h (h)}
-			<img class="copy" data-hour={h} alt="" aria-hidden="true" decoding="async" />
+			<canvas class="copy" data-hour={h} aria-hidden="true" width="0" height="0"></canvas>
 		{/each}
 		<svg class="veil" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={SILHOUETTE} /></svg>
 	</div>
@@ -633,7 +718,7 @@
 	}
 	/* theme-chip: a copy is an image the size the painting is drawn at, pinned to the bottom right
 	   like the painting ('meet', 'xMaxYMax'), and running on to the left (640 by 300: VW - COPY_X by VH) */
-	img.copy {
+	canvas.copy {
 		position: absolute;
 		right: 0;
 		bottom: 0;
@@ -643,8 +728,6 @@
 		display: block;
 		pointer-events: none;
 		will-change: transform;
-		/* it holds no colours of the page's own, so a light/dark flip need not redraw it */
-		color-scheme: only light;
 	}
 	.grip {
 		position: absolute;
@@ -658,6 +741,10 @@
 		cursor: grab;
 		touch-action: none;
 		-webkit-tap-highlight-color: transparent;
+		/* sun-ios: a long press on the sun is a drag, not a text selection or a callout */
+		-webkit-user-select: none;
+		user-select: none;
+		-webkit-touch-callout: none;
 		will-change: transform;
 	}
 	.grip[hidden] {
