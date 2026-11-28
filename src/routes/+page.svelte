@@ -512,4 +512,14 @@
 			height: 720px;
 		}
 	}
+	/* a narrow phone has no room for the role between the company and the years; the career page
+	   has it */
+	@media (max-width: 480px) {
+		.jobs li {
+			grid-template-columns: 1fr auto;
+		}
+		.jobs span {
+			display: none;
+		}
+	}
 </style>
