@@ -927,8 +927,13 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		}
 		draw();
 	});
+	const coarse = matchMedia('(pointer: coarse)').matches;
 	const io = new IntersectionObserver((es) => {
 		onscreen = es.some((e) => e.isIntersecting);
+		// a finger has no hover to fetch the physics ahead of the first touch, so on a touch screen
+		// it is fetched once the shelf is in view, when the page is idle: the first grab then
+		// moves the toy at once instead of waiting on the download
+		if (onscreen && coarse && !loading) (window.requestIdleCallback ?? setTimeout)(need);
 		if (onscreen) wake();
 		else if (raf) (cancelAnimationFrame(raf), (raf = 0));
 	});
