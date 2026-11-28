@@ -139,8 +139,8 @@ const PALETTES: Record<Hour, Palette> = {
 /** the oil tones of one hour, for the painted copies of the mountain */
 export const oil_of = (h: Hour) => PALETTES[h].oil;
 
-/** the words: in a change between a light and a dark hour they swap sides in a short band around
- *  the middle, so they stay readable while the paper under them slides through every shade */
+/** the words: in a change between a light and a dark hour they swap sides as the paper passes
+ *  its middle, so they stay readable while the paper under them slides through every shade */
 const INK = new Set(['--ink', '--ink-2', '--ink-3', '--rule']);
 
 export const THEME_KEYS = Object.keys(PALETTES.day.page);
@@ -159,38 +159,72 @@ const band = (t: number) => smooth((t - 0.44) / 0.12);
 /** where the page is between two hours: from `a` to `b`, the paper at `t`, the words at `ink` */
 export type Between = { a: Hour; b: Hour; t: number; ink: number };
 
-const hold = (h: Hour): Between => ({ a: h, b: h, t: 0, ink: 0 });
+export const hold = (h: Hour): Between => ({ a: h, b: h, t: 0, ink: 0 });
 const fade = (a: Hour, b: Hour, s: number): Between => {
 	const t = smooth(s);
 	return { a, b, t, ink: t };
 };
 const flip = (a: Hour, b: Hour, s: number): Between => {
 	const t = swap(s);
-	return { a, b, t, ink: band(t) };
+	// the words turn over in one step as the paper passes its middle, so they are never half way:
+	// a look can be kept anywhere along the day, and grey words on grey paper would be the look kept
+	return { a, b, t, ink: t > 0.5 ? 1 : 0 };
 };
 const span = (x: number, lo: number, hi: number) => (x - lo) / (hi - lo);
 
+// the page's look as one number along the day, `pos`: 0 is sunrise, 1 the day, 2 sunset, 3 the
+// night, and 4 is sunrise again. a whole number is one of the four hours; anything between is the
+// change from one to the next. the theme chip slides along 0..3, the sun runs the whole loop, and a
+// look chosen between two hours is kept as this number (see $lib/theme/daylight.ts).
+
+/** the hours in the order the day meets them, at pos 0, 1, 2 and 3 */
+export const ORDER: Hour[] = ['dawn', 'day', 'dusk', 'night'];
+
+/** the look at `pos`: dawn to day and sunset to night fade; day to sunset and night to dawn are a
+ *  light and a dark hour, so they swap */
+export function between_of(pos: number): Between {
+	const x = ((pos % 4) + 4) % 4;
+	const i = Math.floor(x);
+	const s = x - i;
+	if (s < 1e-4) return hold(ORDER[i]);
+	const a = ORDER[i];
+	const b = ORDER[(i + 1) % 4];
+	return i % 2 ? flip(a, b, s) : fade(a, b, s);
+}
+
 /**
- * the hour at loop phase `p`. the day runs from the sun rising on the left (p = 0) to it setting
- * on the right (p = DAY_PART); the night is the rest. sunrise holds round the moment the sun comes
- * up, sunset round the moment it goes down. the sky turns from night to sunrise in the last part of
- * the night, before the sun is up, and from day to sunset while the sun is low in the west.
+ * the look's pos at loop phase `p`. the day runs from the sun rising on the left (p = 0) to it
+ * setting on the right (p = DAY_PART); the night is the rest. sunrise holds round the moment the sun
+ * comes up, sunset round the moment it goes down. the sky turns from night to sunrise in the last
+ * part of the night, before the sun is up, and from day to sunset while the sun is low in the west.
  */
-export function hour_at(p: number): Between {
+export function pos_at(p: number): number {
 	if (p < DAY_PART) {
 		const u = p / DAY_PART;
-		if (u < 0.06) return hold('dawn');
-		if (u < 0.34) return fade('dawn', 'day', span(u, 0.06, 0.34));
-		if (u < 0.76) return hold('day');
-		if (u < 0.96) return flip('day', 'dusk', span(u, 0.76, 0.96));
-		return hold('dusk');
+		if (u < 0.06) return 0;
+		if (u < 0.34) return span(u, 0.06, 0.34);
+		if (u < 0.76) return 1;
+		if (u < 0.96) return 1 + span(u, 0.76, 0.96);
+		return 2;
 	}
 	const v = (p - DAY_PART) / (1 - DAY_PART);
-	if (v < 0.06) return hold('dusk');
-	if (v < 0.32) return fade('dusk', 'night', span(v, 0.06, 0.32));
-	if (v < 0.74) return hold('night');
-	if (v < 0.94) return flip('night', 'dawn', span(v, 0.74, 0.94));
-	return hold('dawn');
+	if (v < 0.06) return 2;
+	if (v < 0.32) return 2 + span(v, 0.06, 0.32);
+	if (v < 0.74) return 3;
+	if (v < 0.94) return 3 + span(v, 0.74, 0.94);
+	return 0;
+}
+
+/** the hour at loop phase `p` */
+export const hour_at = (p: number): Between => between_of(pos_at(p));
+
+/** where the sun is for a look at `pos`: the middle of each hour, and a straight run between them,
+ *  so the sun glides while the chip is dragged (it is a guide; the page takes its look from pos) */
+const MID = [0, 0.55 * DAY_PART, DAY_PART, DAY_PART + 0.53 * (1 - DAY_PART), 1];
+export function phase_of(pos: number): number {
+	const x = ((pos % 4) + 4) % 4;
+	const i = Math.floor(x);
+	return (MID[i] + (MID[i + 1] - MID[i]) * (x - i)) % 1;
 }
 
 /** the hour that is the reader's own theme */
@@ -217,36 +251,55 @@ const lum = (c: C) => {
 	return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
 };
 
+/** one hour's tone, or the tone between two hours, of token `n` */
+const tone = (h: Between, n: string) => mix(PALETTES[h.a].page[n], PALETTES[h.b].page[n], INK.has(n) ? h.ink : h.t);
+const dark_of = (h: Between) => (PALETTES[h.a].dark ? 1 : 0) + ((PALETTES[h.b].dark ? 1 : 0) - (PALETTES[h.a].dark ? 1 : 0)) * h.ink;
+
 /**
- * everything the page needs at hour `h`, followed by `k` (0 is the reader's own hour, 1 is the
- * sun's). the words take the paper's way: where the two ends are a light and a dark hour, they
- * swap in the short band too.
+ * everything the page needs at hour `h`, followed by `k` (0 is the reader's own look, 1 is the
+ * sun's). the reader's own look can itself be between two hours (a look they chose on the theme
+ * chip, or where they let go of the sun). the words take the paper's way: where the two ends are a
+ * light and a dark hour, they swap in the short band too.
  */
-export function look(own: Hour, h: Between, k: number) {
-	const O = PALETTES[own];
+export function look(own: Between, h: Between, k: number) {
+	const OA = PALETTES[own.a];
+	const OB = PALETTES[own.b];
 	const A = PALETTES[h.a];
 	const B = PALETTES[h.b];
-	const ink_dark = (A.dark ? 1 : 0) + ((B.dark ? 1 : 0) - (A.dark ? 1 : 0)) * h.ink;
-	const apart = Math.abs((O.dark ? 1 : 0) - ink_dark);
+	const apart = Math.abs(dark_of(own) - dark_of(h));
 	const k_ink = k + (band(k) - k) * apart;
 	const vars: [string, string][] = [];
-	let paper: C = O.page['--paper'];
+	let paper: C = OA.page['--paper'];
 	for (const n of THEME_KEYS) {
 		const inky = INK.has(n);
-		const sun = mix(A.page[n], B.page[n], inky ? h.ink : h.t);
-		const c = mix(O.page[n], sun, inky ? k_ink : k);
+		const c = mix(tone(own, n), tone(h, n), inky ? k_ink : k);
 		if (n === '--paper') paper = c;
 		vars.push([n, css(c)]);
 	}
 	const body: [string, string][] = BODY_KEYS.map((n) => [
 		n,
-		css(mix(O.body[n], mix(A.body[n], B.body[n], h.t), k)),
+		css(mix(mix(OA.body[n], OB.body[n], own.t), mix(A.body[n], B.body[n], h.t), k)),
 	]);
-	const veil = O.veil + (A.veil + (B.veil - A.veil) * h.t - O.veil) * k;
+	const ov = OA.veil + (OB.veil - OA.veil) * own.t;
+	const veil = ov + (A.veil + (B.veil - A.veil) * h.t - ov) * k;
 	// how much of each painted copy of the mountain shows: the reader's own paint for what is left
-	// of their hour, and the two hours the sun is between for the rest
+	// of their look (or, if their look is between two hours, the copies of those two), and the two
+	// hours the sun is between for the rest
 	const weights: Partial<Record<Hour, number>> = {};
+	const mixed = own.a !== own.b;
+	if (mixed) {
+		weights[own.a] = (1 - k) * (1 - own.t);
+		weights[own.b] = (1 - k) * own.t;
+	}
 	weights[h.a] = (weights[h.a] ?? 0) + k * (1 - h.t);
 	weights[h.b] = (weights[h.b] ?? 0) + k * h.t;
-	return { vars, body, veil, own: 1 - k, weights, dark: lum(paper) < 0.2 };
+	return { vars, body, veil, own: mixed ? 0 : 1 - k, weights, dark: lum(paper) < 0.2 };
 }
+
+/** the page tones as plain numbers, for the tiny script that paints a kept in-between look before
+ *  the first paint: per token, its four hours in ORDER, and whether it is one of the words */
+export const PAGE_TABLE = THEME_KEYS.map((n) => ({
+	n,
+	ink: INK.has(n),
+	c: ORDER.map((h) => PALETTES[h].page[n].map((v, i) => (i === 3 ? +v.toFixed(3) : v))),
+}));

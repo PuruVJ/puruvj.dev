@@ -2,7 +2,7 @@
 	import Clock from '$lib/components/Clock.svelte' with { wake: 'idle' };
 	import Mountain from '$lib/home/Mountain.svelte' with { wake: 'visible' };
 	import LineMap from '$lib/home/LineMap.svelte' with { wake: 'load' };
-	import ThemeSwitch from '$lib/components/ThemeSwitch.svelte';
+	import ThemeSwitch from '$lib/components/ThemeSwitch.svelte' with { wake: 'load' };
 	import Shelf from '$lib/toys/Shelf.svelte' with { wake: 'idle' };
 	import { CAREER, span } from '$lib/career.ts';
 	import Meta from '$lib/components/Meta.svelte';

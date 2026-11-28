@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Clock from './Clock.svelte' with { wake: 'idle' };
-	import ThemeSwitch from './ThemeSwitch.svelte';
+	import ThemeSwitch from './ThemeSwitch.svelte' with { wake: 'load' };
 	import Shelf from '$lib/toys/Shelf.svelte' with { wake: 'idle' };
 	import { NAV, ELSEWHERE, DM } from '$lib/site.ts';
 	import Meta from './Meta.svelte';
