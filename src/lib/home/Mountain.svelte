@@ -17,7 +17,9 @@
 		type Arc,
 		type Hand,
 	} from './mountain.ts';
-	import { hour_at, hour_of, look, oil_of, HOURS, THEME_KEYS, BODY_KEYS, type Hour } from './dusk.ts';
+	import { hour_at, hour_of, look, oil_of, HOURS, BODY_KEYS, between_of, pos_at, phase_of, type Hour } from './dusk.ts';
+	// theme-chip: the page's look is kept and painted by the shared engine, which the theme chip uses too
+	import { own as own_look, paint, settle, choose, kept } from '$lib/theme/daylight.ts';
 
 	// painted once on the server. the paint never moves, so it is drawn (rasterised) once per load,
 	// resize or theme switch, and never while the sun travels.
@@ -26,14 +28,18 @@
 	const moon = body('moon');
 	const s0 = sky(STILL);
 	const path0 = orbit();
-	// the same painting in each hour's tones (night, sunrise, day, sunset), each with its own filter
-	// ids. a copy is only made the first time the sun is held into its hour, and fades in over the
-	// reader's own painting as the page follows the sun.
-	const copy_paint = (h: Hour) => painting.replace(/(id="|url\(#)oil-/g, `$1o${h}-`);
-	const copy_style = (h: Hour) =>
-		Object.entries(oil_of(h))
-			.map(([n, v]) => `${n}: ${v}`)
-			.join('; ');
+	// the same painting in each hour's tones (night, sunrise, day, sunset). a copy is only made the
+	// first time the page is taken into its hour, and fades in over the reader's own painting.
+	// theme-chip: each copy is an image, not inline svg: an image is drawn once and is never styled
+	// again, so the page's tokens changing every frame (a drag of the chip or the sun) never reach its
+	// thousands of brush strokes. its box runs past the left edge, where the back range goes on.
+	const COPY_X = -240;
+	const copy_src = (h: Hour) => {
+		const o = oil_of(h);
+		const tones = ['back', 'lit', 'shade', 'snow'].map((t) => `.tone-${t}{flood-color:${o[`--oil-${t}`]}}`).join('');
+		const doc = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${COPY_X} 0 ${VW - COPY_X} ${VH}"><style>${tones}.sheen{lighting-color:${o['--oil-sheen']}}</style>${painting}</svg>`;
+		return URL.createObjectURL(new Blob([doc], { type: 'image/svg+xml' }));
+	};
 
 	/**
 	 * the sky loop lives outside reactivity: it writes straight to the dom, never to $state.
@@ -47,8 +53,6 @@
 	 */
 	function sky_loop(mtn: HTMLDivElement) {
 		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
-		const root = document.documentElement;
 		const block = mtn.closest<HTMLElement>('.b');
 		const svg = mtn.querySelector<SVGSVGElement>('.sky')!;
 		const sunG = svg.querySelector<SVGGElement>('.sun')!;
@@ -56,8 +60,20 @@
 		const own = mtn.querySelector<SVGSVGElement>('.paint')!;
 		const veil = mtn.querySelector<SVGSVGElement>('.veil')!;
 		const copies = new Map(
-			HOURS.map((h) => [h, mtn.querySelector<SVGSVGElement>(`.copy[data-hour='${h}']`)!]),
+			HOURS.map((h) => [h, mtn.querySelector<HTMLImageElement>(`.copy[data-hour='${h}']`)!]),
 		);
+		// theme-chip: make an hour's copy (once); is it drawn yet?
+		const make = (h: Hour) => {
+			const el = copies.get(h)!;
+			if (!el.src) {
+				// drawn: paint the look again, with it
+				el.onload = () => ((rested = undefined), kick());
+				el.src = copy_src(h);
+			}
+			return el;
+		};
+		const ready = (h: Hour) => copies.get(h)!.complete && copies.get(h)!.naturalWidth > 0;
+		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
 		const grip = mtn.nextElementSibling!.querySelector<HTMLElement>('.grip')!;
 		const ring = mtn.querySelector<SVGPathElement>('.orbit path')!;
 		const head = block?.querySelector<HTMLElement>(':scope > .h');
@@ -89,6 +105,7 @@
 				ring.setAttribute('d', orbit(arc));
 			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
+			mtn.style.setProperty('--ps', s.toFixed(4));
 			kick();
 		});
 		ro.observe(mtn);
@@ -100,7 +117,11 @@
 		// after a release the sun waits here until this time
 		let rest = 0;
 		// what is holding the sun: a pointer (its id), the keyboard, or nothing
-		let held: { by: number | 'key'; hand: Hand; off: number } | null = null;
+		let held: { by: number | 'key' | 'chip'; hand: Hand; off: number } | null = null;
+		// theme-chip: while the chip is dragged, the look it shows (a pos), which the sun follows
+		let ext: number | null = null;
+		// theme-chip: the reader's kept look last painted at rest, so it is painted once, not every frame
+		let rested: string | undefined;
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
 		let k = 0;
@@ -122,7 +143,8 @@
 				k = t >= 1 ? k_to : k_from + (k_to - k_from) * (1 - Math.pow(1 - t, 3));
 			}
 			draw();
-			if (k > 0) theme();
+			// theme-chip: a kept in-between look is the reader's own, so the mountain takes it at rest too
+			if (k > 0 || kept() != null) theme();
 			else if (themed) untheme();
 			if (!still || k !== k_to) kick();
 		}
@@ -141,26 +163,37 @@
 			if (hid !== behind) grip.classList.toggle('behind', (behind = hid));
 		}
 
-		const own_hour = () => hour_of(root.getAttribute('data-pref-theme'), dark_mq.matches);
-
 		function theme() {
-			const L = look(own_hour(), hour_at(p), k);
-			for (const [n, v] of L.vars) root.style.setProperty(n, v);
+			// theme-chip: only when the look has moved (at rest it does not, so it is painted once)
+			const at = [k, k ? (ext ?? p) : 0, kept(), document.documentElement.getAttribute('data-pref-theme')].join();
+			if (at === rested) return;
+			rested = at;
+			const L = look(own_look(), ext != null ? between_of(ext) : hour_at(p), k);
+			paint(L);
+			if (ext != null) {
+				document.documentElement.classList.add('theme-move');
+				document.documentElement.style.setProperty('--theme-x', ext.toFixed(3));
+			}
 			for (const [n, v] of L.body) (n === '--m-dusk' ? veil : svg).style.setProperty(n, v);
 			veil.style.setProperty('--veil', L.veil.toFixed(3));
-			root.style.colorScheme = L.dark ? 'dark' : 'light';
-			// the low light along the bottom of the window: it darkens a light page, lights a dark one
-			root.style.setProperty('--glow-blend', L.dark ? 'screen' : 'multiply');
-			root.classList.add('glow');
 			// the copies are stacked over the reader's own painting, and each is faded so that what
 			// shows of it is its weight. a layer that is mostly covered fades out under the ones above
 			// it, so where they thin to nothing at the left edge, its tones do not show through.
-			let sum = L.own;
-			own.style.opacity = Math.min(1, 2 * sum).toFixed(3);
+			// theme-chip: once the copy of the reader's own hour is drawn, it stands in for their own
+			// painting, which is taken out (display: none), so it is not styled again every frame
+			const oh = hour_of(document.documentElement.getAttribute('data-pref-theme'), dark_mq.matches);
+			const swap = L.own > 0 && ready(oh);
+			const weights = { ...L.weights };
+			if (swap) weights[oh] = (weights[oh] ?? 0) + L.own;
+			// until every copy that shows is drawn, the reader's own painting stays under them
+			const covered = HOURS.every((h) => (weights[h] ?? 0) < 0.001 || ready(h));
+			let sum = swap ? 0 : L.own;
+			own.style.display = covered && (swap || L.own === 0) ? 'none' : '';
+			own.style.opacity = covered ? Math.min(1, 2 * sum).toFixed(3) : '1';
 			for (const h of HOURS) {
-				const w = L.weights[h] ?? 0;
+				const w = weights[h] ?? 0;
 				const el = copies.get(h)!;
-				if (w > 0.001 && !el.firstChild) el.innerHTML = copy_paint(h);
+				if (w > 0.001) make(h);
 				sum += w;
 				const o = sum > 0 ? (w / sum) * Math.min(1, 2 * sum) : 0;
 				el.style.opacity = o.toFixed(3);
@@ -169,28 +202,24 @@
 		}
 
 		function untheme() {
-			for (const n of THEME_KEYS) root.style.removeProperty(n);
+			settle();
+			rested = undefined;
 			for (const n of BODY_KEYS) svg.style.removeProperty(n);
 			veil.style.removeProperty('--m-dusk');
 			veil.style.removeProperty('--veil');
-			root.style.colorScheme = '';
-			root.style.removeProperty('--glow-blend');
-			root.classList.remove('glow');
 			for (const el of copies.values()) el.style.opacity = '';
 			own.style.opacity = '';
+			own.style.display = '';
 			themed = false;
 		}
 
 		// the copies for the hours either side of where the sun is now, so the first move is smooth
 		function wake_twin() {
 			const h = hour_at(p);
-			for (const x of [h.a, h.b]) {
-				const el = copies.get(x)!;
-				if (!el.firstChild) el.innerHTML = copy_paint(x);
-			}
+			for (const x of [h.a, h.b, hour_of(document.documentElement.getAttribute('data-pref-theme'), dark_mq.matches)]) make(x);
 		}
 
-		function hold(by: number | 'key', off = 0) {
+		function hold(by: number | 'key' | 'chip', off = 0) {
 			wake_twin();
 			const was = held;
 			held = { by, hand: sky(p, arc).day ? 'sun' : 'moon', off };
@@ -206,6 +235,7 @@
 
 		function release() {
 			if (!held) return;
+			const by = held.by;
 			held = null;
 			box = null;
 			mtn.classList.remove('held');
@@ -214,11 +244,14 @@
 			const now = performance.now();
 			rest = now + 700;
 			t0 = rest - p * CYCLE;
-			k_from = k;
-			k_to = 0;
-			k_at = now;
+			// theme-chip: the page stays at the time the sun was let go, and that look is kept (the chip
+			// keeps its own). it is the reader's look now, so there is nothing to ease back to.
+			if (by !== 'chip') choose(pos_at(p));
+			k = k_from = k_to = 0;
+			rested = undefined;
 			kick();
 		}
+
 
 		const angle = (e: PointerEvent) =>
 			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s, arc);
@@ -231,6 +264,39 @@
 		const ac = new AbortController();
 		const on = <K extends keyof HTMLElementEventMap>(t: K, f: (e: HTMLElementEventMap[K]) => void) =>
 			grip.addEventListener(t, f, { signal: ac.signal });
+
+		// theme-chip: a hand near the chip: make every hour's copy now, so none is first drawn mid-drag
+		addEventListener(
+			'daylight-warm',
+			() => {
+				for (const h of HOURS) make(h);
+			},
+			{ signal: ac.signal },
+		);
+
+		// theme-chip: the chip being dragged tells where its look is; the sun goes to that time of day.
+		// null: it was let go (and has kept its look), or the look changed some other way.
+		addEventListener(
+			'daylight',
+			(e) => {
+				const pos = (e as CustomEvent<{ pos: number | null }>).detail.pos;
+				if (pos == null) {
+					ext = null;
+					if (held?.by === 'chip') release();
+					rested = undefined;
+					return kick();
+				}
+				// the sun paints the page for the chip, so the page is written once a frame
+				e.preventDefault();
+				ext = pos;
+				p = phase_of(pos);
+				if (!held) hold('chip');
+				k = k_from = k_to = 1;
+				say();
+				kick();
+			},
+			{ signal: ac.signal },
+		);
 
 		on('pointerenter', wake_twin);
 		on('pointerdown', (e) => {
@@ -295,7 +361,7 @@
 	<div class="art">
 		<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
 		{#each HOURS as h (h)}
-			<svg class="paint copy" data-hour={h} style={copy_style(h)} viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg>
+			<img class="copy" data-hour={h} alt="" aria-hidden="true" decoding="async" />
 		{/each}
 		<svg class="veil" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={SILHOUETTE} /></svg>
 	</div>
@@ -450,6 +516,19 @@
 	   opacity, never a repaint */
 	.copy {
 		opacity: 0;
+	}
+	/* theme-chip: a copy is an image the size the painting is drawn at, pinned to the bottom right
+	   like the painting ('meet', 'xMaxYMax'), and running on to the left (640 by 300: VW - COPY_X by VH) */
+	img.copy {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		width: calc(var(--ps, 1) * 640px);
+		height: calc(var(--ps, 1) * 300px);
+		max-width: none;
+		display: block;
+		pointer-events: none;
+		will-change: transform;
 	}
 	.grip {
 		position: absolute;
