@@ -29,8 +29,11 @@
 	class="sheet home"
 	style="--rise: {rise(DESK)}px; --rise-p: {rise(PHONE)}px; --clip: {clip(DESK)}; --clip-p: {clip(PHONE)}"
 >
+	<!-- the header sits on the name block but is not in it: the block is cut along its ridge, and
+	     anything pinned inside it would be cut off with it -->
+	<header class="h hd"><span>puruvj.dev</span><span class="hl"><Clock /><ThemeSwitch /></span></header>
 	<section class="b b-id">
-		<header class="h"><span>puruvj.dev</span><span class="hl"><Clock /><ThemeSwitch /></span></header>
+		<div class="h room" aria-hidden="true">&nbsp;</div>
 		<Mountain />
 		<!-- the ridge: the line this block is cut along, drawn on its bottom edge -->
 		<svg class="ridge desk" viewBox="0 0 100 {rise(DESK) + 1}" preserveAspectRatio="none" aria-hidden="true">
@@ -192,8 +195,28 @@
 		z-index: 1;
 	}
 	/* the header stays over the sun's handle, so the clock and the theme switch always take the click */
-	.b-id > .h {
-		z-index: 3;
+	.hd {
+		/* pinned: its area is the whole height of the page. it is clear over the mountain, and takes
+		   paper and a rule as the page goes under it */
+		grid-area: 1 / 1 / -1 / 3;
+		align-self: start;
+		position: sticky;
+		top: 0;
+		z-index: 7;
+		padding: var(--pad);
+		background: var(--paper);
+		box-shadow: 0 1px 0 var(--rule);
+		pointer-events: none;
+	}
+	@supports (animation-timeline: scroll()) {
+		.hd {
+			animation: hd-paper linear both;
+			animation-timeline: scroll();
+			animation-range: 0 48px;
+		}
+	}
+	.hd > :global(*) {
+		pointer-events: auto;
 	}
 	.b-map {
 		grid-area: map;
@@ -469,6 +492,11 @@
 			grid-template-rows: none;
 			grid-template-areas: 'id' 'map' 'work' 'career' 'write' 'mail' 'shelf';
 		}
+		.hd {
+			grid-column: 1 / -1;
+			padding-block: 18px;
+			pointer-events: auto;
+		}
 		.b-id {
 			min-height: 540px;
 			margin-bottom: calc(-1 * var(--rise-p));
@@ -544,12 +572,44 @@
 	}
 	/* a narrow phone has no room for the role between the company and the years; the career page
 	   has it */
+	@media (max-width: 360px) {
+		.b-map {
+			height: 1060px;
+		}
+		.hd :global(.clock) {
+			display: none;
+		}
+		.nav {
+			gap: 14px;
+		}
+		.list span {
+			white-space: normal;
+			line-height: 1.25;
+		}
+	}
 	@media (max-width: 480px) {
 		.jobs li {
 			grid-template-columns: 1fr auto;
 		}
 		.jobs span {
 			display: none;
+		}
+	}
+	/* three columns in a small window, or two on a tablet: the whole role, set a little tighter */
+	@media (min-width: 761px) and (max-width: 1360px) {
+		.jobs li {
+			grid-template-columns: max-content minmax(0, 1fr) auto;
+		}
+		.jobs span,
+		.jobs b {
+			font-size: 12.5px;
+			letter-spacing: -0.02em;
+		}
+	}
+	@keyframes hd-paper {
+		from {
+			background: transparent;
+			box-shadow: 0 1px 0 transparent;
 		}
 	}
 </style>

@@ -43,7 +43,6 @@ export function clothesline(line: HTMLElement, o: Opts) {
 	if (!path || lis.length !== o.at.length) return;
 	const still = path.getAttribute('d') ?? '';
 	const n = lis.length;
-	const phone = matchMedia('(max-width: 1000px)');
 	const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 	const f64 = (k: number) => new Float64Array(k);
@@ -269,7 +268,7 @@ export function clothesline(line: HTMLElement, o: Opts) {
 		if (!es.some((e) => e.isIntersecting) || breezed) return;
 		breezed = true;
 		io.disconnect();
-		if (calm.matches || phone.matches || moved) return;
+		if (calm.matches || moved) return;
 		moved = true;
 		for (let i = 0; i < n; i++) {
 			const sway = (0.05 + 0.04 * Math.abs(Math.sin(i * 2.3 + 0.7))) * (i % 2 ? -1 : 1);
@@ -288,7 +287,7 @@ export function clothesline(line: HTMLElement, o: Opts) {
 	// the window), the window losing focus, the tab hidden. listeners on window catch what the li misses.
 	let holder: HTMLElement | null = null;
 	function down(e: PointerEvent) {
-		if (phone.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+		if (e.pointerType === 'mouse' && e.button !== 0) return;
 		// the same pointer coming down again means its last up never reached us: drop that grab first
 		if (held >= 0) {
 			if (e.pointerId !== pointer) return;
@@ -372,7 +371,8 @@ export function clothesline(line: HTMLElement, o: Opts) {
 	const no_drag = (e: Event) => e.preventDefault();
 
 	function on() {
-		if (phone.matches) return;
+		// not shown at this width: it sleeps until it is
+		if (!line.clientWidth || line.classList.contains('live')) return;
 		line.classList.add('live');
 		build();
 		if (moved) draw();
@@ -398,18 +398,17 @@ export function clothesline(line: HTMLElement, o: Opts) {
 	for (let i = 0; i < n; i++) s[i] = sp[i] = s0[i];
 	on();
 	io.observe(line);
-	const flip = () => (off(), on());
-	phone.addEventListener('change', flip);
 	// a new width: start the wire over at rest, the pegs where they were along it
 	const ro = new ResizeObserver(() => {
-		if (phone.matches || line.clientWidth === W) return;
+		if (!line.clientWidth) return off();
+		if (!line.classList.contains('live')) return on();
+		if (line.clientWidth === W) return;
 		build();
 		if (moved) draw();
 	});
 	ro.observe(line);
 
 	return () => {
-		phone.removeEventListener('change', flip);
 		ro.disconnect();
 		io.disconnect();
 		off();

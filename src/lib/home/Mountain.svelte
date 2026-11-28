@@ -141,7 +141,7 @@
 		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
 		const grip = mtn.nextElementSibling!.querySelector<HTMLElement>('.grip')!;
 		const ring = mtn.querySelector<SVGPathElement>('.orbit path')!;
-		const head = block?.querySelector<HTMLElement>(':scope > .h');
+		const head = block?.querySelector<HTMLElement>(':scope > .room');
 		// is the sun behind the mountain? then it cannot be picked up
 		const hill = new Path2D(SILHOUETTE);
 		const pen = document.createElement('canvas').getContext('2d')!;

@@ -567,6 +567,8 @@
 		right: 0;
 		bottom: 100%;
 		height: 360px;
+		/* it reaches up over the title block, whose links are under it */
+		pointer-events: none;
 	}
 	.leg,
 	.bend {

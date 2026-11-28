@@ -103,6 +103,9 @@
 		font-size: 11px;
 		color: var(--ink-3);
 		align-self: flex-start;
+		/* over the paper clay, so it takes the tap */
+		position: relative;
+		z-index: 6;
 	}
 	.pdf:hover {
 		color: var(--ink);

@@ -184,7 +184,7 @@
 	}
 
 	/* a tablet, or a phone on its side: the nav gets its own full-width row under the name, and
-	   only the nav stays pinned, as on a phone */
+	   the whole header stays pinned */
 	@media (min-width: 761px) and (max-width: 1100px) {
 		.top-id {
 			grid-column: 1 / 3;
@@ -197,9 +197,6 @@
 			grid-column: 1 / -1;
 			grid-row: 2;
 			padding-block: 14px;
-		}
-		.top {
-			top: -62px;
 		}
 	}
 	@media (min-width: 761px) and (max-width: 900px) {
@@ -222,10 +219,12 @@
 		.top-meta :global(.clock) {
 			display: none;
 		}
-		/* on a phone the whole header is a third of the screen: the name and the theme row scroll
-		   away, and only the nav stays pinned */
-		.top {
-			top: -62px;
+		.top-id,
+		.top-meta {
+			padding-block: 14px;
+		}
+		.name {
+			white-space: nowrap;
 		}
 		.top-nav {
 			grid-column: 1 / -1;
@@ -238,6 +237,31 @@
 		.foot-links,
 		.foot-note {
 			grid-column: 1 / -1;
+		}
+	}
+	/* a phone on its side has no height to spare: name, nav and theme on one row */
+	@media (min-width: 620px) and (max-width: 1000px) and (max-height: 500px) {
+		.top {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+		.top .top-id,
+		.top .top-nav,
+		.top .top-meta {
+			grid-column: auto;
+			grid-row: 1;
+		}
+		.top .top-nav {
+			gap: 12px;
+		}
+	}
+	@media (max-width: 380px) {
+		.top-id,
+		.top-meta {
+			padding-inline: 14px;
+		}
+		.top-nav {
+			gap: 11px;
+			padding-inline: 14px;
 		}
 	}
 	/* a finger needs a bigger target than a word: the nav links take taps 10px above and below,
