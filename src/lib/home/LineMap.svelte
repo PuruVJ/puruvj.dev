@@ -100,7 +100,7 @@
 	function open(i: number) {
 		const href = stations[i]?.href;
 		// a page of this site opens here; anywhere else opens in a new tab, like every outside link
-		if (href) /^https?:/.test(href) && !/^https?:\/\/(www\.)?puruvj\.dev(\/|$)/.test(href) ? open(href, '_blank', 'noopener') : (location.href = href);
+		if (href) /^https?:/.test(href) && !/^https?:\/\/(www\.)?puruvj\.dev(\/|$)/.test(href) ? window.open(href, '_blank', 'noopener') : (location.href = href);
 	}
 
 	const stop = (el: EventTarget | null) => (el as Element | null)?.closest?.('.st') as HTMLElement | null;
