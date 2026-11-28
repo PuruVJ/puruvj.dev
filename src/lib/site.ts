@@ -29,29 +29,6 @@ export const theme = preference({
 	default: 'auto',
 });
 
-/** the one theme button: steps through device → light → dark → sunrise → sunset → device. the icon
- *  shows the mode. */
-export const theme_toggle = () =>
-	script(() => {
-		document.addEventListener('click', (e) => {
-			const t = e.target as Element | null;
-			const btn = t?.closest?.('[data-theme-toggle]');
-			if (!btn) return;
-			const root = document.documentElement;
-			const cur = root.getAttribute('data-pref-theme') ?? 'auto';
-			const order = ['auto', 'light', 'dark', 'sunrise', 'sunset'];
-			const next = order[(order.indexOf(cur) + 1) % order.length];
-			try {
-				localStorage.setItem('og-pref-theme', next);
-			} catch {}
-			const flip = () => root.setAttribute('data-pref-theme', next);
-			// a soft crossfade where the browser can do it; instant for reduced motion
-			if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
-				flip();
-			else document.startViewTransition(flip);
-		});
-	});
-
 /** marks the page as scripted before paint, so css can hold back things js will reveal */
 export const js_flag = () =>
 	script(() => {

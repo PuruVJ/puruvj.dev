@@ -223,7 +223,7 @@ export function wheel_at(p: number, arc: Arc = ARC): number {
 }
 
 /** the loop phase for the sun at wheel angle `w`: the inverse of wheel_at */
-export function phase_of(w: number, arc: Arc = ARC): number {
+export function wheel_phase(w: number, arc: Arc = ARC): number {
 	const A0 = deg(arc.from);
 	const S = A0 - deg(arc.to);
 	// how far the sun has gone round, clockwise, from where it rises

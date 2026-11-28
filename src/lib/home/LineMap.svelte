@@ -99,7 +99,8 @@
 	}
 	function open(i: number) {
 		const href = stations[i]?.href;
-		if (href) location.href = href;
+		// a page of this site opens here; anywhere else opens in a new tab, like every outside link
+		if (href) /^https?:/.test(href) && !/^https?:\/\/(www\.)?puruvj\.dev(\/|$)/.test(href) ? window.open(href, '_blank', 'noopener') : (location.href = href);
 	}
 
 	const stop = (el: EventTarget | null) => (el as Element | null)?.closest?.('.st') as HTMLElement | null;
@@ -192,6 +193,8 @@
 				<p>
 					{#each parts[r.y] as p, k (k)}{#if p.i !== undefined}<a
 								href={stations[p.i].href}
+								target={/^https?:/.test(stations[p.i].href ?? '') ? '_blank' : undefined}
+								rel={/^https?:/.test(stations[p.i].href ?? '') ? 'noopener' : undefined}
 								data-i={p.i}
 								class:me={on === p.i}
 								onfocus={() => ((on = p.i!), (kb = true))}

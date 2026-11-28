@@ -2,7 +2,7 @@
 	import Clock from '$lib/components/Clock.svelte' with { wake: 'idle' };
 	import Mountain from '$lib/home/Mountain.svelte' with { wake: 'visible' };
 	import LineMap from '$lib/home/LineMap.svelte' with { wake: 'load' };
-	import ThemeSwitch from '$lib/components/ThemeSwitch.svelte';
+	import ThemeSwitch from '$lib/components/ThemeSwitch.svelte' with { wake: 'load' };
 	import Shelf from '$lib/toys/Shelf.svelte' with { wake: 'idle' };
 	import { CAREER, span } from '$lib/career.ts';
 	import Meta from '$lib/components/Meta.svelte';
@@ -365,11 +365,12 @@
 		color: var(--ink);
 	}
 
+	/* the same size and rhythm as the work and career lists beside it */
 	.posts {
 		margin-top: 22px;
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 7px;
 	}
 	.posts a {
 		display: grid;
@@ -378,11 +379,16 @@
 		align-items: baseline;
 	}
 	.posts .t {
-		text-wrap: balance;
-		font-size: 18px;
+		font-size: 14px;
 		font-weight: 500;
-		letter-spacing: -0.02em;
-		line-height: 1.15;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.posts a {
+		min-width: 0;
 	}
 	.posts time {
 		font-family: var(--mono);
@@ -420,10 +426,10 @@
 		}
 		.posts {
 			margin-top: 16px;
-			gap: 10px;
+			gap: 4px;
 		}
 		.posts .t {
-			font-size: 16px;
+			font-size: 13px;
 		}
 		.mail {
 			margin-top: 16px;
