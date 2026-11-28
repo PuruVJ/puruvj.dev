@@ -766,7 +766,18 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		if (e.pointerType !== 'mouse') show(null);
 		wake();
 	}
-	canvas.addEventListener('pointerup', (e) => end(e, false));
+	// a finger on a toy holds the toy, not the page: the shelf lets a finger scroll the page up and
+	// down (touch-action: pan-y), so a touch that lands on a toy stops that scroll before it starts,
+	// and the toy can be lifted and tossed upwards like with a mouse
+	canvas.addEventListener(
+		'touchstart',
+		(e) => {
+			const t = e.touches[0];
+			if (t && e.touches.length === 1 && hit(t as unknown as PointerEvent)) e.preventDefault();
+		},
+		{ passive: false },
+	);
+		canvas.addEventListener('pointerup', (e) => end(e, false));
 	canvas.addEventListener('pointercancel', (e) => end(e, true));
 
 	/** a flick: one push, at the exact spot that was touched, away from the finger and a little up.

@@ -472,6 +472,27 @@
 			var(--paper) calc(2300px + var(--foot))
 		);
 	}
+	/* the pinned header walks into the same evening: its colour is the dusk at the spot it is over.
+	   the fade is measured from the bottom of the document, so the header's run is the scroll's last
+	   stretch: paper 2640px from the bottom, the cool hour 1640px, the evening from 660px on */
+	@supports (animation-timeline: scroll()) {
+		:global(.sheet:has(.life) .top > .b) {
+			animation: life-top-dusk linear both;
+			animation-timeline: scroll(root block);
+			animation-range: calc(100% - 2640px + 100vh) calc(100% - 660px + 100vh);
+		}
+	}
+	@keyframes -global-life-top-dusk {
+		0% {
+			background-color: var(--paper);
+		}
+		50.5% {
+			background-color: var(--dusk-hi);
+		}
+		100% {
+			background-color: var(--dusk-lo);
+		}
+	}
 	:global(.sheet:has(.life) > .shelf),
 	:global(.sheet:has(.life) > footer),
 	:global(.sheet:has(.life) > .foot-links),
