@@ -4,7 +4,8 @@
 // for a toy: until then they just sit there, which needs no physics at all.
 import * as THREE from 'three';
 import type * as RAPIER from '@dimforge/rapier3d';
-import { G, PI, mulberry } from './clay.ts';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { G, GEO, PI, mulberry } from './clay.ts';
 import * as T from './toys.ts';
 
 type Def = {
@@ -303,6 +304,23 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 	const blobMat = new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.32, toneMapped: false });
 	const blobGeo = new THREE.PlaneGeometry(1, 1);
 
+	// the clay shader is costly, and a GPU shades a triangle in blocks of four pixels however small
+	// it is: a dice pip a few pixels wide, cut into 520 triangles, cost about as much to draw as the
+	// whole die. so each sphere is cut only as finely as the size it is drawn at needs: its outline
+	// stays within a tenth of a pixel of the full sphere's, finer than the clay's own lumps.
+	const cuts = new Map<number, THREE.SphereGeometry>();
+	function sphere_for(geo: THREE.BufferGeometry, scale: number) {
+		if (geo !== GEO.sphere && geo !== GEO.sphereLo) return geo;
+		const full = (geo as THREE.SphereGeometry).parameters;
+		const r = scale * PX * renderer.getPixelRatio();
+		// a circle cut into n sides strays from the true one by about r * (pi / n)^2 / 2
+		const n = Math.max(10, Math.ceil(PI * Math.sqrt(r / 0.2)));
+		if (n >= full.widthSegments) return geo;
+		let c = cuts.get(n);
+		if (!c) cuts.set(n, (c = new THREE.SphereGeometry(1, n, Math.max(7, Math.round(n * 0.75)))));
+		return c;
+	}
+
 	// ---------- the toys, built a few at a time so the main thread stays free ----------
 	const toys: Toy[] = [];
 	const pick: THREE.Object3D[] = [];
@@ -328,6 +346,9 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		box.setFromArray(hull);
 		const size = box.getSize(new THREE.Vector3());
 		const low = -box.min.y;
+		// draw the toy from a few merged meshes; its parts stay, hidden, as the shape a finger hits
+		for (const m of merged(g)) inner.add(m);
+		g.visible = false;
 		const outer = new THREE.Group();
 		outer.add(inner);
 		scene.add(outer);
@@ -349,6 +370,35 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		toys.push(t);
 		sync(t, 1);
 		await yield_();
+	}
+
+	/** a toy is built from many small parts (a die and its 21 pips, a duck from nine lumps of clay),
+	 *  and each part was its own draw call, twice a frame with the shadow. parts that share a
+	 *  material are baked into one mesh in the toy's own frame. the clay is shaded in world space,
+	 *  so the picture is the same; the phone just makes a few big draws instead of dozens of tiny ones. */
+	function merged(g: THREE.Object3D) {
+		g.updateWorldMatrix(true, true);
+		const sets = new Map<string, { like: THREE.Mesh; geos: THREE.BufferGeometry[] }>();
+		g.traverse((o) => {
+			const m = o as THREE.Mesh;
+			if (!m.isMesh) return;
+			const geo = sphere_for(m.geometry, m.matrixWorld.getMaxScaleOnAxis());
+			const mat = m.material as THREE.Material;
+			// a mirrored part would turn inside out when baked: it keeps a mesh of its own
+			const alone = m.matrixWorld.determinant() < 0 ? m.uuid : '';
+			const key = [mat.uuid, m.castShadow, m.receiveShadow, m.customDepthMaterial?.uuid, Object.keys(geo.attributes).sort(), !!geo.index, alone].join('|');
+			let set = sets.get(key);
+			if (!set) sets.set(key, (set = { like: m, geos: [] }));
+			set.geos.push(geo.clone().applyMatrix4(m.matrixWorld));
+		});
+		return [...sets.values()].map(({ like, geos }) => {
+			const m = new THREE.Mesh(geos.length > 1 ? mergeGeometries(geos) : geos[0], like.material);
+			if (geos.length > 1) geos.forEach((x) => x.dispose());
+			m.castShadow = like.castShadow;
+			m.receiveShadow = like.receiveShadow;
+			m.customDepthMaterial = like.customDepthMaterial;
+			return m;
+		});
 	}
 
 	/** every vertex of the drawing, in the toy's own frame, thinned to a few hundred */
@@ -410,6 +460,9 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 			.then((R) => {
 				if (dead) return;
 				phys = build(R);
+				// the toys start from now: the time it took to arrive is not run as catch-up steps
+				last = performance.now();
+				acc = 0;
 				for (const f of queued) f();
 				queued = [];
 				if (press && press.want) start_drag();
@@ -559,11 +612,12 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		if (t.calm > 0.4) b.sleep();
 	}
 
+	const speed = new Map<Toy, number>();
 	function step() {
 		const P = phys!;
 		if (press?.dragging) hold(press.t);
 		// how fast each toy was going into this step: a knock needs a thing to arrive, not just press
-		const speed = new Map<Toy, number>();
+		speed.clear();
 		for (const t of toys) {
 			t.pos0.copy(t.pos);
 			t.quat0.copy(t.quat);
@@ -637,6 +691,7 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		e: PointerEvent;
 	} = null;
 	let shown: Toy | null = null;
+	const labelV = new THREE.Vector3();
 	let hideT = 0;
 
 	function set_ray(e: PointerEvent) {
@@ -668,7 +723,7 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 	}
 	function place_label() {
 		if (!shown) return;
-		const v = shown.outer.position.clone();
+		const v = labelV.copy(shown.outer.position);
 		v.y += shown.size.y / 2 + 0.15;
 		v.project(camera);
 		const x = clamp((v.x * 0.5 + 0.5) * host.clientWidth, 40, host.clientWidth - 40);
