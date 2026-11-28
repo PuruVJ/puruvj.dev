@@ -22,6 +22,9 @@ const PEAK = {
 	] as Pt[][],
 };
 
+/** the summit's x, in the painting's units */
+export const SUMMIT_X = PEAK.left.at(-1)![0];
+
 const f1 = (n: number) => +n.toFixed(1);
 const poly = (pts: Pt[]) => 'M' + pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L') + 'Z';
 const LIT: Pt[] = [...PEAK.left, PEAK.crease[0], PEAK.crease[1]];

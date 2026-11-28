@@ -359,4 +359,17 @@
 			inset: -10px 0;
 		}
 	}
+	/* a kept look between two hours: at rest the thumb is a thin needle at the exact spot between
+	   them, not a cell lying half over each icon. while it is dragged or running it is a cell again */
+	:global(:root[data-pref-hour]:not(.theme-move, .theme-drag)) .thumb {
+		left: calc(var(--c) / 2 - 1.5px);
+		width: 3px;
+	}
+	:global(:root[data-pref-hour]:not(.theme-move, .theme-drag)) .lit {
+		display: none;
+	}
+	/* the chip's edge stays visible on every hour, even where the rule colour is close to the paper */
+	.chip {
+		border-color: color-mix(in srgb, var(--rule), var(--ink) 30%);
+	}
 </style>

@@ -11,6 +11,7 @@
 		wheel_phase,
 		clock,
 		SILHOUETTE,
+		SUMMIT_X,
 		CYCLE,
 		STILL,
 		VW,
@@ -152,6 +153,7 @@
 		let oy = 0;
 		// the circle the sun rides, made to fit the name block as it is laid out right now
 		let arc: Arc | undefined;
+		const narrow = matchMedia('(max-width: 1100px)');
 		const ro = new ResizeObserver(() => {
 			const w = mtn.clientWidth;
 			const h = mtn.clientHeight;
@@ -165,7 +167,13 @@
 				const b = block.getBoundingClientRect();
 				const u = (px: number) => px / s;
 				const under = head ? head.getBoundingClientRect().bottom + 12 : b.top + 56;
-				arc = arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
+				// on a phone or a tablet the block is the whole width of the screen and the peak stands
+				// in the right half of the sky, so feet outside the block would be off the screen and
+				// the afternoon sun behind the rock: there it rises at the block's padding and sets
+				// behind the low shoulder left of the peak, so it is in the open sky until it is down
+				arc = narrow.matches
+					? arc_for(u(b.left - m.left - ox + 28), SUMMIT_X - 70, u(under - m.top - oy) + 15)
+					: arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
 				ring.setAttribute('d', orbit(arc));
 			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
