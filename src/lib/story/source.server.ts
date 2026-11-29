@@ -50,5 +50,5 @@ export function sentence(slug: string, q: string, to?: string) {
 
 export function title(slug: string) {
 	const t = /^title:\s*(.+)$/m.exec(post(slug))![1].trim();
-	return marked_inline(t.replace(/^(['"])(.*)\1$/, '$2').replaceAll('`', ''));
+	return marked_inline(t.replace(/^(['"])(.*)\1$/, (_, q, s) => (q === "'" ? s.replaceAll("''", "'") : s)).replaceAll('`', ''));
 }

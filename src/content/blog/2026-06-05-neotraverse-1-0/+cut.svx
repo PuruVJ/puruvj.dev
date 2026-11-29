@@ -1,0 +1,137 @@
+---
+idea: 'a class you cannot chain is just functions with extra steps. so it is a menu now, and you get what you order'
+rule: 'set like a menu, every course a list of functions, and the one thing ordered is red'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="neotraverse-1-0">
+<section class="sec said">
+	<span class="when kick">2026.06.05&ensp;<T title /></span>
+	<h1 class="big"><T q="**a class you can't" to="steps.**" /></h1>
+	<p><T q={"`Traverse` isn't chainable"} /> <T q="Every call is `new" /></p>
+	<p><T q="So the class was pure" to="call `get`" />.</p>
+	<p><T q="So I threw the ergonomics" /> <T q="No subpath, no" /></p>
+	<Code n={0} lines="1" mark="get" />
+	<p class="order"><T q="reach for `get` and you" /></p>
+</section>
+<section class="sec menu">
+	<h2 class="big"><T q="Lodash for object" to="trees" /></h2>
+	<Prop name="cloche" />
+<div class="dish"><h3>Walk and transform</h3><p class="list"><T q={"`forEach`, `map`, `reduce`"} to={"`walk`"} /></p><Code n={1} lines="4" fold="(typeof" /></div>
+<div class="dish"><h3>Array-style queries</h3><p class="list"><T q={"`find`, `filter`, `some`, `every` (short"} to={"`every`"} /></p><Code n={2} lines="3" /></div>
+<div class="dish"><h3>Paths</h3><p class="list"><T q={"`get` / `set` / `has` on key"} to={"`has`"} /></p><Code n={3} lines="5" fold="); " /></div>
+<div class="dish"><h3>The lodash-y bunch</h3><p class="list"><T q={"`clone` (deep), `merge`"} to={"`diff`"} /></p><Code n={4} lines="3" fold="; " /></div>
+<div class="dish"><h3>Lazy iteration and async</h3><p class="list"><T q={"`entries` / `values` are"} to={"`values`"} /></p><Code n={5} lines="5-7" mark="await" /></div>
+	<p class="none"><T q="None of this needs a class" /> <T q="It's just functions you" /></p>
+</section>
+<section class="sec bill">
+	<p class="fast big"><T q="**~4.96× faster" to="on average" /></p>
+	<p><T q="This time they bought" /> <T q="The engine allocates" to="don't read." /></p>
+	<p><T q="the *entire* functional" to="5.8 KB brotli" />, <T q="but you only ship the" /></p>
+	<p><T q="I put the whole thing through" /> <T q="Good thing I" /></p>
+	<p><T q="The old `clone`/`map`" to="clone's prototype" />.</p>
+	<Code n={7} lines="3-5" />
+	<p><T q={"keys are coerced to a primitive"} to="always agree" />.</p>
+	<p><T q="Sometimes refusing is" /> <T q="Sometimes you actually" /></p>
+	<Code n={9} lines="8-10" />
+	<p><T q="It is not a free" /></p>
+	<p class="fast big"><T q="Go forth and" /></p>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 34em;
+	margin-top: 18px;
+}
+.said {
+	padding-block: 60px 30px;
+}
+h1 {
+	margin-top: 22px !important;
+	font-size: clamp(54px, 9.6cqi, 118px);
+}
+h1 :global(strong),
+.fast :global(strong) {
+	font-weight: inherit;
+}
+.said :global(.cut-code) {
+	--code: 40px;
+	margin-top: 22px;
+}
+.order {
+	font-size: clamp(28px, 3.8cqi, 44px);
+	line-height: 1.08;
+}
+.menu {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding-block: 50px 30px;
+}
+h2 {
+	font-size: clamp(50px, 8cqi, 100px);
+}
+.menu :global(.cut-prop) {
+	--prop: clamp(250px, 34cqi, 430px);
+	position: relative;
+	display: block;
+	margin-left: 6%;
+}
+.dish {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin-top: 44px;
+}
+h3 {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 500;
+	font-style: italic;
+	letter-spacing: -0.02em;
+}
+.list {
+	max-width: none;
+	margin-top: 8px;
+	font-size: clamp(32px, 5.4cqi, 64px);
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+.list :global(code) {
+	font-weight: 500;
+	letter-spacing: -0.07em;
+}
+.dish :global(.cut-code) {
+	--code: 18px;
+	margin-top: 12px;
+	text-align: left;
+	color: var(--ink-2);
+}
+.none {
+	margin-top: 54px;
+	font-size: clamp(24px, 3cqi, 34px);
+	line-height: 1.12;
+	max-width: 22em;
+}
+.bill {
+	padding-block: 40px 96px;
+}
+.fast {
+	max-width: none;
+	margin-top: 30px;
+	font-size: clamp(46px, 7.6cqi, 96px) !important;
+	line-height: 0.9 !important;
+}
+.bill :global(.cut-code) {
+	--code: 26px;
+	margin-top: 16px;
+}
+</style>

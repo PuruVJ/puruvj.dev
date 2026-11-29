@@ -1,6 +1,6 @@
 ---
 idea: 'the size of an icon is a function of how far it is from the cursor'
-rule: 'the title is the dock, with the cursor on the middle of it, at the very widths in the code: 1, 1.1, 1.618, 2.618 and back'
+rule: 'a real dock, on the numbers in the post. then the widths in the code, set at the widths they say'
 ---
 
 <script lang="ts">
@@ -8,15 +8,17 @@ rule: 'the title is the dock, with the cursor on the middle of it, at the very w
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Dock from './Dock.svelte';
 </script>
 
 <Cut slug="macos-dock-animation-svelte">
 <section class="sec dock">
-	<span class="when kick">2021.04.02&ensp;<T title /></span>
-	<h1 aria-label="Amazing macOS Dock animation in Svelte"><span>Amazing</span> <span>macOS</span> <span>Dock</span> <span>animation</span> <span>in</span> <span>Svelte</span></h1>
+	<time class="when">2021.04.02</time>
+	<h1 class="big"><T title /></h1>
 	<p><T q="The current icon your cursor" to="from your cursor" />.</p>
 	<p><T q="**In less than 100" to="logic 😎**" /></p>
 	<Prop name="lens" />
+	<div class="real"><Dock /></div>
 </section>
 <section class="sec mouse">
 	<p><T q="And here we have a `mouseX`" to="screen)." /></p>
@@ -47,45 +49,22 @@ rule: 'the title is the dock, with the cursor on the middle of it, at the very w
 
 <style>
 .dock {
-	padding-block: 60px 30px;
+	padding-block: 60px 60px;
 }
 h1 {
-	display: flex;
-	align-items: baseline;
-	gap: 0.16em;
-	margin: 150px 0 0;
-	/* the base width; the six words are at 1.1, 1.618, 2.618, 2.618, 1.1 and 1 of it */
-	font-size: min(3.05cqi, 35px);
-	line-height: 0.8;
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.05em;
-	white-space: nowrap;
+	max-width: 6.4em;
+	margin: 22px 0 0;
+	font-size: clamp(54px, 7.4cqi, 96px);
 }
-h1 span:nth-child(1) {
-	font-size: 1.618em;
-}
-h1 span:nth-child(2) {
-	font-size: 2.618em;
-}
-h1 span:nth-child(3) {
-	font-size: 5.4em;
-	color: var(--st-hot);
-}
-h1 span:nth-child(4) {
-	font-size: 2.618em;
-}
-h1 span:nth-child(5) {
-	font-size: 1.618em;
-}
-h1 span:nth-child(6) {
-	font-size: 1.1em;
+/* the icons grow up out of the dock: the room they need is above it */
+.real {
+	margin-top: min(17cqi, 150px);
 }
 .dock p {
 	margin-top: 24px;
 }
 .dock h1 + p {
-	margin-top: 40px;
+	margin-top: 32px;
 }
 p {
 	max-width: 32em;
@@ -141,11 +120,13 @@ h2 {
 }
 @container (max-width: 720px) {
 	.dock :global(.cut-prop) {
-		right: 0;
-		top: 40px;
+		position: relative;
+		right: auto;
+		top: auto;
+		margin: 10px 0 0 auto;
 	}
 	h1 {
-		margin-top: 230px;
+		margin-top: 22px;
 	}
 }
 </style>
