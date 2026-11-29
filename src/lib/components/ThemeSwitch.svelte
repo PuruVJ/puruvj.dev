@@ -7,7 +7,7 @@
 	// a kept in-between look (both set before paint, see #lib/theme/daylight.ts).
 	import { melter } from '#lib/theme/melt.ts';
 	import { between_of, look } from '#lib/home/dusk.ts';
-	import { STOPS, paint, own_pos, following, preview, choose, follow_device, follow, india, readable } from '#lib/theme/daylight.ts';
+	import { mark_at, STOPS, paint, own_pos, following, preview, choose, follow_device, follow, india, readable } from '#lib/theme/daylight.ts';
 
 	const LABEL = { sunrise: 'sunrise', light: 'day', sunset: 'sunset', dark: 'night' } as const;
 
@@ -33,7 +33,9 @@
 
 		// the look on screen right now: the thumb mid-run or mid-drag, or the reader's own
 		let x: number | null = null;
-		const now_pos = () => x ?? own_pos();
+		const now_pos = () => (((x ?? own_pos()) % 4) + 4) % 4;
+		// where the thumb is while it runs: the looks go round a loop and the row of them does not
+		let mark: number | null = null;
 
 		// on every page but home (whose sun paints the walk), a tap fades one look into the other (see
 		// #lib/theme/melt.ts). walking a long page through the hours restyles and redraws all of it every
@@ -86,9 +88,18 @@
 		function go(to: number, then: () => void = () => choose(to), dragged = false) {
 			cancelAnimationFrame(raf);
 			const from = now_pos();
-			const d = Math.abs(to - from);
+			// the short way round: from the night to the sunrise is one hour on, not three back
+			let way = ((((to - from) % 4) + 6) % 4) - 2;
+			if (dragged) way = to - from;
+			// exactly opposite: the way the day goes
+			else if (Math.abs(way + 2) < 1e-3) way = 2;
+			const run = dragged ? undefined : { e: 0, to, auto: then === follow_device };
+			const m0 = dragged ? from : (mark ?? +mark_at(from));
+			const m1 = +mark_at(to);
+			const d = Math.abs(way);
 			if (still() || d < 1e-3) {
-				x = null;
+				if (run && home()) (run.e = 1), preview(to, m1, run);
+				x = mark = null;
 				return then();
 			}
 			if (!dragged && fade(to, then)) return;
@@ -98,12 +109,15 @@
 				const u = Math.min(1, (t - t0) / ms);
 				// a gentle ease: a steep one rushes the light to dark turn, half way, into a flash
 				const e = 0.5 - Math.cos(Math.PI * u) / 2;
-				x = from + (to - from) * e;
+				x = from + way * e;
+				mark = dragged ? x : m0 + (m1 - m0) * e;
+				if (run) run.e = e;
 				if (u < 1) {
-					preview(x);
+					preview(x, mark, run);
 					raf = requestAnimationFrame(step);
 				} else {
-					x = null;
+					if (run && home()) preview(to, m1, run);
+					x = mark = null;
 					then();
 				}
 			};
@@ -163,6 +177,7 @@
 				box = { left: r.left, cell: r.width / 4 };
 				drag = { id: e.pointerId, x0: e.clientX, off: 0, on: true };
 				x = now_pos();
+				mark = null;
 				shown = Math.abs(own_pos() - Math.round(own_pos())) < 1e-3 ? Math.round(own_pos()) : null;
 				root.classList.add('theme-drag');
 				slide(e);
@@ -201,6 +216,7 @@
 				// held on the thumb: it stays where it was grabbed. anywhere else: it comes to the pointer
 				drag = { id: e.pointerId, x0: e.clientX, off: Math.abs(v - from) < 0.5 ? from - v : 0, on: false };
 				x = from;
+				mark = null;
 			},
 			{ signal },
 		);
