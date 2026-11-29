@@ -90,8 +90,7 @@ function paint_in(svg: string) {
 	);
 }
 
-/** behind a post's card, drawn once: the range in oil, faint, along the foot, in paper with a grain, and
- *  a little warm light low on the right, as on the site's pages */
+/** behind a post's card, drawn once: the range in oil, faint, along the foot, in paper with a grain */
 let ground: Promise<string> | undefined;
 const GW = W - 34;
 const GH = H - 34;
@@ -116,9 +115,8 @@ const ground_of = () =>
 			const cut = Math.min(cw, m.width! - left);
 			return { input: await sharp(png).extract({ left, top: m.height! - h, width: cut, height: h }).png().toBuffer(), w: cut, h };
 		};
-		const near = await faint(1000, 0, 860, 0.42);
-		const far = await faint(760, 140, 620, 0.2, true);
-		const warm = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height="${GH}"><defs><radialGradient id="w" cx="0.8" cy="1.05" r="0.8"><stop offset="0" stop-color="#f0965a" stop-opacity="0.42"/><stop offset="1" stop-color="#f0965a" stop-opacity="0"/></radialGradient></defs><rect width="${GW}" height="${GH}" fill="url(#w)"/></svg>`);
+		const near = await faint(1000, 0, 860, 0.17);
+		const far = await faint(760, 140, 620, 0.07, true);
 		// the dry brush of the site's header, in its corner
 		const dry = await sharp(resolve('static/paint/dry.jpg')).resize({ width: 620, height: 190, fit: 'cover' }).greyscale().raw().toBuffer();
 		const ink = Buffer.alloc(620 * 190 * 4);
@@ -126,7 +124,7 @@ const ground_of = () =>
 			for (let x = 0; x < 620; x++) {
 				const v = dry[y * 620 + x] / 255;
 				const edge = Math.max(0, x / 620 - y / 190);
-				ink.set([13, 13, 12, Math.round(255 * 0.2 * Math.max(0, 1 - v) * Math.min(1, edge * 1.6))], (y * 620 + x) * 4);
+				ink.set([13, 13, 12, Math.round(255 * 0.13 * Math.max(0, 1 - v) * Math.min(1, edge * 1.6))], (y * 620 + x) * 4);
 			}
 		const brush = await sharp(ink, { raw: { width: 620, height: 190, channels: 4 } }).png().toBuffer();
 		const grain = await sharp({ create: { width: GW, height: GH, channels: 3, background: '#808080', noise: { type: 'gaussian', mean: 128, sigma: 17 } } }).greyscale().toColourspace('srgb').png().toBuffer();
@@ -134,7 +132,6 @@ const ground_of = () =>
 			.composite([
 				{ input: far.input, left: 0, top: GH - far.h },
 				{ input: near.input, left: GW - near.w, top: GH - near.h },
-				{ input: warm, blend: 'multiply' },
 				{ input: brush, left: GW - 620, top: 0 },
 			])
 			.png()
@@ -168,12 +165,13 @@ export type Card = {
 	size?: number;
 };
 
-/** the object, by day, in its own colours: the first frame of its strip, without the empty room round it */
+/** the object, by day, in black and white as on its page: the first frame of its strip, without the empty room round it */
 async function toy_of(name: string, TOY: Plan) {
 	const frame = await sharp(resolve(`static/clay/props/${name}.webp`)).extract({ left: 0, top: 0, width: 504, height: 414 }).png().toBuffer();
 	const { data, info } = await sharp(await sharp(frame).trim({ threshold: 8 }).toBuffer())
 		.resize({ width: TOY.w, height: TOY.h, fit: 'inside', kernel: 'lanczos3' })
 		.sharpen({ sigma: 0.8 })
+		.greyscale()
 		.png()
 		.toBuffer({ resolveWithObject: true });
 	return { src: `data:image/png;base64,${data.toString('base64')}`, width: info.width, height: info.height };
