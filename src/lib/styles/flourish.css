@@ -1,22 +1,6 @@
 /* ---------- flourishes: small, quiet extras on top of the grid ----------
-   register marks, a link underline that runs in, the clock's colon, blocks settling in on load,
+   a link underline that runs in, the clock's colon, blocks settling in on load,
    section labels that darken, paper grain, arrows that lean, finer typesetting. */
-
-/* marks: a tiny register cross in the top-left corner of every block, like a print sheet */
-:root .b::before {
-	content: '';
-	position: absolute;
-	top: 7px;
-	left: 7px;
-	width: 7px;
-	height: 7px;
-	background:
-		linear-gradient(var(--ink-3), var(--ink-3)) center / 100% 1px no-repeat,
-		linear-gradient(var(--ink-3), var(--ink-3)) center / 1px 100% no-repeat;
-	opacity: 0.55;
-	pointer-events: none;
-	z-index: 2;
-}
 
 /* wipe: links keep their hairline, and on hover a solid line runs in from the left over it */
 :root .ln {
