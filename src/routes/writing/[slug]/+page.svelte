@@ -12,9 +12,6 @@
 </script>
 
 <svelte:head>
-	<meta property="og:type" content="article" />
-	<meta property="og:url" content="https://puruvj.dev/writing/{data.slug}" />
-	<meta property="og:image" content="https://puruvj.dev/og/writing/{data.slug}.png" />
 	<meta property="article:published_time" content={data.date} />
 	<link rel="canonical" href="https://puruvj.dev/writing/{data.slug}" />
 </svelte:head>

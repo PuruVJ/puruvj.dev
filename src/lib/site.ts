@@ -44,6 +44,39 @@ export const js_flag = () =>
 		} catch {}
 		setTimeout(() => root.classList.add('seen'), 1500);
 		addEventListener('click', () => root.classList.add('seen'), { capture: true, once: true });
+		// on back, the browser would scroll the page being left before the router has swapped it. the router
+		// puts the scroll back by itself; a reload is still the browser's (until ogygia does this)
+		addEventListener('pageshow', () => (history.scrollRestoration = 'manual'));
+		addEventListener('pagehide', () => (history.scrollRestoration = 'auto'));
+		// the clay is shot twice, by day and by night: once the page has settled, the other one is fetched too,
+		// last in line, so a change of look never waits for it
+		const kept = new Map<string, HTMLImageElement>();
+		const other = () => {
+			const net = (navigator as any).connection;
+			if (net?.saveData) return;
+			for (const el of document.querySelectorAll('.clay')) {
+				const st = getComputedStyle(el);
+				for (const k of ['--day', '--night']) {
+					const url = /url\(["']?([^"')]+)/.exec(st.getPropertyValue(k))?.[1];
+					if (!url || kept.has(url)) continue;
+					const img = new Image();
+					img.fetchPriority = 'low';
+					img.src = new URL(url, document.baseURI).href;
+					kept.set(url, img);
+					img.decode().catch(() => {});
+				}
+			}
+		};
+		let wait = 0;
+		const later = () => {
+			clearTimeout(wait);
+			wait = window.setTimeout(() => ((window as any).requestIdleCallback ?? setTimeout)(other), 1200);
+		};
+		addEventListener('load', () => {
+			later();
+			// the router swaps pages in place
+			new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+		});
 	});
 
 /** 2026-06-05 -> 2026.06 */
