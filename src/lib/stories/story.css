@@ -194,49 +194,7 @@
 	border: 0;
 	background: none;
 }
-/* ---------- the story's thread ----------
-   one thin line down the page, a mark at each stop, a hot one where the reader can run something, and
-   an end. it stands still: the reader is what moves. */
-.prose.story {
-	position: relative;
-	--st-x: -20px;
-}
-.prose.story::before {
-	content: '';
-	position: absolute;
-	left: var(--st-x);
-	top: 0.7em;
-	bottom: 0.5em;
-	width: 1px;
-	background: var(--ink-3);
-	opacity: 0.55;
-}
-.prose.story > h2::before,
-.prose.story .st-live::before,
-.prose.story::after {
-	content: '';
-	position: absolute;
-	width: 7px;
-	height: 7px;
-	border-radius: 50%;
-	background: var(--ink);
-}
-.prose.story > h2::before {
-	left: calc(var(--st-x) - 3px);
-	top: calc(0.9em + 0.42em);
-}
-.prose.story .st-live {
-	position: relative;
-}
-.prose.story .st-live::before {
-	left: calc(var(--st-x) - 4px);
-	top: 26px;
-	background: var(--st-hot);
-}
-.prose.story::after {
-	left: calc(var(--st-x) - 3px);
-	bottom: 0.4em;
-}
+/* a sentence of the post's, said large: where the story opens, turns or ends */
 .prose.story > .st-beat {
 	max-width: 15em;
 	margin-block: 1.5em 1.1em;
@@ -252,9 +210,4 @@
 }
 .prose.story .st-beat code {
 	font-size: 0.86em;
-}
-@media (max-width: 760px) {
-	.prose.story {
-		--st-x: -11px;
-	}
 }

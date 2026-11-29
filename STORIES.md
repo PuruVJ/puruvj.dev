@@ -28,8 +28,8 @@ Light, and only from Puru's own sentences. A developer should want to know what 
 - One turn: the sentence where it changes. One ending: the sentence that lands it. Set those (and, if it earns it, the
   opening one) large with `<Beat>...</Beat>` (import Beat from '#lib/stories/Beat.svelte'). Two or three a story, never more,
   each a sentence of the post, not a heading repeated.
-- Order is the post's order. Cut what does not move it along. The line down the page and its marks are drawn by story.css.
-- Nothing cute: no metaphors, characters or animation.
+- Order is the post's order. Cut what does not move it along.
+- No decoration that tells nothing (Puru: a line down the left "adds nothing"). Nothing cute: no metaphors, characters or animation.
 
 ## Panels
 - One idea the reader can only get by running it: the order it executes, the real diff, the timing, the output,
