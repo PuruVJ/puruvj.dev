@@ -221,10 +221,13 @@ export const hour_at = (p: number): Between => between_of(pos_at(p));
 /** where the sun is for a look at `pos`: the middle of each hour, and a straight run between them,
  *  so the sun glides while the chip is dragged (it is a guide; the page takes its look from pos) */
 const MID = [0, 0.55 * DAY_PART, DAY_PART, DAY_PART + 0.53 * (1 - DAY_PART), 1];
-export function phase_of(pos: number): number {
+export function phase_of(pos: number, set = DAY_PART): number {
 	const x = ((pos % 4) + 4) % 4;
 	const i = Math.floor(x);
-	return (MID[i] + (MID[i + 1] - MID[i]) * (x - i)) % 1;
+	// `set`: where the sun waits at sunset, if not on the horizon
+	const a = i === 2 ? set : MID[i];
+	const b = i === 1 ? set : MID[i + 1];
+	return (a + (b - a) * (x - i)) % 1;
 }
 
 /** the hour that is the reader's own theme */

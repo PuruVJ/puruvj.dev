@@ -11,9 +11,10 @@
 		wheel_phase,
 		clock,
 		SILHOUETTE,
-		SUMMIT_X,
 		CYCLE,
 		STILL,
+		ARC,
+		DAY_PART,
 		VW,
 		VH,
 		type Arc,
@@ -62,14 +63,14 @@
 	// where the sun was let go, kept beside the look it chose: many times of day share one look (all
 	// of the middle of the day is 'day'), so the look alone cannot put the sun back where it was
 	const SUN_KEY = 'og-pref-sun';
-	function kept_phase() {
+	function kept_phase(set?: number) {
 		const pos = own_pos();
 		try {
 			const [a, b] = (localStorage.getItem(SUN_KEY) ?? '').split(' ').map(Number);
 			if (Math.abs(a - pos) < 2e-3 && b >= 0 && b < 1) return b;
 		} catch {}
 		// a look chosen on the chip: where the chip puts the sun for it
-		return phase_of(pos);
+		return phase_of(pos, set);
 	}
 	function keep_phase(p: number) {
 		try {
@@ -153,6 +154,7 @@
 		let oy = 0;
 		// the circle the sun rides, made to fit the name block as it is laid out right now
 		let arc: Arc | undefined;
+		let set: number | undefined;
 		const narrow = matchMedia('(max-width: 1100px)');
 		// the horizon there, in the painting's units
 		const FOOT = 203;
@@ -175,14 +177,27 @@
 				const b = block.getBoundingClientRect();
 				const u = (px: number) => px / s;
 				const under = head ? head.getBoundingClientRect().bottom + 12 : b.top + 56;
-				// on a phone or a tablet the block is the whole width of the screen, the peak stands in
-				// the right half of the sky and the name is right under the hills. so the whole arc is
-				// in the open sky: its feet are up at the hilltops, the right one against the slope of
-				// the peak, and neither body ever comes down onto the name
+				// on a phone or a tablet the block is the whole width of the screen and the name is right
+				// under the hills. the arc is as wide as the screen, its feet inside the edges (so the sun
+				// can be picked up at either) and up at the hilltops, off the name. it crosses the peak:
+				// in front of it in the hand, behind it left alone
 				arc = narrow.matches
-					? arc_for(u(b.left - m.left - ox + 28), SUMMIT_X - 87, u(under - m.top - oy) + 15, FOOT)
+					? arc_for(u(b.left - m.left - ox + 28), u(b.right - m.left - ox - 28), u(under - m.top - oy) + 15, FOOT)
 					: arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
 				ring.setAttribute('d', orbit(arc));
+				// the arc goes down behind the peak there, so the sunset sun waits half behind its slope,
+				// where it can be seen and picked up
+				const was_set = set;
+				set = undefined;
+				if (narrow.matches)
+					for (let v = 0.5; v < 1; v += 0.004) {
+						const q = sky(v * DAY_PART, arc);
+						if (pen.isPointInPath(hill, q.x, q.y)) {
+							set = (v - 0.004) * DAY_PART;
+							break;
+						}
+					}
+				if (set !== was_set && !held && !following()) p = kept_phase(set);
 			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
 			mtn.style.setProperty('--ps', s.toFixed(4));
@@ -214,6 +229,7 @@
 		let rested: string | undefined;
 		// sun-ios: the page's look last written onto it
 		let painted: string | undefined;
+		let wrote = 0;
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
 		let k = 0;
@@ -234,6 +250,13 @@
 			if (r && !roam) t0 = now - p * CYCLE;
 			roam = r;
 			if (roam && !still && now >= rest) p = (((now - t0) / CYCLE) % 1 + 1) % 1;
+			// left behind by a finger that crossed the hub: it glides round to it
+			let coming = false;
+			if (held && typeof held.by === 'number' && aim != null) {
+				coming = !go(still ? 360 : 0.24 * Math.min(34, now - was_at));
+				p = wheel_phase(held.w, arc);
+			}
+			was_at = now;
 			if (k !== k_to) {
 				const t = still ? 1 : Math.min(1, (now - k_at) / (k_to > k_from ? 420 : 1000));
 				k = t >= 1 ? k_to : k_from + (k_to - k_from) * (1 - Math.pow(1 - t, 3));
@@ -244,7 +267,7 @@
 			if (k > 0 || kept() != null) theme();
 			else if (themed) untheme();
 			// a sun kept still needs no frames until something moves it
-			if ((roam && !still) || k !== k_to) kick();
+			if ((roam && !still) || k !== k_to || coming) kick();
 		}
 
 		// each body is its own layer, slid with a css transform from where the server painted it: the
@@ -262,6 +285,9 @@
 		};
 		const unit = (v: number) => Math.min(1, Math.max(0, v));
 
+		const deep = (x: number, y: number) =>
+			[[-9, -9], [9, -9], [0, -14], [-13, 4], [13, 4]].every(([a, c]) => pen.isPointInPath(hill, x + a, y + c));
+
 		function draw() {
 			const b = sky(p, arc);
 			const led = held && held.by !== 'chip' ? held : null;
@@ -277,12 +303,16 @@
 					const sun_led = led.hand === 'sun';
 					at = sun_led ? sp : mp;
 					const other = sun_led ? mp : sp;
-					const o_at = unit(1 - (at.y - FOOT) / 18);
 					const o_other = unit((FOOT - other.y) / 30);
+					// the one in the hand stays till the other is up, so there is always one to see
+					const o_at = Math.max(1 - o_other, unit(1.15 - (at.y - FOOT) / 60));
 					show(sun_led ? o_at : o_other, sun_led ? o_other : o_at);
 				} else {
 					slide(day ? sunS : moonS, b.x, b.y);
-					show(day ? 1 : 0, day ? 0 : 1);
+					// well behind the rock it is out of sight: the painting fades out toward its foot, and
+					// the sun would show through it
+					const o = deep(b.x, b.y) ? 0 : 1;
+					show(day ? o : 0, day ? 0 : o);
 				}
 			} else if (led) {
 				// both bodies out on the wheel, half a turn apart. the sky is cut off at the horizon
@@ -312,7 +342,7 @@
 			grip.style.transform = `translate(${(ox + at.x * s).toFixed(1)}px, ${(oy + at.y * s).toFixed(1)}px)`;
 			const n = b.night.toFixed(3);
 			if (n !== n_was) block?.style.setProperty('--n', (n_was = n));
-			const hid = !led && pen.isPointInPath(hill, b.x, b.y);
+			const hid = !led && !narrow.matches && pen.isPointInPath(hill, b.x, b.y);
 			if (hid !== behind) grip.classList.toggle('behind', (behind = hid));
 		}
 
@@ -320,12 +350,15 @@
 			// theme-chip: only when the look has moved (at rest it does not, so it is painted once)
 			const at = [k, k ? (ext ?? p) : 0, kept(), document.documentElement.getAttribute('data-pref-theme')].join();
 			if (at === rested) return;
+			// in the hand on a phone or tablet the page's colours are written every other frame: each
+			// write redraws the whole page, and the frames between keep the sun under the finger
+			if (held && narrow.matches && !still && performance.now() - wrote < 25) return kick();
 			rested = at;
 			const L = look(own_look(), ext != null ? between_of(ext) : hour_at(p), k);
 			// sun-ios: the page is only written when its look has changed (much of the day is one look,
 			// and safari restyles the whole page for every token written)
 			const pv = L.vars.join() + L.dark;
-			if (pv !== painted) paint(L), (painted = pv);
+			if (pv !== painted) paint(L), (painted = pv), (wrote = performance.now());
 			if (ext != null) {
 				document.documentElement.classList.add('theme-move');
 				document.documentElement.style.setProperty('--theme-x', ext.toFixed(3));
@@ -440,6 +473,35 @@
 		const angle = (e: PointerEvent) =>
 			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s, arc);
 
+		// turn the wheel toward the pointer, never much faster than the pointer itself moves. near the
+		// hub a hair of movement is half a turn, so the angle alone would fling the sun across the sky
+		let px = 0;
+		let py = 0;
+		let way = 0;
+		let aim: number | null = null;
+		let was_at = 0;
+		function turn(e: PointerEvent) {
+			const moved = Math.hypot(e.clientX - px, e.clientY - py);
+			px = e.clientX;
+			py = e.clientY;
+			const a = arc ?? ARC;
+			const far = Math.hypot((px - box!.left - ox) / s - a.cx, (py - box!.top - oy) / s - a.cy);
+			if (far < a.r * 0.3) return;
+			aim = angle(e) + held!.off - (held!.hand === 'sun' ? 0 : 180);
+			go(((moved * 2) / (a.r * s)) * (180 / Math.PI));
+		}
+		/** turn toward where the pointer is, by at most `most` degrees. is it there? */
+		function go(most: number) {
+			if (aim == null) return true;
+			let d = ((((aim - held!.w) % 360) + 540) % 360) - 180;
+			// about opposite, either way round is as near: keep going the way it was
+			if (Math.abs(d) > 140 && way && Math.sign(d) !== way) d += 360 * way;
+			const step = Math.max(-most, Math.min(most, d));
+			if (step) way = Math.sign(step);
+			held!.w += step;
+			return step === d;
+		}
+
 		let said = p;
 		function say() {
 			said = p;
@@ -476,7 +538,7 @@
 				// the sun paints the page for the chip, so the page is written once a frame
 				e.preventDefault();
 				ext = pos;
-				p = phase_of(pos);
+				p = phase_of(pos, set);
 				if (!held) hold('chip');
 				// the chip turns the wheel by the clock; the grip follows whichever body is up
 				held!.w = wheel_at(p, arc);
@@ -517,12 +579,16 @@
 			// jump to the pointer
 			const hand = held ? held.hand : lead();
 			const w = held ? held.w : wheel_at(p, arc);
+			px = e.clientX;
+			py = e.clientY;
+			way = 0;
+			aim = null;
 			hold(e.pointerId, hand, w + (hand === 'sun' ? 0 : 180) - angle(e));
 		});
 		on('pointermove', (e) => {
 			if (!held || held.by !== e.pointerId) return;
 			// the held body is under the pointer; the sun is that, or half a turn from it
-			held.w = angle(e) + held.off - (held.hand === 'sun' ? 0 : 180);
+			turn(e);
 			p = wheel_phase(held.w, arc);
 			kick();
 		});
@@ -724,6 +790,12 @@
 	.horizon {
 		position: absolute;
 		inset: -200vh -200vw 0 -200vw;
+	}
+	/* let go, the one that is down fades out as the other fades in */
+	@media (max-width: 1100px) and (prefers-reduced-motion: no-preference) {
+		.mtn:not(:global(.held)) .horizon svg {
+			transition: opacity 0.25s ease;
+		}
 	}
 	.horizon svg {
 		inset: 200vh 200vw 0 200vw;
