@@ -49,6 +49,7 @@
 		{#if data.props.length}{#each data.props as p, i (p)}<i class="clay prop" class:second={i > 0} style="--day: url(/clay/props/{p}.webp); --night: url(/clay/props/{p}-dark.webp)" aria-hidden="true"></i>{/each}{:else if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
 	</aside>
 
+	{#if !data.story}
 	<!-- column 1: contents -->
 	<nav class="b toc-b" aria-label="contents">
 		<div class="stick">
@@ -66,9 +67,15 @@
 		</div>
 	</nav>
 
+	{/if}
 	<!-- column 2 (and 3 when column 2 is too narrow to read in) -->
-	<article class="b body">
+	<article class="b body" class:wide={data.story}>
 		<div class="prose" class:story={data.story}>
+			{#if data.glance.length}
+				<div class="glance">
+					{#each data.glance as g (g[1])}<div class:hot={g[2] === true}><b>{g[0]}</b><span>{g[1]}</span></div>{/each}
+				</div>
+			{/if}
 			<Region of={data.body} />
 		</div>
 		{#if data.series}
@@ -85,6 +92,7 @@
 		{/if}
 	</article>
 
+	{#if !data.story}
 	<!-- column 3: the margin -->
 	<aside class="b rail">
 		<div class="stick">
@@ -100,6 +108,8 @@
 		</div>
 		{#if !toc && !data.story}<i class="clay papers" aria-hidden="true"></i>{/if}
 	</aside>
+
+	{/if}
 
 	<!-- older / newer as a row, for when there is no margin column -->
 	<nav class="b pn prev" aria-label="older post">
@@ -238,6 +248,23 @@
 		padding: 18px 22px;
 	}
 
+	.body.wide {
+		grid-column: 1 / -1;
+		padding: 0;
+	}
+	.body.wide .prose {
+		--measure: none;
+	}
+	.body.wide .series {
+		margin: 0;
+		padding: 34px var(--pad) 40px;
+		max-width: none;
+		border-top: 1px solid var(--rule);
+	}
+	.body.wide ~ .pn {
+		display: flex;
+		min-height: 150px;
+	}
 	.rail {
 		grid-column: 3;
 		/* clip, not hidden: hidden would make a scroll box and break the sticky margin */
@@ -344,7 +371,7 @@
 	}
 
 	@media (max-width: 1299px) {
-		.body {
+		.body:not(.wide) {
 			grid-column: 2 / -1;
 		}
 		.body .prose {

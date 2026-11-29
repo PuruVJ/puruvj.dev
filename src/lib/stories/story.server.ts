@@ -10,5 +10,5 @@ export async function story_refs() {
 export async function story(slug: string) {
 	const ref = (await story_refs()).find((r) => r.slug === slug);
 	if (!ref) return null;
-	return { props: ref.data.props, entry: (await stories.get(ref.id))! };
+	return { props: ref.data.props, glance: ref.data.glance, entry: (await stories.get(ref.id))! };
 }

@@ -31,6 +31,8 @@ export const stories = content({
 	schema: v.object({
 		/** the one or two clay props that lie on the page (static/clay/props) */
 		props: v.optional(v.array(v.string()), []),
+		/** two or three measured results, [value, label, hot?], read before anything else */
+		glance: v.optional(v.array(v.union([v.tuple([v.string(), v.string(), v.boolean()]), v.tuple([v.string(), v.string()])])), []),
 		/** sentences corrected on the way in: 'as shown': 'as it is in the post' (scripts/check-stories.ts) */
 		fixes: v.optional(v.record(v.string(), v.string()), {}),
 	}),

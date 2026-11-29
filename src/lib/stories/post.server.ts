@@ -36,6 +36,7 @@ export async function post_page(params: { slug: string }, full: boolean) {
 		story: !!st,
 		has_story,
 		props: st?.props ?? [],
+		glance: st?.glance ?? [],
 		body: await (st ? st.entry.body : view.entry.body),
 	};
 }
