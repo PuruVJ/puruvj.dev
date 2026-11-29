@@ -6,7 +6,7 @@ export const load = async () => {
 	const work = (await projects()).slice(0, 3);
 	const stats = await read_stats();
 	return {
-		latest: all.filter((p) => p.slug !== 'aibind').slice(0, 3),
+		latest: all.filter((p) => !p.archived && p.slug !== 'aibind').slice(0, 3),
 		count: all.length,
 		work: work.map((w) => ({ title: w.title, tagline: w.tagline, url: w.url })),
 		stations: await stations(),
