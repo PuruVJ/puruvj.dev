@@ -3,6 +3,7 @@ props: [metronome]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import Rig from '#lib/stories/svelte-5-interval-rune/Rig.svelte' with { wake: 'visible' };
 	const post = 'svelte-5-interval-rune';
@@ -29,7 +30,9 @@ Now let's allow both numbers and functions for duration:
 
 ## The Problem: No Reactivity Inside createSubscriber
 
-`createSubscriber` runs once when the component first subscribes. Even if `speed` changes, the interval duration stays the same because `this.#duration_fn()` was only called once.
+<Beat><code>createSubscriber</code> runs once when the component first subscribes.</Beat>
+
+Even if `speed` changes, the interval duration stays the same because `this.#duration_fn()` was only called once.
 
 ## Step 3: Making It Truly Reactive
 

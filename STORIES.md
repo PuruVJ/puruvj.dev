@@ -14,10 +14,22 @@ The model to match, in look, tone and depth: `svelte-5-interval-rune` (src/conte
 - Headings are the post's own headings. The title and description are already in the page's header.
 
 ## Code
+- A name that is plainly a typo or a helper the post never defines (`getUsersData`, a `sleep`) is simply defined for the demo, so
+  the post's code runs as written. Say so in the report, not on the page.
 - Code comes from the post by number: `<Code {post} n={3} />`, a diff with `from={1}`. Never retyped.
 - Every claim the post makes about code gets RUN, for real. Where a post's code is wrong, stale or leaks, do not
   hide it and do not fix it quietly: show what it does in the panel, and write it up in the report. A fix may be
   shown as `<Code {post} code={...} name="..." from={n} />`, which is marked "not in the post".
+
+## The story in it
+Light, and only from Puru's own sentences. A developer should want to know what happens next.
+- Open where it started for him: the annoyance, the bug, the bet, the dare. Not with a definition.
+- Set it up so something is wrong before the fix appears; let the reader run the wrong thing first.
+- One turn: the sentence where it changes. One ending: the sentence that lands it. Set those (and, if it earns it, the
+  opening one) large with `<Beat>...</Beat>` (import Beat from '#lib/stories/Beat.svelte'). Two or three a story, never more,
+  each a sentence of the post, not a heading repeated.
+- Order is the post's order. Cut what does not move it along. The line down the page and its marks are drawn by story.css.
+- Nothing cute: no metaphors, characters or animation.
 
 ## Panels
 - One idea the reader can only get by running it: the order it executes, the real diff, the timing, the output,

@@ -3,6 +3,7 @@ props: [bucket, tap]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Buckets from '#lib/stories/life-buckets-water/Buckets.svelte' with { wake: 'visible' };
 </script>
 
@@ -26,7 +27,7 @@ Now you have a lotttttt of buckets, and most of them at this point are out of fe
 
 You are listening to everyone for suggestions, having a burst of hope and moving from bucket to bucket hoping just a bit more water will make it full and you can do that for all the buckets.
 
-While the reality is that all of them will be just somewhat full at the bottom, and none will fill up.
+<Beat>While the reality is that all of them will be just somewhat full at the bottom, and none will fill up.</Beat>
 
 <Buckets />
 
@@ -50,4 +51,6 @@ Most people aren't even capable of achieving more than 2 buckets full at all tim
 
 This is a very simple and naive way of thinking about life. It's not the only way, and it's not the only way to be happy.
 
-Peace ✌️
+<Beat>Peace ✌️</Beat>
+
+

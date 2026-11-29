@@ -3,6 +3,7 @@ props: [handset]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import HellRun from '#lib/stories/promisify-callbacks-in-nodejs/HellRun.svelte';
 	import Both from '#lib/stories/promisify-callbacks-in-nodejs/Both.svelte' with { wake: 'visible' };
@@ -18,7 +19,7 @@ But there's a funny thing that happens when you dive super deep into something. 
 <Code {post} n={1} flush />
 <HellRun />
 
-Oh boy, my eyes bleed 🙈
+<Beat>Oh boy, my eyes bleed 🙈</Beat>
 
 ## Callback to Promise
 
@@ -28,7 +29,7 @@ We'll redefine it:
 
 <Code {post} n={4} />
 
-Just do it for every single function 😉
+<Beat>Just do it for every single function 😉</Beat>
 
 **NOTE**: The above part was a joke. You don't need to redefine every single callback function like that.
 

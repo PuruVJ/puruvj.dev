@@ -3,6 +3,7 @@ props: [floppy]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import Fate from '#lib/stories/fs-promises/Fate.svelte';
 	import fixed from '#lib/stories/fs-promises/fixed.txt?raw';
@@ -20,9 +21,11 @@ Seems straightforward enough. So let's write it out in actual code.
 
 We're just catching the errors and throwing them out to the console, in the last `try-catch` block.
 
-This seems to work.
+<Beat>This seems to work.</Beat>
 
-But something nags me here. Look at the steps I wrote out in plain english, and then look at the code.
+<Beat>But something nags me here.</Beat>
+
+Look at the steps I wrote out in plain english, and then look at the code.
 
 In short:
 
@@ -46,7 +49,7 @@ You simply pass the callback-based function to the `promisify` function, and voi
 
 <Code {post} n={8} from={6} />
 
-So much smaller 😍.
+<Beat>So much smaller 😍.</Beat>
 
 ### ...Simplest Way!
 

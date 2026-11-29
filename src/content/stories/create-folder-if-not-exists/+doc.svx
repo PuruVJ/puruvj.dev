@@ -3,6 +3,7 @@ props: [folder]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import Forms from '#lib/stories/create-folder-if-not-exists/Forms.svelte' with { wake: 'visible' };
 	import Rooms from '#lib/stories/create-folder-if-not-exists/Rooms.svelte' with { wake: 'visible' };
@@ -25,7 +26,7 @@ Remember: We're trying to create a folder if it doesn't exists. That means there
 
 So if `mkdir` works perfectly, good, means the folder didn't exist, so it was created. But if it throws error, try catch will simply catch the error, ignore it, and move on to the rest of the code.
 
-Simple!
+<Beat>Simple!</Beat>
 
 ## As a utility function
 

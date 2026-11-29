@@ -36,7 +36,7 @@ for (const slug of existsSync(dir) ? readdirSync(dir).filter((s) => !s.startsWit
 	const S = norm(src);
 	const fences = (src.match(/^```/gm)?.length ?? 0) / 2;
 	for (const m of doc.matchAll(/<Code[^>]*?\b(?:n|from)=\{(\d+)\}/g)) if (+m[1] >= fences) console.log(`${slug}: the post has no code block ${m[1]}`), bad++;
-	const body = doc.replace(/^---[\s\S]*?\n---/, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[A-Z][\s\S]*?\/>/g, '\n\n');
+	const body = doc.replace(/^---[\s\S]*?\n---/, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[A-Z](?:"[^"]*"|\{(?:[^{}]|\{[^{}]*\})*\}|[^>"{])*\/>/g, '\n\n').replace(/<\/?Beat>/g, '\n\n');
 	if (/^```/m.test(body)) console.log(`${slug}: code is written out; take it from the post with <Code n={..}>`), bad++;
 	for (const block of body.split(/\n\s*\n|\n(?=\s*(?:[-+]|\d+\.)\s)/)) {
 		const t = norm(block);

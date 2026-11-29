@@ -5,6 +5,7 @@ fixes:
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import Flow from '#lib/stories/flatten-settimeout/Flow.svelte';
 	import Edits from '#lib/stories/flatten-settimeout/Edits.svelte';
@@ -22,7 +23,7 @@ So I wrote this code in JS
 
 <Flow n={1} />
 
-Now you can see for yourself, this code SMELLS. BAD.
+<Beat>Now you can see for yourself, this code SMELLS. BAD.</Beat>
 
 What if I needed an extra step of waiting and doing a Task #4? Or rearranging the order.
 
@@ -40,7 +41,9 @@ So the spaghetti code above could be rearranged like this:
 
 <Race />
 
-See how simple it became? It reads exactly like the text version I wrote at the top. It's very idiomatic 😎.
+<Beat>See how simple it became?</Beat>
+
+It reads exactly like the text version I wrote at the top. It's very idiomatic 😎.
 
 ## Shorter code
 

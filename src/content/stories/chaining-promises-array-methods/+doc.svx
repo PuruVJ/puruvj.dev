@@ -3,6 +3,7 @@ props: [chain]
 ---
 
 <script>
+	import Beat from '#lib/stories/Beat.svelte';
 	import Code from '#lib/stories/Code.svelte';
 	import Run from '#lib/stories/chaining-promises-array-methods/Run.svelte';
 	import stubs from '#lib/stories/chaining-promises-array-methods/stubs.txt?raw';
@@ -26,14 +27,16 @@ The solution here is `Promise.all`.
 
 ## Tricky part
 
-The trick above works like a charm. However, difficulty arises when you chain another array method to the existing array, like this
+<Beat>The trick above works like a charm.</Beat>
+
+However, difficulty arises when you chain another array method to the existing array, like this
 
 <Code {post} code={stubs} name="what it calls" />
 
 <Code {post} n={6} flush />
 <Run n={6} />
 
-It will return an error. Why?
+<Beat>It will return an error. Why?</Beat>
 
 `Promise.all` tries to run all promises at once. And I mean, **All of them**. It will try to run the 2nd `map` **alongside** the first map. You can see for yourself this is a problem, as the second `map` depends on the value from the first.
 
