@@ -112,4 +112,59 @@ export default {
 		ball(0.14, RED, [0.02, 1.34, 0]);
 		lie(0.78, 0, -0.25, 0.1);
 	},
+	// tag-along commits: a suitcase, with a tag on it
+	suitcase: () => {
+		P2(rbox(1.5, 0.95, 0.5, 0.12), MID, [0, 0.5, 0]);
+		for (const x of [-0.5, 0.5]) P2(rbox(0.12, 1.0, 0.54, 0.04), DK, [x, 0.5, 0]);
+		P2(tor(0.2, 0.05, PI), DK, [0, 0.96, 0]);
+		rod([[0.16, 1.06, 0.05], [0.3, 0.95, 0.26], [0.34, 0.8, 0.32]], 0.018, DK);
+		P2(rbox(0.26, 0.4, 0.04, 0.03), RED, [0.36, 0.6, 0.33], 1, [-0.1, 0, 0.12]);
+		lie(0.82, 0.4, -0.2, 0.05);
+	},
+	// blog every single week: a desk calendar
+	calendar: () => {
+		P2(rbox(1.5, 0.12, 0.8, 0.05), DK, [0, 0.06, 0]);
+		P2(rbox(1.35, 1.0, 0.16, 0.05), PALE, [0, 0.6, 0.02], 1, [-0.2, 0, 0]);
+		P2(rbox(1.37, 0.26, 0.18, 0.05), RED, [0, 0.98, -0.06], 1, [-0.2, 0, 0]);
+		for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) P2(rbox(0.13, 0.1, 0.05, 0.03), r === 1 && c === 2 ? RED : MID, [-0.46 + c * 0.23, 0.72 - r * 0.2, 0.1 + r * 0.04], 1, [-0.2, 0, 0]);
+		for (const x of [-0.35, 0.35]) P2(tor(0.1, 0.03), DK, [x, 1.14, -0.09], 1, [0, PI / 2, 0]);
+		lie(0.84, 0.35, -0.2, 0.05);
+	},
+	// prettier: a comb
+	comb: () => {
+		P2(rbox(1.9, 0.12, 0.3, 0.06), MID, [0, 0.16, -0.24]);
+		for (let i = 0; i < 17; i++) P2(rbox(0.055, 0.1, 0.56, 0.025), MID, [-0.86 + i * 0.1075, 0.16, 0.14]);
+		for (const x of [-0.91, 0.91]) P2(rbox(0.1, 0.12, 0.6, 0.04), MID, [x, 0.16, 0.12]);
+		lie(0.84, 0.4, -0.1, 0);
+	},
+	// top level await: a flag, at the top
+	summit: () => {
+		P2(new THREE.ConeGeometry(0.85, 0.95, 7, 10), MID, [0, 0.46, 0]);
+		P2(new THREE.ConeGeometry(0.5, 0.55, 6, 8), DK, [0.62, 0.26, 0.22]);
+		P2(new THREE.ConeGeometry(0.28, 0.32, 7, 6), PALE, [0, 0.79, 0]);
+		rod([[0, 0.88, 0], [0.02, 1.5, 0]], 0.025, DK);
+		P2(new THREE.ExtrudeGeometry(new THREE.Shape([[0, 0], [0.46, 0.15], [0, 0.32]].map(([x, y]) => new THREE.Vector2(x, y))), { depth: 0.04, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015 }), RED, [0.03, 1.18, -0.02]);
+		lie(0.76, 0.1, -0.25, 0.15);
+	},
+	// an ode to typescript: a heart
+	heart: () => {
+		const s = new THREE.Shape();
+		s.moveTo(0, -0.72);
+		s.bezierCurveTo(-0.5, -0.36, -0.86, -0.05, -0.8, 0.34);
+		s.bezierCurveTo(-0.74, 0.7, -0.22, 0.76, 0, 0.36);
+		s.bezierCurveTo(0.22, 0.76, 0.74, 0.7, 0.8, 0.34);
+		s.bezierCurveTo(0.86, -0.05, 0.5, -0.36, 0, -0.72);
+		P2(new THREE.ExtrudeGeometry(s, { depth: 0.16, bevelEnabled: true, bevelSize: 0.14, bevelThickness: 0.16, bevelSegments: 10, curveSegments: 30 }).rotateX(-PI / 2), RED, [0, 0.16, 0], 1, [0.06, 0.3, 0.05]);
+		lie(0.92, 0, -0.15, 0);
+	},
+	// typescript without typescript: dark glasses
+	shades: () => {
+		for (const x of [-0.5, 0.5]) {
+			P2(tor(0.36, 0.06), MID, [x, 0.42, 0], [1.08, 0.88, 1], [-0.12, 0, 0]);
+			P2(cyl(0.35, 0.05), DK, [x, 0.42, -0.02], [1.06, 1, 0.86], [PI / 2 - 0.12, 0, 0]);
+		}
+		rod([[-0.14, 0.5, 0.02], [0, 0.56, 0.05], [0.14, 0.5, 0.02]], 0.05, MID, 20);
+		for (const x of [-1, 1]) rod([[x * 0.88, 0.5, 0], [x * 0.95, 0.5, -0.12], [x * 0.92, 0.42, -0.8], [x * 0.86, 0.12, -1.15]], 0.045, MID, 50);
+		lie(0.84, 0.45, -0.05, 0.4);
+	},
 } as Record<string, () => void>;

@@ -75,7 +75,7 @@ h1 {
 }
 .sys :global(.cut-code) {
 	--code: 20px;
-	font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.6))) !important;
+	font-size: max(11.5px, min(var(--code), calc(var(--cw) / (var(--n) * 0.6)))) !important;
 }
 .comic .sys {
 	margin-top: 26px;

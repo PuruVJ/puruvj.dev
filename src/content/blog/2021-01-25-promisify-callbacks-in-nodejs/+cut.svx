@@ -1,0 +1,150 @@
+---
+idea: 'every callback is one step further down a hole. promises climb out, and one word does it for any function'
+rule: 'the deeper a line is, the smaller it is set, so the callback goes down a hole and comes back. after it everything is one size'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="promisify-callbacks-in-nodejs">
+<section class="sec top0">
+	<time class="when">2021.01.25</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="And callbacks were cool." /> <T q="This model was groundbreaking" /></p>
+	<p><T q="But there's a funny" /></p>
+	<p class="flaw big"><T q="**YoU fInD oUt ItS fLaWs.**" to="fLaWs.**" /></p>
+</section>
+<section class="sec hole"><div style="--code: 46px"><Code n={1} lines="1" /></div>
+<div style="--code: 36px"><Code n={1} lines="2" /></div>
+<div style="--code: 29px"><Code n={1} lines="3" /></div>
+<div style="--code: 36px"><Code n={1} lines="4" /></div>
+<div style="--code: 29px"><Code n={1} lines="5" /></div>
+<div style="--code: 24px"><Code n={1} lines="6" /></div>
+<div style="--code: 24px"><Code n={1} lines="7" /></div>
+<div style="--code: 20px"><Code n={1} lines="8" /></div>
+<div style="--code: 17px"><Code n={1} lines="9" /></div>
+<div style="--code: 20px"><Code n={1} lines="10" /></div>
+<div style="--code: 17px"><Code n={1} lines="11" /></div>
+<div style="--code: 17px"><Code n={1} lines="12" /></div>
+<div style="--code: 17px"><Code n={1} lines="13" /></div>
+<div style="--code: 15px"><Code n={1} lines="14" /></div>
+<div style="--code: 13px"><Code n={1} lines="15" /></div>
+<div style="--code: 13px"><Code n={1} lines="16" /></div>
+<div style="--code: 12px"><Code n={1} lines="17" /></div>
+<div style="--code: 13px"><Code n={1} lines="18" /></div>
+<div style="--code: 13px"><Code n={1} lines="19" /></div>
+<div style="--code: 12px"><Code n={1} lines="20" /></div>
+<div style="--code: 12px"><Code n={1} lines="21" /></div>
+<div style="--code: 11.5px"><Code n={1} lines="22" /></div>
+<div style="--code: 12px"><Code n={1} lines="23" /></div>
+<div style="--code: 13px"><Code n={1} lines="24" /></div>
+<div style="--code: 15px"><Code n={1} lines="25" /></div>
+<div style="--code: 17px"><Code n={1} lines="26" /></div>
+<div style="--code: 20px"><Code n={1} lines="27" /></div>
+<div style="--code: 24px"><Code n={1} lines="28" /></div>
+<div style="--code: 29px"><Code n={1} lines="29" /></div>
+<div style="--code: 36px"><Code n={1} lines="30" /></div>
+<div style="--code: 46px"><Code n={1} lines="31" /></div><p class="eyes big"><T q="Oh boy, my eyes" /></p></section>
+<section class="sec flat">
+	<p><T q="Promises radicalized" /> <T q="No need for all that" /></p>
+	<Code n={2} />
+	<p><T q="Using the `.then`" /> <T q="Above code became" to="simpler" />.</p>
+	<Code n={3} />
+	<p class="so big"><T q="So flat" /></p>
+</section>
+<section class="sec joke">
+	<Prop name="handset" />
+	<p><T q="Converting callbacks to promises" /> <T q="We'll redefine it" to="it" />.</p>
+	<Code n={4} />
+	<p><T q="Just do it for every" /></p>
+	<p><T q="The above part was a joke." /> <T q="You don't need to redefine" /></p>
+	<p><T q="Since Node 8" /> <T q="It's the easiest way" /></p>
+	<Code n={5} lines="3" hot={[3]} />
+	<p><T q="Just pass your callback" /></p>
+	<p><T q={"`fs` **already ships"} /></p>
+</section>
+</Cut>
+
+<style>
+.top0 {
+	padding-block: 60px 20px;
+}
+h1 {
+	margin-top: 22px !important;
+	max-width: 8em;
+	font-size: clamp(50px, 8cqi, 100px);
+}
+p {
+	max-width: 34em;
+	margin-top: 20px;
+}
+.flaw,
+.eyes,
+.so {
+	max-width: none;
+	margin-top: 26px !important;
+	font-size: clamp(44px, 8.4cqi, 104px) !important;
+	line-height: 0.9 !important;
+}
+.flaw :global(strong) {
+	font-weight: inherit;
+}
+.hole {
+	padding-block: 30px 30px;
+}
+.hole > div {
+	display: flex;
+	justify-content: center;
+}
+.hole :global(.cut-code) {
+	--code: inherit;
+	font-size: min(var(--code), calc(var(--w) / (var(--n) * 0.568)));
+	line-height: 1.36;
+}
+.eyes {
+	text-align: center;
+	color: var(--st-hot);
+}
+.flat {
+	padding-block: 40px 30px;
+}
+.flat :global(.cut-code),
+.joke :global(.cut-code) {
+	--code: 32px;
+	margin-top: 18px;
+	line-height: 1.35;
+}
+.joke {
+	padding-block: 10px 96px;
+}
+.joke :global(.cut-code) {
+	--code: 24px;
+}
+.joke :global(.cut-code ~ .cut-code) {
+	--code: 50px;
+}
+.joke :global(.cut-prop) {
+	--prop: clamp(250px, 36cqi, 440px);
+	position: relative;
+	margin-left: auto;
+}
+@container (min-width: 1000px) {
+	.joke :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		top: -210px;
+	}
+}
+@container (max-width: 720px) {
+	.hole :global(.cut-code) {
+		font-size: min(var(--code), 5.4cqi) !important;
+		font-size: calc(6.4px + var(--code) * 0.088) !important;
+		white-space: nowrap !important;
+		white-space: pre !important;
+	}
+}
+</style>
