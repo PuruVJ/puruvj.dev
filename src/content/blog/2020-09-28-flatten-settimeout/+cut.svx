@@ -1,6 +1,6 @@
 ---
 idea: the page indents with the code. every callback is one step right and one shade deeper, for the code, the words and the page. the brackets walk back out, and everything after them is flat
-rule: one step of indentation (--in), everywhere
+rule: one step of indentation (--in), everywhere. beside each line is its number in the list he started from. nested, they read 1 3 5 7 6 4 2, every wait under what it makes wait, in red; flat, they read 1 2 3 4 5
 ---
 
 <script lang="ts">
@@ -23,31 +23,34 @@ rule: one step of indentation (--in), everywhere
 	</div>
 </section>
 <section class="down">
-	<Code n={1} lines="1-3" />
+	<div class="step"><Code n={1} lines="1" /><Code n={0} lines="1" /></div>
+	<Code n={1} lines="3" />
 	<div class="in one">
 		<p><T q="`setTimeout` takes in a callback" /></p>
-		<Code n={1} lines="4-6" />
+		<div class="step"><Code n={1} lines="4" /><Code n={0} lines="3" /></div>
+		<Code n={1} lines="6" />
 		<div class="in two">
 			<p><T q="Whenever those appear" /></p>
-			<Code n={1} lines="7" />
+			<div class="step"><Code n={1} lines="7" /><Code n={0} lines="5" /></div>
 			<h2 class="big smell"><small><T q="Now you can see for yourself" to="this code" /></small><T q="SMELLS. BAD." to="BAD." /></h2>
-			<p><T q="What if I needed" /></p>
+			<p><T q="The moment I wrote it" /></p>
+			<p><T q="What if I needed" /> <T q="Or rearranging the order" /></p>
 			<div class="four"><Code mine={'setTimeout(() => {'} /></div>
-			<div class="in three"><Code mine="doTask4();" /><Prop name="thread" /></div>
-			<Code mine={'}, 200);'} />
+			<div class="in three"><div class="step"><Code mine="doTask4();" /><Code mine="#7 Do Task 4" lang="text" /></div><Prop name="thread" /></div>
+			<div class="step wait"><Code mine={'}, 200);'} /><Code mine="#6 Wait for 200ms" lang="text" /></div>
 		</div>
-		<Code n={1} lines="8" />
+		<div class="step wait"><Code n={1} lines="8" /><Code n={0} lines="4" hot={[4]} /></div>
 	</div>
-	<Code n={1} lines="9" />
+	<div class="step wait"><Code n={1} lines="9" /><Code n={0} lines="2" hot={[2]} /></div>
 </section>
 <section class="turn">
 	<Prop name="hourglass" />
 	<h2 class="big"><T q="So, I declared a utility function" /></h2>
-	<div class="fn"><Code n={2} lines="4-6" fold="=> " /></div>
+	<div class="fn"><Code n={2} lines="4-6" fold="=> " /><p><T q="Here we're returning a `Promise`" /></p></div>
 </section>
 <section class="same">
 	<p><T q="So the spaghetti code above" /></p>
-	<div class="rows"><Code n={4} lines="1-9" /><Code n={0} /></div>
+	<div class="rows"><Code n={4} lines="1-9" /><Code n={0} hot={[2, 4]} /></div>
 </section>
 <section class="end">
 	<div><h2 class="big"><T q="See how simple it became?" /></h2>
@@ -122,6 +125,37 @@ rule: one step of indentation (--in), everywhere
 	.in > p + :global(.cut-code) {
 		margin-top: 20px;
 	}
+	.step {
+		position: relative;
+	}
+	.step > :global(.cut-code:last-child) {
+		--code: clamp(13px, 1.5cqi, 19px);
+		position: absolute;
+		right: var(--num, 14px);
+		top: 0;
+		width: var(--num-w, 9.1em);
+		line-height: calc(clamp(19px, 2.1cqi, 25px) * 1.5);
+		color: var(--ink-2);
+	}
+	.step > :global(.cut-code:last-child span) {
+		color: inherit !important;
+		filter: none !important;
+	}
+	.wait > :global(.cut-code:last-child) {
+		color: color-mix(in srgb, var(--st-hot), var(--ink) 12%);
+	}
+	.down .step + :global(.cut-code) {
+		margin-top: 14px;
+	}
+	.in > p + .step {
+		margin-top: 20px;
+	}
+	.in > p + p {
+		margin-top: 14px;
+	}
+	.fn p {
+		margin-top: 22px;
+	}
 	.smell {
 		margin: 44px 0 44px -0.03em;
 		padding-right: 12px;
@@ -138,10 +172,10 @@ rule: one step of indentation (--in), everywhere
 		margin-top: 30px;
 	}
 	.three > :global(.cut-prop) {
-		--prop: clamp(160px, 17cqi, 230px);
+		--prop: clamp(110px, 15cqi, 210px);
 		position: absolute;
 		right: 8px;
-		bottom: -18px;
+		top: -46px;
 	}
 
 	/* out: flush left, where the brackets end */
@@ -191,7 +225,7 @@ rule: one step of indentation (--in), everywhere
 		height: calc(var(--code) * 1.88);
 		line-height: calc(var(--code) * 0.94);
 		font-size: 14px;
-		color: var(--ink-3);
+		color: var(--ink-2);
 	}
 	.end {
 		padding-block: 76px 84px;
@@ -205,6 +239,11 @@ rule: one step of indentation (--in), everywhere
 	.race {
 		max-width: 640px;
 		margin-top: 50px;
+	}
+	@container (max-width: 999px) {
+		.three > :global(.cut-prop) {
+			top: calc(-28px - var(--prop) * 0.42);
+		}
 	}
 	@container (max-width: 720px) {
 		.list {
@@ -253,8 +292,12 @@ rule: one step of indentation (--in), everywhere
 		.open .list p {
 			margin-top: 24px;
 		}
+		.down {
+			--num-w: 240px;
+			--num: calc(100cqi - var(--m) - var(--mid) - var(--num-w));
+		}
 		.in p {
-			max-width: 26em;
+			max-width: 24em;
 		}
 		.turn {
 			align-items: end;
