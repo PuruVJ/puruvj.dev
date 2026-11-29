@@ -50,11 +50,20 @@ export function melter(parts: () => Part[]) {
 	let pending: (() => void) | null = null;
 	let fading = false;
 
+	/** a copy of the page lies on the page itself, over what is on screen and some way under it. (pinned to the
+	 *  window it would stop above a phone browser's own bar, and the page under that would change first) */
+	function lay(c: Copy) {
+		if (!c.part.scroll) return;
+		c.box.style.top = `${scrollY}px`;
+		c.box.style.height = `${Math.min(innerHeight + 240, document.documentElement.scrollHeight - scrollY)}px`;
+		c.box.scrollTop = scrollY;
+	}
+
 	/** a copy with nothing in it that is not on screen or not seen: those keep only their size */
 	function copy(part: Part, ink: boolean) {
 		const from: HTMLElement[] = [];
 		const to: HTMLElement[] = [];
-		const gone = `script, .grip, .paint, .stills, .toys${part.hide ? `, ${part.hide}` : ''}${ink ? ', .mtn, canvas, img, picture, .oil' : ''}`;
+		const gone = `script, .pane[popover], .grip, .paint, .stills, .toys${part.hide ? `, ${part.hide}` : ''}${ink ? ', .mtn, canvas, img, picture, .oil' : ''}`;
 		const walk = (n: Node, deep: number): Node => {
 			if (!(n instanceof Element)) return n.cloneNode();
 			const c = n.cloneNode() as HTMLElement;
@@ -118,8 +127,8 @@ export function melter(parts: () => Part[]) {
 		// only once all are made, so none is copied into another
 		for (const { part, box } of copies) {
 			part.into.append(box);
-			if (part.scroll) box.scrollTop = scrollY;
 		}
+		for (const c of copies) lay(c);
 	}
 
 	/** give the copies the look the page has now */
@@ -206,7 +215,7 @@ export function melter(parts: () => Part[]) {
 				if (mine !== turn) return;
 				fading = true;
 				const was = dark();
-				for (const c of copies) c.part.scroll && (c.box.scrollTop = scrollY), (c.box.style.opacity = c.ink ? '0' : '1');
+				for (const c of copies) lay(c), (c.box.style.opacity = c.ink ? '0' : '1');
 				pending = null;
 				write();
 				const inks = dark() !== was ? copies.filter((c) => c.ink) : [];

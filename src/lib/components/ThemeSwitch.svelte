@@ -41,7 +41,7 @@
 		const home = () => !!document.querySelector('.sheet.home');
 		const melt = melter(() => {
 			const of = el.closest<HTMLElement>('.sheet');
-			const css = 'position:fixed;left:0;top:0;width:100vw;height:calc(100% + 160px);overflow:hidden;z-index:45';
+			const css = 'position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:45';
 			if (!of) return [];
 			return [
 				{ of, into: document.body, scroll: true, css },
@@ -115,8 +115,20 @@
 		// header, with the sun on its arc: slide it in the same press, or let go and tap an hour
 		const peek = el.querySelector<HTMLElement>('.peek')!;
 		let closing = 0;
+		// open, the sky is in the browser's top layer: over the page, over the copy that fades as the look
+		// changes (see melt.ts), and in neither
+		const pane = el.querySelector<HTMLElement>('.pane')!;
+		const touch_mq = matchMedia('(pointer: coarse) and (max-width: 1100px)');
+		const layer = () => {
+			if (!('showPopover' in pane)) return;
+			if (touch_mq.matches) pane.setAttribute('popover', 'manual');
+			else pane.removeAttribute('popover');
+		};
+		layer();
+		touch_mq.addEventListener('change', layer, { signal });
 		const open = (on: boolean) => {
 			clearTimeout(closing);
+			if (pane.hasAttribute('popover')) pane.togglePopover(on);
 			el.classList.toggle('open', on);
 			peek.setAttribute('aria-expanded', String(on));
 		};
@@ -576,6 +588,12 @@
 			height: 128px;
 			border: 1px solid color-mix(in srgb, var(--rule), var(--ink) 30%);
 			background: var(--paper);
+			bottom: auto;
+			width: auto;
+			margin: 0;
+			padding: 0;
+			color: var(--ink-3);
+			overflow: visible;
 			visibility: hidden;
 			opacity: 0;
 			transform: translateY(-10px);
@@ -583,7 +601,25 @@
 			transition:
 				opacity 0.16s ease,
 				transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
-				visibility 0s 0.2s;
+				visibility 0s 0.2s,
+				background-color 0.34s ease-in-out,
+				color 0.34s ease-in-out,
+				border-color 0.34s ease-in-out;
+		}
+		.pane:global([popover]:not(:popover-open)) {
+			display: none;
+		}
+		.pane:global([popover]:popover-open) {
+			display: inline-flex;
+		}
+		@starting-style {
+			.chip:global(.open) .pane:popover-open {
+				opacity: 0;
+				transform: translateY(-10px);
+			}
+		}
+		.pane .thumb {
+			transition: background-color 0.34s ease-in-out;
 		}
 		.chip:global(.open) .pane {
 			visibility: visible;
