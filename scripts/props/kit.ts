@@ -20,4 +20,4 @@ export const tor = (r: number, t: number, a = PI * 2) => new THREE.TorusGeometry
 export const WHITE = clay('#dedbd3', O);
 
 export const reset = () => { scene.remove(W); W = new THREE.Group(); scene.add(W); };
-export { THREE, scene, ren, key, g as table, part, lathe, sweep, rbox, clay, G, PI, PALE, MID, DK, block, box, timer };
+export { THREE, scene, ren, key, g as table, part, lathe, sweep, rbox, clay, G, PI, PALE, MID, DK, RED, block, box, timer };

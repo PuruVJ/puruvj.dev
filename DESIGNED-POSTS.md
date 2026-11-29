@@ -1,0 +1,37 @@
+# Designed posts
+
+The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, beside `+doc.svx`. They replace
+STORIES.md for every new page. The models: `flatten-settimeout` and `deep-dive-into-preact-source-code`.
+
+## First
+- Write down the one thing the reader must get. The layout shows it, without a label. A page that looks good and
+  does not land it has failed. Keep the sentences that explain it.
+- The layout is the post's own idea (setTimeout indents like its code, Preact stands on its shared functions).
+  A new experiment for every post; no two look alike. One measure runs the whole page. Put both in `idea` and `rule`.
+- Readers are developers. Code is the hero. No toy metaphors for code.
+- If you need to explain it, it is not clear. If it is not clear to Puru, it is not clear to anyone.
+- One page at a time. Puru looks at each before the next.
+
+## Words and code
+- Only Puru's sentences, word for word: caps, "!!", emojis, jokes. Fetched with `<T q="start" to="end" />`, never typed.
+- Code is fetched by block and line with `<Code n lines />`. Code the post lacks is `mine`, and is reported to Puru.
+- Run the post's claims. What is wrong or stale is reported, never quietly fixed.
+
+## Look
+- Still. No motion, boxes of content, cards, decorative lines, or script for decoration.
+- It flows: each part joins the next. It can be scanned. No big empty gaps.
+- Desktop: text 18 to 20px, code up to about 25px, headings 60 to 116px, content 1080px wide, centred. Really side by side from
+  1000px. A laptop screen holds a whole thought. Phone: the same idea, nothing cut off.
+- Works in every look, light and dark. Text that must be read is readable.
+
+## The clay object
+- Every page has one (two at most): a 3D object of clay, with its own real shadow. It should feel like you could
+  pick it up: weight, soft edges, a little off straight. Its shadow is in the picture whole, never cut off.
+- It is made for that post and no other page uses it. Its shape says something about the post's one idea.
+- It is grey, and turns to its own colours when pointed at. It stands big enough to feel, and never over words.
+- How to make one: scripts/props/README.md. `W.userData.shadow` and `W.userData.key` set its shadow and its light.
+
+## Building it
+- `.svx`, styled with scoped CSS. No blank lines inside the markup. Class names that are not used site-wide.
+- `node scripts/check-stories.ts; pnpm check; pnpm build`, then look at 360, 402, 820, 1440 and 1920, light and dark.
+- Before handing over, look at the real picture, not only the numbers.

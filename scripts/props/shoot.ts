@@ -1,5 +1,5 @@
 // the page's side of shoot.mjs: every prop, in daylight and in a dark room with one warm lamp, 4 frames of boil
-import { THREE, scene, ren, key, table, reset, G } from './kit.ts';
+import { THREE, scene, ren, key, table, reset, G, W } from './kit.ts';
 import { sets } from './sets.gen.ts';
 const all: Record<string, () => void> = Object.assign({}, ...sets);
 const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
@@ -12,7 +12,8 @@ const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
 	hemi.groundColor.set(night ? '#0c0b0a' : '#8f8d86');
 	key.color.set(night ? '#ffb469' : '#fff4e8');
 	key.intensity = night ? 330 : 400;
-	(table.material as any).opacity = night ? 0.5 : 0.26;
+	(table.material as any).opacity = night ? 0.5 : (W.userData.shadow ?? 0.26);
+	key.position.set(...((W.userData.key ?? [-5, 10.5, 4.5]) as [number, number, number]));
 	G.uBoilOff.value.set(f * 2.3, f * 3.1, f * 1.7);
 	G.uBoilPhase.value = f * 1.9;
 	G.uBoilAmp.value = 0.004;

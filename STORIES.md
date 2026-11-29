@@ -1,5 +1,7 @@
 # Stories
 
+The older format. New pages follow [DESIGNED-POSTS.md](./DESIGNED-POSTS.md).
+
 A story is a post cut down to its turn, with its code really running beside it. It becomes `/writing/<slug>`;
 the whole post stays at `/writing/<slug>/full` and `/writing/<slug>.md`. Puru's readers are developers.
 

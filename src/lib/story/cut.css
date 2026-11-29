@@ -72,9 +72,17 @@
 .cut-code code {
 	all: unset;
 }
+.cut-code .dim {
+	opacity: 0.8;
+}
+.cut-code .mark,
 .cut-code .hot,
 .cut-code .hot span {
 	color: var(--st-hot) !important;
+}
+:root .cut-code span.mark[style] {
+	color: var(--st-hot) !important;
+	filter: none;
 }
 :root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) .cut-code span[style] {
 	color: var(--shiki-dark, inherit) !important;
@@ -87,7 +95,6 @@
 .cut-prop {
 	width: var(--prop, 260px);
 	aspect-ratio: 504 / 414;
-	pointer-events: none;
 	animation: none !important;
 }
 .cut .when {
