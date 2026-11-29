@@ -45,9 +45,21 @@ function make() {
 }
 
 let checking = false;
+// one whose clock did not go after a tap, and where its clock stood. it is only replaced inside the next
+// tap, and only if it still has not gone: a new one made at any other time is not let play on an iphone
+let stuck: { ac: AudioContext; t: number } | null = null;
 function start(tap: boolean) {
 	const ac = shared().ac;
 	if (!ac) return;
+	if (tap && stuck) {
+		const dead = stuck.ac === ac && ac.currentTime === stuck.t;
+		stuck = null;
+		if (dead) {
+			ac.close().catch(() => {});
+			make();
+			return shared().ac?.resume().catch(() => {});
+		}
+	}
 	if (ac.state === 'closed') {
 		make();
 		return shared().ac?.resume().catch(() => {});
@@ -65,9 +77,7 @@ function start(tap: boolean) {
 			// still waiting for leave to play is not the same as broken
 			if (ac !== shared().ac || document.hidden || ac.currentTime !== t) return;
 			if (said !== 'running' && !shared().free) return;
-			ac.close().catch(() => {});
-			make();
-			shared().ac?.resume().catch(() => {});
+			stuck = { ac, t };
 		}, 250);
 	}, 350);
 }
