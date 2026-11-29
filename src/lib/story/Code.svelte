@@ -1,0 +1,33 @@
+<script lang="ts">
+	// a code block of the post's, by number, or some lines of it ("3" or "3-5"), pulled back to the left edge.
+	// `hot` marks lines. `fold` only breaks a long line for the page. `mine` is code the post does not have.
+	import { getContext } from 'svelte';
+	import { blocks } from './source.server.ts';
+	import { lines as paint } from '../stories/shiki.server.ts';
+
+	let { n, lines, hot = [], fold, mine, lang = 'js' }: { n?: number; lines?: string; hot?: number[]; fold?: string; mine?: string; lang?: string } = $props();
+	const slug = getContext<string>('post');
+
+	async function build(n?: number, lines?: string, fold?: string, mine?: string, lang = 'js') {
+		const b = mine != null ? { code: mine, lang } : blocks(slug)[n!];
+		if (!b) throw new Error(`${slug} has no code block ${n}`);
+		const all = b.code.split('\n');
+		const [from, to = from] = lines ? lines.split('-').map(Number) : [1, all.length];
+		if (to > all.length) throw new Error(`${slug}: block ${n} has ${all.length} lines, not ${to}`);
+		let rows = all.slice(from - 1, to).map((text, i) => ({ text, no: from + i }));
+		const pad = Math.min(...rows.filter((r) => r.text.trim()).map((r) => /^\s*/.exec(r.text)![0].length));
+		rows = rows.map((r) => ({ ...r, text: r.text.slice(pad) }));
+		if (fold)
+			rows = rows.flatMap((r) => {
+				const at = r.text.indexOf(fold);
+				if (at < 0) return [r];
+				const ind = /^\s*/.exec(r.text)![0];
+				return [{ ...r, text: r.text.slice(0, at + fold.length).trimEnd() }, { ...r, text: ind + '  ' + r.text.slice(at + fold.length) }];
+			});
+		const html = await paint(rows.map((r) => r.text).join('\n'), b.lang);
+		return { wide: Math.max(...rows.map((r) => r.text.length)), rows: rows.map((r, i) => ({ html: html[i], no: r.no })) };
+	}
+	const v = $derived(await build(n, lines, fold, mine, lang));
+</script>
+
+<pre class="cut-code" style:--n={v.wide}><code>{#each v.rows as r, i}<span class:hot={hot.includes(r.no)}>{@html r.html || ' '}</span>{i < v.rows.length - 1 ? '\n' : ''}{/each}</code></pre>

@@ -4,6 +4,7 @@
 	import '#lib/styles/prose.css';
 	import '#lib/stories/story.css';
 	import { low } from '#lib/site.ts';
+	import '#lib/story/cut.css';
 
 	let { data } = $props();
 	const dotted = (d: string) => d.replaceAll('-', '.');
@@ -28,6 +29,9 @@
 	reading
 	og="/og/writing/{data.slug}.png"
 >
+	{#if data.design}
+	<Region of={data.design} />
+	{:else}
 	<!-- hero: the title runs across columns 1 and 2, the facts sit in column 3 -->
 	<header class="b head">
 		<div class="h">
@@ -111,6 +115,8 @@
 
 	{/if}
 
+	{/if}
+
 	<!-- older / newer as a row, for when there is no margin column -->
 	<nav class="b pn prev" aria-label="older post">
 		<div class="h"><span>← older</span></div>
@@ -122,6 +128,7 @@
 	</nav>
 	<div class="b pn all">
 		<div class="h"><span>everything</span></div>
+		{#if data.design}<a href="/writing/{data.slug}/full">the full post, as text →</a>{/if}
 		<a href="/writing">all writing, by year →</a>
 		<a class="edit ln mono" href={data.edit}>edit on github ↗</a>
 	</div>
@@ -261,6 +268,7 @@
 		max-width: none;
 		border-top: 1px solid var(--rule);
 	}
+	:global(.cut) ~ .pn,
 	.body.wide ~ .pn {
 		display: flex;
 		min-height: 150px;

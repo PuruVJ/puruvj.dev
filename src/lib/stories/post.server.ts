@@ -2,10 +2,12 @@ import { error } from '@sveltejs/kit';
 import { puru, posts } from '#lib/content.server.ts';
 import { SERIES } from '#lib/series.ts';
 import { story } from './story.server.ts';
+import { design as design_of } from '../story/designs.server.ts';
 
 /** everything a post's page shows: its story when it has one, or (`full`) the whole post */
 export async function post_page(params: { slug: string }, full: boolean) {
 	const st = full ? null : await story(params.slug);
+	const design = await design_of(params.slug);
 	const has_story = full ? !!(await story(params.slug)) : !!st;
 	const view = await puru.page<{ title: string; description: string; series?: keyof typeof SERIES }>(
 		`writing/${params.slug}`,
@@ -34,7 +36,8 @@ export async function post_page(params: { slug: string }, full: boolean) {
 		prev: link(view.trail.prev),
 		next: link(view.trail.next),
 		story: !!st,
-		has_story,
+		has_story: has_story || !!design,
+		design: full ? null : await design,
 		props: st?.props ?? [],
 		glance: st?.glance ?? [],
 		body: await (st ? st.entry.body : view.entry.body),
