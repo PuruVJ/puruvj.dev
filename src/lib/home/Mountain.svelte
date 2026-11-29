@@ -884,10 +884,31 @@
 			overflow: hidden;
 		}
 	}
+	/* while the page fades to another hour (see `snap`), the sun, the moon and the path are not in the
+	   picture that fades: each is its own, over it, and goes on moving. (playwright's webkit leaves
+	   named pictures out of its screenshots: look at this in safari itself) */
+	:global(:root.sun-fade) .orbit {
+		view-transition-name: orbit;
+	}
+	/* the box round both bodies: safari draws nothing for either body named by itself */
+	:global(:root.sun-fade) .sky {
+		view-transition-name: sky;
+	}
 	/* a kept look puts the sun at its own time of day, which only the island knows: until it wakes,
 	   the server's sun (mid-morning) is not shown */
 	:global(:root:is([data-pref-hour], [data-pref-theme]:not([data-pref-theme='auto']))) .mtn:not(:global(.awake)) .sky {
 		opacity: 0;
+	}
+	/* once the island knows where it is, the sun (or the moon) comes up gently, not all at once */
+	@media (prefers-reduced-motion: no-preference) {
+		.mtn:global(.awake) .sky {
+			animation: sky-in 0.9s ease-out 0.08s backwards;
+		}
+	}
+	@keyframes sky-in {
+		from {
+			opacity: 0;
+		}
 	}
 	/* while the page follows the sun its colours change every frame (see hold) */
 	:global(:root.sun-led *:not(.mtn, .mtn *)) {
