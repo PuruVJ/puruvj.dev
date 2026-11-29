@@ -25,17 +25,6 @@
 		</dl>
 	</header>
 
-	<aside class="b series">
-		<div class="h"><span>series</span></div>
-		<ul>
-			{#each data.series as s (s.key)}
-				<li>
-					<a href="/writing/{s.first}"><span>{s.name}</span><span class="mono dim">{s.count} parts</span></a>
-				</li>
-			{/each}
-		</ul>
-	</aside>
-
 	{#each data.years as [year, list], i (year)}
 		<section class="b year">
 			<div class="y">
@@ -59,7 +48,7 @@
 
 <style>
 	.intro {
-		grid-column: 1 / 3;
+		grid-column: 1 / -1;
 		padding-bottom: 36px;
 	}
 	.intro h1 {
@@ -80,36 +69,6 @@
 	}
 	.facts dd {
 		margin-top: 4px;
-	}
-
-	.series ul {
-		margin-top: auto;
-		padding-top: 28px;
-		display: flex;
-		flex-direction: column;
-	}
-	.series li + li {
-		border-top: 1px solid var(--hair);
-	}
-	.series a {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 16px;
-		padding: 11px 0;
-		font-size: 15px;
-		font-weight: 500;
-		letter-spacing: -0.01em;
-	}
-	.series a .mono {
-		font-size: 10.5px;
-		font-weight: 400;
-		white-space: nowrap;
-	}
-	.series a:hover span:first-child {
-		text-decoration: underline;
-		text-underline-offset: 4px;
-		text-decoration-thickness: 1px;
 	}
 
 	.year {
@@ -181,10 +140,6 @@
 	}
 
 	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
-		.intro,
-		.series {
-			grid-column: 1 / -1;
-		}
 		.intro h1 {
 			margin-top: 56px;
 		}

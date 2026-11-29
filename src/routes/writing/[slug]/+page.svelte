@@ -6,7 +6,7 @@
 
 	let { data } = $props();
 	const dotted = (d: string) => d.replaceAll('-', '.');
-	const pad = (n: number) => String(n).padStart(2, '0');
+	const part = $derived((data.series?.posts.findIndex((p) => p.slug === data.slug) ?? 0) + 1);
 	// a contents list only earns its column with three or more sections
 	const toc = $derived(data.headings.length > 2);
 </script>
@@ -41,7 +41,7 @@
 		<dl class="facts mono">
 			<div><dt>published</dt><dd><time datetime={data.date}>{dotted(data.date)}</time></dd></div>
 			<div><dt>reading</dt><dd>{data.minutes} min</dd></div>
-			{#if data.series}<div><dt>series</dt><dd>{data.series.name}</dd></div>{/if}
+			{#if data.series}<div><dt>series</dt><dd><a class="ln" href="#series">{data.series.name}, {part} of {data.series.posts.length}</a></dd></div>{/if}
 			<div><dt>also as</dt><dd><a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
 		</dl>
 		<!-- the papers sit in the margin of a short post; a long one has its contents there, so the mic waits here -->
@@ -70,22 +70,23 @@
 		<div class="prose">
 			<Region of={data.body} />
 		</div>
+		{#if data.series}
+			<nav class="series" id="series" aria-labelledby="series-h">
+				<p class="mono" id="series-h">{data.series.name}, part {part} of {data.series.posts.length}</p>
+				<ol>
+					{#each data.series.posts as p (p.slug)}
+						<li>
+							{#if p.slug === data.slug}<b aria-current="page">{low(p.title)}</b>{:else}<a href="/writing/{p.slug}">{low(p.title)}</a>{/if}
+						</li>
+					{/each}
+				</ol>
+			</nav>
+		{/if}
 	</article>
 
 	<!-- column 3: the margin -->
 	<aside class="b rail">
 		<div class="stick">
-			{#if data.series}
-				<div class="h"><span>series · {data.series.posts.length} parts</span></div>
-				<ol class="series">
-					{#each data.series.posts as p, i (p.slug)}
-						<li>
-							<span class="mono dim">{pad(i + 1)}</span>
-							{#if p.slug === data.slug}<b>{low(p.title)}</b>{:else}<a class="hov" href="/writing/{p.slug}">{low(p.title)}</a>{/if}
-						</li>
-					{/each}
-				</ol>
-			{/if}
 			<div class="h"><span>← older</span></div>
 			{#if data.prev}<a class="pnl" href={data.prev.href}>{low(data.prev.title)}</a>{:else}<span class="pnl dim">this is the first one.</span>{/if}
 			<div class="h"><span>newer →</span></div>
@@ -230,28 +231,43 @@
 	.rail .h:not(:first-child) {
 		margin-top: 36px;
 	}
+	/* the other parts of a series, at the end of each of them */
 	.series {
-		margin-top: 16px;
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		font-size: 14px;
+		max-width: 40em;
+		margin-top: 64px;
+		padding-top: 18px;
+		border-top: 1px solid var(--rule);
+		scroll-margin-top: calc(var(--top-h) + 20px);
+	}
+	.series p {
+		font-size: 11px;
+		color: var(--ink-3);
+		margin-bottom: 10px;
+	}
+	.series li + li {
+		border-top: 1px solid var(--hair);
+	}
+	.series :is(a, b) {
+		display: block;
+		padding: 12px 0;
+		font-size: 17px;
 		line-height: 1.3;
-	}
-	.series li {
-		display: grid;
-		grid-template-columns: 26px 1fr;
-		align-items: baseline;
-	}
-	.series .mono {
-		font-size: 10.5px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
 	}
 	.series b {
-		font-weight: 500;
+		font-weight: 600;
 	}
 	.series a {
 		color: var(--ink-2);
 	}
+	.series a:hover {
+		color: var(--ink);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+	}
+
 	.pnl {
 		margin-top: 12px;
 		font-size: 16px;

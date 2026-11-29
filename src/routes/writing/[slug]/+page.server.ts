@@ -25,7 +25,7 @@ export const load = async ({ params }) => {
 		date: me.date,
 		edit: `https://github.com/puruvj/puruvj.dev/edit/main/src/content/blog/${me.date}-${params.slug}/+doc.svx`,
 		minutes: me.minutes,
-		series: me.series ? { name: SERIES[me.series], posts: series } : null,
+		series: me.series && series.length > 1 ? { name: SERIES[me.series], posts: series } : null,
 		headings: view.headings.filter((h) => h.depth <= 3),
 		prev: link(view.trail.prev),
 		next: link(view.trail.next),

@@ -21,6 +21,7 @@
 	} from './mountain.ts';
 	import { hour_at, hour_of, look, oil_of, HOURS, BODY_KEYS, between_of, hold as hold_hour, pos_at, phase_of, ORDER, type Hour } from './dusk.ts';
 	// theme-chip: the page's look is kept and painted by the shared engine, which the theme chip uses too
+	import { melter } from '#lib/theme/melt.ts';
 	import { own as own_look, paint, settle, choose, kept, following, own_pos, india, readable } from '#lib/theme/daylight.ts';
 
 	// painted once on the server. the paint never moves, so it is drawn (rasterised) once per load,
@@ -261,49 +262,37 @@
 		let fading = false;
 		const stepped = () => narrow.matches && !still;
 		const near = () => Math.round(pos_at(p)) % 4;
-		// the fade is one flat sheet of the next look's paper: it comes up over the page (under the sun
-		// and the path), the page changes once behind it, and it goes. it is not a view transition:
-		// safari keeps pictures of the page for each of those and is slow to let go of them, and a sun
-		// taken round and round ran an iphone out of memory, which closed the page
-		const dips = [...(block?.parentElement?.querySelectorAll<HTMLElement>('.dip') ?? [])];
-		let pending: (() => void) | null = null;
-		let turn_no = 0;
-		const dip = (from: number, to: number, duration: number) =>
-			Promise.all(dips.map((d) => d.animate({ opacity: [from, to] }, { duration, easing: 'ease-in-out', fill: 'forwards' }).finished));
+		// one look melts into the next (see #lib/theme/melt.ts) under the sun and the path: a copy of the
+		// name block inside it, below them; of the rest of the page, below the block; and of the header
+		const home = block?.parentElement ?? null;
+		const melt = melter(() => {
+			if (!block || !home) return [];
+			const r = block.getBoundingClientRect();
+			const hd = home.querySelector<HTMLElement>(':scope > .hd')!;
+			const t = hd.getBoundingClientRect();
+			return [
+				{ of: home, into: home, scroll: true, hide: '.sky, .orbit, .hd, .b-id', css: 'position:fixed;inset:0 0 auto 0;height:calc(100% + 160px);overflow:hidden;z-index:5' },
+				{ of: block, into: block, hide: '.sky, .orbit', css: `position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;margin:0;clip-path:none;z-index:4;transition:none` },
+				{ of: hd, into: home, css: `position:fixed;left:${t.left}px;top:${t.top}px;width:${t.width}px;height:${t.height}px;z-index:8;grid-area:auto;transition:none` },
+			];
+		});
+		const pending = () => melt.waiting();
 		function cross(write: () => void) {
-			const mine = ++turn_no;
-			const at = fading && dips[0] ? +getComputedStyle(dips[0]).opacity : 0;
 			fading = true;
-			pending = write;
-			const paper = look(own_look(), hold_hour(ORDER[near()]), 1).vars.find(([n]) => n === '--paper')?.[1] ?? 'transparent';
-			// a picture, not a background colour: safari would colour the status bar from that
-			for (const d of dips) d.style.backgroundImage = `linear-gradient(${paper} 0 0)`;
 			block?.classList.add('dipping');
 			mtn.classList.add('dipping');
-			dip(at, 1, 130).then(() => mine === turn_no && (flush(), clear_dip()), () => {});
+			melt.run(write, () => {
+				fading = false;
+				block?.classList.remove('dipping');
+				mtn.classList.remove('dipping');
+				if (!held) melt.drop();
+				kick();
+			}, true);
 		}
-		function flush() {
-			const w = pending;
-			pending = null;
-			w?.();
-		}
-		/** the page is as it should be: take the sheet off it, once that has been drawn */
-		function clear_dip() {
-			const mine = ++turn_no;
-			const from = dips[0] ? +getComputedStyle(dips[0]).opacity : 0;
-			requestAnimationFrame(() =>
-				requestAnimationFrame(() => {
-					if (mine !== turn_no) return;
-					dip(from, 0, 210).then(() => {
-						if (mine !== turn_no) return;
-						for (const d of dips) for (const a of d.getAnimations()) a.cancel();
-						fading = false;
-						block?.classList.remove('dipping');
-						mtn.classList.remove('dipping');
-						kick();
-					}, () => {});
-				}),
-			);
+		function uncross() {
+			fading = false;
+			block?.classList.remove('dipping');
+			mtn.classList.remove('dipping');
 		}
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
@@ -320,7 +309,7 @@
 
 		function frame(now: number) {
 			raf = 0;
-			const r = !held && !pending && following();
+			const r = !held && !pending() && following();
 			roam = r;
 			// nobody has chosen a look: the sun or the moon is where it is over india right now. handed
 			// back (or after the window changed shape) it glides there, the short way round
@@ -521,7 +510,7 @@
 		function hold(by: number | 'key' | 'chip', hand: Hand = lead(), off = 0) {
 			wake_twin();
 			// taken again before the last let go was drawn: that one is kept first
-			if (!held && pending) flush(), clear_dip();
+			if (!held && pending()) melt.flush(), uncross();
 			const was = held;
 			held = { by, hand, off, w: was && typeof by === 'number' ? was.w : wheel_at(p, arc) };
 			if (was) return;
@@ -548,6 +537,8 @@
 				k_to = 0;
 				snap = Math.round(own_pos()) % 4;
 				rested = undefined;
+				// in the next frame: making the copies would hold up the grab
+				requestAnimationFrame(() => held && melt.arm());
 			}
 			kick();
 		}
@@ -589,7 +580,8 @@
 				});
 			} else {
 				// came back to the hour the page still shows: the change on its way is dropped
-				if (pending) (pending = null), clear_dip();
+				if (pending()) melt.cancel(), uncross();
+				else if (!fading) melt.drop();
 				keep_it();
 			}
 			kick();
@@ -744,11 +736,9 @@
 		mtn.classList.add('awake');
 		kick();
 		return () => {
-			flush();
-			turn_no++;
+			melt.flush();
 			block?.classList.remove('dipping');
 			mtn.classList.remove('dipping');
-			for (const d of dips) for (const a of d.getAnimations()) a.cancel();
 			ac.abort();
 			mo.disconnect();
 			clearTimeout(idle);
@@ -941,7 +931,7 @@
 			overflow: hidden;
 		}
 	}
-	/* while the page fades to another hour (see `snap`), the sun and the path stay over the sheet */
+	/* while the page fades to another hour (see `snap`), the sun and the path stay over the copy that fades */
 	.mtn:global(.dipping) .sky,
 	.mtn:global(.dipping) .orbit {
 		z-index: 5;

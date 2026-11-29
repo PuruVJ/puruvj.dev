@@ -89,6 +89,11 @@
 	--glow-blend: screen;
 	color-scheme: dark;
 }
+@property --glow {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
 /* the low light: a soft band coming up from the bottom edge, where the horizon would be. it is
    there in the two themes of the hour, and on the home page while someone holds the sun (the
    page sets .glow and its own --glow then) */
@@ -101,6 +106,7 @@
 	pointer-events: none;
 	background: radial-gradient(120% 100% at 50% 100%, var(--glow), transparent 70%);
 	mix-blend-mode: var(--glow-blend);
+	transition: --glow 0.34s ease-in-out;
 }
 /* a phone's browser ends the window above its own bar, and the page goes on under it: there the
    band fades back out before that edge, or it would stop in a hard line */
@@ -152,6 +158,33 @@
 ::view-transition-new(root) {
 	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1);
 	mix-blend-mode: normal;
+}
+/* the copy of the page that fades as the look changes (see #lib/theme/melt.ts): it is a still */
+.melt,
+.melt * {
+	pointer-events: none !important;
+	transition: none !important;
+}
+.melt *:not(.hd) {
+	animation: none !important;
+}
+/* the copy of the words alone */
+.melt-ink text {
+	stroke: none !important;
+}
+.melt-ink,
+.melt-ink *,
+.melt-ink *::before,
+.melt-ink *::after {
+	background: none !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	border-color: transparent !important;
+	outline-color: transparent !important;
+}
+.melt-ink :is(img, picture, canvas, video, .mtn, .chip, .oil, .clay, pre) {
+	visibility: hidden !important;
 }
 @keyframes theme-in {
 	from {

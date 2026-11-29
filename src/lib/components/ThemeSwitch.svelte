@@ -5,7 +5,7 @@
 	// follows it through the day; let go between two hours and that in-between look is kept.
 	// the first paint needs no js: css puts the thumb on <html data-pref-theme>, or on --theme-x for
 	// a kept in-between look (both set before paint, see #lib/theme/daylight.ts).
-	import { dip, dipping, flush_dip } from '#lib/theme/dip.ts';
+	import { melter } from '#lib/theme/melt.ts';
 	import { between_of, look } from '#lib/home/dusk.ts';
 	import { STOPS, paint, own_pos, following, preview, choose, follow_device, follow, india, readable } from '#lib/theme/daylight.ts';
 
@@ -35,15 +35,23 @@
 		let x: number | null = null;
 		const now_pos = () => x ?? own_pos();
 
-		// on every page but home (whose sun paints the walk), a tap fades one look into the other behind
-		// a sheet of paper. walking a long page through the hours restyles and redraws all of it every
+		// on every page but home (whose sun paints the walk), a tap fades one look into the other (see
+		// #lib/theme/melt.ts). walking a long page through the hours restyles and redraws all of it every
 		// frame, which a phone cannot do
 		const home = () => !!document.querySelector('.sheet.home');
-		function fade(to: number, then: () => void) {
+		const melt = melter(() => {
+			const of = el.closest<HTMLElement>('.sheet');
+			const css = 'position:fixed;left:0;top:0;width:100vw;height:calc(100% + 160px);overflow:hidden;z-index:45';
+			if (!of) return [];
+			return [
+				{ of, into: document.body, scroll: true, css },
+				{ of, into: document.body, scroll: true, css, top: true },
+			];
+		});
+		function fade(_to: number, then: () => void) {
 			if (home()) return false;
 			root.classList.add('theme-fade');
-			dip(
-				to,
+			melt.run(
 				() => {
 					x = null;
 					then();
@@ -54,7 +62,7 @@
 		}
 
 		// dragged on a phone or a tablet, only the thumb moves under the finger: the page goes hour by
-		// hour behind the sheet, and the hour is what is kept, as with the sun on the home page
+		// hour, and the hour is what is kept, as with the sun on the home page
 		const narrow = matchMedia('(max-width: 1100px)');
 		const stepped = () => narrow.matches && !still() && !home();
 		let shown: number | null = null;
@@ -62,7 +70,7 @@
 			root.classList.add('theme-move');
 			el.style.setProperty('--theme-x', v.toFixed(3));
 			const to = Math.round(v);
-			if (to === shown || dipping()) return;
+			if (to === shown || melt.waiting()) return;
 			fade(to, () => {
 				shown = to;
 				x = drag ? v : null;
@@ -161,7 +169,7 @@
 					x = null;
 					choose(to);
 				};
-				if (to === shown && !dipping()) keep();
+				if (to === shown && !melt.waiting()) keep();
 				else {
 					el.style.setProperty('--theme-x', String(to));
 					fade(to, keep);
@@ -213,6 +221,9 @@
 
 		// a hand coming to the chip: the home page's mountain gets its paint for every hour ready
 		const warm = () => dispatchEvent(new Event('daylight-warm'));
+		// the copy a tap will need is made as the finger comes down
+		el.addEventListener('pointerdown', () => home() || still() || melt.arm(), { signal });
+		addEventListener('pointerup', () => setTimeout(() => root.matches('.theme-fade, .theme-drag, .theme-move') || melt.drop(), 400), { signal });
 		el.addEventListener('pointerenter', warm, { signal });
 		el.addEventListener('focusin', warm, { signal });
 
@@ -224,7 +235,7 @@
 		document.addEventListener('visibilitychange', tick, { signal });
 		const clock = setInterval(tick, 30_000);
 		return () => {
-			flush_dip();
+			melt.flush();
 			root.classList.remove('theme-fade');
 			ac.abort();
 			clearInterval(clock);
