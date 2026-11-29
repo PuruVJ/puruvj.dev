@@ -4,11 +4,10 @@
 	import { Interval as step2 } from './step2.svelte.js';
 	import { Interval as step3 } from './step3.svelte.js';
 	import { Interval as step4 } from './step4.svelte.js';
-	import { Interval as fixed } from './fixed.svelte.js';
 	import { rig } from './rig.svelte.js';
 
-	let { kind }: { kind: 'effect' | 'step1' | 'step2' | 'step3' | 'step4' | 'fixed' } = $props();
-	const ALL = { effect, step1, step2, step3, step4, fixed };
+	let { kind }: { kind: 'effect' | 'step1' | 'step2' | 'step3' | 'step4' } = $props();
+	const ALL = { effect, step1, step2, step3, step4 };
 	const SPAN = 6000;
 	let speed = $state(1000);
 	let mounted = $state(false);

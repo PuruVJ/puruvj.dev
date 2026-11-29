@@ -5,7 +5,6 @@ props: [metronome]
 <script>
 	import Code from '#lib/stories/Code.svelte';
 	import Rig from '#lib/stories/svelte-5-interval-rune/Rig.svelte' with { wake: 'visible' };
-	import fixed from '#lib/stories/svelte-5-interval-rune/fixed.svelte.js?raw';
 	const post = 'svelte-5-interval-rune';
 </script>
 
@@ -46,5 +45,3 @@ Let's clean this up by separating the duration calculation into its own `$derive
 <Code {post} n={6} from={5} flush />
 <Rig kind="step4" />
 
-<Code {post} code={fixed.replace(/^\/\/.*\n/, '')} name="step 5" from={6} flush />
-<Rig kind="fixed" />

@@ -2,24 +2,26 @@
 import { createSubscriber } from 'svelte/reactivity';
 
 export class Interval {
-  #duration_fn = () => 0;
+  #duration_fn = $state(() => 0);
   #subscribe;
   #update;
-  #interval = $derived(
-    setInterval(
+  #id;
+  #interval = $derived.by(() => {
+    clearInterval(this.#id);
+    return (this.#id = setInterval(
       () => this.#update?.(),
       typeof this.#duration_fn === 'function'
         ? this.#duration_fn()
         : this.#duration_fn,
-    ),
-  );
+    ));
+  });
 
   constructor(duration) {
     this.#duration_fn = duration;
 
     this.#subscribe = createSubscriber((update) => {
       this.#update = update;
-      return () => clearInterval(this.#interval);
+      return () => clearInterval(this.#id);
     });
   }
 
@@ -36,7 +38,6 @@ export class Interval {
   }
 
   set duration(value) {
-    clearInterval(this.#interval);
     this.#duration_fn = value;
   }
 }
