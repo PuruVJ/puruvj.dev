@@ -40,7 +40,7 @@ const PALETTES: Record<Hour, Palette> = {
 			'--paper-2': hex('#ebeae4'),
 			'--ink': hex('#0d0d0c'),
 			'--ink-2': hex('#4a4a47'),
-			'--ink-3': hex('#686760'),
+			'--ink-3': hex('#62615a'),
 			'--rule': hex('#0d0d0c'),
 			'--hair': hex('#0d0d0c', 0.12),
 			'--hill-2': hex('#cfccc4'),
@@ -74,7 +74,7 @@ const PALETTES: Record<Hour, Palette> = {
 			'--night': hex('#060606'),
 			'--glow': hex('#d64830', 0),
 		},
-		body: { '--oil-sun': hex('#3b3a37'), '--oil-moon': hex('#c9c8c5'), '--m-dusk': hex('#000000') },
+		body: { '--oil-sun': hex('#62605a'), '--oil-moon': hex('#c9c8c5'), '--m-dusk': hex('#000000') },
 		veil: 0.3,
 		oil: {
 			'--oil-back': 'rgb(29 28 25)',

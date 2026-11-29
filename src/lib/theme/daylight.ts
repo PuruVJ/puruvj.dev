@@ -32,8 +32,50 @@ export function kept(): number | null {
 	return v > 0 && v < 4 && v % 1 ? v : null;
 }
 
-/** is the page following the device? */
-export const following = () => (root().getAttribute('data-pref-theme') ?? 'auto') === 'auto' && kept() == null;
+/** has the reader chosen nothing? then the light or dark is their device's and the hour is india's.
+ *  the look shown is still on data-pref-theme and data-pref-hour, like a chosen one, so all of the
+ *  css and the mountain know it; only `data-follow` says nobody chose it. */
+export const following = () => root().hasAttribute('data-follow');
+
+/** india right now (see `prepaint`): `v`, how far through the day or the night it is, and the look it
+ *  gives a light or a dark device */
+export type India = { day: boolean; v: number; pos: number };
+export const india = (): India =>
+	(globalThis as unknown as { india_sky: (t: number, dark: boolean) => India }).india_sky(
+		// ?at=2026-11-29T18:00+05:30 shows the site at another time, to look at any hour of it
+		Date.parse(new URLSearchParams(location.search).get('at') ?? '') || Date.now(),
+		dark_mq().matches,
+	);
+
+/** put india's hour on the page, if nobody has chosen one and no one is moving the look right now */
+export function follow() {
+	const r = root();
+	if (!following() || r.matches('.theme-move, .theme-drag, .sun-led, .theme-fade')) return;
+	put_hour();
+}
+function put_hour() {
+	const r = root();
+	const { pos } = india();
+	const theme = STOPS[Math.round(pos) % 4];
+	const hour = Math.abs(pos - Math.round(pos)) < 2e-3 ? null : pos.toFixed(3);
+	if (r.getAttribute('data-pref-theme') === theme && r.getAttribute('data-pref-hour') === hour) return;
+	r.setAttribute('data-pref-theme', theme);
+	if (hour) r.setAttribute('data-pref-hour', hour);
+	else r.removeAttribute('data-pref-hour');
+	settle();
+	tell(null);
+}
+
+/** between a light and a dark hour there is a stretch where grey words on grey paper cannot be read.
+ *  it is fine to pass through, but a look is never left there: it goes on to the nearer good one */
+export function readable(pos: number) {
+	for (const [a, b] of MURK) if (pos > a && pos < b) return pos - a < b - pos ? a : b;
+	return pos;
+}
+const MURK = [
+	[1.15, 1.72],
+	[3.3, 3.82],
+];
 
 /** the reader's own look as a pos: what they chose, or what the device's light or dark is */
 export function own_pos(): number {
@@ -112,10 +154,11 @@ export const tell = (pos: number | null) =>
 
 /** keep a look: a stop (a whole number) is that theme; anything else is kept as it is */
 export function choose(pos: number) {
-	pos = ((pos % 4) + 4) % 4;
+	pos = readable(((pos % 4) + 4) % 4);
 	const whole = Math.abs(pos - Math.round(pos)) < 1e-3;
 	const r = root();
 	const theme = STOPS[Math.round(pos) % 4];
+	r.removeAttribute('data-follow');
 	keep('theme', theme);
 	r.setAttribute('data-pref-theme', theme);
 	if (whole) {
@@ -130,15 +173,14 @@ export function choose(pos: number) {
 	tell(null);
 }
 
-/** follow the device again: forget the choice */
+/** follow the device's light or dark, and india's hour, again: forget the choice */
 export function follow_device() {
 	keep('theme', null);
 	keep('hour', null);
 	const r = root();
 	r.setAttribute('data-pref-theme', 'auto');
-	r.removeAttribute('data-pref-hour');
-	settle();
-	tell(null);
+	r.setAttribute('data-follow', '');
+	put_hour();
 }
 
 /**
@@ -148,11 +190,54 @@ export function follow_device() {
  */
 export const prepaint = () =>
 	script(
-		(T: { n: string; ink: boolean; c: number[][] }[]) => {
+		(T: { n: string; ink: boolean; c: number[][] }[], MURK: number[][], STOPS: readonly string[]) => {
+			// india's sky at a time: the sun's rise and set over jaipur that day (a
+			// plain almanac sum, good to a few minutes), and the look it gives. a light page has its
+			// sunrise and then the day; a dark one its sunset and then the night. neither ever crosses
+			// to the other, so the words are readable at every minute.
+			var india = ((window as any).india_sky = function (now: number, dark: boolean) {
+				var R = Math.PI / 180;
+				var DAY = 864e5;
+				var LAT = 26.91;
+				var LON = 75.79;
+				var sun = function (d: number) {
+					// d: a day since 1970. its rise and set, in ms
+					var B = ((360 / 365.24) * ((d % 365.2422) - 80)) * R;
+					var eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+					var dec = 23.44 * R * Math.sin(B);
+					var cos = (Math.sin(-0.833 * R) - Math.sin(LAT * R) * Math.sin(dec)) / (Math.cos(LAT * R) * Math.cos(dec));
+					var half = (Math.acos(cos) / R) * 4;
+					var noon = 720 - 4 * LON - eot;
+					return [d * DAY + (noon - half) * 6e4, d * DAY + (noon + half) * 6e4];
+				};
+				// the day in india (5:30 ahead)
+				var d = Math.floor((now + 198e5) / DAY);
+				var a = sun(d);
+				var day = now >= a[0] && now < a[1];
+				var v = day
+					? (now - a[0]) / (a[1] - a[0])
+					: now < a[0]
+						? (now - sun(d - 1)[1]) / (a[0] - sun(d - 1)[1])
+						: (now - a[1]) / (sun(d + 1)[0] - a[1]);
+				// minutes since the sun rose (on a light page) or set (on a dark one)
+				var m = (now - a[dark ? 1 : 0]) / 6e4;
+				var off = m <= -60 ? 1 : m < 0 ? -m / 60 : m < 40 ? 0 : m < 180 ? (m - 40) / 140 : 1;
+				return { day: day, v: v, pos: (dark ? 2 : 0) + off };
+			});
 			try {
-				var x = parseFloat(localStorage.getItem('og-pref-hour') || '');
-				if (!(x > 0 && x < 4 && x % 1)) return;
 				var r = document.documentElement;
+				var x = parseFloat(localStorage.getItem('og-pref-hour') || '');
+				if (!(x > 0 && x < 4 && x % 1)) {
+					if ((r.getAttribute('data-pref-theme') || 'auto') !== 'auto') return;
+					var at = Date.parse(new URLSearchParams(location.search).get('at') || '') || Date.now();
+					x = india(at, matchMedia('(prefers-color-scheme: dark)').matches).pos;
+					r.setAttribute('data-follow', '');
+					r.setAttribute('data-pref-theme', STOPS[Math.round(x) % 4]);
+					if (Math.abs(x - Math.round(x)) < 2e-3) return;
+				}
+				MURK.forEach(function (g) {
+					if (x > g[0] && x < g[1]) x = x - g[0] < g[1] - x ? g[0] : g[1];
+				});
 				var i = Math.floor(x);
 				var s = x - i;
 				var j = (i + 1) % 4;
@@ -190,4 +275,6 @@ export const prepaint = () =>
 			} catch {}
 		},
 		PAGE_TABLE,
+		MURK,
+		STOPS,
 	);

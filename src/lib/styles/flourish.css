@@ -46,6 +46,12 @@
 	}
 }
 
+/* where the sun is in india, said in words where there is room for them */
+@media (max-width: 1360px) {
+	:root .clock .up {
+		display: none;
+	}
+}
 /* tick: the colon in the india clock breathes, once a second */
 @media (prefers-reduced-motion: no-preference) {
 	:root .clock .colon {

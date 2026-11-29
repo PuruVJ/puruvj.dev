@@ -2,6 +2,7 @@
 // loaded only after the page has settled (see Shelf.svelte). renders on demand: when nothing
 // moves, nothing runs. the physics (rapier, a wasm build) is fetched only when someone reaches
 // for a toy: until then they just sit there, which needs no physics at all.
+import { audio, wake_audio } from '../audio.ts';
 import * as THREE from 'three';
 import type * as RAPIER from '@dimforge/rapier3d';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -82,10 +83,14 @@ function sounds(muted: () => boolean) {
 	let out: GainNode | null = null;
 	let noise: AudioBuffer | null = null;
 	const unlock = () => {
-		if (ac) return void (ac.state === 'suspended' && ac.resume());
-		const AC = window.AudioContext ?? (window as any).webkitAudioContext;
-		if (!AC) return;
-		ac = new AC();
+		wake_audio();
+		ready();
+	};
+	// the graph, made once for each context (a dead one is replaced, see $lib/audio.ts)
+	const ready = () => {
+		const now = audio();
+		if (now === ac || !now) return;
+		ac = now;
 		out = ac.createGain();
 		out.gain.value = 0.32;
 		const lp = ac.createBiquadFilter();
@@ -98,6 +103,7 @@ function sounds(muted: () => boolean) {
 		for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 	};
 	const tock = (vel: number, size: number) => {
+		ready();
 		if (!ac || !out || !noise || ac.state !== 'running' || muted()) return;
 		const t = ac.currentTime;
 		const amp = clamp((vel - 0.8) / 9, 0.02, 0.3);
@@ -132,6 +138,7 @@ function sounds(muted: () => boolean) {
 	 *  through its squeaker. a clean, round tone (no buzz), a short rise as the air starts, a wobble
 	 *  as the rubber flexes, and a breath of air. hard is 0..1; a harder squeeze is louder and higher */
 	const squeak = (hard: number) => {
+		ready();
 		if (!ac || !noise || ac.state !== 'running' || muted()) return;
 		const t = ac.currentTime;
 		const f0 = rand(1500, 1750) * (1 + 0.15 * hard);
@@ -195,7 +202,7 @@ function sounds(muted: () => boolean) {
 			n.stop(t + dur + 0.02);
 		}
 	};
-	return { unlock, tock, squeak, close: () => ac?.close() };
+	return { unlock, tock, squeak, close: () => out?.disconnect() };
 }
 
 export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?: () => void }) {

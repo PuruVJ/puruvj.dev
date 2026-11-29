@@ -131,7 +131,6 @@ const RIGHT_1440 = 416.4;
 const TOP_1440 = 33.9;
 
 /** one day and one night every 120s. 56% of the loop is day. */
-export const CYCLE = 120_000;
 const DAY = 0.56;
 
 export type Sky = { day: boolean; x: number; y: number; night: number };

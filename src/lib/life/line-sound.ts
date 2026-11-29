@@ -11,6 +11,8 @@
 // everything goes through a low pass, so nothing is sharp up high. nothing is made until the
 // first grab, and the shelf's sound switch (the same stored choice) silences it all.
 
+import { audio, wake_audio } from '../audio.ts';
+
 export const MUTE_KEY = 'toys-muted';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -151,17 +153,27 @@ export function line_sound(muted: () => boolean, calm: () => boolean) {
 	let roll = 0;
 
 	/** call on a grab: makes the sound graph the first time, wakes it after that */
+	let woken = false;
 	function unlock() {
-		if (ac) return void (ac.state === 'suspended' && ac.resume());
-		const AC = window.AudioContext ?? (window as any).webkitAudioContext;
-		if (!AC) return;
-		ac = new AC() as AudioContext;
-		v = voices(ac, ac.destination);
+		woken = true;
+		wake_audio();
+		ready();
 	}
-	const live = () => !!ac && ac.state !== 'closed' && !muted();
+	// the graph, made once for each context (a dead one is replaced, see $lib/audio.ts)
+	function ready() {
+		const now = audio();
+		if (now === ac || !now || !woken) return;
+		ac = now;
+		creak = null;
+		v = voices(ac, ac.destination);
+		last_thrum = last_flap = last_slide = 0;
+	}
+	const live = () => (ready(), !!ac && ac.state === 'running' && !muted());
 
 	function clack() {
-		if (live()) v.clack(ac!.currentTime + 0.005);
+		// (on the first grab the context is still starting: this one waits for it)
+		ready();
+		if (ac && ac.state !== 'closed' && !muted()) v.clack(ac!.currentTime + 0.005);
 	}
 
 	/** how fast the fastest peg slides, px/s: the pulley rolls that far and ticks once per ridge */
@@ -209,5 +221,5 @@ export function line_sound(muted: () => boolean, calm: () => boolean) {
 		v.flap(t, size);
 	}
 
-	return { unlock, clack, slide, creak: creak_at, let_go, flap, close: () => ac?.close() };
+	return { unlock, clack, slide, creak: creak_at, let_go, flap, close: () => ac && creak?.stop(ac.currentTime) };
 }

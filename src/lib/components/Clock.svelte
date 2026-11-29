@@ -7,7 +7,11 @@
 		colon.textContent = ':';
 		const write = () => {
 			const [h, m] = fmt.format(new Date()).split(':');
-			el.replaceChildren(`india ${h}`, colon, m);
+			const up = document.createElement('span');
+			up.className = 'up';
+			const sky = (globalThis as unknown as { india_sky?: (t: number, d: boolean) => { day: boolean } }).india_sky;
+			if (sky) up.textContent = sky(Date.now(), false).day ? ", sun's up" : ", moon's up";
+			el.replaceChildren(`india ${h}`, colon, m, up);
 		};
 		write();
 		const t = setInterval(write, 15000);

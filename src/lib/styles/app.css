@@ -12,7 +12,7 @@
 	--paper-2: #ebeae4;
 	--ink: #0d0d0c;
 	--ink-2: #4a4a47;
-	--ink-3: #686760;
+	--ink-3: #62615a;
 	--rule: #0d0d0c;
 	--hair: rgba(13, 13, 12, 0.12);
 	--hill-2: #cfccc4;
@@ -168,6 +168,9 @@
 :root.theme-fade::view-transition-new(*) {
 	animation: theme-in 340ms ease-in-out both;
 	mix-blend-mode: normal;
+}
+:root.sun-fade::view-transition-new(root) {
+	animation-duration: 260ms;
 }
 @keyframes theme-in {
 	from {

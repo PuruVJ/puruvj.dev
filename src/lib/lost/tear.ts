@@ -3,6 +3,7 @@
 // strip says. without js (or before this wakes) they are ordinary links, and with reduced motion
 // they stay ordinary links.
 
+import { audio, wake_audio } from '../audio.ts';
 import { MUTE_KEY } from '$lib/life/line-sound.ts';
 
 const RIP = 44; // px of pull before the paper gives
@@ -22,10 +23,9 @@ function rip_sound() {
 	let noise: AudioBuffer;
 	return {
 		unlock() {
-			if (ac) return void (ac.state === 'suspended' && ac.resume());
-			const AC = window.AudioContext ?? (window as any).webkitAudioContext;
-			if (!AC) return;
-			ac = new AC() as AudioContext;
+			wake_audio();
+			if (audio() === ac || !audio()) return;
+			ac = audio()!;
 			noise = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
 			const d = noise.getChannelData(0);
 			// fibres: mostly quiet, with sharp little snaps through it

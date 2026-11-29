@@ -11,7 +11,6 @@
 		wheel_phase,
 		clock,
 		SILHOUETTE,
-		CYCLE,
 		STILL,
 		ARC,
 		DAY_PART,
@@ -20,9 +19,9 @@
 		type Arc,
 		type Hand,
 	} from './mountain.ts';
-	import { hour_at, hour_of, look, oil_of, HOURS, BODY_KEYS, between_of, pos_at, phase_of, type Hour } from './dusk.ts';
+	import { hour_at, hour_of, look, oil_of, HOURS, BODY_KEYS, between_of, hold as hold_hour, pos_at, phase_of, ORDER, type Hour } from './dusk.ts';
 	// theme-chip: the page's look is kept and painted by the shared engine, which the theme chip uses too
-	import { own as own_look, paint, settle, choose, kept, following, own_pos } from '$lib/theme/daylight.ts';
+	import { own as own_look, paint, settle, choose, kept, following, own_pos, india, readable } from '$lib/theme/daylight.ts';
 
 	// painted once on the server. the paint never moves, so it is drawn (rasterised) once per load,
 	// resize or theme switch, and never while the sun travels.
@@ -155,6 +154,16 @@
 		// the circle the sun rides, made to fit the name block as it is laid out right now
 		let arc: Arc | undefined;
 		let set: number | undefined;
+		let rise = 0;
+		let settled = false;
+		// where india's hour puts it: the whole of the day (or the night) is spent in the open part of
+		// the arc, from the edge of the block to the peak it sets behind, so it is never out of sight
+		const sky_now = () => {
+			const i = india();
+			const end = (set ?? DAY_PART) / DAY_PART;
+			const at = Math.min(0.9999, rise + i.v * (end - rise));
+			return i.day ? at * DAY_PART : DAY_PART + at * (1 - DAY_PART);
+		};
 		const narrow = matchMedia('(max-width: 1100px)');
 		// the horizon there, in the painting's units
 		const FOOT = 203;
@@ -185,11 +194,13 @@
 					? arc_for(u(b.left - m.left - ox + 28), u(b.right - m.left - ox - 28), u(under - m.top - oy) + 15, FOOT)
 					: arc_for(u(b.left - m.left - ox - 20), u(b.right - m.left - ox + 20), u(under - m.top - oy) + 15);
 				ring.setAttribute('d', orbit(arc));
-				// the arc goes down behind the peak there, so the sunset sun waits half behind its slope,
-				// where it can be seen and picked up
+				// the arc goes down behind the peak, so the sunset sun waits half behind its slope, where it
+				// can be seen and picked up. `rise` is as far round as it first stands clear of the edge
 				const was_set = set;
 				set = undefined;
-				if (narrow.matches)
+				rise = 0;
+				while (rise < 0.3 && sky(rise * DAY_PART, arc).x < u(b.left - m.left - ox + 24)) rise += 0.004;
+				{
 					for (let v = 0.5; v < 1; v += 0.004) {
 						const q = sky(v * DAY_PART, arc);
 						if (pen.isPointInPath(hill, q.x, q.y)) {
@@ -197,7 +208,9 @@
 							break;
 						}
 					}
+				}
 				if (set !== was_set && !held && !following()) p = kept_phase(set);
+				settled = false;
 			}
 			grip.style.setProperty('--g', `${Math.max(48, Math.round(44 * s))}px`);
 			mtn.style.setProperty('--ps', s.toFixed(4));
@@ -212,14 +225,11 @@
 		// a look the reader keeps (chosen on the chip, or where they let go of the sun) holds the sun
 		// still at that time of day; following the device, it travels
 		let roam = following();
-		let p = roam ? STILL : kept_phase();
-		let t0 = performance.now() - p * CYCLE;
+		let p = roam ? sky_now() : kept_phase();
 		let day = s0.day;
 		let behind = false;
 		// are both bodies out on the wheel (while held), or only the one the sky loop carries?
 		let both = false;
-		// after a release the sun waits here until this time
-		let rest = 0;
 		// what is holding the sun: a pointer (its id), the keyboard, the chip, or nothing. `w` is the
 		// wheel's turn (the sun's angle round the hub, in degrees), and `hand` the body under the pointer
 		let held: { by: number | 'key' | 'chip'; hand: Hand; off: number; w: number } | null = null;
@@ -229,7 +239,26 @@
 		let rested: string | undefined;
 		// sun-ios: the page's look last written onto it
 		let painted: string | undefined;
-		let wrote = 0;
+		// in the hand on a phone or tablet, the hour the page is showing. a colour written to the page
+		// redraws all of it, which costs a phone two frames, so there the page is not repainted as the
+		// sun moves: it stays as it is, and when the sun comes to another hour the new look is drawn
+		// once and the gpu fades it in, while the sun goes on under the finger
+		let snap: number | null = null;
+		let fading = false;
+		const stepped = () => narrow.matches && !still && !!document.startViewTransition;
+		const near = () => Math.round(pos_at(p)) % 4;
+		function cross(write: () => void) {
+			fading = true;
+			document.documentElement.classList.add('theme-fade', 'sun-fade');
+			const vt = document.startViewTransition(write);
+			vt.ready.catch(() => {});
+			const end = () => {
+				fading = false;
+				document.documentElement.classList.remove('theme-fade', 'sun-fade');
+				kick();
+			};
+			vt.finished.then(end, end);
+		}
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
 		let k = 0;
@@ -246,10 +275,16 @@
 		function frame(now: number) {
 			raf = 0;
 			const r = !held && following();
-			// back to following the device: it travels on from where it is
-			if (r && !roam) t0 = now - p * CYCLE;
 			roam = r;
-			if (roam && !still && now >= rest) p = (((now - t0) / CYCLE) % 1 + 1) % 1;
+			// nobody has chosen a look: the sun or the moon is where it is over india right now. handed
+			// back (or after the window changed shape) it glides there, the short way round
+			let gliding = false;
+			if (roam) {
+				const d = ((sky_now() - p + 1.5) % 1) - 0.5;
+				gliding = !still && settled && Math.abs(d) > 0.0015;
+				p = gliding ? (p + d * (1 - Math.exp(-Math.min(50, now - was_at) / 160)) + 1) % 1 : sky_now();
+				settled = true;
+			}
 			// left behind by a finger that crossed the hub: it glides round to it
 			let coming = false;
 			if (held && typeof held.by === 'number' && aim != null) {
@@ -264,10 +299,12 @@
 			draw();
 			if (held && p !== said) say();
 			// theme-chip: a kept in-between look is the reader's own, so the mountain takes it at rest too
-			if (k > 0 || kept() != null) theme();
+			if (fading) {
+				// the page is in the middle of a fade: it is left alone, only the sun moves
+			} else if (k > 0 || kept() != null || snap != null) theme();
 			else if (themed) untheme();
 			// a sun kept still needs no frames until something moves it
-			if ((roam && !still) || k !== k_to || coming) kick();
+			if (gliding || k !== k_to || coming) kick();
 		}
 
 		// each body is its own layer, slid with a css transform from where the server painted it: the
@@ -284,6 +321,11 @@
 			moonS.style.opacity = o_moon.toFixed(2);
 		};
 		const unit = (v: number) => Math.min(1, Math.max(0, v));
+
+		function night() {
+			const n = (snap != null ? (snap === 3 ? 1 : 0) : sky(p, arc).night).toFixed(3);
+			if (n !== n_was) block?.style.setProperty('--n', (n_was = n));
+		}
 
 		const deep = (x: number, y: number) =>
 			[[-9, -9], [9, -9], [0, -14], [-13, 4], [13, 4]].every(([a, c]) => pen.isPointInPath(hill, x + a, y + c));
@@ -340,25 +382,30 @@
 				slide(day ? sunS : moonS, b.x, b.y);
 			}
 			grip.style.transform = `translate(${(ox + at.x * s).toFixed(1)}px, ${(oy + at.y * s).toFixed(1)}px)`;
-			const n = b.night.toFixed(3);
-			if (n !== n_was) block?.style.setProperty('--n', (n_was = n));
+			// (in the hand on a phone it changes with the page's look, see `snap`)
+			if (snap == null && !fading) night();
 			const hid = !led && !narrow.matches && pen.isPointInPath(hill, b.x, b.y);
 			if (hid !== behind) grip.classList.toggle('behind', (behind = hid));
 		}
 
 		function theme() {
 			// theme-chip: only when the look has moved (at rest it does not, so it is painted once)
-			const at = [k, k ? (ext ?? p) : 0, kept(), document.documentElement.getAttribute('data-pref-theme')].join();
+			if (snap != null && !fading && typeof held?.by === 'number' && near() !== snap) {
+				const to = near();
+				return cross(() => {
+					snap = to;
+					theme();
+				});
+			}
+			const at = [k, snap, k ? (ext ?? (snap != null ? 0 : p)) : 0, kept(), document.documentElement.getAttribute('data-pref-theme')].join();
 			if (at === rested) return;
-			// in the hand on a phone or tablet the page's colours are written every other frame: each
-			// write redraws the whole page, and the frames between keep the sun under the finger
-			if (held && narrow.matches && !still && performance.now() - wrote < 25) return kick();
 			rested = at;
-			const L = look(own_look(), ext != null ? between_of(ext) : hour_at(p), k);
+			const L = look(own_look(), ext != null ? between_of(ext) : snap != null && snap >= 0 ? hold_hour(ORDER[snap]) : hour_at(p), k);
+			night();
 			// sun-ios: the page is only written when its look has changed (much of the day is one look,
 			// and safari restyles the whole page for every token written)
 			const pv = L.vars.join() + L.dark;
-			if (pv !== painted) paint(L), (painted = pv), (wrote = performance.now());
+			if (pv !== painted) paint(L), (painted = pv);
 			if (ext != null) {
 				document.documentElement.classList.add('theme-move');
 				document.documentElement.style.setProperty('--theme-x', ext.toFixed(3));
@@ -443,32 +490,59 @@
 			k_from = k;
 			k_to = 1;
 			k_at = performance.now();
+			if (typeof by === 'number' && stepped()) {
+				// the page as it is now, until the sun comes to another hour
+				k = k_from = 0;
+				k_to = 0;
+				snap = -1;
+				rested = undefined;
+				cross(() => {
+					if (!held) return;
+					snap = near();
+					k = k_from = k_to = 1;
+					theme();
+				});
+			}
 			kick();
 		}
 
 		function release() {
 			if (!held) return;
 			const by = held.by;
+			const step = snap != null;
 			held = null;
 			box = null;
 			document.documentElement.classList.remove('sun-led');
 			mtn.classList.remove('held');
 			block?.classList.remove('sun-held');
 			grip.classList.remove('held');
-			const now = performance.now();
-			rest = now + 700;
-			t0 = rest - p * CYCLE;
 			// theme-chip: the page stays at the time the sun was let go, and that look is kept (the chip
 			// keeps its own). it is the reader's look now, so there is nothing to ease back to.
-			if (by !== 'chip') {
-				choose(pos_at(p));
-				keep_phase(p);
-			}
-			k = k_from = k_to = 0;
-			rested = undefined;
+			const keep_it = () => {
+				const pos = pos_at(p);
+				if (by !== 'chip') {
+					// where the page goes hour by hour, the hour is what is kept
+					choose(step ? Math.round(pos) % 4 : pos);
+					keep_phase(p);
+				}
+				snap = null;
+				k = k_from = k_to = 0;
+				// let go where the words could not be read: the page eases on to the nearer look
+				if (by !== 'chip' && !step && !still && readable(pos) !== pos) (k = k_from = 1), (k_at = performance.now());
+				rested = undefined;
+				painted = undefined;
+			};
+			if (step && snap !== near()) {
+				// `frame` leaves the look alone until this has been drawn
+				cross(() => {
+					keep_it();
+					draw();
+					if (kept() != null) theme();
+					else untheme();
+				});
+			} else keep_it();
 			kick();
 		}
-
 
 		const angle = (e: PointerEvent) =>
 			angle_of((e.clientX - box!.left - ox) / s, (e.clientY - box!.top - oy) / s, arc);
@@ -512,6 +586,8 @@
 		const ac = new AbortController();
 		const on = <K extends keyof HTMLElementEventMap>(t: K, f: (e: HTMLElementEventMap[K]) => void) =>
 			grip.addEventListener(t, f, { signal: ac.signal });
+
+		addEventListener('india', () => following() && kick(), { signal: ac.signal });
 
 		// theme-chip: a hand near the chip: make every hour's copy now, so none is first drawn mid-drag
 		addEventListener(
@@ -730,7 +806,7 @@
 			--oil-lit: rgb(50 49 46);
 			--oil-shade: rgb(33 32 29);
 			--oil-snow: rgb(111 110 107);
-			--oil-sun: rgb(59 58 55);
+			--oil-sun: rgb(98 96 90);
 			--oil-moon: rgb(201 200 197);
 			--oil-sheen: #555;
 			--m-dusk: #000;
@@ -742,7 +818,7 @@
 		--oil-lit: rgb(50 49 46);
 		--oil-shade: rgb(33 32 29);
 		--oil-snow: rgb(111 110 107);
-		--oil-sun: rgb(59 58 55);
+		--oil-sun: rgb(98 96 90);
 		--oil-moon: rgb(201 200 197);
 		--oil-sheen: #555;
 		--m-dusk: #000;
@@ -803,8 +879,10 @@
 		height: calc(100% - 200vh);
 		will-change: transform;
 	}
-	.mtn:global(.held) .horizon {
-		overflow: hidden;
+	@media (min-width: 1101px) {
+		.mtn:global(.held) .horizon {
+			overflow: hidden;
+		}
 	}
 	/* a kept look puts the sun at its own time of day, which only the island knows: until it wakes,
 	   the server's sun (mid-morning) is not shown */
