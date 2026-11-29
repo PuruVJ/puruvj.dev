@@ -1,4 +1,5 @@
 ---
+archived: true
 title: Free Github pro and Perks for Students
 description: Are you a student? Then you better enroll yourself into getting the Github Student Developer Pack. So many great perks. Find out more about it.
 cover_image: ./study-table.jpg
