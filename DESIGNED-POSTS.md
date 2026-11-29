@@ -35,3 +35,6 @@ STORIES.md for every new page. The models: `flatten-settimeout` and `deep-dive-i
 - `.svx`, styled with scoped CSS. No blank lines inside the markup. Class names that are not used site-wide.
 - `node scripts/check-stories.ts; pnpm check; pnpm build`, then look at 360, 402, 820, 1440 and 1920, light and dark.
 - Before handing over, look at the real picture, not only the numbers.
+
+## Which posts
+- Every post gets a designed page, except the ones with `archived: true` in their frontmatter.
