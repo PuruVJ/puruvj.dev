@@ -70,7 +70,7 @@ h1 {
 	margin-top: 36px;
 }
 .swap .scary {
-	font-size: clamp(50px, 7cqi, 88px);
+	font-size: clamp(39px, 5.3cqi, 67px);
 }
 .slow {
 	padding-block: 40px 50px;

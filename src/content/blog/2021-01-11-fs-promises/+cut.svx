@@ -21,7 +21,7 @@ rule: 'the list with callbacks is a staircase down. at the end every step of the
 </section>
 <section class="sec inside">
 	<p><T q="Plain english steps look" /> <T q="Whereas the code we wrote" to="step 6" />.</p>
-	<Code n={2} hot={[1, 6]} />
+	<Code n={2} hot={[1, 6]} bare />
 	<p class="lead"><T q="It feels weird that" /></p>
 	<Prop name="floppy" />
 </section>
@@ -46,7 +46,7 @@ rule: 'the list with callbacks is a staircase down. at the end every step of the
 }
 h1 {
 	margin-block: 22px 10px !important;
-	font-size: clamp(50px, 7.6cqi, 92px);
+	font-size: clamp(39px, 5.5cqi, 66px);
 	max-width: 8.6em;
 }
 .plain p,
@@ -72,7 +72,7 @@ h1 {
 	letter-spacing: 0.06em;
 }
 .inside .lead {
-	font-size: clamp(28px, 3.8cqi, 44px);
+	font-size: clamp(26px, 3.2cqi, 37px);
 	line-height: 1.06;
 	max-width: 19em;
 }
@@ -100,7 +100,7 @@ h1 {
 	padding-block: 40px 96px;
 }
 .list p {
-	font-size: clamp(28px, 3.8cqi, 44px);
+	font-size: clamp(26px, 3.2cqi, 37px);
 	line-height: 1.06;
 	max-width: 21em;
 	margin-bottom: 20px;

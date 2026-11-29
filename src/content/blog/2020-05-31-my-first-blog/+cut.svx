@@ -8,6 +8,7 @@ rule: 'every sentence is set bigger than the one before it. the last thing is th
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import aang from './aang-sokka-banging-heads.gif?url';
 </script>
 
 <Cut slug="my-first-blog">
@@ -21,6 +22,7 @@ rule: 'every sentence is set bigger than the one before it. the last thing is th
 	<p class="s5 big"><T q="I'll be improving it day by day" /></p>
 	<p class="s6 big"><T q="THE VERY FIRST." /></p>
 	<Prop name="egg" />
+	<img class="aang" src={aang} alt="Aang and Sokka banging heads" width="320" height="240" loading="lazy" />
 </section>
 <section class="sec test">
 	<p><T q="Wait Wait Wait." /> <T q="Let me check if" /></p>
@@ -59,13 +61,13 @@ h1 {
 }
 .s4 {
 	margin-top: 20px !important;
-	font-size: clamp(32px, 3.8cqi, 46px) !important;
+	font-size: clamp(28px, 3.2cqi, 39px) !important;
 	line-height: 1.05 !important;
 	font-weight: 500;
 }
 .s5 {
 	margin-top: 26px !important;
-	font-size: clamp(46px, 6.2cqi, 80px) !important;
+	font-size: clamp(36px, 4.7cqi, 61px) !important;
 	line-height: 0.92 !important;
 }
 .s6 {
@@ -114,5 +116,11 @@ h1 {
 		grid-column: 2;
 		margin: 0;
 	}
+}
+.aang {
+	display: block;
+	width: min(100%, 520px);
+	height: auto;
+	margin-top: 34px;
 }
 </style>

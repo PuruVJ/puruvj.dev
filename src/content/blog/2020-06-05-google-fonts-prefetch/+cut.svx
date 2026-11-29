@@ -55,7 +55,7 @@ h1 {
 }
 h1 {
 	margin: 18px 0 0;
-	font-size: clamp(62px, 12cqi, 150px);
+	font-size: clamp(48px, 8.6cqi, 108px);
 	line-height: 0.98;
 	font-weight: 400;
 	letter-spacing: -0.02em;
@@ -85,7 +85,7 @@ h1 {
 	padding-block: 60px 20px;
 }
 .lead {
-	font-size: clamp(28px, 4cqi, 46px);
+	font-size: clamp(26px, 3.4cqi, 39px);
 	line-height: 1.08;
 	max-width: 17em;
 }
@@ -118,7 +118,7 @@ h1 {
 	padding-block: 24px 96px;
 }
 .on h2 {
-	font-size: clamp(40px, 6.4cqi, 84px);
+	font-size: clamp(31px, 4.9cqi, 64px);
 	line-height: 0.92;
 }
 .on h2 :global(code) {

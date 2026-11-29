@@ -69,7 +69,7 @@ h1 {
 	padding-block: 50px 96px;
 }
 h2 {
-	font-size: clamp(48px, 7.4cqi, 92px);
+	font-size: clamp(37px, 5.3cqi, 66px);
 }
 .vow p {
 	margin-top: 22px;

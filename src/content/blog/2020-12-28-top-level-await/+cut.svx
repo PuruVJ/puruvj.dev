@@ -73,7 +73,7 @@ rule: 'the dark times are printed between the opening and the closing bracket, b
 	margin-top: 20px;
 }
 .inn .lead {
-	font-size: clamp(30px, 4cqi, 46px);
+	font-size: clamp(26px, 3.4cqi, 39px);
 	line-height: 1.05;
 	max-width: 17em;
 	margin-top: 30px;
@@ -101,7 +101,7 @@ h1 {
 }
 h2 {
 	margin-top: 36px !important;
-	font-size: clamp(50px, 7.4cqi, 92px);
+	font-size: clamp(39px, 5.3cqi, 66px);
 }
 .hope :global(.cut-prop) {
 	--prop: clamp(240px, 32cqi, 420px);

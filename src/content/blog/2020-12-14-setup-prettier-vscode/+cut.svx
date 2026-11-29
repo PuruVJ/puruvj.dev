@@ -20,6 +20,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	<p class="e"><T q="Having written unformatted" /></p>
 	<p class="f"><T q="It's your child" to="say." /></p>
 	<p class="g big"><T q="But if you are in a team" to="formatted code" />.</p>
+	<label class="play fmt"><input type="checkbox" /><span>Format Document</span></label>
 </section>
 <section class="sec neat">
 	<h1 class="big"><T q="And this is where" /></h1>
@@ -55,7 +56,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 .mess .b {
 	margin: 14px 0 0 -0.02em;
 	max-width: 7em;
-	font-size: clamp(60px, 12cqi, 160px);
+	font-size: clamp(47px, 8.6cqi, 115px);
 	line-height: 0.84;
 	rotate: -2.4deg;
 }
@@ -67,7 +68,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 .mess .d {
 	margin: 50px 0 0 9%;
 	max-width: 11em;
-	font-size: clamp(38px, 6cqi, 78px);
+	font-size: clamp(30px, 4.6cqi, 59px);
 	line-height: 0.9;
 	rotate: 1.2deg;
 }
@@ -84,16 +85,57 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 .mess .g {
 	margin: 44px 0 0 17%;
 	max-width: 15em;
-	font-size: clamp(27px, 3.8cqi, 46px);
+	font-size: clamp(26px, 3.2cqi, 39px);
 	line-height: 0.96;
 	rotate: -0.7deg;
+}
+/* press it, and every line goes to the one edge */
+.mess p {
+	transition: margin 0.35s, rotate 0.35s;
+}
+.mess:has(input:checked) p {
+	margin-left: 0 !important;
+	margin-top: 22px !important;
+	rotate: none !important;
+}
+.fmt {
+	position: relative;
+	display: inline-block;
+	margin-top: 46px;
+	cursor: pointer;
+}
+.fmt input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.fmt span {
+	display: block;
+	padding: 10px 18px;
+	font: 500 16px/1.4 var(--sans);
+	border: 1px solid currentColor;
+}
+.fmt:has(:checked) span,
+.fmt:hover span {
+	background: var(--ink);
+	color: var(--paper);
+}
+.fmt:has(:focus-visible) span {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.mess p {
+		transition: none;
+	}
 }
 .neat {
 	padding-block: 70px 96px;
 	--code: 34px !important;
 }
 h1 {
-	font-size: clamp(54px, 9cqi, 112px);
+	font-size: clamp(42px, 6.5cqi, 81px);
 	color: var(--st-hot);
 }
 .neat p {

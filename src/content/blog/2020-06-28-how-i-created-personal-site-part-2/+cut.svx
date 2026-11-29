@@ -81,7 +81,7 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 .raw h1 {
 	margin: 34px 0 0;
 	max-width: 17em;
-	font-size: clamp(33px, 5cqi, 60px);
+	font-size: clamp(26px, 3.8cqi, 46px);
 	line-height: 1.04;
 	font-weight: 600;
 	letter-spacing: -0.065em;
@@ -133,7 +133,7 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	padding-block: 50px 96px;
 }
 .wait h2 {
-	font-size: clamp(54px, 8cqi, 100px);
+	font-size: clamp(42px, 5.8cqi, 72px);
 }
 .wait p {
 	margin-top: 20px;

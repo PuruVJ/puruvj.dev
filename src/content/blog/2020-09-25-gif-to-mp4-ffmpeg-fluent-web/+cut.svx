@@ -89,7 +89,7 @@ h1 :global(strong) {
 	padding-block: 50px;
 }
 .blank h2 {
-	font-size: clamp(54px, 8cqi, 100px);
+	font-size: clamp(42px, 5.8cqi, 72px);
 }
 .blank p {
 	margin-top: 22px;

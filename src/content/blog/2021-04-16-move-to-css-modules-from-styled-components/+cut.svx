@@ -57,7 +57,7 @@ p {
 h1 {
 	margin-top: 22px !important;
 	max-width: 8em;
-	font-size: clamp(50px, 8cqi, 100px);
+	font-size: clamp(39px, 5.8cqi, 72px);
 }
 .mix :global(.cut-code) {
 	--code: 26px;
@@ -68,7 +68,7 @@ h1 {
 }
 h2 {
 	margin-top: 40px !important;
-	font-size: clamp(46px, 7cqi, 88px);
+	font-size: clamp(36px, 5.3cqi, 67px);
 }
 .heavy h2 {
 	font-size: min(13.6cqi, 150px);
@@ -97,14 +97,14 @@ h2 {
 }
 .say {
 	max-width: none;
-	font-size: clamp(40px, 5.8cqi, 70px) !important;
+	font-size: clamp(31px, 4.4cqi, 53px) !important;
 	line-height: 0.92 !important;
 }
 .cost {
 	padding-block: 20px 96px;
 }
 .lead {
-	font-size: clamp(30px, 4cqi, 46px);
+	font-size: clamp(26px, 3.4cqi, 39px);
 	line-height: 1.05;
 }
 .cost :global(.cut-code) {

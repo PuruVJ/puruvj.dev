@@ -42,7 +42,7 @@ rule: 'one long listing down one side, read top to bottom, with the one line it 
 }
 h1 {
 	margin-top: 22px !important;
-	font-size: clamp(50px, 8.4cqi, 108px);
+	font-size: clamp(39px, 6.0cqi, 78px);
 }
 h1 :global(code) {
 	font: inherit;
@@ -67,7 +67,7 @@ h1 :global(code) {
 }
 .run h2 {
 	margin-block: 24px;
-	font-size: clamp(54px, 7cqi, 92px);
+	font-size: clamp(42px, 5.0cqi, 66px);
 }
 .run p + p {
 	margin-top: 14px;

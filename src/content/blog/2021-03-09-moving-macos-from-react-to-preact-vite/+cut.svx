@@ -20,10 +20,10 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	<Prop name="stopwatch" />
 </section>
 <section class="sec files">
-<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><Code n={0} lines="2-11" mark="" /></div><div><Code n={1} lines="2-8" /></div></div>
-<div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><Code n={2} lines="5-10" /></div><div><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
-<div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><Code n={4} lines="3-5" /></div></div>
-<div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><Code n={5} fold="document" /></div><div><Code n={6} fold="document" /></div></div>
+<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
+<div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><b class="tag">before</b><Code n={2} lines="5-10" /></div><div><b class="tag">after</b><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
+<div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><b class="tag">after</b><Code n={4} lines="3-5" /></div></div>
+<div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><b class="tag">before</b><Code n={5} fold="document" /></div><div><b class="tag">after</b><Code n={6} fold="document" /></div></div>
 </section>
 <section class="sec bam">
 	<h2 class="big"><T q="And BAM!! That's it." to="That's it." /></h2>
@@ -50,7 +50,7 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 h1 {
 	margin: 44px 0 0;
 	max-width: 15em;
-	font-size: clamp(30px, 4cqi, 48px);
+	font-size: clamp(26px, 3.4cqi, 40px);
 	line-height: 1.02;
 	font-weight: 600;
 	letter-spacing: -0.04em;
@@ -93,7 +93,7 @@ p {
 }
 .gone {
 	max-width: none;
-	font-size: clamp(54px, 9cqi, 112px);
+	font-size: clamp(42px, 6.5cqi, 81px);
 	margin-top: 44px;
 }
 .gone :global(strong) {

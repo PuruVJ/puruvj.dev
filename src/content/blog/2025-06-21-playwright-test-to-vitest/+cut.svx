@@ -102,7 +102,7 @@ h1 .no {
 }
 h2 {
 	margin-block: 34px 20px !important;
-	font-size: clamp(42px, 6.4cqi, 78px);
+	font-size: clamp(33px, 4.9cqi, 59px);
 	line-height: 0.92 !important;
 }
 h2 :global(strong) {

@@ -49,7 +49,7 @@ rule: 'every other trick is small print, three across. then the one to take away
 }
 h1 {
 	margin: 18px 0 0;
-	font-size: clamp(40px, 5.4cqi, 64px);
+	font-size: clamp(31px, 4.1cqi, 49px);
 	line-height: 0.95;
 	font-weight: 600;
 	letter-spacing: -0.045em;

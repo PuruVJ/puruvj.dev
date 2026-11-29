@@ -8,6 +8,7 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Bits from './Bits.svelte' with { wake: 'visible' };
 </script>
 
 <Cut slug="neodrag-16k-bundle-combos">
@@ -16,8 +17,7 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 	<h1 class="big"><T title /></h1>
 	<p><T q="When developers are choosing a library" /></p>
 	<p><T q="Since I only have 14 plugins" /></p>
-	<div class="bits" aria-label="00000010110101: ignoreMultitouch, events, disabled, bounds, applyUserSelectHack"><span class="off"><b>0</b><i>transform</i></span><span class="off"><b>0</b><i>touchAction</i></span><span class="off"><b>0</b><i>threshold</i></span><span class="off"><b>0</b><i>stateMarker</i></span><span class="off"><b>0</b><i>scrollLock</i></span><span class="off"><b>0</b><i>position</i></span><span class="on"><b>1</b><i>ignoreMultitouch</i></span><span class="off"><b>0</b><i>grid</i></span><span class="on"><b>1</b><i>events</i></span><span class="on"><b>1</b><i>disabled</i></span><span class="off"><b>0</b><i>controls</i></span><span class="on"><b>1</b><i>bounds</i></span><span class="off"><b>0</b><i>axis</i></span><span class="on"><b>1</b><i>applyUserSelectHack</i></span></div>
-	<Code n={6} lines="7" hot={[7]} />
+	<Bits names={['transform', 'touchAction', 'threshold', 'stateMarker', 'scrollLock', 'position', 'ignoreMultitouch', 'grid', 'events', 'disabled', 'controls', 'bounds', 'axis', 'applyUserSelectHack']} />
 	<p><T q="So instead of storing" to="efficient!" /></p>
 </section>
 <section class="sec all">
@@ -51,33 +51,7 @@ p {
 h1 {
 	margin-top: 22px !important;
 	max-width: 10em;
-	font-size: clamp(48px, 7.4cqi, 92px);
-}
-.bits {
-	display: grid;
-	grid-template-columns: repeat(14, minmax(0, 1fr));
-	margin: 34px 0 26px;
-}
-.bits span {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-}
-.bits b {
-	font: 500 calc(var(--w) / 14 * 1.5) / 1 var(--mono);
-	letter-spacing: -0.06em;
-}
-.bits i {
-	font: 400 clamp(11px, 1.5cqi, 17px) / 1 var(--mono);
-	letter-spacing: -0.03em;
-	writing-mode: vertical-rl;
-	margin-top: 4px;
-}
-.off {
-	color: var(--ink-3);
-}
-.on {
-	color: var(--st-hot);
+	font-size: clamp(37px, 5.3cqi, 66px);
 }
 .bit :global(.cut-code) {
 	--code: 34px;
@@ -86,7 +60,7 @@ h1 {
 	padding-block: 50px 30px;
 }
 h2 {
-	font-size: clamp(42px, 6.4cqi, 78px);
+	font-size: clamp(33px, 4.9cqi, 59px);
 	line-height: 0.92 !important;
 }
 /* 128 across and 128 down */
@@ -96,7 +70,7 @@ h2 {
 	width: calc(var(--d) * 128);
 	aspect-ratio: 1;
 	margin: 34px 0 30px;
-	background: radial-gradient(circle at center, var(--ink) 0 max(0.42px, 13%), transparent calc(max(0.42px, 13%) + 0.5px)) 0 0 / var(--d) var(--d);
+	background: radial-gradient(circle at center, var(--ink) 0 max(0.6px, 17%), transparent calc(max(0.6px, 17%) + 0.5px)) 0 0 / var(--d) var(--d);
 }
 /* number 181: the second row, the fifty-third along */
 .dots i {
@@ -122,14 +96,14 @@ h2 {
 	padding-block: 30px 96px;
 }
 .lead {
-	font-size: clamp(28px, 3.8cqi, 44px);
+	font-size: clamp(26px, 3.2cqi, 37px);
 	line-height: 1.06;
 	max-width: 22em;
 }
 .exact {
 	max-width: none;
 	margin-block: 34px 24px;
-	font-size: clamp(40px, 6cqi, 74px) !important;
+	font-size: clamp(31px, 4.6cqi, 56px) !important;
 	line-height: 0.92 !important;
 }
 .why :global(.cut-code) {

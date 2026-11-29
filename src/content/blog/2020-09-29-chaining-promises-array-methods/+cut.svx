@@ -8,6 +8,7 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Try from './Try.svelte';
 </script>
 
 <Cut slug="chaining-promises-array-methods">
@@ -23,7 +24,8 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 <section class="sec tricky">
 	<h2 class="big"><T q="The trick above works" /></h2>
 	<p><T q="However, difficulty arises" to="like this" /></p>
-	<div class="same"><div><Code n={6} lines="3" fold="async (id) => " /></div><div><Code n={6} lines="4-5" /></div></div>
+	<Code n={6} lines="3-5" fold="getUserData(id))" />
+	<Try n={6} />
 	<p class="why"><T q="It will return an error." /> <T q="Why?" to="Why?" /></p>
 	<p class="big run"><T q="It will try to run the" /></p>
 	<p><T q="You can see for yourself" /></p>
@@ -34,6 +36,7 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	<p><T q="`Promise.all` at every" to="step" /></p>
 	<Code n={7} lines="3-5" />
 	<Code n={7} lines="7-9" />
+	<Try n={7} />
 	<p><T q="A plain old `for of`" /></p>
 	<Code n={8} lines="5-11" />
 	<p><T q="I prefer the 2nd" /> <T q="If you wanna add an" /></p>
@@ -64,7 +67,7 @@ h1 :global(.cut-code) {
 	padding-block: 60px 30px;
 }
 .tricky h2 {
-	font-size: clamp(48px, 7cqi, 88px);
+	font-size: clamp(37px, 5.3cqi, 67px);
 }
 .tricky p {
 	margin-top: 20px;
@@ -81,7 +84,7 @@ h1 :global(.cut-code) {
 .tricky .run {
 	max-width: none;
 	margin-top: 34px;
-	font-size: clamp(40px, 5.6cqi, 72px);
+	font-size: clamp(31px, 4.3cqi, 55px);
 	line-height: 0.92;
 }
 .run :global(strong) {
@@ -101,7 +104,7 @@ h1 :global(.cut-code) {
 	padding-block: 40px 96px;
 }
 .lead {
-	font-size: clamp(30px, 4cqi, 48px);
+	font-size: clamp(26px, 3.4cqi, 40px);
 	line-height: 1.05;
 	max-width: none;
 	margin-bottom: 44px !important;

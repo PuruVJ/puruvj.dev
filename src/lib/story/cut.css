@@ -173,6 +173,56 @@
 	letter-spacing: -0.02em;
 	color: var(--ink-2);
 }
+/* a small label: which of two things the code under it is */
+.cut .tag {
+	display: block;
+	margin: 12px 0 8px;
+	font: 400 14px/1.2 var(--mono);
+	color: var(--ink-2);
+}
+/* something to play with. it is part of the page: plain type, and buttons that are only a line */
+.cut .play .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	font-size: 16px;
+}
+.cut .play code {
+	font-family: var(--mono);
+	letter-spacing: -0.02em;
+}
+.cut .play button {
+	all: unset;
+	box-sizing: border-box;
+	min-height: 42px;
+	padding: 8px 16px;
+	font: 500 16px/1.5 var(--sans);
+	letter-spacing: -0.01em;
+	border: 1px solid currentColor;
+	cursor: pointer;
+}
+.cut .play button:is(:hover, [aria-pressed='true']) {
+	background: var(--ink);
+	color: var(--paper);
+}
+.cut .play button:focus-visible {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+.cut .play button:disabled {
+	cursor: default;
+}
+.cut .play label {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+.cut .play input[type='range'] {
+	accent-color: var(--st-hot);
+	width: min(240px, 40vw);
+	height: 42px;
+}
 /* a small screen: code is never too small to read, it wraps instead */
 @container (max-width: 720px) {
 	.cut .sec .cut-code {

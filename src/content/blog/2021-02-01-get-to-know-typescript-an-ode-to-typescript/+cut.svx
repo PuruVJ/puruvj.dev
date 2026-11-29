@@ -8,6 +8,7 @@ rule: 'set like a poem, every verse on the middle line. the wrong answer is the 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Try from './Try.svelte';
 </script>
 
 <Cut slug="get-to-know-typescript-an-ode-to-typescript">
@@ -18,7 +19,7 @@ rule: 'set like a poem, every verse on the middle line. the wrong answer is the 
 	<p><T q="Here we have a `sum`" /></p>
 	<Code n={0} lines="1-3" />
 	<p><T q="So when inputs are" /> <T q="When values are" /> <T q="Weird huh?" to="huh?" /></p>
-	<div class="wrong"><Code n={1} hot={[1]} /></div>
+	<div class="wrong"><Try /></div>
 	<p><T q="Well, this happens because" /></p>
 	<p><T q="This saved us in the" /></p>
 	<p class="verse big"><T q="This where TypeScript comes" /></p>
@@ -69,7 +70,7 @@ h1 {
 }
 h2 {
 	margin-top: 44px !important;
-	font-size: clamp(48px, 7.4cqi, 92px);
+	font-size: clamp(37px, 5.3cqi, 66px);
 }
 .ode p {
 	margin-top: 22px;
@@ -80,7 +81,7 @@ h2 {
 .ode .verse {
 	margin-top: 36px;
 	max-width: 14em;
-	font-size: clamp(38px, 5.4cqi, 66px);
+	font-size: clamp(30px, 4.1cqi, 50px);
 	line-height: 0.94;
 }
 .ode :global(.cut-code) {

@@ -8,6 +8,7 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Bench from './Bench.svelte' with { wake: 'visible' };
 </script>
 
 <Cut slug="js-class-private-vs-ts-private">
@@ -28,12 +29,15 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 </section>
 <section class="sec bench">
 	<p><T q="We're just creating a class" /></p>
+	<b class="tag">private</b>
 	<Code n={5} lines="9-13" mark="#a,#b" />
+	<b class="tag">public</b>
 	<Code n={5} lines="16-20" />
 	<div class="ms"><Code n={7} lines="1" hot={[1]} /><Code n={7} lines="2" /></div>
 	<p><T q="So private property access" /> <T q="It may seem a lot but" /></p>
 	<p><T q="If I run it for only" to="most of the time" />.</p>
 	<div class="ms"><Code n={8} lines="1" hot={[1]} /><Code n={8} lines="2" /></div>
+	<Bench />
 	<p><T q="Private properties are always" /></p>
 	<p><T q="I bet this is because" /></p>
 	<h2 class="big"><T q="TLDR: There is no" to="Literally none." /></h2>
@@ -50,7 +54,7 @@ p {
 }
 h1 {
 	margin-top: 24px !important;
-	font-size: clamp(50px, 9.4cqi, 116px);
+	font-size: clamp(39px, 6.8cqi, 84px);
 }
 h1 :global(code) {
 	font: 500 0.82em var(--mono);
@@ -60,7 +64,7 @@ h1 :global(code) {
 	padding-block: 50px 20px;
 }
 h2 {
-	font-size: clamp(50px, 8cqi, 100px);
+	font-size: clamp(39px, 5.8cqi, 72px);
 }
 .bench h2 {
 	margin-top: 44px !important;

@@ -24,9 +24,13 @@ rule: 'every thing he found is written the way go writes it, a name, :=, and wha
 	<p class="then big"><T q="The Go version is straight" /></p>
 </section>
 <section class="sec colon">
-	<p><T q="Cuz Golang variables, in" /></p>
-	<div class="c"><T q="That character is" to="is" /> <b>:</b></div>
-	<Code n={3} />
+	<h2 class="big"><T q="Variables are Pythonic" /></h2>
+	<p><T q="Can you the declaration" /> <T q="There's no difference." /> <T q="No way to know" /></p>
+	<b class="tag">python</b>
+	<Code n={2} bare />
+	<p><T q="they have one extra character" to="introduce." /></p>
+	<b class="tag">go</b>
+	<Code n={3} bare mark=":=" />
 	<p><T q="1st time, I'm declaring" /> <T q="But when setting its" /></p>
 	<p><T q="This is a small thing" /> <T q="It is cleaner, but not" /></p>
 </section>
@@ -51,7 +55,7 @@ rule: 'every thing he found is written the way go writes it, a name, :=, and wha
 h1 {
 	margin-top: 22px !important;
 	max-width: 8em;
-	font-size: clamp(50px, 8cqi, 100px);
+	font-size: clamp(39px, 5.8cqi, 72px);
 }
 p {
 	max-width: 34em;
@@ -60,7 +64,7 @@ p {
 .then {
 	max-width: none;
 	margin-top: 34px;
-	font-size: clamp(42px, 6.2cqi, 76px) !important;
+	font-size: clamp(33px, 4.7cqi, 58px) !important;
 	line-height: 0.9 !important;
 }
 .size {
@@ -75,22 +79,16 @@ p {
 .colon {
 	padding-block: 30px 10px;
 }
-.c {
-	display: flex;
-	align-items: center;
-	gap: 0.3em;
-	font-size: clamp(30px, 4.4cqi, 50px);
-	letter-spacing: -0.03em;
-	line-height: 1;
+.colon h2 {
+	font-size: clamp(38px, 5cqi, 60px);
+	line-height: 0.95;
 }
-.c b {
-	font: 600 min(60cqi, 520px) / 0.8 var(--mono);
-	color: var(--st-hot);
-	margin: -0.1em 0 0.16em -0.1em;
+.tag {
+	margin-top: 30px !important;
 }
 .colon :global(.cut-code) {
-	--code: 46px;
-	line-height: 1.25;
+	--code: 26px;
+	line-height: 1.5;
 }
 .defs {
 	display: grid;

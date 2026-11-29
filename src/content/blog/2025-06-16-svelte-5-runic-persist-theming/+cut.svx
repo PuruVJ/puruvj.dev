@@ -8,6 +8,7 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Prefs from './Prefs.svelte' with { wake: 'visible' };
 </script>
 
 <Cut slug="svelte-5-runic-persist-theming">
@@ -26,7 +27,7 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 <section class="sec one">
 	<p><T q="So here's what I came up" to="Zod v4 mini" />.</p>
 	<Code n={1} lines="1-8" />
-	<Code n={1} lines="16" hot={[16]} />
+	<Prefs />
 	<p><T q="If someone manually edits" /></p>
 	<p><T q="The utility listens for" /> <T q="This was actually way" /></p>
 	<Code n={6} lines="65-75" mark="createSubscriber" />
@@ -106,7 +107,7 @@ h1 {
 }
 h2 {
 	margin-top: 24px !important;
-	font-size: clamp(38px, 5.6cqi, 68px);
+	font-size: clamp(30px, 4.3cqi, 52px);
 	line-height: 0.92 !important;
 }
 @container (min-width: 1000px) {

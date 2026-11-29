@@ -42,7 +42,7 @@ rule: 'every commit is a circle. thirteen, fifteen, nineteen, adding up. the two
 h1 {
 	margin-top: 22px !important;
 	max-width: 9em;
-	font-size: clamp(48px, 7.4cqi, 92px);
+	font-size: clamp(37px, 5.3cqi, 66px);
 }
 .pr p {
 	margin-top: 22px;
@@ -77,7 +77,7 @@ h1 {
 }
 h2 {
 	margin-top: 44px !important;
-	font-size: clamp(44px, 6cqi, 76px);
+	font-size: clamp(34px, 4.6cqi, 58px);
 }
 .why {
 	padding-block: 40px;

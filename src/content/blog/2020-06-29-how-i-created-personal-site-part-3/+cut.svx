@@ -74,11 +74,11 @@ h1 :global(strong),
 }
 h2 {
 	margin-top: 16px !important;
-	font-size: clamp(50px, 7.4cqi, 92px);
+	font-size: clamp(39px, 5.3cqi, 66px);
 }
 .hands .all {
 	max-width: none;
-	font-size: clamp(50px, 7.4cqi, 92px);
+	font-size: clamp(39px, 5.3cqi, 66px);
 	color: var(--st-hot);
 }
 .four {
@@ -121,7 +121,7 @@ h2 {
 	padding-block: 40px 96px;
 }
 .once h2 {
-	font-size: clamp(36px, 5cqi, 62px);
+	font-size: clamp(28px, 3.8cqi, 47px);
 	line-height: 0.94;
 }
 .once p {
@@ -134,7 +134,7 @@ h2 {
 }
 .once .g {
 	margin-top: 40px;
-	font-size: clamp(50px, 7.4cqi, 92px);
+	font-size: clamp(39px, 5.3cqi, 66px);
 	max-width: none;
 }
 @container (min-width: 1000px) {

@@ -8,18 +8,14 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Beat from './Beat.svelte' with { wake: 'visible' };
 </script>
 
 <Cut slug="svelte-5-interval-rune">
 <section class="sec beat">
 	<time class="when">2025.07.14</time>
 	<h1 class="big"><T title /></h1>
-	<p class="ms"><Code n={7} lines="17" /></p>
-	<p class="t" aria-hidden="true"><i>|</i><i>|</i><i>|</i></p>
-	<p class="ms"><Code n={7} lines="4" /></p>
-	<p class="t" aria-hidden="true"><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i></p>
-	<p class="ms"><Code n={7} lines="13" hot={[13]} /></p>
-	<p class="t hot" aria-hidden="true"><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i><i>|</i></p>
+	<Beat />
 	<Prop name="metronome" />
 </section>
 <section class="sec steps">
@@ -61,7 +57,7 @@ p {
 h1 {
 	margin-block: 22px 34px !important;
 	max-width: 8em;
-	font-size: clamp(50px, 8.4cqi, 104px);
+	font-size: clamp(39px, 6.0cqi, 75px);
 }
 .ms {
 	margin-top: 22px;
@@ -96,7 +92,7 @@ h1 {
 }
 h2 {
 	margin-block: 54px 14px !important;
-	font-size: clamp(38px, 5.4cqi, 64px);
+	font-size: clamp(30px, 4.1cqi, 49px);
 	line-height: 0.92 !important;
 }
 .steps :global(.cut-code) {

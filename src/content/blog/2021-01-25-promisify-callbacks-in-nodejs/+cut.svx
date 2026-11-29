@@ -76,7 +76,7 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 h1 {
 	margin-top: 22px !important;
 	max-width: 8em;
-	font-size: clamp(50px, 8cqi, 100px);
+	font-size: clamp(39px, 5.8cqi, 72px);
 }
 p {
 	max-width: 34em;
@@ -87,7 +87,7 @@ p {
 .so {
 	max-width: none;
 	margin-top: 26px !important;
-	font-size: clamp(44px, 8.4cqi, 104px) !important;
+	font-size: clamp(34px, 6.0cqi, 75px) !important;
 	line-height: 0.9 !important;
 }
 .flaw :global(strong) {

@@ -8,6 +8,7 @@ rule: 'a list of twelve is one long line. a chunk is a line as tall as it is ful
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Chunks from './Chunks.svelte';
 </script>
 
 <Cut slug="split-array-chunks">
@@ -20,7 +21,7 @@ rule: 'a list of twelve is one long line. a chunk is a line as tall as it is ful
 </section>
 <section class="sec rows">
 	<p><T q="Now I want to split it" to="this" /></p>
-	<Code n={1} lines="2" /><Code n={1} lines="3" /><Code n={1} lines="4" hot={[4]} />
+	<Chunks />
 	<Prop name="chocolate" />
 </section>
 <section class="sec how">
@@ -49,7 +50,7 @@ rule: 'a list of twelve is one long line. a chunk is a line as tall as it is ful
 h1 {
 	margin-top: 26px !important;
 	max-width: 8em;
-	font-size: clamp(54px, 9cqi, 112px);
+	font-size: clamp(42px, 6.5cqi, 81px);
 }
 h1 :global(code) {
 	font: inherit;
