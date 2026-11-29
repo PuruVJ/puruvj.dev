@@ -181,7 +181,7 @@ const name = signal('world');
 // Update: name.set('Hello')
 ```
 
-The pattern is nearly identical across all these frameworks: explicit state containers with getter/setter APIs. Svelte 5 has simply joined this club, but with one difference: the compiler eliminates the boilerplate for you.
+The pattern is nearly identical across all these frameworks: explicit state containers with getter/setter APIs. Svelte 5 has simply joined this club, but with a crucial difference—the compiler eliminates the boilerplate for you.
 
 ## The Real Magic: Syntactic Sugar Done Right
 
@@ -221,10 +221,10 @@ That's it. No complex dependency tracking, no bitwise dirty checking, no static 
 
 ## The Bottom Line
 
-Svelte 4's magic was real magic: impressive, but sometimes unpredictable. The compiler was doing genuine static analysis wizardry, trying to figure out reactivity without explicit guidance from you.
+Svelte 4's magic was real magic—impressive, but sometimes unpredictable. The compiler was doing genuine static analysis wizardry, trying to figure out reactivity without explicit guidance from you.
 
 Svelte 5's "magic" is just good old-fashioned syntactic sugar. It's _visually_ the same reactivity model that React, Solid, and Angular users are already familiar with, just with the boilerplate compiled away. You get the developer experience benefits of clean syntax while maintaining the predictability of explicit reactive primitives.
 
-So the next time someone tells you Svelte is "too magical," you can point them to the compiled output and say: "Look, it's just signals with extra steps removed." The magic is that the boring parts become enjoyable.
+So the next time someone tells you Svelte is "too magical," you can point them to the compiled output and say: "Look, it's just signals with extra steps removed." The magic isn't in making the impossible possible—it's in making the mundane enjoyable.
 
 And honestly? That's the best kind of magic there is.

@@ -25,6 +25,17 @@ export const blog = content({
 	}),
 });
 
+/** a post's story: its text cut down, its code running. `content/stories/<slug>/+doc.svx` */
+export const stories = content({
+	loader: import.meta.og.loader.folder('../content/stories'),
+	schema: v.object({
+		/** the one or two clay props that lie on the page (static/clay/props) */
+		props: v.optional(v.array(v.string()), []),
+		/** sentences corrected on the way in: 'as shown': 'as it is in the post' (scripts/check-stories.ts) */
+		fixes: v.optional(v.record(v.string(), v.string()), {}),
+	}),
+});
+
 /** projects, ordered by their `NN-` folder prefix */
 export const work = content({
 	loader: import.meta.og.loader.folder('../content/work'),

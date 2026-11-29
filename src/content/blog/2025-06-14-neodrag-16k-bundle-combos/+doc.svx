@@ -13,7 +13,7 @@ That meant analyzing 2^14 = 16,384 different combinations. Let me walk you throu
 
 Neodrag is a TypeScript drag-and-drop library that I've been working on for a few years now. Unlike other drag libraries that come as monolithic packages, I wanted to create something truly modular where developers only pay for what they use.
 
-The library lets you make any DOM element draggable with a simple API, but the real power comes from its plugin system. Want bounds checking? Add the `bounds` plugin. Need grid snapping? Include `grid`. Touch support? `touchAction`. Each plugin handles a specific piece of functionality, and they all work together.
+The library lets you make any DOM element draggable with a simple API, but the real power comes from its plugin system. Want bounds checking? Add the `bounds` plugin. Need grid snapping? Include `grid`. Touch support? `touchAction`. Each plugin handles a specific piece of functionality, and they can all work together seamlessly.
 
 ## The v3 Architecture Challenge
 
@@ -377,4 +377,4 @@ But the real win is transparency. No more guessing about bundle sizes. No more "
 
 This level of analysis might seem excessive for a drag-and-drop library, but I believe it represents where the JavaScript ecosystem should be heading. Users on mobile networks, developers optimizing for Core Web Vitals, teams trying to keep their bundles lean - they all deserve better than vague size estimates.
 
-The full analysis now runs in about 30 minutes on modern hardware and gives users precise bundle size information for any plugin combination they choose. It has made neodrag v3 much nicer to work with, and everyone can see what each plugin costs.
+The full analysis now runs in about 30 minutes on modern hardware and gives users precise bundle size information for any plugin combination they choose. It's been a game-changer for neodrag v3's developer experience and reflects my commitment to radical transparency about performance costs.

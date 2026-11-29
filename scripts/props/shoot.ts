@@ -1,0 +1,26 @@
+// the page's side of shoot.mjs: every prop, in daylight and in a dark room with one warm lamp, 4 frames of boil
+import { THREE, scene, ren, key, table, reset, G } from './kit.ts';
+import { sets } from './sets.gen.ts';
+const all: Record<string, () => void> = Object.assign({}, ...sets);
+const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
+(window as any).keys = Object.keys(all);
+(window as any).snap = (k: string, night: boolean, f: number) => {
+	reset();
+	all[k]();
+	hemi.intensity = night ? 0.28 : 1.8;
+	hemi.color.set(night ? '#5a6478' : '#f6f5f1');
+	hemi.groundColor.set(night ? '#0c0b0a' : '#8f8d86');
+	key.color.set(night ? '#ffb469' : '#fff4e8');
+	key.intensity = night ? 330 : 400;
+	(table.material as any).opacity = night ? 0.5 : 0.26;
+	G.uBoilOff.value.set(f * 2.3, f * 3.1, f * 1.7);
+	G.uBoilPhase.value = f * 1.9;
+	G.uBoilAmp.value = 0.004;
+	ren.setSize(504, 414, false);
+	const s = 1.22;
+	const c = new THREE.OrthographicCamera((-s * 504) / 414, (s * 504) / 414, s, -s, 0.1, 60);
+	c.position.set(0.1, 10, 9.4);
+	c.lookAt(0.1, 0.36, 0);
+	ren.render(scene, c);
+	return ren.domElement.toDataURL('image/png');
+};

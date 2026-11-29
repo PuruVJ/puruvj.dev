@@ -1,12 +1,12 @@
 ---
 title: 'Neodrag v3 Alpha: A Complete Rewrite'
-description: Neodrag V3 Alpha is out! Here's a complete description of the new architecture, performance improvements, and how to use it with your favorite frameworks.
+description: Neodrag V3 Alpha is out! Here's a complete description of the new architecture,performance improvements, and how to use it with your favorite frameworks.
 lines: [neo]
 ---
 
 Documentation is available on the [Neodrag website](https://next.neodrag.dev).
 
-After months of rebuilding from scratch, I'm releasing the **Neodrag v3 Alpha**. It's a complete rethink that makes drag-and-drop faster, more reliable, and easier to extend.
+After months of rebuilding from scratch, I'm releasing the **Neodrag v3 Alpha**. This isn't just an update - it's a complete rethink that makes drag-and-drop faster, more reliable, and infinitely extensible.
 
 For those new to Neodrag, it's a drag-and-drop library that works across all major JavaScript frameworks - Svelte, React, Vue, SolidJS, and vanilla JavaScript. While v2 served the community well, I kept hitting the same walls: performance bottlenecks in complex applications, rigid architecture that made customization difficult, and memory issues when scaling to hundreds of draggable elements.
 
@@ -198,7 +198,7 @@ const shadow = unstable_definePlugin(() => ({
 
 ## Performance That Scales
 
-In drag-and-drop libraries, performance also means staying fast as your application grows. v2's approach of creating event listeners for each draggable element worked fine for simple cases but became a memory nightmare in complex UIs with dozens or hundreds of interactive elements.
+In drag-and-drop libraries, performance isn't just about being fast - it's about staying fast as your application grows. v2's approach of creating event listeners for each draggable element worked fine for simple cases but became a memory nightmare in complex UIs with dozens or hundreds of interactive elements.
 
 The event delegation improvement is dramatic:
 
@@ -218,7 +218,7 @@ No more memory leaks from event listeners. No more browser limits on complex UIs
 
 ## Dynamic Behavior Made Simple
 
-Modern applications need drag-and-drop behaviors that can change in response to user actions, application state, or external data. v2 made this possible but clunky - you had to destroy and recreate draggable instances. v3's compartment system makes reactive updates simple and fast.
+Modern applications need drag-and-drop behaviors that can change in response to user actions, application state, or external data. v2 made this possible but clunky - you had to destroy and recreate draggable instances. v3's compartment system makes reactive updates seamless and performant.
 
 Reactive updates through compartments:
 

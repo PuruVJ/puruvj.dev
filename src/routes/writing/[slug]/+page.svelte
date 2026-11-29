@@ -2,6 +2,7 @@
 	import { Region } from 'ogygia';
 	import Shell from '#lib/components/Shell.svelte';
 	import '#lib/styles/prose.css';
+	import '#lib/stories/story.css';
 	import { low } from '#lib/site.ts';
 
 	let { data } = $props();
@@ -42,10 +43,10 @@
 			<div><dt>published</dt><dd><time datetime={data.date}>{dotted(data.date)}</time></dd></div>
 			<div><dt>reading</dt><dd>{data.minutes} min</dd></div>
 			{#if data.series}<div><dt>series</dt><dd><a class="ln" href="#series">{data.series.name}, {part} of {data.series.posts.length}</a></dd></div>{/if}
-			<div><dt>also as</dt><dd><a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
+			<div><dt>also as</dt><dd>{#if data.story}<a class="ln" href="/writing/{data.slug}/full">the full post</a>, {:else if data.has_story}<a class="ln" href="/writing/{data.slug}">the short version</a>, {/if}<a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
 		</dl>
 		<!-- the papers sit in the margin of a short post; a long one has its contents there, so the mic waits here -->
-		{#if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
+		{#if data.props.length}{#each data.props as p, i (p)}<i class="clay prop" class:second={i > 0} style="--day: url(/clay/props/{p}.webp); --night: url(/clay/props/{p}-dark.webp)" aria-hidden="true"></i>{/each}{:else if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
 	</aside>
 
 	<!-- column 1: contents -->
@@ -58,7 +59,7 @@
 						<li class:sub={h.depth === 3}><a href="#{h.id}">{h.text}</a></li>
 					{/each}
 				</ol>
-			{:else}
+			{:else if !data.story}
 				<div class="h"><span>contents</span></div>
 				<p class="none">one short piece, no sections. about {data.minutes} min.</p>
 			{/if}
@@ -67,7 +68,7 @@
 
 	<!-- column 2 (and 3 when column 2 is too narrow to read in) -->
 	<article class="b body">
-		<div class="prose">
+		<div class="prose" class:story={data.story}>
 			<Region of={data.body} />
 		</div>
 		{#if data.series}
@@ -97,7 +98,7 @@
 				<a class="ln" href={data.edit}>edit on github ↗</a>
 			</div>
 		</div>
-		{#if !toc}<i class="clay papers" aria-hidden="true"></i>{/if}
+		{#if !toc && !data.story}<i class="clay papers" aria-hidden="true"></i>{/if}
 	</aside>
 
 	<!-- older / newer as a row, for when there is no margin column -->
@@ -141,6 +142,20 @@
 	.meta {
 		grid-column: 3;
 		padding-bottom: 40px;
+	}
+	/* what this post is about, lying there */
+	.prop {
+		right: 14px;
+		bottom: 6px;
+		width: 168px;
+		height: 138px;
+	}
+	.prop.second {
+		right: 158px;
+		bottom: 0;
+	}
+	.meta:has(.prop) {
+		padding-bottom: 150px;
 	}
 	.mic {
 		right: 30px;

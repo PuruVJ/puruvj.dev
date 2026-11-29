@@ -1,0 +1,50 @@
+---
+props: [metronome]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import Rig from '#lib/stories/svelte-5-interval-rune/Rig.svelte' with { wake: 'visible' };
+	import fixed from '#lib/stories/svelte-5-interval-rune/fixed.svelte.js?raw';
+	const post = 'svelte-5-interval-rune';
+</script>
+
+## The Wrong Way: Using $effect
+
+<Code {post} n={0} flush />
+<Rig kind="effect" />
+
+## Step 1: Basic Non-Reactive Version
+
+The `createSubscriber` sets up the interval when a component subscribes, and automatically cleans up when the component unmounts.
+
+<Code {post} n={1} flush />
+<Rig kind="step1" />
+
+## Step 2: Making Duration Flexible
+
+Now let's allow both numbers and functions for duration:
+
+<Code {post} n={3} from={1} flush />
+<Rig kind="step2" />
+
+## The Problem: No Reactivity Inside createSubscriber
+
+`createSubscriber` runs once when the component first subscribes. Even if `speed` changes, the interval duration stays the same because `this.#duration_fn()` was only called once.
+
+## Step 3: Making It Truly Reactive
+
+We need the interval to recreate itself when the duration changes. Enter `$derived`:
+
+<Code {post} n={5} from={3} flush />
+<Rig kind="step3" />
+
+## Step 4: Clean Abstraction with Separate Duration Derived
+
+Let's clean this up by separating the duration calculation into its own `$derived`:
+
+<Code {post} n={6} from={5} flush />
+<Rig kind="step4" />
+
+<Code {post} code={fixed.replace(/^\/\/.*\n/, '')} name="step 5" from={6} flush />
+<Rig kind="fixed" />
