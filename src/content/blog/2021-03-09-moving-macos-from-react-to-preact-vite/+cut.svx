@@ -8,6 +8,7 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="moving-macos-from-react-to-preact-vite">
@@ -18,21 +19,33 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	<p><T q="In case you are wondering" /> <T q="It didn't take 10" /> <T q="It took somewhere" /></p>
 	<p><T q="I put 10 minutes in" /></p>
 	<Prop name="stopwatch" />
+	<Rest from={"Heya you awesome dev!!Glad t"} />
+	<Rest from={"What is this app?"} to={"This is parts of my package."} />
 </section>
 <section class="sec files">
 <div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
+	<Rest from={"As you can see, we have reac"} to={"So how do we move to Preact "} />
+	<Rest from={"Whoa!! That was drastic!! No"} />
+	<Rest from={"Why no @types/preact? Well, "} to={"The vite.config.ts with Reac"} />
 <div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><b class="tag">before</b><Code n={2} lines="5-10" /></div><div><b class="tag">after</b><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
+	<Rest from={"And the new config is:"} />
+	<Rest from={"Notice the esbuild property."} />
 <div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><b class="tag">after</b><Code n={4} lines="3-5" /></div></div>
+	<Rest from={"Modify index.tsx"} to={"The code before 👇"} />
 <div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><b class="tag">before</b><Code n={5} fold="document" /></div><div><b class="tag">after</b><Code n={6} fold="document" /></div></div>
+	<Rest from={"And BAM!! That's it. Only th"} to={"Let's talk business. What be"} />
 </section>
 <section class="sec bam">
 	<h2 class="big"><T q="And BAM!! That's it." to="That's it." /></h2>
 	<p><T q="Only these 4 files" /></p>
 	<p><T q="Both of these combined" /> <T q="`preact` is just" /></p>
 	<p><T q="There are over 30+" /> <T q="Only difference is that" /></p>
+	<Rest from={"img 1"} to={"img 2"} />
 	<p class="gone big"><T q="Literally **GONE**." /></p>
 	<p><T q="When I hovered over the" /> <T q="When I open" /> <T q="When I switched" /></p>
+	<Rest from={"You can try it out yourself."} to={"Until now I've been singing "} />
 	<p><T q="Until now I've been" /> <T q="If I had initialized" /></p>
+	<Rest from={"img 3"} to={"I hope you got something goo"} />
 </section>
 </Cut>
 

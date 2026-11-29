@@ -9,6 +9,7 @@ rule: 'every sentence is set bigger than the one before it. the last thing is th
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import aang from './aang-sokka-banging-heads.gif?url';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="my-first-blog">
@@ -21,6 +22,8 @@ rule: 'every sentence is set bigger than the one before it. the last thing is th
 	<p class="s4"><T q="My writing and grammar" /></p>
 	<p class="s5 big"><T q="I'll be improving it day by day" /></p>
 	<p class="s6 big"><T q="THE VERY FIRST." /></p>
+	<Rest from={"I will be writing all kinds "} />
+	<Rest from={"img 0"} />
 	<Prop name="egg" />
 	<img class="aang" src={aang} alt="Aang and Sokka banging heads" width="320" height="240" loading="lazy" />
 </section>

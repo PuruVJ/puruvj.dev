@@ -8,6 +8,7 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="how-i-created-personal-site-part-3">
@@ -20,11 +21,19 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	<h2 class="big"><T q="I wanted to get my hands" /></h2>
 	<p><T q="Before I ever worked" /> <T q="I had done image" /> <T q="I made 4 different" /> <T q="I myself made" /></p>
 	<p class="all big"><T q="I was going to do it" to="it" />. <T q="ALL. BY. MYSELF." to="MYSELF." /></p>
+	<Rest from={"Image Optimization. Ah, The "} to={"I know the perfect solution "} />
+	<Rest from={"But this image problem, it's"} />
+	<Rest from={"And data prices are even wor"} />
+	<Rest from={"But first, let's get this qu"} to={"I long thought about Cloudin"} />
+	<Rest from={"This blog wasn't just meant "} />
+	<Rest from={"So when I started work on th"} to={"JPEGs and PNGs are fine, but"} />
 </section>
 <section class="sec four">
 	<p><T q="Say you are visiting" /> <T q="But then you visit it" /> <T q="The image still looks" /></p>
 	<p><T q="That image would be half" /></p>
 	<p><T q="The pipeline would generate" /> <T q="And then my algorithm" /></p>
+	<Rest from={"WebP is a relatively newer i"} to={"But then you visit it on mob"} />
+	<Rest from={"So finally, I would end up w"} to={"This doesn't only make brows"} />
 	<p class="f l"><T q="`large.jpg` of" to="`large.jpg`" /></p>
 	<p class="f l w"><T q={"`large.webp` and `small.webp`, which"} to="`large.webp`" /></p>
 	<p class="f s"><T q="`small.jpg` of" to="`small.jpg`" /></p>
@@ -39,7 +48,17 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	<Code n={0} lines="6-13" mark="webp" />
 	<Code n={1} lines="6-13" mark="mozjpeg" />
 	<p><T q="What I do **not**" /> <T q="A graceful image showing" /></p>
+	<Rest from={"All the above hi-fi techniqu"} />
+	<Rest from={"A graceful image showing tec"} to={"To get a feeling, reload the"} />
+	<Rest from={"This part will be quite shor"} to={"This one is quite easy. mark"} />
+	<Rest from={"But how do I check if the im"} to={"and store them in check-mate"} />
+	<Rest from={"Generating images of differe"} to={"The code to convert to webp "} />
+	<Rest from={"imagemin here takes in ${fol"} />
+	<Rest from={"large.jpg and small.jpg have"} to={"The basic code for that is:"} />
+	<Rest from={"This will replace the large."} />
+	<Rest from={"Metadata"} to={"Here's an example of how it "} />
 	<Code n={2} />
+	<Rest from={"aspectHTW is value of Height"} to={"These are all the key parts "} />
 	<p class="g big"><T q="It's a graceful image!" /></p>
 </section>
 </Cut>

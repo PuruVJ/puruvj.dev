@@ -8,6 +8,7 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="get-to-know-typescript--react-hooks-return-array-issue">
@@ -25,6 +26,11 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	<Code n={6} />
 	<p><T q="We clearly know that" /> <T q="But wait, that's not" to="not it." /> <T q="If you hover over `theme`" /></p>
 	<Prop name="shakers" />
+	<Rest from={"img 0"} to={"React and TypeScript make fo"} />
+	<Rest from={"It's clearly visible that st"} to={"Here we have a useTheme hook"} />
+	<Rest from={"Let's say you're writing a c"} to={"You create a function to cha"} />
+	<Rest from={"img 1"} to={"The error according to TypeS"} />
+	<Rest from={"(TLDR) Solution"} to={"Make this function's return "} />
 </section>
 <section class="sec alike">
 	<p><T q="Tuples look exactly like" /> <T q="Here's an Array" to="Array" />.</p>
@@ -39,6 +45,12 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 <section class="sec fix">
 	<p><T q="Make this function's" to="Tuple</mark>" />.</p>
 	<Code n={4} lines="5" mark="string" />
+	<Rest from={"This will return a Tuple ins"} />
+	<Rest from={"But that's weird. We clearly"} />
+	<Rest from={"And when you hover over useT"} />
+	<Rest from={"img 2"} to={"Answer here is tuples."} />
+	<Rest from={"An array is a data structure"} to={"All are of same types. That'"} />
+	<Rest from={"Defining a tuple type"} to={"So this is the end of this a"} />
 	<p><T q="This is the less verbose" /></p>
 	<Code n={5} lines="8" mark="as,const" />
 	<p><T q="In this case, it makes" /> <T q="This will work perfectly." /></p>

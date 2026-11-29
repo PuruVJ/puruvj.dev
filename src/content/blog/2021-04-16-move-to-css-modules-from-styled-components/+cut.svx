@@ -8,6 +8,7 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="move-to-css-modules-from-styled-components">
@@ -18,6 +19,9 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<Code n={0} hot={[6, 7]} />
 	<p><T q="Need dynamic prop based" /> <T q="No worries, just pass" to="in there" />.</p>
 	<Code n={1} lines="5-8" hot={[6, 7]} />
+	<Rest from={"This blog post will be about"} />
+	<Rest from={"This is a very, very conveni"} to={"Its just like Svelte and Vue"} />
+	<Rest from={"Pardon the TypeScript code i"} to={"CSS Modules are a slightly-l"} />
 </section>
 <section class="sec heavy">
 	<p><T q="All of this CSS still" /></p>
@@ -30,6 +34,13 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 <section class="sec apart">
 	<p class="wide"><T q="CSS Modules are a slightly-less" /> <T q="Its basically separate CSS" /></p>
 	<div><Code n={3} /></div>
+	<Rest from={"Notice I use .css at the end"} to={"And to use them, you import "} />
+	<Rest from={"Meanwhile our CSS file:"} />
+	<Rest from={"The generated CSS is somethi"} />
+	<Rest from={"The className is mangled, an"} to={"Anyways, this whole app was "} />
+	<Rest from={"The simple answer 👇"} to={"But anyways, even if this pr"} />
+	<Rest from={"Browsers have become amazing"} to={"When I started this project "} />
+	<Rest from={"Did it work?"} to={"This total maneuver took awa"} />
 	<div><Code n={4} hot={[4, 5]} /></div>
 	<p class="wide say big"><T q="JS lives in js files" to="its own file" />.</p>
 	<p class="wide"><T q="Only the classes are applied" /></p>
@@ -38,11 +49,15 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<h2 class="big"><T q="This total maneuver" to="bundles" />.</h2>
 	<p><T q="If you have been coding for" /></p>
 	<h2 class="big">What did it cost?</h2>
+	<Rest from={"img 7"} />
 	<p class="lead"><T q="I lost something" to="design." /></p>
 	<p><T q="Writing styles in Styled" /> <T q="The API design is" /> <T q="If you aren't using a style" /></p>
+	<Rest from={"Plus, compare the component "} to={"And now look at the new CSS "} />
+	<Rest from={"code 7"} to={"code 8"} />
 	<p><T q="As you can see, the prop values" /></p>
 	<Code n={7} lines="18-28" />
 	<p><T q="This method is good too" /></p>
+	<Rest from={"In future, I might try out l"} to={"Alright, that's it for today"} />
 </section>
 </Cut>
 

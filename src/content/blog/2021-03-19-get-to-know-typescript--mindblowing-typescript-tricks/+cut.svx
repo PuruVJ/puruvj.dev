@@ -8,6 +8,7 @@ rule: 'every other trick is small print, three across. then the one to take away
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="get-to-know-typescript--mindblowing-typescript-tricks">
@@ -15,17 +16,31 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<time class="when">2021.03.19</time>
 	<h1><T title /></h1>
 	<p><T q="The level of this article" /> <T q="You only have to copy" /></p>
+	<Rest from={"Apologies for the clickbaity"} to={"So let's cut to the chase."} />
+	<Rest from={"In-built types 🥱"} to={"These are some of the built-"} />
 </section>
 <section class="sec small">
-	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div><div><Code n={0} lines="8" /></div>
-	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div><div><Code n={1} lines="8" /></div>
-	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div><div><Code n={2} lines="8" /></div>
-	<div class="words"><h2>Record</h2><p><T q="It's simply a way to" /></p></div><div><Code n={3} lines="13-14" /></div>
+	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div>
+	<Rest from={"code 0"} to={"See!?! The same types, witho"} /><div><Code n={0} lines="8" /></div>
+	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div>
+	<Rest from={"code 1"} /><div><Code n={1} lines="8" /></div>
+	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div>
+	<Rest from={"This is very useful, when yo"} to={"Trying to modify any propert"} /><div><Code n={2} lines="8" /></div>
+	<div class="words"><h2>Record</h2><p><T q="It's simply a way to" /></p></div>
+	<Rest from={"Now we are getting to the go"} to={"As you can see, this is just"} />
+	<Rest from={"Juicy stuff 😋"} to={"Now the fun part begins."} /><div><Code n={3} lines="13-14" /></div>
 	<div class="words"><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p></div><div><Code n={6} fold="= " /></div>
-	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div><div><Code n={8} fold="=> " /></div>
+	<Rest from={"We're using TypeScript's inf"} to={"There's a bit simpler versio"} />
+	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div>
+	<Rest from={"code 7"} to={"The solution is to once agai"} /><div><Code n={8} fold="=> " /></div>
+	<Rest from={"usage:"} to={"Why PromiseLike instead of P"} />
 	<div class="words"><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p></div><div><Code n={12} /></div>
 	<div class="words"><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p></div><div><Code n={17} /></div>
-	<div class="words"><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div><div></div>
+	<div class="words"><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div>
+	<Rest from={"Turning a tuple into union t"} to={"We can automate the Alphabet"} />
+	<Rest from={"And here's the universal typ"} to={"code 15"} />
+	<Rest from={"Here's the solution:"} to={"Usage👇"} />
+	<Rest from={"This will be equal to 👇"} /><div></div>
 </section>
 <section class="sec huge">
 	<Prop name="bomb" />
@@ -40,6 +55,10 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<Code n={22} mark="keyof" />
 	<p><T q="Now let's try the code" to="`Object.keys`" />.</p>
 	<Code n={23} fold="const apps: (" />
+	<Rest from={"A better Object.Keys"} to={"code 19"} />
+	<Rest from={"But there's bit of a problem"} to={"So let's investigate the iss"} />
+	<Rest from={"If you find it weird that ke"} to={"As you can see, its hard cod"} />
+	<Rest from={"Don't trust me? Check it out"} to={"So, this is it!! Hope you go"} />
 </section>
 </Cut>
 

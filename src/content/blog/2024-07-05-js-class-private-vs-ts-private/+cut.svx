@@ -9,12 +9,14 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Bench from './Bench.svelte' with { wake: 'visible' };
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="js-class-private-vs-ts-private">
 <section class="sec q">
 	<span class="when kick">2024.07.05&ensp;<T title /></span>
 	<h1 class="big"><T q="Which one is faster" to="`#count`?" /></h1>
+	<Rest from={"If you are a JavaScript deve"} />
 </section>
 <section class="sec lies">
 	<h2 class="big"><T q="TypeScript lies to" /></h2>
@@ -22,8 +24,14 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	<p class="inv big">It's <b>invisible,</b> not inaccessible</p>
 	<p><T q="TypeScript will mark" /></p>
 	<Code n={2} lines="1-3" mark="private" />
+	<Rest from={"TypeScript has had public an"} />
+	<Rest from={"As you can see, it's not as "} />
+	<Rest from={"Input:"} />
 	<Code n={3} lines="2-6" />
+	<Rest from={"JS Output:"} />
+	<Rest from={"Declaration(d.ts) output:"} />
 	<p><T q="There is nothing stopping" /> <T q="Sure there will be" /></p>
+	<Rest from={"An excerpt from Harry Potter"} to={"Snape's eyes were fixed upon"} />
 	<p class="snape"><T q="Snape’s eyes were" /> <T q="His nostrils" /> <T q="Harry held his breath" /></p>
 	<Prop name="padlock" />
 </section>
@@ -41,6 +49,11 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	<p><T q="Private properties are always" /></p>
 	<p><T q="I bet this is because" /></p>
 	<h2 class="big"><T q="TLDR: There is no" to="Literally none." /></h2>
+	<Rest from={"However if you wanna hang ar"} to={"How are you going to emulate"} />
+	<Rest from={"Executing this is one line:"} to={"And this is it. I pasted thi"} />
+	<Rest from={"It's so fast there's no diff"} to={"The very first time, the bro"} />
+	<Rest from={"I bet this is because browse"} />
+	<Rest from={"Peace ☮️"} />
 </section>
 </Cut>
 

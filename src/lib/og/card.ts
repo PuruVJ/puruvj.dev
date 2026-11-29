@@ -3,6 +3,7 @@
 
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import sharp from 'sharp';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import { terrain, body, sky, STILL, VW, VH } from '../home/mountain.ts';
@@ -89,10 +90,65 @@ function paint_in(svg: string) {
 	);
 }
 
+/** behind a post's card, drawn once: the range in oil, faint, along the foot, in paper with a grain, and
+ *  a little warm light low on the right, as on the site's pages */
+let ground: Promise<string> | undefined;
+const GW = W - 34;
+const GH = H - 34;
+const ground_of = () =>
+	(ground ??= (async () => {
+		const oil = (w: number) =>
+			Buffer.from(
+				new Resvg(
+					`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${Math.round((w * VH) / VW)}" viewBox="0 0 ${VW} ${VH}">${terrain()
+						.replace(/class="tone-(\w+)"/g, (_, k: string) => `flood-color="${OIL_TONES[k]}"`)
+						.replace(/class="sheen"/g, 'lighting-color="#fff"')}</svg>`,
+				)
+					.render()
+					.asPng(),
+			);
+		// faint: the painting's own alpha, turned down. what is above the card is cut off
+		const faint = async (w: number, left: number, cw: number, o: number, flop = false) => {
+			const b = sharp(oil(w)).ensureAlpha().linear([1, 1, 1, o], [0, 0, 0, 0]);
+			const png = await (flop ? b.flop() : b).png().toBuffer();
+			const m = await sharp(png).metadata();
+			const h = Math.min(GH, m.height!);
+			const cut = Math.min(cw, m.width! - left);
+			return { input: await sharp(png).extract({ left, top: m.height! - h, width: cut, height: h }).png().toBuffer(), w: cut, h };
+		};
+		const near = await faint(1000, 0, 860, 0.42);
+		const far = await faint(760, 140, 620, 0.2, true);
+		const warm = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${GW}" height="${GH}"><defs><radialGradient id="w" cx="0.8" cy="1.05" r="0.8"><stop offset="0" stop-color="#f0965a" stop-opacity="0.42"/><stop offset="1" stop-color="#f0965a" stop-opacity="0"/></radialGradient></defs><rect width="${GW}" height="${GH}" fill="url(#w)"/></svg>`);
+		// the dry brush of the site's header, in its corner
+		const dry = await sharp(resolve('static/paint/dry.jpg')).resize({ width: 620, height: 190, fit: 'cover' }).greyscale().raw().toBuffer();
+		const ink = Buffer.alloc(620 * 190 * 4);
+		for (let y = 0; y < 190; y++)
+			for (let x = 0; x < 620; x++) {
+				const v = dry[y * 620 + x] / 255;
+				const edge = Math.max(0, x / 620 - y / 190);
+				ink.set([13, 13, 12, Math.round(255 * 0.2 * Math.max(0, 1 - v) * Math.min(1, edge * 1.6))], (y * 620 + x) * 4);
+			}
+		const brush = await sharp(ink, { raw: { width: 620, height: 190, channels: 4 } }).png().toBuffer();
+		const grain = await sharp({ create: { width: GW, height: GH, channels: 3, background: '#808080', noise: { type: 'gaussian', mean: 128, sigma: 17 } } }).greyscale().toColourspace('srgb').png().toBuffer();
+		const base = await sharp({ create: { width: GW, height: GH, channels: 3, background: PAPER } })
+			.composite([
+				{ input: far.input, left: 0, top: GH - far.h },
+				{ input: near.input, left: GW - near.w, top: GH - near.h },
+				{ input: warm, blend: 'multiply' },
+				{ input: brush, left: GW - 620, top: 0 },
+			])
+			.png()
+			.toBuffer();
+		const out = await sharp(base).composite([{ input: grain, blend: 'soft-light' }]).toColourspace('srgb').png().toBuffer();
+		return `data:image/png;base64,${out.toString('base64')}`;
+	})());
+
 /** a description, cut at a word to about three lines */
 const short_sub = (s: string, max = 150) =>
 	s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max)).replace(/[,.;:]$/, '') + '…';
 
+export type Plan = { w: number; h: number; x: number; y: number; title: number; text: number; sub: number; top?: boolean };
+const PLAN: Plan = { w: 330, h: 260, x: 800, y: 310, title: 116, text: 1060, sub: 640, top: true };
 export type Card = {
 	/** the mono label at the top left: "01  puruvj.dev", "writing · 2026.06.05" */
 	kicker: string;
@@ -104,13 +160,30 @@ export type Card = {
 	home?: boolean;
 	/** the oil-painted mountain behind, without the home card's photo */
 	oil?: boolean;
+	/** the post's clay object: a file in static/clay/props */
+	toy?: string;
+	/** how the object and the words share the card */
+	plan?: Plan;
 	/** long titles step down a size */
 	size?: number;
 };
 
+/** the object, by day, in its own colours: the first frame of its strip, without the empty room round it */
+async function toy_of(name: string, TOY: Plan) {
+	const frame = await sharp(resolve(`static/clay/props/${name}.webp`)).extract({ left: 0, top: 0, width: 504, height: 414 }).png().toBuffer();
+	const { data, info } = await sharp(await sharp(frame).trim({ threshold: 8 }).toBuffer())
+		.resize({ width: TOY.w, height: TOY.h, fit: 'inside', kernel: 'lanczos3' })
+		.sharpen({ sigma: 0.8 })
+		.png()
+		.toBuffer({ resolveWithObject: true });
+	return { src: `data:image/png;base64,${data.toString('base64')}`, width: info.width, height: info.height };
+}
+
 export async function render(c: Card): Promise<Buffer> {
-	const title = clean(c.title);
-	const size = c.size ?? (title.length > 70 ? 64 : title.length > 42 ? 78 : 104);
+	const P = c.plan ?? PLAN;
+	const toy = c.toy ? await toy_of(c.toy, P) : null;
+	const title = clean(c.title.replaceAll('`', ''));
+	const size = c.size ?? (toy ? Math.round(P.title * (title.length > 56 ? 0.72 : title.length > 34 ? 0.84 : 1)) : title.length > 70 ? 64 : title.length > 42 ? 78 : 104);
 	const words = title.split(' ');
 
 	const head = el(
@@ -161,7 +234,7 @@ export async function render(c: Card): Promise<Buffer> {
 					lineHeight: 0.94,
 					letterSpacing: '-0.04em',
 					color: INK,
-					maxWidth: 980,
+					maxWidth: toy ? P.text : 980,
 				},
 				title,
 			);
@@ -179,10 +252,13 @@ export async function render(c: Card): Promise<Buffer> {
 		},
 		// the hills come first and everything after sits on top of them
 		...(c.home || c.oil ? [hills(720, 540)] : []),
+		...(toy
+			? [{ type: 'img', props: { src: await ground_of(), width: GW, height: GH, style: { position: 'absolute', left: 0, top: 0 } } }, { type: 'img', props: { src: toy.src, width: toy.width, height: toy.height, style: { position: 'absolute', left: P.x + (P.w - toy.width) / 2, top: P.y + (P.h - toy.height) / 2 } } }]
+			: []),
 		el('div', { position: 'relative' }, head),
 		el(
 			'div',
-			{ flexDirection: 'column', marginTop: 'auto', position: 'relative' },
+			{ flexDirection: 'column', marginTop: P.top && toy ? 34 : 'auto', position: 'relative' },
 			name,
 			c.sub
 				? text(
@@ -192,10 +268,10 @@ export async function render(c: Card): Promise<Buffer> {
 							fontSize: 27,
 							lineHeight: 1.3,
 							color: INK2,
-							maxWidth: c.home || c.oil ? 520 : 820,
+							maxWidth: c.home || c.oil ? 520 : toy ? P.sub : 820,
 							letterSpacing: '-0.01em',
 						},
-						short_sub(clean(c.sub)),
+						short_sub(clean(c.sub.replaceAll('`', '')), toy ? 112 : 150),
 					)
 				: el('div', {}),
 		),

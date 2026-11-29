@@ -8,6 +8,7 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="promisify-callbacks-in-nodejs">
@@ -17,6 +18,7 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 	<p><T q="And callbacks were cool." /> <T q="This model was groundbreaking" /></p>
 	<p><T q="But there's a funny" /></p>
 	<p class="flaw big"><T q="**YoU fInD oUt ItS fLaWs.**" to="fLaWs.**" /></p>
+	<Rest from={"These is gonna be a meme-tas"} to={"Note, there can be any numbe"} />
 </section>
 <section class="sec hole"><div style="--code: 46px"><Code n={1} lines="1" /></div>
 <div style="--code: 38px"><Code n={1} lines="2" /></div>
@@ -48,7 +50,8 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 <div style="--code: 28px"><Code n={1} lines="28" /></div>
 <div style="--code: 32px"><Code n={1} lines="29" /></div>
 <div style="--code: 38px"><Code n={1} lines="30" /></div>
-<div style="--code: 46px"><Code n={1} lines="31" /></div><p class="eyes big"><T q="Oh boy, my eyes" /></p></section>
+<div style="--code: 46px"><Code n={1} lines="31" /></div><p class="eyes big"><T q="Oh boy, my eyes" /></p>
+	<Rest from={"I guess this twitter meme wa"} to={"img 0"} /></section>
 <section class="sec flat">
 	<p><T q="Promises radicalized" /> <T q="No need for all that" /></p>
 	<Code n={2} />
@@ -63,8 +66,10 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 	<p><T q="Just do it for every" /></p>
 	<p><T q="The above part was a joke." /> <T q="You don't need to redefine" /></p>
 	<p><T q="Since Node 8" /> <T q="It's the easiest way" /></p>
+	<Rest from={"code 5"} />
 	<Code n={5} lines="3" hot={[3]} />
 	<p><T q="Just pass your callback" /></p>
+	<Rest from={"About filesystem API…"} to={"Hope you got something good "} />
 	<p><T q={"`fs` **already ships"} /></p>
 </section>
 </Cut>

@@ -8,6 +8,7 @@ rule: 'the three lines fill the screen, and the only red is the braces with noth
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="create-folder-if-not-exists">
@@ -15,13 +16,16 @@ rule: 'the three lines fill the screen, and the only red is the braces with noth
 	<time class="when">2021.01.18</time>
 	<h1><T title /></h1>
 	<p><T q="Here's a very simple trick" /></p>
+	<Rest from={"Minimum requirements"} to={"That's it 😊"} />
 	<div class="code"><Code n={0} lines="3-4" /><Code n={0} lines="5" hot={[5]} /></div>
+	<Rest from={"Explanation"} to={"We import promise-based vers"} />
 	<Prop name="folder" />
 	<div class="why"><p><T q="That means there's a fair" /> <T q="We don't want that" to="do we?" /></p><p><T q="So if `mkdir` works" /></p><p><T q="But if it throws" /> <T q="Simple!" to="Simple!" /></p></div>
 </section>
 <section class="sec belt">
 	<p><T q="Make this snippet part" /></p>
 	<Code n={1} lines="5-9" />
+	<Rest from={"Hope it helped!"} />
 	<p><T q="Note: We are using an" to="14.8.0" />.</p>
 </section>
 </Cut>

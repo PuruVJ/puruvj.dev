@@ -9,6 +9,7 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Dock from './Dock.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="macos-dock-animation-svelte">
@@ -19,12 +20,17 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	<p><T q="**In less than 100" to="logic 😎**" /></p>
 	<Prop name="lens" />
 	<div class="real"><Dock /></div>
+	<Rest from={"macOS Dock, when you hover o"} to={"code 2"} />
+	<Rest from={"We're importing the Dock com"} to={"Notice we're referencing wal"} />
 </section>
 <section class="sec mouse">
 	<p><T q="And here we have a `mouseX`" to="screen)." /></p>
 	<Code n={6} />
 	<p><T q="It will be `null` when" /></p>
+	<Rest from={"So let's set up the actual D"} to={"Notice the event handlers we"} />
+	<Rest from={"This simply sets the value of the mouseX"} />
 	<Code n={7} />
+	<Rest from={"This simply sets the value of mouseX bac"} to={"I'll drop the whole code her"} />
 	<h2 class="big"><T q="We can assert from this" /></h2>
 	<p class="but big"><T q="But what is the function?" /></p>
 	<p><T q="Don't worry, we won't" /> <T q="We'll let a helper" /></p>
@@ -42,8 +48,17 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	<Code n={18} lines="5-21" dim={[9, 10, 13, 14]} />
 	<p><T q="If any of the conditions" /></p>
 	<p><T q={'Lastly, `style="width: {width}"`'} to="magic here" />.</p>
+	<Rest from={"So let's break down the JS p"} to={"As you can see, we are hover"} />
+	<Rest from={"By function I refer to mathe"} />
+	<Rest from={"code 14"} />
+	<Rest from={"This is where the helper fun"} to={"Before that, let's create ou"} />
+	<Rest from={"distance here is the variabl"} to={"Now we have this little snip"} />
+	<Rest from={"Next up, we have some unit c"} to={"As $widthPX will be constant"} />
+	<Rest from={"Next up, we have the block 3"} to={"Inside the function, we got "} />
+	<Rest from={"Remember how we have a react"} to={"code 20"} />
 	<Code n={19} lines="7" />
 	<p class="but big"><T q="And the animation is" /></p>
+	<Rest from={"Demo. Source"} to={"Hope you got something good "} />
 </section>
 </Cut>
 

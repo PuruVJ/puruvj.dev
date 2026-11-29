@@ -8,6 +8,7 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="macos-react-to-svelte">
@@ -16,6 +17,8 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 	<h1><T title /></h1>
 	<p><T q="Unfortunately, I couldn't" to="couldn't not want it." /> <T q="Finally, when the craving" to="like" />, <T q={'"Screw it!'} to={'myself"'} /></p>
 	<Prop name="dolls" />
+	<Rest from={"macOS is an amazing operatin"} to={"Personally, I have never bee"} />
+	<Rest from={"img 0"} to={"I began working on this proj"} />
 </section>
 <section class="sec era">
 	<div class="n" style="--kb: 146"><small>React</small>146KB</div>
@@ -32,18 +35,32 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 	<div class="n hot" style="--kb: 28.5"><small>Svelte</small>28.5KB</div>
 	<p><T q="Initial bundle size went" /> <T q="That's less than half" /></p>
 	<p><T q="For reference, the current" to="November version" />.</p>
+	<Rest from={"Here's the package.json dependencies field of the November v"} to={"code 0"} />
+	<Rest from={"So I revived the project, ma"} to={"That brings us to 120KB min+"} />
+	<Rest from={"The era of Preact"} to={"And that, my friend, made al"} />
+	<Rest from={"And the best part: Bundle si"} to={"What was the issue with it? "} />
+	<Rest from={"Generally, when you are writ"} to={"But me being me, I strived t"} />
+	<Rest from={"One component where I do cod"} to={"See?? Super easy to do!!"} />
+	<Rest from={"And this is when I took a br"} />
+	<Rest from={"Svelte: The golden age"} to={"Unsurprisingly, the bundle s"} />
+	<Rest from={"And runtime performance went"} />
 </section>
 <section class="sec proc">
 	<p class="lie big"><T q="The process of migrating" /></p>
 	<p><T q="**Ignore the line" to="🤣**" /></p>
 	<p><T q="It was literally copying" /> <T q="So this 👇" to="this" />.</p>
+	<Rest from={"Because Svelte's state is ve"} />
 	<Code n={4} />
 	<p><T q="became this in" to="svelte" />.</p>
 	<Code n={5} />
+	<Rest from={"This is it. Literally got ri"} to={"It makes the state managemen"} />
 	<p><T q="I copied the `atom`s" /></p>
+	<Rest from={"What about Styles?"} to={"This is pretty simple, but t"} />
 	<h2 class="big"><T q="I'm a JS guy" /></h2>
 	<p><T q="I see the world as cause" /> <T q="You click, something" /></p>
+	<Rest from={"Doing the same thing in Svel"} />
 	<Code n={8} lines="8-16" mark="await" />
+	<Rest from={"It's very clean and simple n"} to={"Peace out ✌️"} />
 	<p><T q="I **tell** the program" /></p>
 	<h2 class="big"><T q="A lot of React developers" /></h2>
 </section>

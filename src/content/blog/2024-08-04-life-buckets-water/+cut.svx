@@ -7,6 +7,7 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	import Cut from '#lib/story/Cut.svelte';
 	import T from '#lib/story/T.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="life-buckets-water">
@@ -16,14 +17,18 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	<h2 class="big" style="--h: 100%"><span><T q="The one full bucket" /></span></h2>
 	<p><T q="When you are born, you already" /> <T q="That is the time when" /></p>
 	<p><T q="Love, care and" /> <T q="That's it." /></p>
+	<Rest from={"This post is not at all like"} to={"Instead of stating the fact "} />
+	<Rest from={"img 0"} to={"img 1"} />
 </section>
 <section class="sec st">
 	<h2 class="big" style="--h: 66%"><span><T q="Two buckets" /></span></h2>
+	<Rest from={"Then we start to get older. "} to={"However, as you can see in t"} />
 	<p><T q="Then we start to get" /> <T q="This is when we add" /></p>
 	<p><T q="They have plenty of" /> <T q="An average toddler" /> <T q="I do 😄" to="😄" /></p>
 </section>
 <section class="sec st">
 	<h2 class="big" style="--h: 44%"><span><T q="More buckets" /></span></h2>
+	<Rest from={"Now you are 12 years old. Su"} to={"Your water supply also have "} />
 	<p><T q="Now you are 12" /> <T q="Suddenly you care" /></p>
 	<p><T q="Every bucket has enough" /></p>
 </section>
@@ -31,6 +36,7 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	<h2 class="big" style="--h: 18%"><span><T q="TOO DARN MANY BUCKETS" /></span></h2>
 	<p><T q="Now you are 20" /> <T q="Now you have a lotttttt" /></p>
 	<p><T q="The tap is now giving" /> <T q="If one of them dries" /></p>
+	<Rest from={"So at this point, you are in"} to={"After all this, I still have"} />
 	<p><T q="So at this point, you are" /> <T q="While the reality is" /></p>
 	<Prop name="bucket" />
 </section>
@@ -40,6 +46,9 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	<p><T q="It'll take a long time" /></p>
 	<p><T q="However, once the one" /> <T q="The tap starts giving" /></p>
 	<p><T q="For every bucket you fill" /> <T q="This makes the next" /></p>
+	<Rest from={"The secret"} to={"Do you see?? The secret to a"} />
+	<Rest from={"However, once the one bucket"} to={"This is a very simple and na"} />
+	<Rest from={"Peace ✌️"} />
 </section>
 <section class="sec st last">
 	<h2 class="big whole"><T q="Choosing to make the bucket" /></h2>

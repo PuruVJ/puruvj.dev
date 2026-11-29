@@ -8,6 +8,7 @@ rule: 'in the first half of the page every other line has failed, and is gone gr
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="playwright-test-to-vitest">
@@ -30,15 +31,24 @@ rule: 'in the first half of the page every other line has failed, and is gone gr
 	<p class="run"><T q="Disable tests on CI" to="unreliable" /></p>
 	<p class="run no"><T q="Repeat tomorrow" to="tomorrow" /></p>
 	<Prop name="mouse" />
+	<Rest from={"How a Svelte Summit talk ins"} to={"I maintain a drag-and-drop l"} />
+	<Rest from={"Here's what was happening fo"} to={"I'm not joking. This is a re"} />
+	<Rest from={"The Problems Were… Extensive"} to={"✅ Import the component direc"} />
 </section>
 <section class="sec clear">
 	<p><T q="One phrase stuck with me" to={'actual code."'} /></p>
 	<p><T q="And then it hit me" to="(Vitest).**" /></p>
+	<Rest from={"Enter Vitest Browser Mode: T"} to={"But then I'd been hearing ab"} />
 	<p><T q="I decided to give it" /></p>
 	<h2 class="big"><T q="**Two days later**" /></h2>
+	<Rest from={"The new architecture is emba"} />
 	<Code n={5} lines="6-25" mark="dragAndDrop" />
 	<h2 class="big"><T q="That's it. **THAT'S THE ENTIRE" to="That's it." /> <T q="**THAT'S THE ENTIRE" /></h2>
 	<p><T q="No URL parameters, no server" /> <T q="Just components with" /></p>
+	<Rest from={"Compare that monstrosity fro"} to={"But the real game-changer wa"} />
+	<Rest from={"Every. Single. Test. Had to "} />
+	<Rest from={"The Magic of Custom Pointer "} to={"If you're struggling with fl"} />
+	<Rest from={"Have you had similar experie"} />
 </section>
 <section class="sec oneline">
 	<p><T q="My old Playwright tests were" to="interaction" />.</p>

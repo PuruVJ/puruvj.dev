@@ -8,6 +8,7 @@ rule: 'every commit is a circle. thirteen, fifteen, nineteen, adding up. the two
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="git-pr-clean-commits">
@@ -20,10 +21,14 @@ rule: 'every commit is a circle. thirteen, fifteen, nineteen, adding up. the two
 	<p class="o" aria-hidden="true"><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i><b>●</b><b>●</b></p>
 	<p><T q="I made only 2 commits" /> <T q="The thing is that it" /> <T q="As you can see, these commits" /></p>
 	<h2 class="big"><T q="What is that?!" to="happen?!!" /></h2>
+	<Rest from={"Hey awesome dev! Are you on "} to={"img 0"} />
+	<Rest from={"Don't worry. Just read on."} to={"It's easy to submit dirty Pu"} />
+	<Rest from={"There are 2 reasons why it h"} />
 </section>
 <section class="sec duo why">
 	<Prop name="suitcase" />
 	<div><p><T q="If you keep making PRs" /></p><p><T q="For example, you intended" /></p><p><T q="Sometimes when you merge" /></p></div>
+	<Rest from={"If this explanation seems ve"} />
 </section>
 <section class="sec out">
 	<p><T q="All you have to do" to="commands" /></p>

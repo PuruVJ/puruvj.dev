@@ -8,6 +8,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="setup-prettier-vscode">
@@ -21,26 +22,38 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	<p class="f"><T q="It's your child" to="say." /></p>
 	<p class="g big"><T q="But if you are in a team" to="formatted code" />.</p>
 	<label class="play fmt"><input type="checkbox" /><span>Format Document</span></label>
+	<Rest from={"look at the image above ☝. W"} to={"img 0"} />
+	<Rest from={"img 1"} />
+	<Rest from={"A little letter to those who"} />
+	<Rest from={"If you're the only one invol"} to={"And it's good to have format"} />
 </section>
 <section class="sec neat">
 	<h1 class="big"><T q="And this is where" /></h1>
 	<Prop name="comb" />
 	<p><T q="Prettier is basically a" /></p>
+	<Rest from={"So it's a VSCode extension?"} to={"Easy. Open up any file you w"} />
 	<p><T q="Hit `Ctrl+P`" to="MacOS)" />.</p>
 	<p><T q="Type `ext install" /></p>
 	<p><T q="Right click anywhere" /> <T q="Click on it, and your" to="auto-formatted" />. <T q="Magic, right?" to="right?" /></p>
+	<Rest from={"img 2"} />
+	<Rest from={"Shortcut keys"} to={"This approach is fine. Howev"} />
+	<Rest from={"Local here means you install"} />
 	<p><T q="VSCode extension is much" /> <T q="You need to <mark>bulk" /></p>
 	<Code n={3} />
 	<Code n={4} />
+	<Rest from={"This is for the locally inst"} />
 	<p><T q="You can tell it to run" to="directory" />.</p>
 	<Code n={6} />
 	<p><T q="Or recursively" to="in folders" />.</p>
 	<Code n={7} />
 	<p><T q="You can target multiple" to="too" />.</p>
 	<Code n={8} />
+	<Rest from={"The possibilities are endles"} />
 	<p><T q="Lastly, you can add" /></p>
+	<Rest from={"Lastly, you can add your own"} to={"Here's mine:"} />
 	<Code n={9} />
 	<p><T q="And that's the best" /> <T q="Prettier comes with" to="config file" />.</p>
+	<Rest from={"Conclusion"} to={"Hoped this article helped 😁"} />
 </section>
 </Cut>
 

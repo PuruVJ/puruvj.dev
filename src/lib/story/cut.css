@@ -323,3 +323,66 @@
 .st-hot {
 	color: var(--st-hot);
 }
+
+/* a stretch of the post as it is written, between a design's own pieces */
+.cut .rest {
+	grid-column: 1 / -1;
+	width: 100%;
+	max-width: none;
+	margin-block: 34px;
+	font-size: 19px;
+	line-height: 1.58;
+	text-align: start;
+	--measure: 38em;
+}
+.cut .rest > * + * {
+	margin-top: 1.05em;
+}
+.cut .rest li + li {
+	margin-top: 0.4em;
+}
+.cut section > *,
+.cut .rest {
+	min-width: 0;
+}
+.cut .rest > :first-child {
+	margin-top: 0;
+}
+.cut .rest h2 {
+	margin-top: 1.3em;
+	padding: 0;
+	border: 0;
+	font-size: clamp(30px, 3.6cqi, 44px);
+	font-variation-settings: 'wdth' 80;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+.cut .rest h3 {
+	margin-top: 1.4em;
+	font-size: 24px;
+}
+.cut .rest p,
+.cut .rest li {
+	font-size: inherit;
+	line-height: inherit;
+	letter-spacing: -0.005em;
+}
+.cut .rest pre {
+	margin-inline: 0;
+	font-size: 15.5px;
+	line-height: 1.7;
+	border: 1px solid var(--hair);
+}
+.cut .rest :is(img, video) {
+	max-width: min(100%, 720px);
+	height: auto;
+}
+@container (max-width: 720px) {
+	.cut .rest {
+		font-size: 18px;
+	}
+	.cut .rest pre {
+		font-size: 13px;
+		padding: 14px;
+	}
+}

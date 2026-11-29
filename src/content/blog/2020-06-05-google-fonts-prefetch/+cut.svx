@@ -8,6 +8,7 @@ rule: 'the page is in the system fonts until the line that swaps rel to styleshe
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="google-fonts-prefetch">
@@ -15,6 +16,7 @@ rule: 'the page is in the system fonts until the line that swaps rel to styleshe
 	<span class="when kick">2020.06.05&ensp;<T title /></span>
 	<p class="c1"><T q="You. Yes you" /> <T q="Yes you, who" /></p>
 	<h1><T q="Use Comic Sans" /></h1>
+	<Rest from={"Just Kidding. Use as many fo"} to={"So we have to figure out way"} />
 	<p class="sys"><T q="Just Kidding." /> <T q="Use as many fonts" /></p>
 </section>
 <section class="sec sys prob">
@@ -26,7 +28,9 @@ rule: 'the page is in the system fonts until the line that swaps rel to styleshe
 	<p><T q="We are going to use the amazing" /></p>
 	<Code n={0} />
 	<p><T q="This tag simply loads" /> <T q="This loading happens" /></p>
+	<Rest from={"In simple terms adding this "} to={"The important bit here:"} />
 	<p class="lead"><T q="If the browser's data saver" /></p>
+	<Rest from={"Read more about Resource Hin"} to={"Let's say that our fonts' UR"} />
 </section>
 <section class="sec sys swap">
 	<p><T q="Instead of loading them" to="way" /></p>
@@ -36,7 +40,9 @@ rule: 'the page is in the system fonts until the line that swaps rel to styleshe
 </section>
 <section class="sec on">
 	<h2 class="big"><T q="The `onload` will fire when" /></h2>
+	<Rest from={"But another thing is happeni"} />
 	<div><p><T q="If somehow, due to" /></p><p><T q="Doesn't load the fonts if" /></p><p><T q="They will thank you" /></p></div>
+	<Rest from={"Downsides"} to={"Doesn't load the fonts if ol"} />
 </section>
 </Cut>
 

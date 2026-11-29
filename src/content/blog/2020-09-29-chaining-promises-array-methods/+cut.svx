@@ -9,6 +9,7 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Try from './Try.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="chaining-promises-array-methods">
@@ -20,6 +21,9 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	<p><T q="All these are promises." /> <T q="The solution here is" /></p>
 	<p><T q="`Promise.all` takes in an" /></p>
 	<Code n={4} lines="3-5" hot={[5]} />
+	<Rest from={"Let's consider the code belo"} />
+	<Rest from={"All these are promises. But "} />
+	<Rest from={"For example"} to={"code 2"} />
 </section>
 <section class="sec tricky">
 	<h2 class="big"><T q="The trick above works" /></h2>
@@ -27,12 +31,15 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	<Code n={6} lines="3-5" fold="getUserData(id))" />
 	<Try n={6} />
 	<p class="why"><T q="It will return an error." /> <T q="Why?" to="Why?" /></p>
+	<Rest from={"code 3"} to={"If you think about it, the c"} />
+	<Rest from={"That would output us the sam"} to={"code 5"} />
 	<p class="big run"><T q="It will try to run the" /></p>
 	<p><T q="You can see for yourself" /></p>
 	<Prop name="chain" />
 </section>
 <section class="sec wait">
 	<p class="lead"><T q="How do we resolve" /></p>
+	<Rest from={"Solutions"} to={"There can be many ways to so"} />
 	<p><T q="`Promise.all` at every" to="step" /></p>
 	<Code n={7} lines="3-5" />
 	<Code n={7} lines="7-9" />

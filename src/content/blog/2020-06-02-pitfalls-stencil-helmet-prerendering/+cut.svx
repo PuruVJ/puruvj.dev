@@ -8,6 +8,7 @@ rule: 'the page is numbered like index.html. line 3 is a hole. at the end the li
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="pitfalls-stencil-helmet-prerendering">
@@ -17,6 +18,9 @@ rule: 'the page is numbered like index.html. line 3 is a hole. at the end the li
 	<i class="hole">3</i><div class="gap"><p><T q="So I dug deep into my git commits" /> <T q="There was the culprit" to="3rd line" /></p><Prop name="helmet" /><p class="abs"><T q="Or rather, the absence of it." /> <T q="You see, I had deleted" /></p></div>
 	<i>4</i><div><h2 class="big"><T q="Always keep the `title` tag" /></h2></div>
 	<i class="hole">3</i><div class="fix"><Code n={1} hot={[1]} /><p><T q="I just added in the" /></p></div>
+	<Rest from={"I assume that if you're here"} to={"code 0"} />
+	<Rest from={"This wasn't acceptable. Prer"} />
+	<Rest from={"Hope you got something out o"} />
 </section>
 </Cut>
 

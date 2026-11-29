@@ -8,6 +8,7 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="svelte-5-magic-debunked">
@@ -24,6 +25,9 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<p class="lead"><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
 	<p><T q="The compiler was essentially" /> <T q="Sometimes it got it" /></p>
 	<Prop name="tophat" />
+	<Rest from={"This tweet of mine caused qu"} to={"view the post on x ↗"} />
+	<Rest from={"Let's settle this once and f"} />
+	<Rest from={"Here's the key part: when yo"} to={"code 2"} />
 </section>
 <section class="sec five">
 	<h2 class="big"><T q={`Svelte 5's "magic"`} /></h2>
@@ -33,6 +37,7 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<p class="lead"><T q="And here's what it compiles" to="compiles to" />:</p>
 	<b class="tag">svelte 5 makes it into</b>
 	<Code n={4} lines="4-20" mark="$" />
+	<Rest from={"Hold up. That's… actually re"} to={"State Declaration: let name "} />
 	<p class="lead"><T q="Hold up." /> <T q="That's... actually" to="readable?" /></p>
 	<p><T q="Here's the beautiful part" to="by hand." /></p>
 	<div class="turn">
@@ -46,12 +51,16 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 </section>
 <section class="sec same">
 	<p class="lead"><T q="This is essentially the same" to="for years" />.</p>
+	<Rest from={"React's useState:"} />
 	<div class="club">
 		<b class="tag">react</b><Code n={5} lines="1" />
 		<b class="tag">solid</b><Code n={6} lines="1" />
 		<b class="tag">angular</b><Code n={7} lines="1" />
 		<b class="tag">svelte 5</b><Code n={3} lines="2" hot={[2]} />
 	</div>
+	<Rest from={"Solid's createSignal:"} />
+	<Rest from={"Angular's signals:"} to={"code 7"} />
+	<Rest from={"The Svelte 4 vs Svelte 5 Rea"} to={"So the next time someone tel"} />
 	<p><T q="Svelte 5 has simply joined" /></p>
 	<h2 class="big"><T q="The magic isn't in" /></h2>
 	<p><T q="That's the best kind" /></p>

@@ -8,6 +8,7 @@ rule: 'the list with callbacks is a staircase down. at the end every step of the
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="fs-promises">
@@ -18,11 +19,14 @@ rule: 'the list with callbacks is a staircase down. at the end every step of the
 	<Code n={0} />
 	<p><T q="Seems straightforward" /> <T q="So let's write it out" /></p>
 	<Code n={1} lines="3-22" hot={[4, 16]} />
+	<Rest from={"Hi! I see you have jumped on"} to={"So now, let's make a super-s"} />
+	<Rest from={"We're just catching the erro"} to={"This seems to work."} />
 </section>
 <section class="sec inside">
 	<p><T q="Plain english steps look" /> <T q="Whereas the code we wrote" to="step 6" />.</p>
 	<Code n={2} hot={[1, 6]} bare />
 	<p class="lead"><T q="It feels weird that" /></p>
+	<Rest from={"How can I make the code idio"} to={"Well, look at this code belo"} />
 	<Prop name="floppy" />
 </section>
 <section class="sec ways">
@@ -36,7 +40,15 @@ rule: 'the list with callbacks is a staircase down. at the end every step of the
 </section>
 <section class="sec list">
 	<p><T q="but our `main` function, which" /></p>
-	<div class="pair"><Code n={0} lines="1" /><Code n={9} lines="4" /></div><div class="pair"><Code n={0} lines="3" /><Code n={9} lines="7" /></div><div class="pair"><Code n={0} lines="4" /><Code n={9} lines="10" /></div><div class="pair"><Code n={0} lines="5" /><Code n={9} lines="12" /></div><div class="pair"><Code n={0} lines="6" /><Code n={9} lines="15" /></div><div class="pair"><Code n={0} lines="8" /><Code n={9} lines="17" /></div>
+	<div class="pair"><Code n={0} lines="1" /><Code n={9} lines="4" /></div>
+	<Rest from={"This will read the file, and"} /><div class="pair"><Code n={0} lines="3" /><Code n={9} lines="7" /></div><div class="pair"><Code n={0} lines="4" /><Code n={9} lines="10" /></div><div class="pair"><Code n={0} lines="5" /><Code n={9} lines="12" /></div><div class="pair"><Code n={0} lines="6" /><Code n={9} lines="15" /></div>
+	<Rest from={"Look at our main function he"} to={"Usage 👇"} />
+	<Rest from={"So our code now becomes 👇"} />
+	<Rest from={"So much smaller 😍."} />
+	<Rest from={"Here's our final code using "} />
+	<Rest from={"Notice the first line. We're"} to={"Now that we can use ES Impor"} />
+	<Rest from={"Also, if your node version i"} />
+	<Rest from={"Even smaller!!!"} to={"Hope you got some good insig"} /><div class="pair"><Code n={0} lines="8" /><Code n={9} lines="17" /></div>
 </section>
 </Cut>
 

@@ -8,6 +8,7 @@ rule: 'set like a menu, every course in the middle of the page under the cloche,
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="neotraverse-1-0">
@@ -21,32 +22,46 @@ rule: 'set like a menu, every course in the middle of the page under the cloche,
 	<Code n={0} lines="1" mark="get" />
 	<p class="order"><T q="If you import only `get`" /></p>
 	<p><T q="And once they were all" to="😅" /></p>
+	<Rest from={"Heya friends! 👋 neotraverse "} to={"I didn't plan for 1.0 to loo"} />
+	<Rest from={"And I did all of that. Then "} />
+	<Rest from={"code 0"} />
 </section>
 <section class="sec menu">
 	<h2 class="big"><T q="Lodash, but for" to="objects" /></h2>
 	<p><T q="They work on objects, arrays" /></p>
+	<Rest from={"forEach, map, reduce and wal"} to={"code 1"} />
 	<Prop name="cloche" />
 	<div class="dish"><p><T q="`forEach`, `map`, `reduce`" /></p><Code n={1} lines="4" fold="(typeof" /></div>
 	<div class="dish"><p><T q="`find`, `filter`, `some`" /></p><Code n={2} lines="3-5" /></div>
 	<div class="dish"><p><T q="`get`, `set` and `has`" /> <T q="And `select` takes" /></p><Code n={3} lines="3-4" /></div>
+	<Rest from={"code 3"} to={"code 4"} />
 	<div class="dish"><p><T q="Then come the ones that" /></p><Code n={4} lines="3" fold="; " /></div>
 	<div class="dish"><p><T q="`entries` and `values` hand" /> <T q="And `forEachAsync`" /></p><Code n={5} lines="5-7" /></div>
+	<Rest from={"code 5"} />
 	<p class="none"><T q="No class and no wrapper" /> <T q="You import the functions" /></p>
+	<Rest from={"Map and Set work now"} to={"One more small thing. The ar"} />
 </section>
 <section class="sec bill">
 	<h2 class="big"><T q="It got lotttt" to="faster" /></h2>
 	<p><T q="I honestly thought" /> <T q="They didn't!!" /> <T q="On average it is about" /></p>
 	<p><T q="It's faster mostly because" /> <T q="The old way made" /> <T q="Now there's one small" /></p>
+	<Rest from={"Some numbers against travers"} to={"All the numbers are on the b"} />
 	<h2 class="big"><T q="Then I tried to break" to="it" /></h2>
+	<Rest from={"Libraries like this are a fa"} />
 	<p><T q="The obvious attack" /> <T q="I could've stopped" /> <T q="I kept going" /></p>
+	<Rest from={"The first one is plain JSON."} />
 	<p><T q="Every check in the code" /> <T q="But you can pass" /> <T q="It's not equal to" /> <T q="Then JavaScript turned" to="🤯" /></p>
 	<p><T q="Now the key is turned" /> <T q="What gets checked" /></p>
 	<Code n={7} lines="3-5" />
+	<Rest from={"I also found some ways to fr"} to={"Every one of these has a tes"} />
 	<h2 class="big"><T q="What if the object is" /></h2>
+	<Rest from={"maxDepth stops you from cras"} to={"The normal neotraverse can't"} />
 	<p><T q="I tried making a v2" /> <T q="I benchmarked it" /> <T q="It wasn't 😅" to="😅" /></p>
 	<p><T q="But it could do something" /> <T q="It never runs out" /> <T q="So I stopped trying" /></p>
 	<Code n={9} lines="8-10" />
+	<Rest from={"visit gives you one value at"} to={"If you're using the Traverse"} />
 	<p><T q="That's it! Go try" to="💚" /></p>
+	<Rest from={"Found a bug, or want somethi"} />
 </section>
 </Cut>
 

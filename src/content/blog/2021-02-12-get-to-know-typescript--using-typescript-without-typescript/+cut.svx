@@ -8,6 +8,7 @@ rule: 'the whole page is one jsdoc comment, from its opening to its close. only 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="get-to-know-typescript--using-typescript-without-typescript">
@@ -43,6 +44,23 @@ rule: 'the whole page is one jsdoc comment, from its opening to its close. only 
 	<div class="out"><Code n={20} /></div>
 	<p><T q="This works. But" to="works." /> <T q="You can't specify a generic" /></p>
 	<b class="m">*/</b>
+	<Rest from={"Before starting, I wanna get"} to={"There can be more,"} />
+	<Rest from={"Duh, just use a boilerplate "} to={"For modern Web App developme"} />
+	<Rest from={"Why non-UI library? Because "} to={"This one is probably worse t"} />
+	<Rest from={"Look at this 👇"} to={"Look at this code sample 👇"} />
+	<Rest from={"This is a big problem."} to={"What I'm gonna say will be q"} />
+	<Rest from={"Yup. If you wanna drasticall"} />
+	<Rest from={"That's it. And there's a ver"} to={"I'll answer that with Rich H"} />
+	<Rest from={"And let's have Preact's crea"} />
+	<Rest from={"With these 2 tech giants end"} to={"JSDoc is a way to document y"} />
+	<Rest from={"Refresher on JSDoc"} to={"This is a crime in TypeScrip"} />
+	<Rest from={"Serious TypeScript stuff"} to={"So here's a best-of-both-wor"} />
+	<Rest from={"So let's say we're building "} to={"So let's open up index.js, a"} />
+	<Rest from={"Next, we're using the Conver"} to={"And a lot more!"} />
+	<Rest from={"@typedef is used to declare "} to={"Let's a create a types.js fi"} />
+	<Rest from={"That's it. Using it is now v"} />
+	<Rest from={"And yes, VSCode shows autoco"} to={"code 19"} />
+	<Rest from={"This works. But there are 2 "} to={"That's it folks!! Hope you g"} />
 </section>
 </Cut>
 

@@ -8,6 +8,7 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="gif-to-mp4-ffmpeg-fluent-web">
@@ -17,12 +18,14 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	<p><T q="This GIF above 👆" /> <T q="This number may not" /></p>
 	<h1 class="big"><T q="It's **85%** smaller 😮" to="smaller" /></h1>
 	<p><T q="Even the oldest of" /></p>
+	<Rest from={"Who doesn't love these aweso"} />
 </section>
 <section class="sec auto">
 	<p><T q="You can convert a GIF to" to="this command" /></p>
 	<Code n={0} fold="libx264 " />
 	<p><T q="What are those weird" /> <T q="I'll explain later." /></p>
 	<p><T q="However, you'll have to" /> <T q="But we, the developers" /> <T q="So let's automate" /></p>
+	<Rest from={"img 0"} to={"The @ffprobe-installer/ffpro"} />
 	<Code n={3} />
 	<p><T q={"`.noAudio()` will"} to="file" />. <T q="Makes sense. GIFs" /> <T q={"`.run()` is the most"} to="line here" />. <T q="Without it, the process" /></p>
 	<Prop name="cupcake" />
@@ -31,14 +34,23 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	<h2 class="big"><T q="But wait! There's a" to="catch!" /></h2>
 	<p><T q="If you push this file" /> <T q="Why?" to="Why?" /></p>
 	<p class="foot"><T q="The file you generated" /> <T q="But your phone's browser" /></p>
+	<Rest from={"First, let's set up FFMPEG p"} to={"Now, the code to convert GIF"} />
+	<Rest from={".input(gifPath) is inputting"} to={"libx264 is a video encoding "} />
+	<Rest from={"When this process finishes, "} to={"code 4"} />
+	<Rest from={"code 5"} to={"Now this will play just like"} />
 </section>
 <section class="sec opts">
 	<p class="lead"><T q="Simply put, every option" /></p>
 	<Code n={7} lines="4" hot={[4]} /><p><T q="format as `yuv420p`" to="compatibility" /></p>
+	<Rest from={"The code above doesn't encod"} />
+	<Rest from={"Solution"} to={"Remember the code snippet on"} />
 	<Code n={7} lines="5" hot={[5]} /><p><T q="output mp4 is encoded" to="iOS." /></p>
 	<Code n={7} lines="6" hot={[6]} /><p><T q="`-movflags +faststart` flags" to="browser" /></p>
 	<Code n={7} lines="7" hot={[7]} fold="crop=" /><p><T q="yuv420p only support" to="required" /></p>
 	<p class="lead"><T q="This code snippet works perfectly." /> <T q="The output.mp4 here" /></p>
+	<Rest from={"fluent-ffmpeg has an outputO"} to={"Here's the code"} />
+	<Rest from={"output mp4 is encoded with h"} to={"Courtesy of this gist"} />
+	<Rest from={"code 8"} to={"code 9"} />
 </section>
 </Cut>
 

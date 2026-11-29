@@ -8,6 +8,7 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="how-i-created-personal-site-part-2">
@@ -23,24 +24,36 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<h2><i>##&nbsp;</i><T q="Write content in markdown" /></h2>
 	<p><i>*&nbsp;</i><T q="Now we'll adding metadata" /> <T q="Frontmatter is a" /></p>
 	<Code n={4} hot={[2, 3, 4]} />
+	<Rest from={"Hi! In this 2nd part of the "} />
+	<Rest from={"This seemed the perfect way."} />
+	<Rest from={"After some researching, I re"} to={"code 0"} />
+	<Rest from={"code 1"} to={"front-matter for gathering t"} />
 </section>
 <section class="sec tear">
 	<p><T q={"`front-matter` takes in"} /></p>
 	<Code n={5} fold="description: " hot={[3, 4, 5]} />
+	<Rest from={"attributes is a key-value pa"} to={"Markdown code:"} />
+	<Rest from={"will become"} />
+	<Rest from={"Notice how all the metadata "} />
 	<p><T q="And the `body` is the" /></p>
 	<Prop name="nib" />
 </section>
 <section class="sec cooked">
 	<p><T q="Now we can use markdown-it" /></p>
+	<Rest from={"The basic code is this simpl"} />
 	<Code n={6} hot={[3]} />
+	<Rest from={"Now we have the rendered htm"} />
 	<h2 class="big">This is a heading</h2>
 	<p><T q="Then in our main Stencil" /> <T q="Easy Peasy." to="Easy Peasy." /></p>
 </section>
 <section class="sec wait">
 	<h2 class="big"><T q="BUT WAIT!!!" /></h2>
 	<p><T q="But we have forgotten one" to="</mark>" /> <T q="There's no developer" /></p>
+	<Rest from={"These will come in mind for "} to={"prismjs highlight.js"} />
 	<p><T q="These are good libraries." /> <T q="They just lack one" to="consistency." /> <T q="Nothing beats VS Code" /></p>
+	<Rest from={"They both can't highlight co"} to={"Aha! There is a way. Lemme i"} />
 	<p><T q="Aha! There is" to="There is a way." /> <T q="Take my word, this" /> <T q="It's syntax highlighting" to="Config files." /></p>
+	<Rest from={"The basic code for integrati"} to={"title: The title of the blog"} />
 	<Code n={8} lines="5-15" mark="codeToHtml" />
 	<p><T q="There is some more dark" /></p>
 </section>

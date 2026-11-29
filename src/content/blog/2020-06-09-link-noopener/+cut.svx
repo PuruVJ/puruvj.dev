@@ -8,13 +8,16 @@ rule: 'the two addresses, huge, one under the other, so you have to look to see 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="link-noopener">
 <section class="sec swap">
 	<span class="when kick">2020.06.09&ensp;<T title /></span>
 	<h1><T q="Well, do you know that it" /></h1>
+	<Rest from={"Just kidding. I exaggerated "} />
 	<p><T q="When you click a link with" /> <T q="But under the hood" /> <T q="One of these properties" /></p>
+	<Rest from={"With the window.opener prope"} />
 	<p><T q="With the `window.opener` property" /></p>
 	<p class="url"><T q="`icici.com`" to="`icici.com`" /></p>
 	<p class="url hot"><T q="`1c1c1.com`" to="`1c1c1.com`" /></p>
@@ -29,6 +32,8 @@ rule: 'the two addresses, huge, one under the other, so you have to look to see 
 	<p><T q="Just add this little" /></p>
 	<Code n={0} hot={[1]} />
 	<p><T q="Yup, this little" /> <T q="Every external link" /></p>
+	<Rest from={"code 1"} />
+	<Rest from={"Read more about it here"} />
 </section>
 </Cut>
 

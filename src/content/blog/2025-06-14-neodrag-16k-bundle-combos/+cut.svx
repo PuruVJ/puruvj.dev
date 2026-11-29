@@ -9,6 +9,7 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Bits from './Bits.svelte' with { wake: 'visible' };
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="neodrag-16k-bundle-combos">
@@ -19,6 +20,7 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 	<p><T q="Since I only have 14 plugins" /></p>
 	<Bits names={['transform', 'touchAction', 'threshold', 'stateMarker', 'scrollLock', 'position', 'ignoreMultitouch', 'grid', 'events', 'disabled', 'controls', 'bounds', 'axis', 'applyUserSelectHack']} />
 	<p><T q="So instead of storing" to="efficient!" /></p>
+	<Rest from={"I believe in radical transpa"} to={"This gives me the most reali"} />
 </section>
 <section class="sec all">
 	<h2 class="big"><T q="That meant analyzing 2^14" /></h2>
@@ -31,12 +33,19 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 </section>
 <section class="sec why">
 	<p class="lead"><T q="But here's what bothers me" to="one number" />. <T q="But what if you're" /> <T q="Are you still paying" /></p>
+	<Rest from={"With neodrag v3's modular ar"} to={"code 0"} />
+	<Rest from={"Scaling to 16,384: The Combi"} to={"code 3"} />
+	<Rest from={"Some combinations build quic"} to={"The string keys like \"0,2,4,"} />
+	<Rest from={"code 5"} to={"code 6"} />
+	<Rest from={"The Results: Transparency in"} to={"Most Efficient Combinations:"} />
 	<p><T q="Now when someone asks" to="compressed" />.</p>
 	<p class="exact big"><T q="4,291 bytes compressed." /> <T q={'Not "around 4KB"'} /> The actual number.</p>
+	<Rest from={"The Lookup Implementation"} to={"Memory: 78% smaller keys (\"0"} />
 	<Code n={7} />
 	<p><T q="**Memory**: 78%" to="smaller keys" />. <T q="**Performance**: O(1)" to="string parsing" />.</p>
 	<p><T q="It's about respect" /> <T q="They deserve to know" /></p>
 	<p class="exact big"><T q="No more guessing" /> <T q="Just honest, precise" /></p>
+	<Rest from={"The Bigger Picture"} to={"The full analysis now runs i"} />
 </section>
 </Cut>
 

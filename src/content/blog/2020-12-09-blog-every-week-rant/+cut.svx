@@ -7,6 +7,7 @@ rule: 'the promise is the page. the gap between the two dates is the real gap, s
 	import Cut from '#lib/story/Cut.svelte';
 	import T from '#lib/story/T.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="blog-every-week-rant">
@@ -15,6 +16,7 @@ rule: 'the promise is the page. the gap between the two dates is the real gap, s
 </section>
 <section class="sec gap">
 	<p><T q="That's it." /> <T q="That's the reminder" /></p>
+	<Rest from={"If you look closely at my bl"} to={"img 0"} />
 	<time>2020.12.07</time>
 	<div class="hole"><Prop name="calendar" /><p><T q="There's a 3 month" /> <T q="You'll notice a" /></p></div>
 	<time>2020.09.29</time>
@@ -22,6 +24,7 @@ rule: 'the promise is the page. the gap between the two dates is the real gap, s
 <section class="sec vow">
 	<h2 class="big"><T q="I'm not consistent" /></h2>
 	<p><T q="So I'm putting this" /> <T q="Now that it is here" /></p>
+	<Rest from={"img 1"} />
 </section>
 </Cut>
 

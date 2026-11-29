@@ -8,6 +8,7 @@ rule: 'one long listing down one side, read top to bottom, with the one line it 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="stencil-router-events">
@@ -17,6 +18,8 @@ rule: 'one long listing down one side, read top to bottom, with the one line it 
 	<p><T q="Or something like" /></p>
 	<h2 class="big"><T q="Nope." /></h2>
 	<p><T q="Its much simpler." /> <T q="And it was staring me" /> <T q="Its built right into" /></p>
+	<Rest from={"Hey Stencil user! Are you us"} />
+	<Rest from={"Nope. Its much simpler. Much"} to={"I myself had to port an appl"} />
 </section>
 <section class="sec run">
 	<div class="say">
@@ -26,12 +29,15 @@ rule: 'one long listing down one side, read top to bottom, with the one line it 
 		<p><T q="But here, nothing really" /> <T q="Stencil certainly" /></p>
 		<Prop name="plug" />
 	</div>
+	<Rest from={"Yup this code will still not"} />
 	<Code n={1} hot={[13]} fold="} from " dim={[1, 2, 10, 11, 12, 15, 16, 17]} />
 </section>
 <section class="sec line">
 	<p><T q="So, the solution is to have" /> <T q="Notice the `injectHistory`" /></p>
 	<p><T q="Just add this line" to="your file" /></p>
 	<Code n={2} hot={[1]} />
+	<Rest from={"MyComponent is the name of t"} to={"So the final code becomes:"} />
+	<Rest from={"Here. Hope it helps. If you "} to={"Goodbye and Enjoy!"} />
 	<p><T q="Here. Hope it helps." to="helps." /></p>
 </section>
 </Cut>

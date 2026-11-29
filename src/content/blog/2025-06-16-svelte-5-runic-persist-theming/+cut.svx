@@ -9,6 +9,7 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Prefs from './Prefs.svelte' with { wake: 'visible' };
+	import Rest from '#lib/story/Rest.svelte';
 </script>
 
 <Cut slug="svelte-5-runic-persist-theming">
@@ -16,12 +17,15 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	<time class="when">2025.06.16</time>
 	<h1 class="big"><T title /></h1>
 	<p class="x"><T q="When localStorage changes in another tab" to="update our state" /></p>
+	<Rest from={"So I've been playing around "} />
 </section>
 <section class="sec mess">
 	<p><T q="You just want to save some" to="this mess" />.</p>
 	<Code n={0} lines="2-5" />
+	<Rest from={"And then you realize you nee"} to={"What if someone messes with "} />
 	<p><T q="What if someone messes" to="localStorage manually?" /> (they will)</p>
 	<p><T q="It's way more complex" /></p>
+	<Rest from={"Enter the Persisted Utility"} to={"So here's what I came up wit"} />
 	<Prop name="jar" />
 </section>
 <section class="sec one">
@@ -33,17 +37,23 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	<Code n={6} lines="65-75" mark="createSubscriber" />
 	<p><T q="One annoying thing I had" to="first loads" />.</p>
 	<Code n={4} mark="is_first_run" />
+	<Rest from={"Not gonna lie, I'm pretty pr"} />
+	<Rest from={"Automatic Cleanup: Using a c"} to={"Flexible Serialization: Defa"} />
 	<p><T q="This way we only write" /> <T q="Took me a bit" /></p>
 </section>
 <section class="sec theme">
 	<p><T q="With the Persisted utility" /></p>
+	<Rest from={"code 2"} to={"Persisted preferences using "} />
 	<Code n={2} lines="1" hot={[1]} fold="(); " />
 	<p><T q="So when macOS switches to" to="works." /></p>
+	<Rest from={"The Power of Runes"} to={"And the reactive system just"} />
+	<Rest from={"Browser-Only Execution"} to={"code 8"} />
 	<Code n={3} />
 	<p><T q="With runes, you just" to="happen" />.</p>
 	<h2 class="big"><T q={'"When the theme changes'} to={'the DOM"'} /></h2>
 	<h2 class="big"><T q={'"When the component unmounts'} /></h2>
 	<p><T q="These utilities feel like" /></p>
+	<Rest from={"Want to see more Svelte 5 pa"} />
 </section>
 </Cut>
 
