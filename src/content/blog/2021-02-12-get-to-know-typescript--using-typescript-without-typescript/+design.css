@@ -1,7 +1,60 @@
+/* the page is a comment: everything that is said stands behind a star, from the opening to the close. only code is outside */
 @post { idea: "do not write typescript files. write the types in comments, and turn the checking on with one line"; }
+@group doc { from: :text("Before starting, I wanna"); to: :text("Signing off!!"); }
+@group best { from: :text("Best things about TypeScript"); to: :text("There can be more,"); }
+@group boil { from: :text("Yeah, I got it"); to: :text("With libraries like these,"); }
+@group watch { from: :text("Watch step"); to: :text("Split terminals. And good"); }
+@group spread { from: :text("Look at this 👇"); to: :code(2); }
+@group poly { from: :text("TypeScript injected a huge"); to: :text("If you're a library"); }
+@group asyn { from: :text("Similar is the case"); to: :code(4); }
+@group asa { from: :text("Similar is the case"); to: :code(3); }
+@group asb { from: :text("The main logic is"); to: :code(4); }
+@group yes { from: :text("Using TypeScript in JavaScript"); to: :text("You can get same"); }
+@group square { from: :text("Refresher on JSDoc"); to: :text("On the next line,"); }
+@group infer { from: :text("Let's see it in"); to: :text("And you get this"); }
+@group conv { from: :text("Let's convert a TS"); to: :code(9); }
+@group ca { from: :text("So let's take a"); to: :code(8); }
+@group cb { from: :text("So let's convert it"); to: :code(9); }
+@group strict { from: :text("Something's missing…"); to: :text("This is a crime"); }
+@group dts { from: :text("d.ts rocks!!"); to: :code(13); }
+@group decl { from: :text("Don't worry, you don't"); to: :text("So let's open up"); }
+@group gen { from: :text("Lastly, Generics"); to: :code(20); }
+@group ga { from: :text("This topic might be"); to: :code(19); }
+@group gb { from: :text("To convert this to"); to: :code(20); }
+@group after { from: :code(15); to: :text("And the best part,"); }
 @place clay(shades) { after: title; }
+@label star { text: "/**"; before: :text("Before starting, I wanna"); }
+@label star { text: " */"; after: :text("Signing off!!"); }
 
-:code(9)::line(2),
-:code(9)::line(3) {
-	--c: var(--st-hot);
+.doc { padding-left: clamp(22px, 4cqi, 48px); }
+.doc :is(p, h2, h3, ul, ol, blockquote, figure) { position: relative; }
+.doc :is(p, h2, h3, blockquote, ul, ol):not(:has(> img, > picture))::after { content: '*'; position: absolute; left: calc(-1 * clamp(20px, 4cqi, 46px)); top: 0; font: 400 26px/1.2 var(--mono); letter-spacing: 0; color: var(--ink-3); }
+.doc blockquote p::after, .doc li p::after, .doc .tweet::after { content: none !important; }
+.doc pre { margin-left: calc(-1 * clamp(22px, 4cqi, 48px)); }
+.doc .star { margin: 0 0 0 calc(-1 * clamp(22px, 4cqi, 48px)) !important; font: 500 clamp(30px, 4.4cqi, 52px)/1.2 var(--mono) !important; color: var(--ink-3) !important; white-space: pre; }
+:text("DON'T WRITE CODE IN") { @loud; font-size: clamp(38px, 5.8cqi, 64px); max-width: 14em; }
+:code(11) { @bare; font-size: clamp(40px, 10cqi, 116px); margin-block: 30px 36px; line-height: 1.1; }
+:code(11)::line(1) { --c: var(--st-hot); }
+:code(4), :code(14) { max-height: 560px; overflow: auto; }
+:code(1) { max-height: none; }
+:code(5)::line(3), :code(9)::lines(2-3), :code(15)::line(5), :code(20)::lines(2-4) { --c: var(--st-hot); }
+@container (min-width: 1000px) {
+	.boil, .poly { columns: 2; column-gap: 72px; }
+	.boil > *, .poly > * { break-inside: avoid; }
+	.conv, .gen, .asyn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+	.conv > *, .gen > * , .asyn > * { margin-top: 0 !important; }
+	.conv > h3, .gen > h2 { grid-column: 1 / -1; margin-bottom: 0.6em; }
+	.asyn { align-items: start; margin-top: 30px; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+	.conv { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+	.gen { align-items: start; }
+	.conv pre, .gen pre, .asyn pre { font-size: 15px; margin-left: -20px; }
+	.square, .infer, .watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; align-items: start; }
+	.square > *, .infer > *, .watch > * { grid-column: 1; margin-bottom: 0; }
+	:code(5), :img(2), :img(1) { grid-column: 2 !important; grid-row: 1 / span 8; margin-top: 34px !important; }
+	.infer pre { margin-left: -20px; }
+	.after, .strict { columns: 2; column-gap: 72px; }
+	.after pre { column-span: all; font-size: 18px; }
+	.strict h3 { column-span: all; margin-bottom: 0.6em; }
+	.after > *, .strict > * { break-inside: avoid; }
+	.strict pre { margin-left: -20px; }
 }

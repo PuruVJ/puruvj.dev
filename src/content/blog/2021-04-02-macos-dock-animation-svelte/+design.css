@@ -1,20 +1,65 @@
+/* a real dock on the numbers of the post. then the parts of its code, each beside what is said of it */
 @post { idea: "the size of an icon is a function of how far it is from the cursor"; }
-@place clay(lens) { after: title; }
-@place Dock { after: :text("Ladies and Gentlemen,"); }
+@group start { from: :text("macOS Dock, when you"); to: :text("But here's a twist."); }
+@group know { from: :text("That looks way too"); to: :text("Let's dive into it!!"); }
+@group stack { from: :text("Here's what the tech"); to: :code(1); }
+@group stacka { from: :text("Here's what the tech"); to: :text("Svelte popmotion library Typescript"); }
+@group stackb { from: :text("What's with Vite? 🤔"); to: :text("It won't change how"); }
+@group stackc { from: :text("Popmotion?"); to: :code(1); }
+@group along app { from: :text("So let's start with"); to: :text("We're importing the Dock component."); }
+@group wall { from: :text("So we end with"); to: :text("Notice we're referencing wallpaper.jpg"); }
+@group along { from: :text("Ooh, there's a lot"); to: :text("We're importing the DockItem"); }
+@group beside ev { from: :text("Now, analyzing the html"); to: :text("Next up is the"); }
+@group split { from: :text("So let's break down"); to: :text("There are blocks in"); }
+@group beside { from: :text("Block 1"); to: :text("Then we have an"); }
+@group along two { from: :text("Block 2"); to: :text("Next up we got"); }
+@group cursor { from: :img(3); to: :text("Don't worry, we won't"); }
+@group widths { from: :text("And next we have"); to: :text("Before that, let's create"); }
+@group beside { from: :code(15); to: :text("As $widthPX will be"); }
+@group along three { from: :text("Block 3"); to: :text("This is the end"); }
+@group b3 { from: :text("Next up, we have the block"); to: :text("This is the end"); }
+@group along { from: :text("Markup"); to: :text("We're doing a bind:this"); }
+@place clay(lens) { after: :text("By function I refer"); }
+@place Dock { after: :text("Ladies and Gentlemen, what"); }
 
-:text("We can assert from this")::say("We can assert from this that the size of the icon is a function of its distance from the cursor."),
-:text("We can assert from this")::say("But what is the function?"),
-:text("And the animation is")::say("And the animation is done.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(13)::line(19) {
-	--c: var(--st-hot);
+:text("Ladies and Gentlemen, what") { margin-top: 28px; }
+:text("Ladies and Gentlemen, what")::say("In less than 100 lines of logic 😎") { @loud; margin-bottom: 0; }
+:text("Ladies and Gentlemen, what") + * { margin-block: 56px 20px !important; }
+:code(3), :code(9), :code(20) { max-height: 520px; overflow: auto; }
+:text("We can assert from")::say("We can assert from this that the size of the icon is a function of its distance from the cursor.") { @loud; max-width: 16em; }
+:text("We can assert from")::say("But what is the function?") { font-weight: 600; }
+:code(14) { @bare; margin: 20px 0; font-size: clamp(40px, 5.6cqi, 62px); line-height: 0.98; letter-spacing: 0; font-weight: 600; }
+:code(14)::line(4) { --c: var(--st-hot); }
+:code(16) { font-size: clamp(13px, 1.8cqi, 20px); }
+:text("And the animation is") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
+.stack ul { font-weight: 600; }
+@container (min-width: 1000px) {
+	.start { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: center; margin-top: 30px; }
+	.start > * { grid-column: 1; margin: 0 0 1em; }
+	:img(0) { grid-column: 2 !important; grid-row: 1 / span 3; }
+	.stack { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 40px; }
+	.stack > *, .stack h3 { margin-top: 0 !important; }
+	.know { columns: 2; column-gap: 56px; }
+	.know h2 { column-span: all; margin-bottom: 0.5em; }
+	.know > * { break-inside: avoid; }
+	.along { margin-top: 36px; }
+	.along > pre { font-size: 15px; padding-inline: 16px; }
+	.along > h3 { margin-top: 0 !important; }
+	.wall { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); column-gap: 40px; margin-top: 30px; }
+	.wall > p:first-child { grid-column: 1 / -1; }
+	.wall > * { margin: 0 0 14px; }
+	.ev { margin-top: 40px; }
+	.ev pre, .beside pre { font-size: 15px; padding-inline: 16px; }
+	.ev > p:has(img) { grid-column: 2; }
+	.beside > h3 { margin: 0 !important; }
+	.two { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+	.three { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+	.three > .b3 { grid-column: 1; margin-top: 0.4em; }
+	.cursor { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 48px; align-items: center; margin-top: 30px; }
+	.cursor > * { grid-column: 1; margin: 0 0 1em; }
+	:img(3) { grid-column: 1 / -1 !important; }
+	.cursor > .cut-prop { grid-column: 2; grid-row: 2 / span 4; --prop: 380px; margin: 0; }
+	.widths { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 56px; align-items: start; margin-top: 30px; }
+	.widths > * { grid-column: 1; margin: 0 0 1em; }
+	:code(14) { grid-column: 2 !important; grid-row: 1 / span 4; }
 }

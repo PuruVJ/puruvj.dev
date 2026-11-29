@@ -1,24 +1,60 @@
+/* first the css is red inside the js. at the module the page splits: js down one side, css down the other */
 @post { idea: "the css was living inside the javascript. pulled out, the bundle lost 60KB, and it cost a great api"; }
-@place clay(scissors) { after: title; }
+@group along sc { from: :text("Styled Components is a"); to: :text("This is a very,"); }
+@group row { from: :img(0); to: :text("Its just like Svelte"); }
+@group along sc { from: :text("Anyways, rant aside, this"); to: :text("Pardon the TypeScript code"); }
+@group row dr { from: :text("And yes, it automatically"); to: :img(1); }
+@group mod { from: :text("CSS Modules are a"); to: :text("Notice that our CSS"); }
+@group splitx { from: :text("And to use them,"); to: :code(4); }
+@group one { from: :text("And to use them,"); to: :code(3); }
+@group two { from: :text("Meanwhile our CSS file:"); to: :code(4); }
+@group gen { from: :text("The generated CSS is"); to: :text("Alright I took some"); }
+@group ga { from: :text("The generated CSS is"); to: :code(5); }
+@group gb { from: :text("The className is mangled,"); to: :text("Alright I took some"); }
+@group why { from: :text("Why? 🧐"); to: :text("Just kidding 😅. Here's"); }
+@group mini { from: :text("Take a look at"); to: :text("Seriously, you can check"); }
+@group babel { from: :text("Why not use the"); to: :text("But anyways, even if"); }
+@group heavy { from: :text("CSS injected by JS"); to: :text("If you want ultimate"); }
+@group perf { from: :text("Performance had become important"); to: :text("All of it was"); }
+@group did { from: :text("This is the compressed"); to: :img(5); }
+@group da { from: :text("This is the compressed"); to: :img(4); }
+@group db { from: :text("And here's the index.js"); to: :img(5); }
+@group done { from: :text("Completely minified, JS lives"); to: :img(6); }
+@group less { from: :text("Reduced Bundle Size"); to: :text("If you have been"); }
+@group cost { from: :img(7); to: :text("If you aren't using"); }
+@group splitx new { from: :text("Component:"); to: :code(8); }
+@group one { from: :text("Component:"); to: :code(7); }
+@group two { from: :text("And the CSS for"); to: :code(8); }
+@place clay(scissors) { after: :text("All of this CSS"); }
 
-:text("All of this CSS still")::say(""),
-:text("Completely minified, JS")::say("JS lives in js files, CSS lives in its own file"),
-:text("This total maneuver")::say("This total maneuver took away 60KB from my bundles") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(0)::line(6),
-:code(0)::line(7),
-:code(1)::line(6),
-:code(1)::line(7),
-:code(4)::line(4),
-:code(4)::line(5) {
-	--c: var(--st-hot);
+:code(0)::lines(5-8), :code(1)::lines(5-8), :code(4)::lines(3-6), :code(6)::lines(21-58), :code(8)::lines(1-20) { --c: var(--st-hot); }
+:text("All of this CSS")::say("It takes quite some CPU power to parse it") { font-weight: 400; }
+:text("Completely minified, JS lives")::say("JS lives in js files, CSS lives in its own file") { font-weight: 600; }
+:text("This total maneuver took")::say("This total maneuver took away 60KB from my bundles") { @loud; font-size: clamp(38px, 5.6cqi, 60px); margin-top: 0; }
+:text("Yup. I lost something:") { @loud; }
+:code(6) { max-height: 620px; overflow: auto; }
+.mini img, .did img { width: 100%; }
+@container (min-width: 1000px) {
+	.sc > pre { font-size: 15px; padding-inline: 16px; }
+	.sc { margin-top: 24px; }
+	.row, .done, .cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: center; margin-top: 30px; }
+	.row > *, .done > *, .cost > * { margin: 0; }
+	.dr > * { grid-column: 1; margin: 0 0 1em; }
+	.dr > p:last-child { grid-column: 2; grid-row: 1 / span 2; }
+	.cost > * { grid-column: 2; margin: 0 0 1em; }
+	.cost > p:first-child { grid-column: 1; grid-row: 1 / span 3; }
+	.mod, .babel, .perf { columns: 2; column-gap: 56px; }
+	.mod > *, .babel > *, .perf > * { break-inside: avoid; }
+	.babel h4, .perf h3 { column-span: all; margin-bottom: 0.6em; }
+	.splitx { display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; margin: 40px calc(-1 * var(--m)) 0; padding: 30px var(--m); background: linear-gradient(90deg, transparent 50%, var(--p1) 50%); align-items: start; }
+	.splitx > * { margin: 0; }
+	.splitx pre { font-size: 16px; }
+	.new pre { font-size: 15px; padding-inline: 14px; }
+	.new { column-gap: 64px; }
+	.gen, .did { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: end; margin-top: 30px; }
+	.gen { align-items: center; }
+	.gen > *, .did > * { margin: 0; }
+	.heavy { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 48px; align-items: center; margin-top: 30px; }
+	.heavy > * { grid-column: 1; }
+	.heavy > .cut-prop { grid-column: 2; grid-row: 1 / span 4; --prop: 360px; margin: 0; }
 }

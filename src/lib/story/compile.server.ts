@@ -52,7 +52,7 @@ export async function compile(slug: string, source: string): Promise<Page> {
 	const fail = (why: string): never => {
 		throw new Error(`${slug}/+design.css: ${why}`);
 	};
-	const src = source.replace(/\/\*[\s\S]*?\*\//g, '');
+	const src = source.replace(new RegExp(String.raw`\/\*[\s\S]*?\*\/|${STR}`, 'g'), (m) => (m.startsWith('/*') ? '' : m));
 	const date = /\d{4}-\d\d-\d\d/.exec(file_of(slug))?.[0].replaceAll('-', '.') ?? '';
 	const all = [
 		{ html: `<header class="title"><time class="when">${date}</time><h1>${title(slug)}</h1></header>`, text: 'title', tag: 'header' },
