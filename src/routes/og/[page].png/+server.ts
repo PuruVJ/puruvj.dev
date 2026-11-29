@@ -24,7 +24,7 @@ async function card(page: string): Promise<Card | null> {
 			return {
 				kicker: 'puruvj.dev / writing',
 				title: 'writing',
-				sub: 'notes from building things for the web. svelte, typescript, small libraries, and now and then life.',
+				sub: 'posts about the web, svelte, typescript, my libraries, and sometimes life.',
 			};
 		case 'work': {
 			const w = await projects();
@@ -36,14 +36,14 @@ async function card(page: string): Promise<Card | null> {
 					.map((x) => x.title)
 					.join(
 						', ',
-					)} and more: small libraries with large download counts, a few sites, and one framework.`,
+					)} and more.`,
 			};
 		}
 		case 'career':
 			return {
 				kicker: 'puruvj.dev / career',
 				title: 'career',
-				sub: 'frontend all the way down. product teams, developer tools, a database company, and the svelte team.',
+				sub: 'product teams, developer tools, a database company. on the svelte team since 2023.',
 				size: 104,
 			};
 		case 'speaking': {
@@ -51,14 +51,14 @@ async function card(page: string): Promise<Card | null> {
 			return {
 				kicker: 'puruvj.dev / talks',
 				title: 'talks',
-				sub: 'on stage and on air. mostly svelte, sometimes react, always about making the web lighter.',
+				sub: 'talks and podcasts, mostly about svelte.',
 			};
 		}
 		case 'stats':
 			return {
 				kicker: 'puruvj.dev / stats',
 				title: s?.npm ? full(s.npm.total) : 'stats',
-				sub: 'every download of every package i maintain on npm, since the very first one.',
+				sub: 'every download of my npm packages, since the first one.',
 				size: 104,
 			};
 		case 'life':

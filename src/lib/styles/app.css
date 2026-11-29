@@ -153,22 +153,6 @@
 	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1);
 	mix-blend-mode: normal;
 }
-/* a theme tapped on the chip (ThemeSwitch.svelte): the header joins the page's one picture,
-   and taps and scrolls go through */
-:root.theme-fade .top {
-	view-transition-name: none !important;
-}
-:root.theme-fade::view-transition {
-	pointer-events: none;
-}
-:root.theme-fade::view-transition-old(root) {
-	animation: none;
-	mix-blend-mode: normal;
-}
-:root.theme-fade::view-transition-new(root) {
-	animation: theme-in 340ms ease-in-out both;
-	mix-blend-mode: normal;
-}
 @keyframes theme-in {
 	from {
 		opacity: 0;

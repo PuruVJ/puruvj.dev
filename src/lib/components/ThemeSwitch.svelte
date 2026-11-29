@@ -5,8 +5,9 @@
 	// follows it through the day; let go between two hours and that in-between look is kept.
 	// the first paint needs no js: css puts the thumb on <html data-pref-theme>, or on --theme-x for
 	// a kept in-between look (both set before paint, see $lib/theme/daylight.ts).
-	import { tick } from 'svelte';
-	import { STOPS, own_pos, following, preview, choose, follow_device, follow, india, readable } from '$lib/theme/daylight.ts';
+	import { dip, dipping, flush_dip } from '$lib/theme/dip.ts';
+	import { between_of, look } from '$lib/home/dusk.ts';
+	import { STOPS, paint, own_pos, following, preview, choose, follow_device, follow, india, readable } from '$lib/theme/daylight.ts';
 
 	const LABEL = { sunrise: 'sunrise', light: 'day', sunset: 'sunset', dark: 'night' } as const;
 
@@ -34,23 +35,42 @@
 		let x: number | null = null;
 		const now_pos = () => x ?? own_pos();
 
-		// on every page but home (whose sun paints the walk), a tap fades one look into the other.
-		// walking a long page through the hours restyles and redraws all of it every frame, which a
-		// phone cannot do; this draws the new look once and the gpu fades it in over the old one
-		let fading = 0;
-		function fade(then: () => void) {
-			if (!document.startViewTransition || document.querySelector('.sheet.home')) return false;
-			const turn = ++fading;
+		// on every page but home (whose sun paints the walk), a tap fades one look into the other behind
+		// a sheet of paper. walking a long page through the hours restyles and redraws all of it every
+		// frame, which a phone cannot do
+		const home = () => !!document.querySelector('.sheet.home');
+		function fade(to: number, then: () => void) {
+			if (home()) return false;
 			root.classList.add('theme-fade');
-			const vt = document.startViewTransition(async () => {
-				x = null;
-				then();
-				await tick();
-			});
-			vt.ready.catch(() => {});
-			const end = () => turn === fading && root.classList.remove('theme-fade');
-			vt.finished.then(end, end);
+			dip(
+				to,
+				() => {
+					x = null;
+					then();
+				},
+				() => root.classList.remove('theme-fade'),
+			);
 			return true;
+		}
+
+		// dragged on a phone or a tablet, only the thumb moves under the finger: the page goes hour by
+		// hour behind the sheet, and the hour is what is kept, as with the sun on the home page
+		const narrow = matchMedia('(max-width: 1100px)');
+		const stepped = () => narrow.matches && !still() && !home();
+		let shown: number | null = null;
+		function step_to(v: number) {
+			root.classList.add('theme-move');
+			el.style.setProperty('--theme-x', v.toFixed(3));
+			const to = Math.round(v);
+			if (to === shown || dipping()) return;
+			fade(to, () => {
+				shown = to;
+				x = drag ? v : null;
+				const h = between_of(to);
+				paint(look(h, h, 1));
+				// the finger may have gone on to another hour by now
+				setTimeout(() => drag?.on && x != null && step_to(x), 180);
+			});
 		}
 
 		// run the thumb (and the page) from where it is to `to`, then keep `to` (or the device)
@@ -63,7 +83,7 @@
 				x = null;
 				return then();
 			}
-			if (!dragged && fade(then)) return;
+			if (!dragged && fade(to, then)) return;
 			const ms = Math.min(760, 240 + 200 * d);
 			const t0 = performance.now();
 			const step = (t: number) => {
@@ -113,12 +133,14 @@
 					// held only once it moves: a capture any sooner would take the click from the button
 					track.setPointerCapture(e.pointerId);
 					root.classList.add('theme-drag');
+					shown = Math.abs(own_pos() - Math.round(own_pos())) < 1e-3 ? Math.round(own_pos()) : null;
 				}
 				let v = Math.min(3, Math.max(0, under(e) + drag.off));
 				// a light pull at each hour, so a whole theme is easy to land on
 				if (Math.abs(v - Math.round(v)) < 0.07) v = Math.round(v);
 				x = v;
-				preview(v);
+				if (stepped()) step_to(v);
+				else preview(v);
 			},
 			{ signal },
 		);
@@ -132,6 +154,20 @@
 			swallow = true;
 			setTimeout(() => (swallow = false));
 			const v = x!;
+			if (el.style.getPropertyValue('--theme-x')) {
+				const to = Math.round(v);
+				const keep = () => {
+					el.style.removeProperty('--theme-x');
+					x = null;
+					choose(to);
+				};
+				if (to === shown && !dipping()) keep();
+				else {
+					el.style.setProperty('--theme-x', String(to));
+					fade(to, keep);
+				}
+				return;
+			}
 			// let go where the words cannot be read: it runs on to the nearer look where they can
 			go(readable(v), () => choose(v), true);
 		};
@@ -188,6 +224,8 @@
 		document.addEventListener('visibilitychange', tick, { signal });
 		const clock = setInterval(tick, 30_000);
 		return () => {
+			flush_dip();
+			root.classList.remove('theme-fade');
 			ac.abort();
 			clearInterval(clock);
 			cancelAnimationFrame(raf);

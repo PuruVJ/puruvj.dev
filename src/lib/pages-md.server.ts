@@ -1,4 +1,4 @@
-// every page as markdown, for agents: humans touch, agents read.
+// every page as markdown, for agents
 import { posts, projects, talks } from './content.server.ts';
 import { read_stats } from './stats/source.server.ts';
 import { project_numbers } from './project-stats.ts';
@@ -17,7 +17,7 @@ export async function home() {
 	const [p, w, s] = await Promise.all([posts(), projects(), read_stats()]);
 	return `# puru vijayvargia
 
-small, fast things for the web. on the svelte team.
+engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.
 
 - work: ${w.slice(0, 3).map((x) => `${x.title} (${x.tagline})`).join(', ')}. all of it: ${SITE}/work.md
 - career: ${CAREER.slice(0, 3).map((j) => `${j.org}, ${span(j)}`).join('; ')}. all of it: ${SITE}/career.md
@@ -76,7 +76,7 @@ export async function speaking() {
 export async function stats() {
 	const [w, s] = await Promise.all([projects(), read_stats()]);
 	if (!s) return `# stats\n\nnot counted yet.\n`;
-	let out = `# stats\n\ncounted ${s.fetchedAt}, refreshed once a day.\n\n`;
+	let out = `# stats\n\n`;
 	if (s.npm) {
 		out += `## npm downloads, all time\n\n- every package: ${full(s.npm.total)} (${Object.keys(s.npm.packages).length} packages)\n`;
 		for (const x of w) {

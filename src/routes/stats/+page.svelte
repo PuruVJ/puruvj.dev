@@ -11,7 +11,7 @@
 <Shell
 	here="/stats"
 	title="stats · puru vijayvargia"
-	description="live numbers: all-time npm downloads, github stars and lines of code across my projects."
+	description="all-time npm downloads, github stars and lines of code across my projects."
 	md="/stats.md"
 >
 	<header class="b hero">
@@ -21,7 +21,7 @@
 		</div>
 		<p class="big num">{s?.npm ? full(s.npm.total) : '–'}</p>
 		<p class="lede">
-			every download of every package i maintain on npm, since the very first one.
+			every download of my npm packages, since the first one.
 		</p>
 		{#if data.graphs.npm}<Graph g={data.graphs.npm} />{/if}
 	</header>

@@ -17,7 +17,7 @@
 	<header class="b intro">
 		<div class="h"><span>work</span><a href="/stats">stats →</a></div>
 		<h1 class="display">work</h1>
-		<p class="lede">small libraries with large download counts, a few sites, and one framework.</p>
+		<p class="lede">the libraries and sites i have made, and one framework.</p>
 	</header>
 	<aside class="b totals">
 		<div class="h"><span>all time</span></div>

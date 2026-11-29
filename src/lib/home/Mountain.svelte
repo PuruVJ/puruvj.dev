@@ -29,6 +29,17 @@
 	const sun = body('sun');
 	const moon = body('moon');
 	const s0 = sky(STILL);
+	// on a phone or a tablet the painting is a picture, baked per hour (scripts/bake-mountain.ts): as
+	// live svg its filters took safari a few hundred megabytes. only the one that shows is fetched
+	const BAKED = import.meta.glob<string>('./range/*.avif', { eager: true, query: '?url', import: 'default' });
+	const baked = (look: string, size: string) => BAKED[`./range/${look}-${size}.avif`];
+	const still_art = ['sunrise', 'light', 'sunset', 'dark']
+		.map(
+			(l) =>
+				`<picture class="still ${l}"><source media="(min-width: 761px)" srcset="${baked(l, 'tablet')}"><img src="${baked(l, 'phone')}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')"></picture>`,
+		)
+		.join('');
+	const LOOK_OF = { dawn: 'sunrise', day: 'light', dusk: 'sunset', night: 'dark' } as const;
 	const path0 = orbit();
 	// the same painting in each hour's tones (night, sunrise, day, sunset). the copies are made once,
 	// a little after the page settles, and fade in over the reader's own painting.
@@ -84,6 +95,7 @@
 		const sunS = svg.querySelector<SVGSVGElement>('.sun')!;
 		const moonS = svg.querySelector<SVGSVGElement>('.moon')!;
 		const own = mtn.querySelector<SVGSVGElement>('.paint')!;
+		const still_box = mtn.querySelector<HTMLElement>('.stills')!;
 		const veil = mtn.querySelector<SVGSVGElement>('.veil')!;
 		const copies = new Map(
 			HOURS.map((h) => [h, mtn.querySelector<HTMLCanvasElement>(`.copy[data-hour='${h}']`)!]),
@@ -111,7 +123,9 @@
 			drawing = true;
 			const el = copies.get(h)!;
 			const img = new Image();
-			const src = (img.src = copy_src(h, w, ht));
+			const src = (img.src = narrow.matches
+				? baked(LOOK_OF[h], matchMedia('(max-width: 760px)').matches ? 'phone' : 'tablet')
+				: copy_src(h, w, ht));
 			const next = () => {
 				URL.revokeObjectURL(src);
 				busy.delete(h);
@@ -459,6 +473,8 @@
 			let sum = swap ? 0 : L.own;
 			own.style.display = covered && (swap || L.own === 0) ? 'none' : '';
 			own.style.opacity = covered ? Math.min(1, 2 * sum).toFixed(3) : '1';
+			still_box.style.display = own.style.display;
+			still_box.style.opacity = own.style.opacity;
 			for (const h of HOURS) {
 				const w = weights[h] ?? 0;
 				const el = copies.get(h)!;
@@ -489,7 +505,8 @@
 			const swap = ready(oh);
 			for (const [h, el] of copies) el.style.opacity = swap && h === oh ? '1' : '';
 			own.style.opacity = '';
-			own.style.display = swap ? 'none' : '';
+			own.style.display = still_box.style.display = swap ? 'none' : '';
+			still_box.style.opacity = '';
 		}
 
 		// a hand near the sun: make every hour's copy now, so none is first drawn mid-drag (until it is,
@@ -763,6 +780,7 @@
 	<svg class="orbit" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d={path0} /></svg>
 	<div class="art">
 		<svg class="paint" viewBox="0 0 {VW} {VH}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">{@html painting}</svg>
+		<div class="stills" aria-hidden="true">{@html still_art}</div>
 		{#each HOURS as h (h)}
 			<canvas class="copy" data-hour={h} aria-hidden="true" width="0" height="0"></canvas>
 		{/each}
@@ -1020,6 +1038,56 @@
 	/* its own layer, so the sun sliding behind it never asks it to be painted again */
 	.paint {
 		will-change: transform;
+	}
+	.stills {
+		display: none;
+	}
+	@media (max-width: 1100px) {
+		.paint {
+			display: none;
+		}
+		.stills {
+			display: block;
+		}
+	}
+	/* the painting's box: 640 by 300, pinned to the bottom right */
+	.stills :global(.still) {
+		display: none;
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		height: 100%;
+		aspect-ratio: 640 / 300;
+	}
+	.stills :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+	}
+	/* it comes up gently once it is here */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(:root.js) .stills :global(img) {
+			opacity: 0;
+			transition: opacity 0.45s ease;
+		}
+		:global(:root.js) .stills :global(img.in) {
+			opacity: 1;
+		}
+	}
+	:global(:root:is([data-pref-theme='light'], [data-pref-theme='auto'], :not([data-pref-theme]))) .stills :global(.light),
+	:global(:root[data-pref-theme='sunrise']) .stills :global(.sunrise),
+	:global(:root[data-pref-theme='sunset']) .stills :global(.sunset),
+	:global(:root[data-pref-theme='dark']) .stills :global(.dark) {
+		display: block;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .stills :global(.light) {
+			display: none;
+		}
+		:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .stills :global(.dark) {
+			display: block;
+		}
 	}
 	.mtn :global(.tone-back) {
 		flood-color: var(--oil-back);
