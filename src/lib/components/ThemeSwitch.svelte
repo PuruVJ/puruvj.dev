@@ -111,6 +111,67 @@
 		}
 
 		// drag: pick up the thumb (or anywhere on the track) and slide it
+		// on a phone or a tablet the chip is one big button. pressed, it opens into a sky across the
+		// header, with the sun on its arc: slide it in the same press, or let go and tap an hour
+		const peek = el.querySelector<HTMLElement>('.peek')!;
+		let closing = 0;
+		const open = (on: boolean) => {
+			clearTimeout(closing);
+			el.classList.toggle('open', on);
+			peek.setAttribute('aria-expanded', String(on));
+		};
+		const close_soon = (ms = 650) => {
+			clearTimeout(closing);
+			closing = window.setTimeout(() => open(false), ms);
+		};
+		let opening = false;
+		let press: { id: number; x: number; y: number } | null = null;
+		peek.addEventListener(
+			'pointerdown',
+			(e) => {
+				if (e.button !== 0) return;
+				// a touch is held by what it came down on: let it go, so the slide is the window's to see
+				if (peek.hasPointerCapture(e.pointerId)) peek.releasePointerCapture(e.pointerId);
+				// the click that ends this press may land on the hour that has opened under the finger
+				opening = true;
+				press = { id: e.pointerId, x: e.clientX, y: e.clientY };
+				open(true);
+				if (!home() && !still()) melt.arm();
+			},
+			{ signal },
+		);
+		addEventListener(
+			'pointermove',
+			(e) => {
+				if (!press || press.id !== e.pointerId || Math.abs(e.clientX - press.x) < 10) return;
+				// the press has become a slide: the sun comes to the finger
+				press = null;
+				cancelAnimationFrame(raf);
+				const r = track.getBoundingClientRect();
+				box = { left: r.left, cell: r.width / 4 };
+				drag = { id: e.pointerId, x0: e.clientX, off: 0, on: true };
+				x = now_pos();
+				shown = Math.abs(own_pos() - Math.round(own_pos())) < 1e-3 ? Math.round(own_pos()) : null;
+				root.classList.add('theme-drag');
+				slide(e);
+			},
+			{ signal },
+		);
+		addEventListener('pointermove', (e) => drag?.on && drag.id === e.pointerId && el.classList.contains('open') && e.target !== track && !track.contains(e.target as Node) && slide(e), { signal });
+		for (const t of ['pointerup', 'pointercancel'] as const) addEventListener(t, () => ((press = null), opening && setTimeout(() => (opening = false), 350)), { signal });
+		peek.addEventListener('click', (e) => e.detail === 0 && (open(true), el.querySelector<HTMLElement>('.row [tabindex="0"]')?.focus()), { signal });
+		addEventListener('pointerdown', (e) => !el.contains(e.target as Node) && el.classList.contains('open') && open(false), { signal });
+		el.addEventListener('keydown', (e) => e.key === 'Escape' && el.classList.contains('open') && (open(false), peek.focus()), { signal });
+		addEventListener('scroll', () => el.classList.contains('open') && !drag && !press && open(false), { signal, passive: true });
+		function slide(e: PointerEvent) {
+			let v = Math.min(3, Math.max(0, under(e) + drag!.off));
+			// a light pull at each hour, so a whole theme is easy to land on
+			if (Math.abs(v - Math.round(v)) < 0.07) v = Math.round(v);
+			x = v;
+			if (stepped()) step_to(v);
+			else preview(v);
+		}
+
 		let drag: { id: number; x0: number; off: number; on: boolean } | null = null;
 		let swallow = false;
 		// the track's box, read once when a drag starts, so a move never asks for layout
@@ -143,12 +204,7 @@
 					root.classList.add('theme-drag');
 					shown = Math.abs(own_pos() - Math.round(own_pos())) < 1e-3 ? Math.round(own_pos()) : null;
 				}
-				let v = Math.min(3, Math.max(0, under(e) + drag.off));
-				// a light pull at each hour, so a whole theme is easy to land on
-				if (Math.abs(v - Math.round(v)) < 0.07) v = Math.round(v);
-				x = v;
-				if (stepped()) step_to(v);
-				else preview(v);
+				slide(e);
 			},
 			{ signal },
 		);
@@ -157,6 +213,7 @@
 			const was = drag.on;
 			drag = null;
 			root.classList.remove('theme-drag');
+			if (was) close_soon();
 			if (!was) return (x = null);
 			// the click that follows a drag is not a pick
 			swallow = true;
@@ -186,7 +243,8 @@
 			'click',
 			(e) => {
 				const b = (e.target as Element).closest<HTMLButtonElement>('button');
-				if (!b || swallow) return;
+				if (!b || swallow || opening || b === peek) return;
+				close_soon();
 				if (b.dataset.i != null) go(+b.dataset.i);
 				else if (b.classList.contains('auto') && !following()) go(india().pos, follow_device);
 			},
@@ -239,6 +297,7 @@
 			root.classList.remove('theme-fade');
 			ac.abort();
 			clearInterval(clock);
+			clearTimeout(closing);
 			cancelAnimationFrame(raf);
 		};
 	}
@@ -277,6 +336,11 @@
 {/snippet}
 
 <div class="chip" role="radiogroup" aria-label="theme, by time of day" {@attach chip}>
+	<button type="button" class="peek" aria-label="theme" aria-expanded="false">
+		{#each STOPS as s (s)}<span class={s}>{@render icon(s)}</span>{/each}
+	</button>
+	<div class="pane">
+	<svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 100Q50 -100 87.5 100" /></svg>
 	<button type="button" class="auto" aria-pressed={auto} aria-label="follow the device's light or dark" title="your device's light or dark, india's hour">
 		<!-- half light, half dark: the device decides -->
 		<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -289,6 +353,7 @@
 		<span class="row">
 			{#each STOPS as s, i (s)}
 				<button
+					style:--k={i}
 					type="button"
 					role="radio"
 					class="stop"
@@ -296,14 +361,15 @@
 					aria-checked={!auto && whole && at === i}
 					tabindex={at === i ? 0 : -1}
 					aria-label={LABEL[s]}
-					title={LABEL[s]}>{@render icon(s)}</button
+					title={LABEL[s]}>{@render icon(s)}<small>{LABEL[s]}</small></button
 				>
 			{/each}
 		</span>
 		<!-- the same icons in paper, showing only where the thumb is, so they turn over under it -->
 		<span class="row lit" aria-hidden="true">
-			{#each STOPS as s (s)}<span class="stop">{@render icon(s)}</span>{/each}
+			{#each STOPS as s, i (s)}<span class="stop" style:--k={i}>{@render icon(s)}</span>{/each}
 		</span>
+	</div>
 	</div>
 </div>
 
@@ -456,5 +522,157 @@
 	/* the chip's edge stays visible on every hour, even where the rule colour is close to the paper */
 	.chip {
 		border-color: color-mix(in srgb, var(--rule), var(--ink) 30%);
+	}
+	.pane {
+		display: inline-flex;
+		height: 100%;
+	}
+	.peek,
+	.arc,
+	small {
+		display: none;
+	}
+	/* a finger: one big button, that opens into a sky */
+	@media (pointer: coarse) and (max-width: 1100px) {
+		.chip {
+			position: relative;
+			height: 44px;
+			width: 64px;
+			margin-block: -14px;
+			border: 0;
+			background: none;
+		}
+		.peek {
+			display: grid;
+			place-items: center;
+			width: 64px;
+			height: 44px;
+			border: 1px solid color-mix(in srgb, var(--rule), var(--ink) 30%);
+			background: var(--paper);
+			color: var(--ink);
+			touch-action: none;
+		}
+		.peek span {
+			display: none;
+			grid-area: 1 / 1;
+		}
+		.peek :global(svg) {
+			width: 24px;
+			height: 24px;
+		}
+		:global(:root[data-pref-theme='sunrise']) .peek .sunrise,
+		:global(:root:is([data-pref-theme='light'], [data-pref-theme='auto'], :not([data-pref-theme]))) .peek .light,
+		:global(:root[data-pref-theme='sunset']) .peek .sunset,
+		:global(:root[data-pref-theme='dark']) .peek .dark {
+			display: block;
+		}
+		.pane {
+			--c: calc((100vw - 20px - 68px) / 4);
+			position: fixed;
+			z-index: 60;
+			left: 10px;
+			right: 10px;
+			top: max(8px, env(safe-area-inset-top));
+			height: 128px;
+			border: 1px solid color-mix(in srgb, var(--rule), var(--ink) 30%);
+			background: var(--paper);
+			visibility: hidden;
+			opacity: 0;
+			transform: translateY(-10px);
+			transform-origin: 100% 0;
+			transition:
+				opacity 0.16s ease,
+				transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+				visibility 0s 0.2s;
+		}
+		.chip:global(.open) .pane {
+			visibility: visible;
+			opacity: 1;
+			transform: none;
+			transition-delay: 0s;
+		}
+		.auto {
+			width: 68px;
+		}
+		.auto :global(svg) {
+			width: 24px;
+			height: 24px;
+		}
+		.track {
+			flex: 1;
+			width: auto;
+		}
+		.row {
+			width: 100%;
+		}
+		/* each hour stands on the arc: --k is its place, 0 to 3 */
+		.stop {
+			--y: calc(38px * (var(--k) - 1.5) * (var(--k) - 1.5) / 2.25 * 1);
+			position: relative;
+			width: 25%;
+			height: 100%;
+			padding: 0;
+			place-items: start center;
+		}
+		.stop :global(svg) {
+			margin-top: calc(26px + var(--y));
+			width: 24px;
+			height: 24px;
+		}
+		small {
+			display: block;
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 10px;
+			text-align: center;
+			font: 10.5px/1 var(--mono);
+			letter-spacing: 0;
+		}
+		.arc {
+			display: block;
+			position: absolute;
+			left: 68px;
+			right: 0;
+			top: 38px;
+			width: calc(100% - 68px);
+			height: 38px;
+			overflow: visible;
+		}
+		.arc path {
+			fill: none;
+			stroke: var(--ink-3);
+			stroke-width: 1.2px;
+			stroke-dasharray: 0 5px;
+			stroke-linecap: round;
+			vector-effect: non-scaling-stroke;
+		}
+		/* the sun in the hand */
+		.thumb,
+		:global(:root[data-pref-hour]:not([data-follow], .theme-move, .theme-drag)) .thumb {
+			--d: calc(var(--x) - 1.5);
+			left: calc(var(--c) / 2 - 26px);
+			top: calc(12px + 38px * var(--d) * var(--d) / 2.25);
+			bottom: auto;
+			width: 52px;
+			height: 52px;
+			border-radius: 50%;
+			transform: translateX(calc(var(--x) * var(--c)));
+		}
+		.lit,
+		:global(:root[data-pref-hour]:not([data-follow], .theme-move, .theme-drag)) .lit {
+			--d: calc(var(--x) - 1.5);
+			display: flex;
+			clip-path: circle(26px at calc(var(--c) * (var(--x) + 0.5)) calc(38px + 38px * var(--d) * var(--d) / 2.25));
+		}
+		.auto::after,
+		.stop::after {
+			content: none;
+		}
+	}
+	@media (pointer: coarse) and (max-width: 1100px) and (prefers-reduced-motion: reduce) {
+		.pane {
+			transition: none;
+		}
 	}
 </style>
