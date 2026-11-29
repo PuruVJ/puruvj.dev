@@ -7,4 +7,4 @@
 	const src = $derived(code ?? fences('chaining-promises-array-methods')[n!].code);
 </script>
 
-<Rig code={src} {stubs} strictly={n === 6} alias={n === 8} />
+<Rig code={src} {stubs} strictly={n === 6} />

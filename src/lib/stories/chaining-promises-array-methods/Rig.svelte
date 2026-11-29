@@ -1,12 +1,11 @@
 <script lang="ts">
-	let { code, stubs, strictly = false, alias = false }: { code: string; stubs: string; strictly?: boolean; alias?: boolean } = $props();
+	let { code, stubs, strictly = false }: { code: string; stubs: string; strictly?: boolean } = $props();
 	type Call = { fn: string; arg: string; a: number; b: number; bad: boolean };
 	let calls = $state<Call[]>([]);
 	let out = $state<{ text: string; hot?: boolean }[]>([]);
 	let total = $state('–');
 	let busy = $state(false);
 	let strict = $state(false);
-	let named = $state(false);
 	let off: (() => void) | null = null;
 	const SPAN = 1100;
 
@@ -44,7 +43,8 @@
 		};
 		const fake = { log: (v: unknown) => void out.push({ text: show(v) }) };
 		const Async = (async () => {}).constructor as FunctionConstructor;
-		const names = ['getUserData', 'getPosts', 'console', ...(named ? ['getUsersData'] : [])];
+		// the 2nd solution calls it getUsersData: the same function
+		const names = ['getUserData', 'getPosts', 'console', 'getUsersData'];
 		try {
 			const v = await new Async(...names, code + '\nreturn typeof usersPosts === "undefined" ? undefined : usersPosts;')(spy('getUserData'), spy('getPosts'), fake, spy('getUserData'));
 			if (v !== undefined) out.push({ text: show(v) });
@@ -66,7 +66,6 @@
 	<div class="st-bar">
 		<button type="button" onclick={run}>run</button>
 		{#if strictly}<button type="button" aria-pressed={strict} onclick={() => (strict = !strict)}>strict</button>{/if}
-		{#if alias}<button type="button" aria-pressed={named} onclick={() => (named = !named)}>getUsersData = getUserData</button>{/if}
 	</div>
 	<div class="g">
 		{#each calls as c}
