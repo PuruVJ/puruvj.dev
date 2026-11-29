@@ -128,7 +128,7 @@ h2 {
 @container (min-width: 1000px) {
 	.wall {
 		--cw: calc(var(--w) / 2 - 8px);
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		align-items: start;
 	}
 	.club {

@@ -142,9 +142,9 @@ p {
 @container (max-width: 720px) {
 	.hole :global(.cut-code) {
 		font-size: min(var(--code), 5.4cqi) !important;
-		font-size: calc(6.4px + var(--code) * 0.088) !important;
-		white-space: nowrap !important;
-		white-space: pre !important;
+		font-size: max(13px, calc(6.4px + var(--code) * 0.088)) !important;
+		white-space: pre-wrap;
+		white-space: pre-wrap !important;
 	}
 }
 </style>

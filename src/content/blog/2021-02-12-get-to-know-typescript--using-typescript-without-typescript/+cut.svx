@@ -129,8 +129,6 @@ h1 {
 		--cw: calc(var(--w) / 2 - 24px);
 	}
 	.wall :global(.cut-code) {
-		columns: 2;
-		column-gap: 48px;
 	}
 }
 </style>

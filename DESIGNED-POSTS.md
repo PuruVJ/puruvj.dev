@@ -20,6 +20,8 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - Still. No motion, boxes of content, cards, decorative lines, or script for decoration.
 - Reading text is never under 18px on a desktop. Scale tricks are for numbers and names, never for the words that explain. No thin
   column alone in an empty page.
+- Code is 15px or more on a desktop and 13px on a phone, always. A layout that needs it smaller is the wrong layout.
+- What can be played with, is: the post's own code, run by the reader, set in the page's own type (`.play`). Like the dock.
 - Before and after are told apart before the code is read: the sentence that introduces each one, or a small label over it. Never two
   listings stacked and left to be guessed.
 - Three lines of code or more stand on a pane, 18px at most, line height 1.7. Reading text has a line height of 1.5.

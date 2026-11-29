@@ -91,6 +91,7 @@ h2 {
 	margin: 10px 0 0 6%;
 }
 .dish {
+	width: 100%;
 	display: flex;
 	flex-direction: column;
 	align-items: center;

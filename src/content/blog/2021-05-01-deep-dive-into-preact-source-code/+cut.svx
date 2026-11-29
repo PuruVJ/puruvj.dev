@@ -298,6 +298,13 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 		margin-top: 28px;
 	}
 	@container (max-width: 720px) {
+		section :global(.cut-code) {
+			font-size: max(13px, min(var(--code), calc(var(--cw) / (var(--n) * 0.568))));
+			overflow-x: auto;
+		}
+		.stop :global(.cut-code) {
+			font-size: max(13px, calc(var(--w) / (var(--n) * 0.568))) !important;
+		}
 		.house {
 			grid-template-rows: 112px 104px 52px 52px;
 		}

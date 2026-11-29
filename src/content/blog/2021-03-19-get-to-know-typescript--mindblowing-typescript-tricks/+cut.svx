@@ -17,15 +17,15 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<p><T q="The level of this article" /> <T q="You only have to copy" /></p>
 </section>
 <section class="sec small">
-	<div><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p><Code n={0} lines="8" /></div>
-	<div><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p><Code n={1} lines="8" /></div>
-	<div><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p><Code n={2} lines="8" /></div>
-	<div><h2>Record</h2><p><T q="It's simply a way to" /></p><Code n={3} lines="13-14" /></div>
-	<div><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p><Code n={6} fold="= " /></div>
-	<div><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p><Code n={8} fold="=> " /></div>
-	<div><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p><Code n={12} /></div>
-	<div><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p><Code n={17} /></div>
-	<div><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div>
+	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div><div><Code n={0} lines="8" /></div>
+	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div><div><Code n={1} lines="8" /></div>
+	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div><div><Code n={2} lines="8" /></div>
+	<div class="words"><h2>Record</h2><p><T q="It's simply a way to" /></p></div><div><Code n={3} lines="13-14" /></div>
+	<div class="words"><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p></div><div><Code n={6} fold="= " /></div>
+	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div><div><Code n={8} fold="=> " /></div>
+	<div class="words"><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p></div><div><Code n={12} /></div>
+	<div class="words"><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p></div><div><Code n={17} /></div>
+	<div class="words"><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div><div></div>
 </section>
 <section class="sec huge">
 	<Prop name="bomb" />
@@ -61,7 +61,7 @@ h1 {
 }
 .small {
 	display: grid;
-	gap: 40px 40px;
+	row-gap: 16px;
 	padding-block: 20px 30px;
 }
 .small h2 {
@@ -74,7 +74,7 @@ h1 {
 	font-size: 18px;
 }
 .small :global(.cut-code) {
-	--code: 17px;
+	--code: 20px;
 }
 .huge {
 	padding-block: 70px 96px;
@@ -86,8 +86,8 @@ h1 {
 }
 .huge h2 {
 	margin: 26px 0 0 -0.03em;
-	font-size: min(16.4cqi, 180px);
-	line-height: 0.8;
+	font-size: clamp(44px, 7.4cqi, 92px);
+	line-height: 0.9;
 	color: var(--st-hot);
 }
 .huge h2 + p {
@@ -110,8 +110,10 @@ h1 {
 }
 @container (min-width: 1000px) {
 	.small {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		--cw: calc((var(--w) - 80px) / 3);
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: 48px 48px;
+		align-items: start;
+		--cw: calc((var(--w) - 48px) * 7 / 12);
 	}
 	.huge :global(.cut-prop) {
 		position: absolute;
