@@ -1,4 +1,5 @@
 ---
+archived: true
 title: 'Neodrag v3 is coming'
 description: Neodrag v3 has plugin system performance improvements, revamped architecture, deep-level of control
 lines: [neo]
