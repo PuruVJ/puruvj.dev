@@ -1115,16 +1115,6 @@
 		background: radial-gradient(ellipse 70% 100% at 50% 100%, #0d0d0c 0 60%, #3a3935 85%, transparent 86%);
 		box-shadow: 0 -1px 0 0 color-mix(in srgb, var(--ink) 35%, transparent);
 	}
-	/* the trail, out of the tunnel's dark: it starts again at the arch's floor */
-	.mountains .tunnel::after {
-		content: '';
-		position: absolute;
-		left: 50%;
-		bottom: -1px;
-		width: 1px;
-		height: 2px;
-		background: var(--trail);
-	}
 
 	/* ---------- cinema ---------- */
 	.dune {

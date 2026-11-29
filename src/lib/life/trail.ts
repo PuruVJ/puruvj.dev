@@ -160,7 +160,8 @@ export const climb = () => {
 	return (
 		// out of the tunnel heading down and to the left, then it turns onto the valley floor and
 		// becomes the treks
-		`M${u(TUNNEL)} 0L${u(TUNNEL - 0.32)} ${f(BASE * 0.45)}C${u(TUNNEL - 0.45)} ${f(BASE * 0.62)} ${u(TUNNEL - 0.4)} ${BASE - 6} ${u(TUNNEL + 0.1)} ${BASE}` +
+		// (the arch's floor is 16px down: the range hangs over the top of this drawing)
+		`M${u(TUNNEL)} 16L${u(TUNNEL - 0.32)} ${f(BASE * 0.45)}C${u(TUNNEL - 0.45)} ${f(BASE * 0.62)} ${u(TUNNEL - 0.4)} ${BASE - 6} ${u(TUNNEL + 0.1)} ${BASE}` +
 		`L${u(1.15)} ${BASE}` +
 		`L${pts.join('L')}` +
 		`C${u(11.35)} ${BASE} ${u(OUT)} ${BASE + 4} ${u(OUT)} ${PH}`
