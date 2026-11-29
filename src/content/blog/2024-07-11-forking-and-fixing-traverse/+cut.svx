@@ -1,6 +1,6 @@
 ---
 idea: 'one patch update took a package from 1.5KB to 18KB, and the comments say more is coming'
-rule: 'the column is as wide and as heavy as the package: thin, then swollen over the whole page, then thin again'
+rule: 'the three sizes are set to scale, 46px for 1.5KB: small, then swollen over the whole page, then small again. only the numbers are to scale, the words never are'
 ---
 
 <script lang="ts">
@@ -11,12 +11,9 @@ rule: 'the column is as wide and as heavy as the package: thin, then swollen ove
 </script>
 
 <Cut slug="forking-and-fixing-traverse">
-<section class="sec thin">
-	<time class="when">2024.07.11</time>
-	<h1><T title /></h1>
-	<p><T q="You might have heard of" to="property." /> <T q="It is quite a famous" /></p>
-	<p><T q="Until 0.6.8, traverse had" /> <T q="It was a simple package" /></p>
-	<p class="kb"><small>traverse 0.6.8</small>1.5KB</p>
+<section class="sec first duo">
+	<div><time class="when">2024.07.11</time><h1 class="big"><T title /></h1></div>
+	<div><p><T q="You might have heard of" to="property." /> <T q="It is quite a famous" /></p><p><T q="Until 0.6.8, traverse had" /> <T q="It was a simple package" /></p><p class="kb"><small>traverse 0.6.8</small>1.5KB</p></div>
 </section>
 <section class="sec fat">
 	<p class="lead"><T q="Recently, the author who" /></p>
@@ -27,18 +24,16 @@ rule: 'the column is as wide and as heavy as the package: thin, then swollen ove
 	<p class="lead"><T q="6 comments, and 11" /> <T q="Means the author already" /> <T q="And these comments signify" /></p>
 	<Prop name="balloon" />
 </section>
-<section class="sec thin back">
-	<p class="own"><T q="So I decided to take" /></p>
-	<p><T q="I deleted them all" /></p>
-	<p><T q="gopd ->" to="Descriptors`" /></p>
-	<p><T q="typedarray.prototype.slice ->" to="slice`" /></p>
-	<p><T q="which-typed-array ->" to="DataView);`" /></p>
-	<p><T q="I tried converting the code" to="this plan" />. <T q="Your own assumptions" /></p>
-	<p><T q="After the first attempt" /> <T q="Which means, everytime" /></p>
-	<p class="kb hot"><small>neotraverse</small>1.54KB</p>
-	<p><T q="Zero dependencies -" to="dependencies" />. <T q="Introducing [neotraverse]" /></p>
-	<Code n={2} lines="20-22" />
-	<p><T q="whereas I promise that" /></p>
+<section class="sec back">
+	<h2 class="big"><T q="So I decided to take" /></h2>
+	<p class="say"><T q="I deleted them all" /></p>
+	<div class="swap"><p><T q="gopd ->" to="Descriptors`" /></p><p><T q="typedarray.prototype.slice ->" to="slice`" /></p><p><T q="which-typed-array ->" to="DataView);`" /></p></div>
+	<p class="say"><T q="I tried converting the code" to="this plan" />. <T q="Your own assumptions" /></p>
+	<p class="say"><T q="After the first attempt" /> <T q="Which means, everytime" /></p>
+</section>
+<section class="sec end duo">
+	<div><p class="kb hot"><small>neotraverse</small>1.54KB</p></div>
+	<div><p><T q="Zero dependencies -" to="dependencies" />. <T q="Introducing [neotraverse]" /></p><Code n={2} lines="20-22" /><p><T q="whereas I promise that" /></p></div>
 </section>
 </Cut>
 
@@ -46,35 +41,22 @@ rule: 'the column is as wide and as heavy as the package: thin, then swollen ove
 p {
 	margin-top: 18px;
 }
-.thin {
-	padding-block: 60px 50px;
-}
-.thin > :global(*) {
-	max-width: 300px;
-	margin-inline: auto !important;
-	display: block;
-}
-.thin p {
-	font-size: 18px;
-	font-weight: 400;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.005em;
+.first {
+	padding-block: 72px 60px;
+	align-items: end !important;
 }
 h1 {
-	margin: 18px 0 0;
-	font-size: 34px;
-	line-height: 1;
-	font-weight: 600;
-	font-variation-settings: 'wdth' 76;
-	letter-spacing: -0.04em;
+	margin-top: 22px !important;
+	font-size: clamp(54px, 7.2cqi, 92px);
 }
 .kb {
 	font-weight: 600 !important;
 	letter-spacing: -0.05em !important;
 	line-height: 0.8 !important;
 }
-.thin .kb {
-	margin-top: 26px !important;
+.first .kb,
+.end .kb {
+	margin-top: 30px !important;
 	font-size: 46px !important;
 }
 .fat {
@@ -116,17 +98,46 @@ h1 {
 	display: block;
 	margin: 10px auto 0;
 }
-.own {
-	font-weight: 600 !important;
-}
 .hot {
 	color: var(--st-hot);
 }
 .back {
-	padding-block: 20px 96px;
-	--cw: 300px;
+	padding-block: 30px 40px;
 }
-.back :global(.cut-code) {
-	margin-top: 18px;
+.back h2 {
+	max-width: 8em;
+	font-size: clamp(50px, 7.2cqi, 92px);
+}
+.say {
+	max-width: 30em;
+	font-size: 22px;
+}
+.back h2 + .say {
+	margin-top: 26px;
+}
+/* each dependency, and the line of the platform that replaced it */
+.swap {
+	margin-block: 34px;
+}
+.swap p {
+	max-width: none;
+	margin-top: 12px;
+	font: 500 min(26px, 2.15cqi) / 1.3 var(--mono);
+	letter-spacing: -0.045em;
+}
+.end {
+	padding-block: 20px 96px;
+	align-items: end !important;
+}
+/* the same size as the first one: that is the point */
+.end :global(.cut-code) {
+	--code: 20px;
+	margin-top: 20px;
+}
+@container (max-width: 999px) {
+	.swap p {
+		font-size: min(22px, 4.4cqi);
+		overflow-wrap: anywhere;
+	}
 }
 </style>

@@ -62,20 +62,25 @@
 	});
 </script>
 
-<div class="dock-el" bind:this={el} style="--base: {baseWidth}px" aria-hidden="true">
+<div class="room"><div class="dock-el" bind:this={el} style="--base: {baseWidth}px" aria-hidden="true">
 	{#each apps as app (app)}
 		<span class="icon"><i class="clay" style="--day: url(/clay/props/{app}.webp); --night: url(/clay/props/{app}-dark.webp)"></i></span>
 	{/each}
-</div>
+</div></div>
 
 <style>
+	/* it grows out to both sides from its middle, over the edges if it must */
+	.room {
+		display: flex;
+		justify-content: center;
+	}
 	.dock-el {
 		--k: 1;
 		display: flex;
 		align-items: flex-end;
 		width: max-content;
 		height: calc(var(--base) * var(--k) + 18px);
-		margin-inline: auto;
+		flex: none;
 		padding: 9px 12px;
 		box-sizing: border-box;
 		border-radius: 20px;
@@ -96,8 +101,8 @@
 	.icon .clay {
 		position: absolute;
 		left: 50%;
-		bottom: -18%;
-		width: 148%;
+		bottom: -30%;
+		width: 176%;
 		height: auto;
 		aspect-ratio: 504 / 414;
 		translate: -50% 0;
@@ -114,10 +119,10 @@
 	}
 	@container (max-width: 720px) {
 		.dock-el {
-			--k: 0.6;
+			--k: 0.66;
 			padding-inline: 8px;
 		}
-		.icon:nth-child(n + 7) {
+		.icon:nth-child(n + 6) {
 			display: none;
 		}
 	}
