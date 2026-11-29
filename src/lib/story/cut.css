@@ -38,8 +38,9 @@
 	margin: 0;
 	max-width: 19em;
 	font-size: 20px;
-	line-height: 1.3;
-	letter-spacing: -0.014em;
+	/* 1.5 at reading size, closing up as the words get big */
+	line-height: calc(0.83em + 13.4px);
+	letter-spacing: -0.008em;
 	text-wrap: pretty;
 }
 .cut :where(p, h1, h2, h3) code {
@@ -114,7 +115,18 @@
 	padding-inline: var(--m);
 }
 .cut .sec .cut-code {
-	font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.568)));
+	font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.6)));
+	letter-spacing: -0.01em;
+}
+/* a listing: the plain posts' pane, so a block of code is seen as one thing and reads easily */
+.cut .sec .cut-code.pane {
+	--pad: clamp(14px, 2cqi, 24px);
+	box-sizing: border-box;
+	padding: calc(var(--pad) * 0.85) var(--pad);
+	background: color-mix(in srgb, var(--ink) 4%, transparent);
+	border: 1px solid var(--hair);
+	font-size: min(var(--code), 18px, calc((var(--cw) - 2 * var(--pad) - 4px) / (var(--n) * 0.6)));
+	line-height: 1.7;
 }
 .cut .top {
 	padding-block: clamp(52px, 6cqi, 84px) clamp(44px, 5cqi, 72px);
@@ -164,15 +176,20 @@
 /* a small screen: code is never too small to read, it wraps instead */
 @container (max-width: 720px) {
 	.cut .sec .cut-code {
-		font-size: max(11.5px, min(var(--code), calc(var(--cw) / (var(--n) * 0.568))));
+		font-size: max(12px, min(var(--code), calc(var(--cw) / (var(--n) * 0.6))));
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
+	}
+	.cut .sec .cut-code.pane {
+		font-size: max(12px, min(15px, calc((var(--cw) - 2 * var(--pad) - 4px) / (var(--n) * 0.6))));
+		white-space: pre;
+		overflow-x: auto;
 	}
 }
 /* on a wide screen the words that explain are bigger and wider, so they hold the page with the code */
 @container (min-width: 1000px) {
 	.cut :where(.sec p) {
-		font-size: 23px;
+		font-size: 21px;
 	}
 }
 

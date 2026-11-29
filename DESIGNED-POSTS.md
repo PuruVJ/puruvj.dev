@@ -20,6 +20,10 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - Still. No motion, boxes of content, cards, decorative lines, or script for decoration.
 - Reading text is never under 18px on a desktop. Scale tricks are for numbers and names, never for the words that explain. No thin
   column alone in an empty page.
+- Before and after are told apart before the code is read: the sentence that introduces each one, or a small label over it. Never two
+  listings stacked and left to be guessed.
+- Three lines of code or more stand on a pane, 18px at most, line height 1.7. Reading text has a line height of 1.5.
+- Headings are calm: about 72px for the title, 50px for the rest, unless the size itself says something.
 - A number never stands alone: it carries the name of what it measures, in the same breath.
 - Side by side means "compare these". Only what differs goes side by side; what is the same is shown once. The sentence that says
   what to look for comes before the code, never after it or between.

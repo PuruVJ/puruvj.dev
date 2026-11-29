@@ -1,6 +1,6 @@
 ---
 idea: 'what you write and what it compiles to are the same line, but for a dot'
-rule: 'each line of svelte 5 has what it compiles to right under it, letter under letter. what was added is red'
+rule: 'every piece of code says which side of the compiler it is on. the last pair is letter over letter, and what was added is red'
 ---
 
 <script lang="ts">
@@ -15,28 +15,43 @@ rule: 'each line of svelte 5 has what it compiles to right under it, letter unde
 	<time class="when">2025.06.28</time>
 	<h1 class="big"><T title /></h1>
 	<p><T q="For years, people have" /> <T q="And honestly? With" to="honestly?" /> <T q="With Svelte 4, they weren't" /></p>
-	<p><T q="Take this innocent-looking" to="component" />.</p>
-	<Code n={0} lines="2-5" />
-	<p><T q="Now brace yourself for" to="spits out" />.</p>
-	<div class="wall"><Code n={1} lines="15-59" mark="$$invalidate" /></div>
-	<p><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
+	<p class="lead"><T q="Take this innocent-looking" to="component" />:</p>
+	<b class="tag">you write</b>
+	<Code n={0} lines="1-8" />
+	<p class="lead"><T q="Now brace yourself for" to="spits out" />:</p>
+	<b class="tag">svelte 4 makes it into</b>
+	<div class="wall"><Code n={1} lines="15-44" /><Code n={1} lines="46-59" mark="$$invalidate" /></div>
+	<p class="lead"><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
 	<p><T q="The compiler was essentially" /> <T q="Sometimes it got it" /></p>
 	<Prop name="tophat" />
 </section>
 <section class="sec five">
 	<h2 class="big"><T q={`Svelte 5's "magic"`} /></h2>
-	<p><T q="When you write:" to="write" /></p>
-	<div class="pair"><Code n={8} lines="1" /><Code n={9} lines="1" mark="$" /></div>
-	<div class="pair"><Code n={8} lines="2" /><Code n={9} lines="2" mark="$,set" /></div>
+	<p class="lead"><T q="Now, let's look at the exact" to="Svelte 5" />:</p>
+	<b class="tag">you write</b>
+	<Code n={3} lines="1-8" mark="$state" />
+	<p class="lead"><T q="And here's what it compiles" to="compiles to" />:</p>
+	<b class="tag">svelte 5 makes it into</b>
+	<Code n={4} lines="4-20" mark="$" />
+	<p class="lead"><T q="Hold up." /> <T q="That's... actually" to="readable?" /></p>
+	<p><T q="Here's the beautiful part" to="by hand." /></p>
+	<div class="turn">
+		<p class="lead"><T q="When you write:" to="write" />:</p>
+		<Code n={8} lines="1-2" />
+		<p class="lead"><T q="The compiler performs a" to="transformation" />:</p>
+		<Code n={9} lines="1-2" mark="$,set" />
+	</div>
 	<h2 class="big"><T q="That's it. No complex" to="That's it." /></h2>
 	<p><T q="No complex dependency" /> <T q="Just a simple, predictable" /></p>
-	<p><T q="Here's the beautiful part" to="by hand." /></p>
-	<Code n={4} lines="7-11" />
-	<p><T q="Hold up." /> <T q="That's... actually" to="readable?" /></p>
 </section>
 <section class="sec same">
-	<p><T q="This is essentially the same" to="for years" />.</p>
-	<Code n={5} lines="1" /><Code n={6} lines="1" /><Code n={7} lines="1" /><Code n={3} lines="2" hot={[2]} />
+	<p class="lead"><T q="This is essentially the same" to="for years" />.</p>
+	<div class="club">
+		<b class="tag">react</b><Code n={5} lines="1" />
+		<b class="tag">solid</b><Code n={6} lines="1" />
+		<b class="tag">angular</b><Code n={7} lines="1" />
+		<b class="tag">svelte 5</b><Code n={3} lines="2" hot={[2]} />
+	</div>
 	<p><T q="Svelte 5 has simply joined" /></p>
 	<h2 class="big"><T q="The magic isn't in" /></h2>
 	<p><T q="That's the best kind" /></p>
@@ -48,79 +63,87 @@ p {
 	max-width: 34em;
 	margin-top: 18px;
 }
+.lead {
+	margin-top: 40px;
+}
 .four {
 	padding-block: 60px 30px;
 }
 h1 {
 	margin-top: 22px !important;
-	max-width: 9em;
-	font-size: clamp(48px, 7.6cqi, 94px);
+	max-width: 11em;
+	font-size: clamp(44px, 6.4cqi, 80px);
 }
-.four > :global(.cut-code) {
-	--code: 30px;
-	margin-block: 14px 24px;
+/* which side of the compiler the code under it is on */
+.tag {
+	display: block;
+	margin: 14px 0 8px;
+	font: 400 14px var(--mono);
+	color: var(--ink-2);
 }
 .wall {
-	opacity: 0.85;
-	margin-block: 16px 26px;
-}
-.wall :global(.cut-code) {
-	--code: 17px;
-	line-height: 1.3;
+	display: grid;
+	gap: 16px;
+	--code: 15px;
 }
 .four :global(.cut-prop) {
-	--prop: clamp(250px, 34cqi, 430px);
+	--prop: clamp(240px, 30cqi, 380px);
 	position: relative;
 	display: block;
-	margin-left: auto;
+	margin: 20px 0 0 auto;
 }
 .five {
-	padding-block: 50px 30px;
+	padding-block: 40px 30px;
 }
 h2 {
-	margin-block: 34px 20px !important;
-	font-size: clamp(42px, 6.4cqi, 78px);
-	line-height: 0.92 !important;
+	margin-block: 20px !important;
+	max-width: 13em;
+	font-size: clamp(38px, 5cqi, 62px);
+	line-height: 0.95 !important;
 }
-.pair {
-	margin-top: 26px;
+.turn {
+	margin-block: 60px 50px;
 }
-/* both lines at one size, the longer one's, so letter stands under letter */
-.pair :global(.cut-code) {
-	font-size: min(calc(var(--w) / 17), 64px) !important;
-	line-height: 1.16;
-	letter-spacing: -0.035em;
+/* both pairs at one size, the longer one's, so letter stands over letter */
+.turn :global(.cut-code) {
+	--n: 29 !important;
+	--code: 46px;
+	margin-top: 10px;
+	line-height: 1.5;
 	white-space: pre !important;
-}
-.pair :global(.cut-code:first-child) {
-	color: var(--ink);
-}
-.five > :global(.cut-code) {
-	--code: 30px;
-	margin-block: 16px;
+	font-size: min(46px, calc(var(--w) / 17.6)) !important;
 }
 .same {
 	padding-block: 30px 96px;
 }
-.same :global(.cut-code) {
-	--code: 44px;
-	line-height: 1.3;
+.club {
+	display: grid;
+	grid-template-columns: 1fr;
+	margin-block: 20px 30px;
+	--code: 26px;
 }
-.same p + :global(.cut-code) {
-	margin-top: 18px;
+.club :global(.cut-code) {
+	line-height: 1.5;
 }
 @container (min-width: 1000px) {
+	.wall {
+		--cw: calc(var(--w) / 2 - 8px);
+		grid-template-columns: 1fr 1fr;
+		align-items: start;
+	}
+	.club {
+		grid-template-columns: 160px 1fr;
+		align-items: baseline;
+		row-gap: 10px;
+		--cw: calc(var(--w) - 160px);
+	}
+	.club .tag {
+		margin: 0;
+	}
 	.four :global(.cut-prop) {
 		position: absolute;
 		right: var(--m);
-		bottom: 10px;
-	}
-	.wall {
-		--cw: calc(var(--w) / 2 - 24px);
-	}
-	.wall :global(.cut-code) {
-		columns: 2;
-		column-gap: 48px;
+		bottom: -40px;
 	}
 }
 </style>
