@@ -17,6 +17,8 @@ function outward(html: string) {
 					.replace(/→/g, '<span class="arr">→</span>')
 					.replace(/↗/g, '<span class="arr ne">↗</span>'),
 		);
+		// posts link each other as ../writing/x, which is only right one folder deep: their /full pages are two
+		attrs = attrs.replace(/\bhref="\.\.\/writing\//, 'href="/writing/');
 		const href = /\bhref="([^"]*)"/.exec(attrs)?.[1];
 		// files, not pages (the résumé, the feed, markdown copies): the router's viewport prefetch
 		// would download them just for being on screen

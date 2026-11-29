@@ -17,10 +17,10 @@ export async function post_page(params: { slug: string }, full: boolean) {
 		? all
 				.filter((p) => p.series === me.series)
 				.reverse()
-				.map((p) => ({ slug: p.slug, title: p.title }))
+				.map((p) => ({ slug: p.slug, title: p.title.replaceAll('`', '') }))
 		: [];
 	const n = all.length - all.indexOf(me);
-	const link = (r?: { href: string; title: string }) => (r ? { href: r.href, title: r.title } : null);
+	const link = (r?: { href: string; title: string }) => (r ? { href: r.href, title: r.title.replaceAll('`', '') } : null);
 	return {
 		slug: params.slug,
 		n,

@@ -182,3 +182,15 @@
 .prose.story > .st-code.flush + ogygia-region {
 	margin-top: 0;
 }
+/* a panel under words keeps its distance; the code inside a block is the block's own */
+.prose.story > ogygia-region > .st-live {
+	margin-top: 1.3em;
+}
+.prose.story > .st-code.flush + ogygia-region > .st-live {
+	margin-top: 0;
+}
+.prose.story .st-code code {
+	padding: 0;
+	border: 0;
+	background: none;
+}

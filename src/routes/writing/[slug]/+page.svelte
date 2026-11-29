@@ -34,7 +34,7 @@
 			<span>writing</span>
 			<a href="/writing">← all writing</a>
 		</div>
-		<h1>{low(data.title)}</h1>
+		<h1>{low(data.title.replaceAll('`', ''))}</h1>
 		<p class="lede">{data.description}</p>
 	</header>
 	<aside class="b meta">
@@ -43,7 +43,7 @@
 			<div><dt>published</dt><dd><time datetime={data.date}>{dotted(data.date)}</time></dd></div>
 			<div><dt>reading</dt><dd>{data.minutes} min</dd></div>
 			{#if data.series}<div><dt>series</dt><dd><a class="ln" href="#series">{data.series.name}, {part} of {data.series.posts.length}</a></dd></div>{/if}
-			<div><dt>also as</dt><dd>{#if data.story}<a class="ln" href="/writing/{data.slug}/full">the full post</a>, {:else if data.has_story}<a class="ln" href="/writing/{data.slug}">the short version</a>, {/if}<a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
+			<div><dt>also as</dt><dd>{#if data.story}<a class="ln" href="/writing/{data.slug}/full">the full post</a>,&nbsp;{:else if data.has_story}<a class="ln" href="/writing/{data.slug}">the short version</a>,&nbsp;{/if}<a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
 		</dl>
 		<!-- the papers sit in the margin of a short post; a long one has its contents there, so the mic waits here -->
 		{#if data.props.length}{#each data.props as p, i (p)}<i class="clay prop" class:second={i > 0} style="--day: url(/clay/props/{p}.webp); --night: url(/clay/props/{p}-dark.webp)" aria-hidden="true"></i>{/each}{:else if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
