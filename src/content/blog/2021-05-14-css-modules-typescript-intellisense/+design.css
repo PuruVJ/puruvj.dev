@@ -1,16 +1,30 @@
+/* you type the dot, and everything there is to do comes up under the dot, the way the list would */
 @post { idea: "you type the dot and the list of classes comes up"; }
-@place clay(candy) { after: title; }
+@group open { from: :text("Are you a TypeScript"); to: :text("And the fun part"); }
+@group dotlist { from: :text("The Best Way"); to: :text("Oh, and in case"); }
+@group hm { from: :text("VSCode extension"); to: :text("It involves making a"); }
+@place clay(candy) { after: :text("VSCode - VSCode has"); }
+@label word { text: "styles."; before: .dotlist; }
 
-:text("Are you a TypeScript")::say("Are you a TypeScript user, who's using CSS modules and ever ran into this little problem where you type styles."),
-:text("And here's your setup.")::say("In less than 5 minutes."),
-:text("And here's your setup.")::say("Super simple, right?"),
-:text("God forbid if you have")::say("God forbid if you have to resort to this!") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
+.word { margin: 56px 0 0 -0.04em !important; font: 500 clamp(56px, 7.4cqi, 84px)/1 var(--mono) !important; letter-spacing: -0.02em; color: var(--ink) !important; }
+.dotlist { --text: none; padding-left: clamp(14px, 4cqi, 60px); }
+.dotlist h2 { margin-top: 0.4em !important; }
+.dotlist h3 { font-size: clamp(25px, 3cqi, 34px); }
+:text("Magic!!!") { @loud; }
+:code(0), :code(1) { font-size: clamp(13px, 1.8cqi, 19px); }
+:text("And here's your setup.") { @loud; font-size: clamp(34px, 5cqi, 56px); }
+:text("And here's your setup.")::say("And here's your setup.") { font-weight: inherit; }
+:text("God forbid if you") { font-weight: 600; }
+:text("VSCode - VSCode has") li + li { margin-top: 0.7em; }
+@container (min-width: 1000px) {
+	.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: center; margin-top: 30px; }
+	.open > * { grid-column: 1; margin: 0 0 1em; }
+	:img(0) { grid-column: 2 !important; grid-row: 1 / span 3; }
+	:text("VSCode - VSCode has") { --text: 40em; }
+	:text("VSCode - VSCode has") + .cut-prop { --prop: 360px; position: absolute; right: var(--m); margin: -40px 0 0; }
+	.dotlist { padding-left: calc(6 * 0.6 * clamp(56px, 7.4cqi, 84px)); margin-right: 0; margin-top: -8px; }
+	.hm { columns: 2; column-gap: 56px; margin-top: 30px; }
+	.hm > * { break-inside: avoid; }
+	.hm > h3:first-child { margin-top: 0 !important; }
+	.hm :is(h3, h4) { break-after: avoid; }
 }

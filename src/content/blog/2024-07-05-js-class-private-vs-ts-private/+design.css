@@ -1,24 +1,51 @@
-@post { idea: "typescript''s private is invisible, not inaccessible. and asked a million times, #count costs a millisecond"; }
+/* what typescript hides is hollow: it is there, and you can still read it */
+@post { idea: "typescript's private is invisible, not inaccessible. and asked a million times, #count costs a millisecond"; }
+@group twins { from: :text("If you are a"); to: :code(1); }
+@group js { from: :text("If you are a"); to: :code(0); }
+@group ts { from: :text("TypeScript has had public"); to: :code(1); }
+@group lies { from: :text("Input:"); to: :code(4); }
+@group in { from: :text("Input:"); to: :code(2); }
+@group out { from: :text("JS Output:"); to: :code(3); }
+@group decl { from: :text("Declaration(d.ts) output:"); to: :code(4); }
+@group snape { from: :text("There is nothing stopping"); to: :text("Snape's eyes were fixed"); }
+@group perf { from: :text("We know TypeScript lies."); to: :text("However if you wanna"); }
+@group along bench { from: :text("We'll use an extremely"); to: :text("And this is it."); }
+@group meas { from: :code(7); to: :text("So private property access"); }
+@group cache { from: :text("The above is the"); to: :code(10); }
+@group ca { from: :text("The above is the"); to: :code(9); }
+@group cb { from: :text("And this is the"); to: :code(10); }
+@group why { from: :text("The very first time,"); to: :text("I bet this is"); }
 @place clay(padlock) { after: title; }
 @place Bench { after: :code(8); }
 
-:text("Which one is faster:")::say("Which one is faster: private count or #count?"),
-:text("TypeScript lies to you.")::say("TypeScript lies to you."),
-:text("TLDR: There is no")::say("TLDR: There is no performance difference for most any practical use case. Literally none.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
+:text("Which one is faster:") { @loud; font-size: clamp(31px, 4.6cqi, 56px); max-width: 12em; }
+:text("Which one is faster:") code { font-size: 0.92em; letter-spacing: -0.06em; }
+:text("Which one is faster:") code:first-of-type { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+:code(1)::word("private"), :code(2)::word("private"), :code(4)::word("private") { --c: transparent; -webkit-text-stroke: 0.7px var(--ink); letter-spacing: 0.02em; }
+:code(0) { --x: 0; }
+:code(0), :code(1) { font-size: clamp(16px, 1.9cqi, 21px); }
+:text("TypeScript lies to you.")::say("TypeScript lies to you.") { @loud; font-size: clamp(38px, 5.6cqi, 60px); margin-top: 0; }
+:code(3)::line(4) { --c: var(--st-hot); }
+:code(6), :code(7), :code(8) { @bare; margin-block: 14px 22px; font-size: clamp(16px, 2.7cqi, 30px); line-height: 1.4; }
+:code(7)::line(1), :code(8)::line(1) { --c: var(--st-hot); }
+:text("TLDR: There is no") { font-size: 1.2em; line-height: 1.4; }
+@container (min-width: 1000px) {
+	.twins { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: end; margin-top: 30px; }
+	.twins > * { margin: 0; }
+	.lies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin-top: 24px; }
+	.lies > * { margin: 0; }
+	.lies pre { font-size: 15px; padding-inline: 16px; }
+	.snape { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); column-gap: 56px; margin-top: 34px; align-items: start; }
+	.snape > * { grid-column: 1; margin: 0 0 1em; }
+	:text("Snape's eyes were fixed") { grid-column: 2 !important; grid-row: 1 / span 3; }
 
-:code(7)::line(1),
-:code(8)::line(1),
-:code(2)::word("private"),
-:code(5)::word("#a"),
-:code(5)::word("#b") {
-	--c: var(--st-hot);
+	.perf { columns: 2; column-gap: 56px; }
+	.perf > * { break-inside: avoid; }
+	:text("TLDR: There is no") { column-span: all; max-width: none; margin-block: 0.8em; }
+	.along > pre { font-size: 15px; }
+	.along > :code(6) { grid-column: 1; grid-row: auto; font-size: 30px; }
+	.cache { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+	.cache > * { margin: 0; }
+	.why { columns: 2; column-gap: 56px; margin-top: 24px; }
+	.why > * { break-inside: avoid; }
 }

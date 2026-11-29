@@ -1,19 +1,63 @@
+/* every era opens with its size, and the size is the size of the type */
 @post { idea: "the same app, smaller every time: 146KB, 120, 85, 62, 28.5, while it did more and more"; }
+@group open { from: :text("macOS is an amazing"); to: :text("So that's what I"); }
+@group era { from: :text("I began working on"); to: :text("See?! So much stuff"); }
+@group e1 { from: :text("Here's the package.json dependencies field of"); to: :text("See?! So much stuff"); }
+@group fast { from: :text("So this was the"); to: :text("I also got rid"); }
+@group then { from: :text("I was still not"); to: :text("Then, I did something"); }
+@group pre { from: :text("Yepp!! I did that."); to: :text("Here's the package.json dependencies field 👇"); }
+@group styled { from: :text("So in my quest"); to: :text("But with styled-components, because"); }
+@group min { from: :img(1); to: :text("And I couldn't use"); }
+@group scss { from: :text("So it was then"); to: :code(2); }
+@group gold { from: :text("I began migrating on"); to: :text("I continued on the"); }
+@group moved { from: :text("The process of migrating"); to: :text("Because Svelte's state is"); }
+@group swap { from: :text("So this 👇"); to: :code(5); }
+@group was { from: :text("So this 👇"); to: :code(4); }
+@group is { from: :text("became this in svelte"); to: :code(5); }
+@group glob { from: :text("Yes, global state would've"); to: :text("I copied the atoms"); }
+@group style { from: :text("What about Styles?"); to: :img(2); }
+@group obs { from: :text("This comes as no"); to: :text("And some components that"); }
+@group motion { from: :text("macOS is an Operating"); to: :text("Here's a little example."); }
+@group anim { from: :text("Animating that with Framer"); to: :text("It's very clean and"); }
+@group was { from: :text("Animating that with Framer"); to: :text("I'm a JS guy"); }
+@group is { from: :text("Doing the same thing"); to: :text("It's very clean and"); }
+@group trans { from: :text("Transitions in Svelte are"); to: :text("I added in transitions"); }
+@group fin { from: :text("Final Words"); to: :text("Hope you liked this"); }
 @place clay(dolls) { after: title; }
+@label kb k1 { text: "React 146KB"; before: :text("I began working on"); }
+@label kb k2 { text: "on Vite 120KB"; before: .then; }
+@label kb k3 { text: "CSS Modules 85KB"; after: .scss; }
+@label kb k4 { text: "code splitting 62KB"; after: :text("And this is when"); }
+@label kb k5 { text: "Svelte 28.5KB"; after: :text("But the extent of"); }
 
-:text("The process of")::say("The process of migrating to Svelte from a React app was gruelling and hard and rough and mentally taxing."),
-:text("I'm a JS guy first.")::say("I'm a JS guy first."),
-:text("Really, moving to")::say("A lot of React developers treat Svelte as a toy(I was one of them), but really, it isn't a toy.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(8)::word("await") {
-	--c: var(--st-hot);
+.kb { --u: min(0.112cqi, 1.36px); display: block; max-width: none; margin: 44px 0 26px -0.04em !important; font: 600 calc(var(--u) * var(--k))/0.9 var(--sans) !important; font-variation-settings: 'wdth' 78 !important; letter-spacing: -0.05em; color: var(--ink) !important; font-variant-numeric: lining-nums; white-space: nowrap; }
+.k1 { --k: 146; }
+.k2 { --k: 120; }
+.k3 { --k: 85; }
+.k4 { --k: 62; }
+.k5 { --k: 28.5; color: var(--st-hot) !important; font-size: max(16px, calc(var(--u) * var(--k))) !important; }
+:text("Ignore the line above,") { @loud; }
+:code(4), :code(5) { font-size: clamp(13px, 1.6cqi, 18px); }
+:code(8)::word("await") { --c: var(--st-hot); }
+@container (min-width: 1000px) {
+	.open { display: block; }
+	.open > * { --text: 33em; }
+	.era, .pre, .fast, .styled, .gold, .moved, .motion, .trans, .obs { columns: 2; column-gap: 56px; }
+	.era > *, .pre > *, .fast > *, .styled > *, .gold > *, .moved > *, .motion > *, .trans > *, .obs > * { break-inside: avoid; }
+	.era .k1 { column-span: all; }
+	.e1 { margin-top: 0; }
+	.moved p:nth-child(2) { column-span: all; }
+	.min, .scss, .glob { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; margin-top: 30px; align-items: start; }
+	.min > *, .scss > *, .glob > * { grid-column: 1; margin: 0 0 1em; }
+	.min > p:has(img) { grid-row: 1 / span 2; }
+	.min > p:not(:has(img)) { grid-column: 2; }
+	.scss > pre, .glob > pre { grid-column: 2; grid-row: 1 / span 6; }
+	.swap, .anim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; margin-top: 30px; align-items: start; }
+	.swap > *, .anim > * { margin: 0; }
+	.swap pre, .anim pre, .trans pre { font-size: 15px; padding-inline: 14px; }
+	.style { display: grid; grid-template-columns: minmax(0, 1fr) 460px; column-gap: 56px; }
+	.style > * { grid-column: 1; margin: 0 0 1em; }
+	.style > p:has(img) { grid-column: 2; grid-row: 1 / span 3; }
+	.fin { columns: 2; column-gap: 56px; }
+	.fin h2 { column-span: all; margin-bottom: 0.5em; }
 }
