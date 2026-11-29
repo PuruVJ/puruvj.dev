@@ -79,8 +79,12 @@ export function settle() {
 	if (x == null) return clear();
 	const h = between_of(x);
 	paint(look(h, h, 0));
-	root().style.setProperty('--theme-x', x.toFixed(3));
+	root().style.setProperty('--theme-x', mark_at(x));
 }
+
+/** where the chip marks a kept look. between night and sunrise it is past the moon, then, nearer the
+ *  morning, before the sunrise: the day wraps round and the chip's row does not */
+const mark_at = (x: number) => (x > 3.5 ? x - 4 : x).toFixed(3);
 
 /**
  * a look shown for a moment (the chip being dragged): painted, not kept. it can be asked for many
@@ -180,7 +184,7 @@ export const prepaint = () =>
 				var dark = lum < 0.48;
 				r.style.colorScheme = dark ? 'dark' : 'light';
 				r.style.setProperty('--glow-blend', dark ? 'screen' : 'multiply');
-				r.style.setProperty('--theme-x', x.toFixed(3));
+				r.style.setProperty('--theme-x', (x > 3.5 ? x - 4 : x).toFixed(3));
 				r.classList.add('glow');
 				r.setAttribute('data-pref-hour', x.toFixed(3));
 			} catch {}

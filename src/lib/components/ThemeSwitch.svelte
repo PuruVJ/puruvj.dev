@@ -381,11 +381,17 @@
 			inset: -10px 0;
 		}
 	}
-	/* a kept look between two hours: at rest the thumb is a thin needle at the exact spot between
-	   them, not a cell lying half over each icon. while it is dragged or running it is a cell again */
+	/* a kept look between two hours: at rest the thumb is a small tick on the chip's bottom edge, at
+	   the exact spot between them, under the icons and never through one. while it is dragged or
+	   running it is a cell again */
+	:global(:root[data-pref-hour]:not(.theme-move, .theme-drag)) .track {
+		--x: clamp(-0.44, var(--theme-x, var(--i)), 3.44);
+	}
 	:global(:root[data-pref-hour]:not(.theme-move, .theme-drag)) .thumb {
 		left: calc(var(--c) / 2 - 1.5px);
 		width: 3px;
+		top: auto;
+		height: 3px;
 	}
 	:global(:root[data-pref-hour]:not(.theme-move, .theme-drag)) .lit {
 		display: none;
