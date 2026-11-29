@@ -1,6 +1,6 @@
 ---
-idea: 'a class you cannot chain is just functions with extra steps. so it is a menu now, and you get what you order'
-rule: 'set like a menu, every course a list of functions, and the one thing ordered is red'
+idea: 'a class you cannot chain should not be a class. so it is a menu of functions now, and you get what you order'
+rule: 'set like a menu, every course in the middle of the page under the cloche, and the one thing ordered is red'
 ---
 
 <script lang="ts">
@@ -12,126 +12,106 @@ rule: 'set like a menu, every course a list of functions, and the one thing orde
 
 <Cut slug="neotraverse-1-0">
 <section class="sec said">
-	<span class="when kick">2026.06.05&ensp;<T title /></span>
-	<h1 class="big"><T q="**a class you can't" to="steps.**" /></h1>
-	<p><T q={"`Traverse` isn't chainable"} /> <T q="Every call is `new" /></p>
-	<p><T q="So the class was pure" to="call `get`" />.</p>
-	<p><T q="So I threw the ergonomics" /> <T q="No subpath, no" /></p>
+	<time class="when">2026.06.05</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="Until now, neotraverse" /> <T q="You'd write" /></p>
+	<p><T q="You can't chain it" /> <T q="You can't do" /> <T q="You make the class" /> <T q="Every single time" /> <T q="So why is it" /></p>
+	<p><T q="It was worse than" /> <T q="All the methods live" /> <T q="If all you want is" /></p>
+	<p><T q="So I dropped the class" /></p>
 	<Code n={0} lines="1" mark="get" />
-	<p class="order"><T q="reach for `get` and you" /></p>
+	<p class="order"><T q="If you import only `get`" /></p>
+	<p><T q="And once they were all" to="😅" /></p>
 </section>
 <section class="sec menu">
-	<h2 class="big"><T q="Lodash for object" to="trees" /></h2>
+	<h2 class="big"><T q="Lodash, but for" to="objects" /></h2>
+	<p><T q="They work on objects, arrays" /></p>
 	<Prop name="cloche" />
-<div class="dish"><h3>Walk and transform</h3><p class="list"><T q={"`forEach`, `map`, `reduce`"} to={"`walk`"} /></p><Code n={1} lines="4" fold="(typeof" /></div>
-<div class="dish"><h3>Array-style queries</h3><p class="list"><T q={"`find`, `filter`, `some`, `every` (short"} to={"`every`"} /></p><Code n={2} lines="3" /></div>
-<div class="dish"><h3>Paths</h3><p class="list"><T q={"`get` / `set` / `has` on key"} to={"`has`"} /></p><Code n={3} lines="5" fold="); " /></div>
-<div class="dish"><h3>The lodash-y bunch</h3><p class="list"><T q={"`clone` (deep), `merge`"} to={"`diff`"} /></p><Code n={4} lines="3" fold="; " /></div>
-<div class="dish"><h3>Lazy iteration and async</h3><p class="list"><T q={"`entries` / `values` are"} to={"`values`"} /></p><Code n={5} lines="5-7" mark="await" /></div>
-	<p class="none"><T q="None of this needs a class" /> <T q="It's just functions you" /></p>
+	<div class="dish"><p><T q="`forEach`, `map`, `reduce`" /></p><Code n={1} lines="4" fold="(typeof" /></div>
+	<div class="dish"><p><T q="`find`, `filter`, `some`" /></p><Code n={2} lines="3-5" /></div>
+	<div class="dish"><p><T q="`get`, `set` and `has`" /> <T q="And `select` takes" /></p><Code n={3} lines="3-4" /></div>
+	<div class="dish"><p><T q="Then come the ones that" /></p><Code n={4} lines="3" fold="; " /></div>
+	<div class="dish"><p><T q="`entries` and `values` hand" /> <T q="And `forEachAsync`" /></p><Code n={5} lines="5-7" /></div>
+	<p class="none"><T q="No class and no wrapper" /> <T q="You import the functions" /></p>
 </section>
 <section class="sec bill">
-	<p class="fast big"><T q="**~4.96× faster" to="on average" /></p>
-	<p><T q="This time they bought" /> <T q="The engine allocates" to="don't read." /></p>
-	<p><T q="the *entire* functional" to="5.8 KB brotli" />, <T q="but you only ship the" /></p>
-	<p><T q="I put the whole thing through" /> <T q="Good thing I" /></p>
-	<p><T q="The old `clone`/`map`" to="clone's prototype" />.</p>
+	<h2 class="big"><T q="It got lotttt" to="faster" /></h2>
+	<p><T q="I honestly thought" /> <T q="They didn't!!" /> <T q="On average it is about" /></p>
+	<p><T q="It's faster mostly because" /> <T q="The old way made" /> <T q="Now there's one small" /></p>
+	<h2 class="big"><T q="Then I tried to break" to="it" /></h2>
+	<p><T q="The obvious attack" /> <T q="I could've stopped" /> <T q="I kept going" /></p>
+	<p><T q="Every check in the code" /> <T q="But you can pass" /> <T q="It's not equal to" /> <T q="Then JavaScript turned" to="🤯" /></p>
+	<p><T q="Now the key is turned" /> <T q="What gets checked" /></p>
 	<Code n={7} lines="3-5" />
-	<p><T q={"keys are coerced to a primitive"} to="always agree" />.</p>
-	<p><T q="Sometimes refusing is" /> <T q="Sometimes you actually" /></p>
+	<h2 class="big"><T q="What if the object is" /></h2>
+	<p><T q="I tried making a v2" /> <T q="I benchmarked it" /> <T q="It wasn't 😅" to="😅" /></p>
+	<p><T q="But it could do something" /> <T q="It never runs out" /> <T q="So I stopped trying" /></p>
 	<Code n={9} lines="8-10" />
-	<p><T q="It is not a free" /></p>
-	<p class="fast big"><T q="Go forth and" /></p>
+	<p><T q="That's it! Go try" to="💚" /></p>
 </section>
 </Cut>
 
 <style>
 p {
-	max-width: 34em;
+	max-width: 31em;
 	margin-top: 18px;
 }
 .said {
-	padding-block: 60px 30px;
+	padding-block: 72px 30px;
 }
 h1 {
 	margin-top: 22px !important;
-	font-size: clamp(54px, 9.6cqi, 118px);
+	font-size: clamp(46px, 5.6cqi, 72px);
 }
-h1 :global(strong),
-.fast :global(strong) {
-	font-weight: inherit;
+h1 + p {
+	margin-top: 30px;
 }
-.said :global(.cut-code) {
-	--code: 40px;
+h2 {
+	margin-top: 72px !important;
+	font-size: clamp(36px, 4cqi, 50px);
+}
+.sec :global(.cut-code) {
+	--code: 22px;
 	margin-top: 22px;
 }
 .order {
-	font-size: clamp(28px, 3.8cqi, 44px);
-	line-height: 1.08;
+	font-size: 24px;
 }
+/* the menu: every course in the middle of the page, under the cloche */
 .menu {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
-	padding-block: 50px 30px;
-}
-h2 {
-	font-size: clamp(50px, 8cqi, 100px);
+	padding-block: 20px 20px;
 }
 .menu :global(.cut-prop) {
-	--prop: clamp(250px, 34cqi, 430px);
+	--prop: clamp(250px, 32cqi, 400px);
 	position: relative;
 	display: block;
-	margin-left: 6%;
+	margin: 10px 0 0 6%;
 }
 .dish {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin-top: 44px;
+	margin-top: 46px;
 }
-h3 {
+.dish p {
 	margin: 0;
-	font-size: 20px;
-	font-weight: 500;
-	font-style: italic;
-	letter-spacing: -0.02em;
-}
-.list {
-	max-width: none;
-	margin-top: 8px;
-	font-size: clamp(32px, 5.4cqi, 64px);
-	line-height: 1.1;
-	letter-spacing: -0.03em;
-}
-.list :global(code) {
-	font-weight: 500;
-	letter-spacing: -0.07em;
+	max-width: 30em;
 }
 .dish :global(.cut-code) {
-	--code: 18px;
-	margin-top: 12px;
+	margin-top: 16px;
 	text-align: left;
-	color: var(--ink-2);
 }
 .none {
-	margin-top: 54px;
-	font-size: clamp(24px, 3cqi, 34px);
-	line-height: 1.12;
-	max-width: 22em;
+	margin-top: 56px;
+	font-size: 24px;
 }
 .bill {
-	padding-block: 40px 96px;
+	padding-block: 10px 96px;
 }
-.fast {
-	max-width: none;
-	margin-top: 30px;
-	font-size: clamp(46px, 7.6cqi, 96px) !important;
-	line-height: 0.9 !important;
-}
-.bill :global(.cut-code) {
-	--code: 26px;
-	margin-top: 16px;
+.bill h2 + p {
+	margin-top: 22px;
 }
 </style>
