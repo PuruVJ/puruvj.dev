@@ -1,0 +1,59 @@
+---
+props: [chain]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import Run from '#lib/stories/chaining-promises-array-methods/Run.svelte';
+	import stubs from '#lib/stories/chaining-promises-array-methods/stubs.txt?raw';
+	import fixed from '#lib/stories/chaining-promises-array-methods/fixed.txt?raw';
+	const post = 'chaining-promises-array-methods';
+</script>
+
+Let's consider the code below
+
+<Code {post} n={0} />
+
+What would this output?
+
+<Code {post} n={1} />
+
+All these are promises.
+
+The solution here is `Promise.all`.
+
+<Code {post} n={4} from={0} />
+
+## Tricky part
+
+The trick above works like a charm. However, difficulty arises when you chain another array method to the existing array, like this
+
+<Code {post} code={stubs} name="what it calls" />
+
+<Code {post} n={6} flush />
+<Run n={6} />
+
+It will return an error. Why?
+
+`Promise.all` tries to run all promises at once. And I mean, **All of them**. It will try to run the 2nd `map` **alongside** the first map. You can see for yourself this is a problem, as the second `map` depends on the value from the first.
+
+How do we resolve this (Pun intended 😎)?
+
+### 1st
+
+`Promise.all` at every single step
+
+<Code {post} n={7} flush />
+<Run n={7} />
+
+### 2nd
+
+A plain old `for of` loop:
+
+<Code {post} n={8} flush />
+<Run n={8} />
+
+I prefer the 2nd approach. If you wanna add an extra step, you simply add an extra line, whereas the 1st will require a whole extra `Promise.all(array map)`, which ultimately is just code redundancy.
+
+<Code {post} code={fixed} name="one Promise.all" flush />
+<Run code={fixed} />

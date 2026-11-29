@@ -1,0 +1,68 @@
+---
+props: [floppy]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import Fate from '#lib/stories/fs-promises/Fate.svelte';
+	import fixed from '#lib/stories/fs-promises/fixed.txt?raw';
+	const post = 'fs-promises';
+</script>
+
+So let's write up in plain english how our code works
+
+<Code {post} n={0} />
+
+Seems straightforward enough. So let's write it out in actual code.
+
+<Code {post} n={1} flush />
+<Fate v="callbacks" />
+
+We're just catching the errors and throwing them out to the console, in the last `try-catch` block.
+
+This seems to work.
+
+But something nags me here. Look at the steps I wrote out in plain english, and then look at the code.
+
+In short:
+
+<Code {post} n={2} />
+
+Doesn't feel so idiomatic anymore, does it?
+
+## Solution(s)
+
+Well, callback pattern can be replaced by using `async / await`. We can flatten our code a lot using them. But `await` works only with promises, ie.
+
+<Code {post} n={3} />
+
+`fetch` here returns a promise, so we can await the result. How do we promisify our `writeFile` and `readFile` methods then 🤔?
+
+<Code {post} n={4} />
+
+### Simpler way (utils.promisify)...
+
+You simply pass the callback-based function to the `promisify` function, and voila! you have a promise-based version of your original function.
+
+<Code {post} n={8} from={6} />
+
+So much smaller 😍.
+
+### ...Simplest Way!
+
+Now lemme introduce you to the Ace in the sleeve! Since version 10, NodeJS exports promise based versions of its methods, **by default**.
+
+<Code {post} n={9} flush />
+<Fate v="fsp" />
+
+### ES Imports
+
+Also, if your node version is more than <mark>v14.8.0</mark>, you can also directly use top level await (I have an article about it, [right here](../writing/top-level-await)).
+
+<Code {post} n={14} from={13} flush />
+<Fate v="tla" />
+
+Even smaller!!!
+
+<Code {post} code={fixed} name="await main()" from={13} flush />
+<Fate v="awaited" />

@@ -1,0 +1,53 @@
+---
+props: [bucket, tap]
+---
+
+<script>
+	import Buckets from '#lib/stories/life-buckets-water/Buckets.svelte' with { wake: 'visible' };
+</script>
+
+## The one full bucket
+
+When you are born, you already have a bucket full of water and it's overflowing!!
+
+And what does an infant need? Love, care and nourishment. That's it.
+
+## Two buckets
+
+Then we start to get older. We start understanding toys. This is when we add a second bucket. And as you grow older from infant to toddler, the tap drip-drip turns into a steady weak stream of water, providing much more water.
+
+## More buckets
+
+Now you are 12 years old. Suddenly you care about grades, looking cool in school, cars, makeup and what not. Suddenly your wants are more!
+
+## TOO DARN MANY BUCKETS
+
+Now you have a lotttttt of buckets, and most of them at this point are out of fear, and have water at just the bottom, and are in danger of running dry. The tap is now giving out even more water than it ever did, but now it's not increasing!!
+
+You are listening to everyone for suggestions, having a burst of hope and moving from bucket to bucket hoping just a bit more water will make it full and you can do that for all the buckets.
+
+While the reality is that all of them will be just somewhat full at the bottom, and none will fill up.
+
+<Buckets />
+
+### Rule 1: One bucket at a time
+
+If you can manage to fill up just one bucket, life will give you that need/desire directly!
+
+### Rule 2: More water!!
+
+For every bucket you fill up, the water supply increases by a certain amount. This makes the next bucket easier to fill up, and the next one even easier. And so on.
+
+## The secret
+
+Pick one bucket to focus on, and direct all water supply towards it. It'll take a long time to fill it up, and other buckets _will_ run dry, which is what you can call **Sacrifice**.
+
+But beware, the buckets have been dry for so long they have just faded away like Thanos's snap, and you may never get them back(Health, relationships).
+
+Most people aren't even capable of achieving more than 2 buckets full at all times, 3 is hard and 4 is rare!!
+
+## Conclusion
+
+This is a very simple and naive way of thinking about life. It's not the only way, and it's not the only way to be happy.
+
+Peace ✌️

@@ -1,0 +1,123 @@
+{
+	"node": "v26.4.0",
+	"date": "2026-11-29",
+	"os": "darwin",
+	"forms": [
+		{
+			"file": "tldr.cjs",
+			"exit": 1,
+			"error": "SyntaxError: await is only valid in async functions and the top level bodies of modules",
+			"made": "nothing"
+		},
+		{
+			"file": "tldr.mjs",
+			"exit": 1,
+			"error": "ReferenceError: Cannot determine intended module format because both 'require' and top-level await are present. If the code is intended to be CommonJS, wrap await in an async function. If the code is intended to be an ES module, replace require() with import.",
+			"made": "nothing"
+		},
+		{
+			"file": "tldr.js",
+			"exit": 1,
+			"error": "ReferenceError: Cannot determine intended module format because both 'require' and top-level await are present. If the code is intended to be CommonJS, wrap await in an async function. If the code is intended to be an ES module, replace require() with import.",
+			"made": "nothing"
+		},
+		{
+			"file": "main.cjs",
+			"exit": 0,
+			"error": "",
+			"made": "folder"
+		}
+	],
+	"runs": [
+		{
+			"name": "missing",
+			"path": "out",
+			"post": {
+				"mkdir": "ok",
+				"code": null,
+				"ensure": "resolved",
+				"next": "ok",
+				"after": "folder"
+			},
+			"recursive": {
+				"mkdir": "ok",
+				"code": null,
+				"ensure": "resolved",
+				"next": "ok",
+				"after": "folder"
+			}
+		},
+		{
+			"name": "exists",
+			"path": "out",
+			"post": {
+				"mkdir": "EEXIST: file already exists, mkdir 'out'",
+				"code": "EEXIST",
+				"ensure": "resolved",
+				"next": "ok",
+				"after": "folder"
+			},
+			"recursive": {
+				"mkdir": "ok",
+				"code": null,
+				"ensure": "resolved",
+				"next": "ok",
+				"after": "folder"
+			}
+		},
+		{
+			"name": "no parent",
+			"path": "a/b/out",
+			"post": {
+				"mkdir": "ENOENT: no such file or directory, mkdir 'a/b/out'",
+				"code": "ENOENT",
+				"ensure": "resolved",
+				"next": "ENOENT",
+				"after": "nothing"
+			},
+			"recursive": {
+				"mkdir": "ok",
+				"code": null,
+				"ensure": "resolved",
+				"next": "ok",
+				"after": "folder"
+			}
+		},
+		{
+			"name": "a file is there",
+			"path": "out",
+			"post": {
+				"mkdir": "EEXIST: file already exists, mkdir 'out'",
+				"code": "EEXIST",
+				"ensure": "resolved",
+				"next": "ENOTDIR",
+				"after": "file"
+			},
+			"recursive": {
+				"mkdir": "EEXIST: file already exists, mkdir 'out'",
+				"code": "EEXIST",
+				"ensure": "rejected",
+				"next": "ENOTDIR",
+				"after": "file"
+			}
+		},
+		{
+			"name": "no permission",
+			"path": "locked/out",
+			"post": {
+				"mkdir": "EACCES: permission denied, mkdir 'locked/out'",
+				"code": "EACCES",
+				"ensure": "resolved",
+				"next": "ENOENT",
+				"after": "nothing"
+			},
+			"recursive": {
+				"mkdir": "EACCES: permission denied, mkdir 'locked/out'",
+				"code": "EACCES",
+				"ensure": "rejected",
+				"next": "ENOENT",
+				"after": "nothing"
+			}
+		}
+	]
+}

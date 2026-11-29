@@ -1,0 +1,48 @@
+---
+props: [chocolate]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import Shots from '#lib/stories/split-array-chunks/Shots.svelte' with { wake: 'visible' };
+	import Chunks from '#lib/stories/split-array-chunks/Chunks.svelte';
+	import Cost from '#lib/stories/split-array-chunks/Cost.svelte';
+	import slice from '#lib/stories/split-array-chunks/slice.js?raw';
+	const post = 'split-array-chunks';
+</script>
+
+I was using headless chrome to take snapshot of the URLs provided on the <mark>Works</mark> page, and it was turning out to be quite slow, even on Cloud Servers, which have top-notch internet and processing speed.
+
+I was passing it a URL at a time, it would go to it, take a snapshot, then move to the next URL, and so on. It was a very linear process.
+
+So I decided to split the work up in chunks. I broke the urls up in chunks of 5. Chrome would snapshot those 5 simultaneously, and when it was done with all, it would move on to the next 5, and so on. The times reduced to a `third` of the time.
+
+<Shots />
+
+## Code
+
+The code for splitting an array in its simplest form would be:
+
+<Code {post} n={3} flush />
+<Chunks />
+
+`splice` removes a chunk from the given array and returns as the value for the `.map`
+
+Lastly, notice we're cloning `arr` into `items`. This is required to not mutate the original value.
+
+### Explanation
+
+`splice` mutated the original array.
+
+That's what would happen in the `chunks` function.
+
+<Code {post} n={5} />
+
+`chunks` would remove all the values from the original array. However due to cloning the passed array and working on it, we avoid this problem.
+
+<Code {post} code={slice.replace(/^\/\/.*\n/, '')} name="slice.js" flush />
+<Cost />
+
+## Conclusion
+
+Go chunk it up 😉 😜 🤣
