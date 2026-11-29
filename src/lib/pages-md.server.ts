@@ -21,7 +21,7 @@ engineer. svelte guy. i make small, reliable, blazing fast open source tools for
 
 - work: ${w.slice(0, 3).map((x) => `${x.title} (${x.tagline})`).join(', ')}. all of it: ${SITE}/work.md
 - career: ${CAREER.slice(0, 3).map((j) => `${j.org}, ${span(j)}`).join('; ')}. all of it: ${SITE}/career.md
-- latest writing: ${p.slice(0, 2).map((x) => `[${x.title}](${SITE}/writing/${x.slug}.md)`).join(', ')}. all ${p.length} posts: ${SITE}/writing.md
+- latest writing: ${p.filter((x) => !x.archived).slice(0, 2).map((x) => `[${x.title}](${SITE}/writing/${x.slug}.md)`).join(', ')}. all ${p.length} posts: ${SITE}/writing.md
 ${s?.npm ? `- ${full(s.npm.total)} npm downloads, all time: ${SITE}/stats.md\n` : ''}- talks: ${SITE}/speaking.md
 - life, away from the keyboard: ${SITE}/life.md
 
@@ -35,13 +35,16 @@ export async function blog() {
 	const p = await posts();
 	let out = `# writing\n\n${p.length} posts since ${p.at(-1)!.date.slice(0, 4)}. each one is also markdown at its url plus \`.md\`.\n`;
 	let year = '';
-	for (const x of p) {
+	const line = (x: (typeof p)[number]) => `- ${x.date} [${x.title}](${SITE}/writing/${x.slug}.md): ${x.description}\n`;
+	for (const x of p.filter((x) => !x.archived)) {
 		if (x.date.slice(0, 4) !== year) {
 			year = x.date.slice(0, 4);
 			out += `\n## ${year}\n\n`;
 		}
-		out += `- ${x.date} [${x.title}](${SITE}/writing/${x.slug}.md): ${x.description}\n`;
+		out += line(x);
 	}
+	const old = p.filter((x) => x.archived);
+	if (old.length) out += `\n## archived\n\n${old.map(line).join('')}`;
 	return out;
 }
 

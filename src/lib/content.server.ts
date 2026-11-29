@@ -20,6 +20,8 @@ export const blog = content({
 		description: v.string(),
 		cover_image: cover,
 		render_cover: v.optional(v.boolean(), true),
+		/** `archived: true` folds the post away under the years on /writing, and keeps it off the home page's latest list */
+		archived: v.optional(v.boolean(), false),
 		series: v.optional(v.picklist(Object.keys(SERIES) as SeriesKey[])),
 		lines,
 	}),
@@ -63,6 +65,7 @@ export type PostMeta = {
 	description: string;
 	date: string;
 	series?: SeriesKey;
+	archived: boolean;
 	lines: string[];
 	minutes: number;
 };
@@ -86,6 +89,7 @@ export async function posts(): Promise<PostMeta[]> {
 			description: r.data.description,
 			date: dateOf(r.filePath?.split('/').at(-2) ?? '') ?? '',
 			series: r.data.series,
+			archived: r.data.archived,
 			lines: r.data.lines,
 			minutes: Math.max(1, Math.ceil((words.get(r.id) ?? 0) / 220)),
 		}))

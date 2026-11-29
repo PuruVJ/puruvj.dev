@@ -3,8 +3,19 @@
 	import { low, md } from '#lib/site.ts';
 
 	let { data } = $props();
-	const minutes = $derived(data.years.flatMap(([, ps]) => ps).reduce((n, p) => n + p.minutes, 0));
 </script>
+
+{#snippet rows(list: typeof data.archived, on: (date: string) => string)}
+	{#each list as p (p.slug)}
+		<li>
+			<a href="/writing/{p.slug}">
+				<time class="mono" datetime={p.date}>{on(p.date)}</time>
+				<span class="t">{low(p.title)}</span>
+				<span class="m mono">{p.minutes} min</span>
+			</a>
+		</li>
+	{/each}
+{/snippet}
 
 <Shell
 	here="/writing"
@@ -21,7 +32,7 @@
 		<dl class="facts mono">
 			<div><dt>posts</dt><dd class="num">{data.count}</dd></div>
 			<div><dt>since</dt><dd>{data.first.slice(0, 4)}</dd></div>
-			<div><dt>reading, all of it</dt><dd class="num">{Math.round(minutes / 60)} hours</dd></div>
+			<div><dt>reading, all of it</dt><dd class="num">{Math.round(data.minutes / 60)} hours</dd></div>
 		</dl>
 	</header>
 
@@ -32,18 +43,25 @@
 				<h2>{year}{#if i === 0}<i class="clay duck" aria-hidden="true"></i>{/if}</h2>
 			</div>
 			<ol>
-				{#each list as p (p.slug)}
-					<li>
-						<a href="/writing/{p.slug}">
-							<time class="mono" datetime={p.date}>{md(p.date)}</time>
-							<span class="t">{low(p.title)}</span>
-							<span class="m mono">{p.minutes} min</span>
-						</a>
-					</li>
-				{/each}
+				{@render rows(list, md)}
 			</ol>
 		</section>
 	{/each}
+
+	<!-- a post goes here with `archived: true` in its frontmatter -->
+	<details class="b archive">
+		<summary>
+			<span class="h">{data.archived.length} {data.archived.length === 1 ? 'post' : 'posts'}</span>
+			<h2>archived<i class="sign" aria-hidden="true"></i></h2>
+		</summary>
+		<div class="year">
+			{#if data.archived.length}
+				<ol>{@render rows(data.archived, (d) => d.slice(0, 4))}</ol>
+			{:else}
+				<p class="mono none">nothing here yet.</p>
+			{/if}
+		</div>
+	</details>
 </Shell>
 
 <style>
@@ -139,6 +157,66 @@
 		text-decoration-thickness: 1px;
 	}
 
+	.archive {
+		grid-column: 1 / -1;
+		padding-block: 0;
+	}
+	.archive summary {
+		display: block;
+		padding-block: 26px 30px;
+		cursor: pointer;
+		list-style: none;
+	}
+	.archive summary:focus-visible {
+		outline: none;
+	}
+	.archive summary:focus-visible h2 {
+		width: fit-content;
+		outline: 2px solid var(--ink);
+		outline-offset: 6px;
+	}
+	.archive summary::-webkit-details-marker {
+		display: none;
+	}
+	.archive h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.3em;
+		margin-top: 14px;
+		font-size: 56px;
+		line-height: 0.9;
+		font-weight: 600;
+		letter-spacing: -0.04em;
+		font-variation-settings: 'wdth' 80;
+		color: var(--ink-3);
+	}
+	.archive[open] h2,
+	.archive summary:hover h2 {
+		color: var(--ink);
+	}
+	/* a plus, and a minus when it is open */
+	.sign {
+		width: 0.36em;
+		height: 0.36em;
+		margin-top: 0.1em;
+		background:
+			linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+	}
+	.archive[open] .sign {
+		background-size: 100% 2px, 0 0;
+	}
+	.archive .year {
+		padding-block: 0 30px;
+	}
+	.archive .year > * {
+		grid-column: 2;
+	}
+	.none {
+		font-size: 11px;
+		color: var(--ink-3);
+	}
+
 	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro h1 {
 			margin-top: 56px;
@@ -153,6 +231,10 @@
 			position: static;
 			margin-bottom: 18px;
 		}
+		.archive .year > * {
+			grid-column: 1;
+		}
+		.archive h2,
 		.year h2 {
 			font-size: 44px;
 		}
