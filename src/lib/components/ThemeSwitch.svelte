@@ -5,6 +5,7 @@
 	// follows it through the day; let go between two hours and that in-between look is kept.
 	// the first paint needs no js: css puts the thumb on <html data-pref-theme>, or on --theme-x for
 	// a kept in-between look (both set before paint, see $lib/theme/daylight.ts).
+	import { tick } from 'svelte';
 	import { STOPS, own_pos, following, preview, choose, follow_device } from '$lib/theme/daylight.ts';
 
 	const LABEL = { sunrise: 'sunrise', light: 'day', sunset: 'sunset', dark: 'night' } as const;
@@ -33,6 +34,25 @@
 		let x: number | null = null;
 		const now_pos = () => x ?? own_pos();
 
+		// on every page but home (whose sun paints the walk), a tap fades one look into the other.
+		// walking a long page through the hours restyles and redraws all of it every frame, which a
+		// phone cannot do; this draws the new look once and the gpu fades it in over the old one
+		let fading = 0;
+		function fade(then: () => void) {
+			if (!document.startViewTransition || document.querySelector('.sheet.home')) return false;
+			const turn = ++fading;
+			root.classList.add('theme-fade');
+			const vt = document.startViewTransition(async () => {
+				x = null;
+				then();
+				await tick();
+			});
+			vt.ready.catch(() => {});
+			const end = () => turn === fading && root.classList.remove('theme-fade');
+			vt.finished.then(end, end);
+			return true;
+		}
+
 		// run the thumb (and the page) from where it is to `to`, then keep `to` (or the device)
 		let raf = 0;
 		function go(to: number, then: () => void = () => choose(to)) {
@@ -43,6 +63,7 @@
 				x = null;
 				return then();
 			}
+			if (fade(then)) return;
 			const ms = Math.min(760, 240 + 200 * d);
 			const t0 = performance.now();
 			const step = (t: number) => {

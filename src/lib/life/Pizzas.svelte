@@ -209,9 +209,15 @@
 		height: auto;
 	}
 
+	/* the wire is redrawn as it bends, alone */
+	.line:global(.live) .wire {
+		will-change: transform;
+	}
 	/* awake: the prints can be picked up and moved along the wire */
 	.line:global(.live) li {
 		cursor: grab;
+		/* each print is drawn once and then only moved: a swing costs no redraw of its photo */
+		will-change: translate, rotate;
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;

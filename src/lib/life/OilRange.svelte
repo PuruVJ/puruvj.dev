@@ -1,57 +1,30 @@
 <script lang="ts">
-	// a wide himalayan range in the home page's thick oil (range.ts): the same strokes and light,
-	// its own peaks. plain svg, painted once on the server.
-	import { range, GROUND, RW, RH } from './range.ts';
-	const painting = range();
+	// a wide himalayan range in the home page's thick oil (range.ts): the same strokes and light, its
+	// own peaks. its 3,500 strokes are baked to one picture per theme and size (node scripts/bake-range.ts):
+	// as live svg a phone had to draw every one of them again for a change of theme.
+	import { GROUND, RW, RH } from './range.ts';
+	const FILES = import.meta.glob<string>('./range/*.avif', { eager: true, query: '?url', import: 'default' });
+	const of = (look: string, size: string) => FILES[`./range/${look}-${size}.avif`];
+	const LOOKS = ['sunrise', 'light', 'sunset', 'dark'];
 </script>
 
 <div class="oil" aria-hidden="true">
-	<svg viewBox="0 0 {RW} {RH}" preserveAspectRatio="xMidYMax slice"><path class="ground" d={GROUND} />{@html painting}</svg>
+	<svg viewBox="0 0 {RW} {RH}"><path class="ground" d={GROUND} /></svg>
+	{#each LOOKS as look (look)}
+		<picture class={look}>
+			<source media="(max-width: 600px)" srcset={of(look, 'phone')} />
+			<source media="(max-width: 1100px)" srcset={of(look, 'tablet')} />
+			<img src={of(look, 'wide')} alt="" width="1256" height="292" loading="lazy" decoding="async" />
+		</picture>
+	{/each}
 </div>
 
 <style>
-	/* the same tones as the home page (Mountain.svelte) */
 	.oil {
-		--oil-back: rgb(228 227 224);
-		--oil-lit: rgb(217 216 213);
-		--oil-shade: rgb(184 183 180);
-		--oil-snow: rgb(250 249 246);
-		--oil-sheen: #fff;
 		position: relative;
 		width: 100%;
 		aspect-ratio: 1200 / 300;
 		pointer-events: none;
-	}
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-pref-theme='light'], [data-pref-theme='sunrise'])) .oil {
-			--oil-back: rgb(29 28 25);
-			--oil-lit: rgb(50 49 46);
-			--oil-shade: rgb(33 32 29);
-			--oil-snow: rgb(111 110 107);
-			--oil-sheen: #555;
-		}
-	}
-	:global(:root[data-pref-theme='dark']) .oil {
-		--oil-back: rgb(29 28 25);
-		--oil-lit: rgb(50 49 46);
-		--oil-shade: rgb(33 32 29);
-		--oil-snow: rgb(111 110 107);
-		--oil-sheen: #555;
-	}
-	/* the two hours, as on the home page: orange light on a blue range, red light on a wine one */
-	:global(:root[data-pref-theme='sunrise']) .oil {
-		--oil-back: rgb(212 218 227);
-		--oil-lit: rgb(234 208 188);
-		--oil-shade: rgb(162 172 188);
-		--oil-snow: rgb(253 238 222);
-		--oil-sheen: #fff3e4;
-	}
-	:global(:root[data-pref-theme='sunset']) .oil {
-		--oil-back: rgb(46 26 29);
-		--oil-lit: rgb(112 47 39);
-		--oil-shade: rgb(39 22 27);
-		--oil-snow: rgb(198 112 92);
-		--oil-sheen: #b0604f;
 	}
 	.ground {
 		fill: var(--paper);
@@ -64,19 +37,31 @@
 		display: block;
 		overflow: visible;
 	}
-	.oil :global(.tone-back) {
-		flood-color: var(--oil-back);
+	/* the picture's box in the drawing's units: -24 12 1256 292 (scripts/bake-range.ts). all four
+	   are fetched as the range nears, so a change of theme never waits for one */
+	img {
+		position: absolute;
+		left: -2%;
+		top: 4%;
+		width: 104.6667%;
+		height: 97.3333%;
+		max-width: none;
 	}
-	.oil :global(.tone-lit) {
-		flood-color: var(--oil-lit);
+	picture {
+		visibility: hidden;
 	}
-	.oil :global(.tone-shade) {
-		flood-color: var(--oil-shade);
+	:global(:root:is([data-pref-theme='light'], [data-pref-theme='auto'], :not([data-pref-theme]))) .light,
+	:global(:root[data-pref-theme='sunrise']) .sunrise,
+	:global(:root[data-pref-theme='sunset']) .sunset,
+	:global(:root[data-pref-theme='dark']) .dark {
+		visibility: visible;
 	}
-	.oil :global(.tone-snow) {
-		flood-color: var(--oil-snow);
-	}
-	.oil :global(.sheen) {
-		lighting-color: var(--oil-sheen);
+	@media (prefers-color-scheme: dark) {
+		:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .light {
+			visibility: hidden;
+		}
+		:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .dark {
+			visibility: visible;
+		}
 	}
 </style>
