@@ -245,19 +245,51 @@
 		// once and the gpu fades it in, while the sun goes on under the finger
 		let snap: number | null = null;
 		let fading = false;
-		const stepped = () => narrow.matches && !still && !!document.startViewTransition;
+		const stepped = () => narrow.matches && !still;
 		const near = () => Math.round(pos_at(p)) % 4;
+		// the fade is one flat sheet of the next look's paper: it comes up over the page (under the sun
+		// and the path), the page changes once behind it, and it goes. it is not a view transition:
+		// safari keeps pictures of the page for each of those and is slow to let go of them, and a sun
+		// taken round and round ran an iphone out of memory, which closed the page
+		const dips = [...(block?.parentElement?.querySelectorAll<HTMLElement>('.dip') ?? [])];
+		let pending: (() => void) | null = null;
+		let turn_no = 0;
+		const dip = (from: number, to: number, duration: number) =>
+			Promise.all(dips.map((d) => d.animate({ opacity: [from, to] }, { duration, easing: 'ease-in-out', fill: 'forwards' }).finished));
 		function cross(write: () => void) {
+			const mine = ++turn_no;
+			const at = fading && dips[0] ? +getComputedStyle(dips[0]).opacity : 0;
 			fading = true;
-			document.documentElement.classList.add('theme-fade', 'sun-fade');
-			const vt = document.startViewTransition(write);
-			vt.ready.catch(() => {});
-			const end = () => {
-				fading = false;
-				document.documentElement.classList.remove('theme-fade', 'sun-fade');
-				kick();
-			};
-			vt.finished.then(end, end);
+			pending = write;
+			const paper = look(own_look(), hold_hour(ORDER[near()]), 1).vars.find(([n]) => n === '--paper')?.[1] ?? 'transparent';
+			// a picture, not a background colour: safari would colour the status bar from that
+			for (const d of dips) d.style.backgroundImage = `linear-gradient(${paper} 0 0)`;
+			block?.classList.add('dipping');
+			mtn.classList.add('dipping');
+			dip(at, 1, 130).then(() => mine === turn_no && (flush(), clear_dip()), () => {});
+		}
+		function flush() {
+			const w = pending;
+			pending = null;
+			w?.();
+		}
+		/** the page is as it should be: take the sheet off it, once that has been drawn */
+		function clear_dip() {
+			const mine = ++turn_no;
+			const from = dips[0] ? +getComputedStyle(dips[0]).opacity : 0;
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() => {
+					if (mine !== turn_no) return;
+					dip(from, 0, 210).then(() => {
+						if (mine !== turn_no) return;
+						for (const d of dips) for (const a of d.getAnimations()) a.cancel();
+						fading = false;
+						block?.classList.remove('dipping');
+						mtn.classList.remove('dipping');
+						kick();
+					}, () => {});
+				}),
+			);
 		}
 		let box: DOMRect | null = null;
 		// how far the page follows the sun: 0 is the reader's own theme, 1 is the sun's time of day
@@ -274,7 +306,7 @@
 
 		function frame(now: number) {
 			raf = 0;
-			const r = !held && following();
+			const r = !held && !pending && following();
 			roam = r;
 			// nobody has chosen a look: the sun or the moon is where it is over india right now. handed
 			// back (or after the window changed shape) it glides there, the short way round
@@ -394,6 +426,7 @@
 				const to = near();
 				return cross(() => {
 					snap = to;
+					k = k_from = k_to = 1;
 					theme();
 				});
 			}
@@ -470,6 +503,8 @@
 
 		function hold(by: number | 'key' | 'chip', hand: Hand = lead(), off = 0) {
 			wake_twin();
+			// taken again before the last let go was drawn: that one is kept first
+			if (!held && pending) flush(), clear_dip();
 			const was = held;
 			held = { by, hand, off, w: was && typeof by === 'number' ? was.w : wheel_at(p, arc) };
 			if (was) return;
@@ -494,14 +529,8 @@
 				// the page as it is now, until the sun comes to another hour
 				k = k_from = 0;
 				k_to = 0;
-				snap = -1;
+				snap = Math.round(own_pos()) % 4;
 				rested = undefined;
-				cross(() => {
-					if (!held) return;
-					snap = near();
-					k = k_from = k_to = 1;
-					theme();
-				});
 			}
 			kick();
 		}
@@ -532,7 +561,8 @@
 				rested = undefined;
 				painted = undefined;
 			};
-			if (step && snap !== near()) {
+			const off = Math.abs(own_pos() - Math.round(own_pos())) > 1e-3;
+			if (step && (snap !== near() || (!k && off))) {
 				// `frame` leaves the look alone until this has been drawn
 				cross(() => {
 					keep_it();
@@ -540,7 +570,11 @@
 					if (kept() != null) theme();
 					else untheme();
 				});
-			} else keep_it();
+			} else {
+				// came back to the hour the page still shows: the change on its way is dropped
+				if (pending) (pending = null), clear_dip();
+				keep_it();
+			}
 			kick();
 		}
 
@@ -693,6 +727,11 @@
 		mtn.classList.add('awake');
 		kick();
 		return () => {
+			flush();
+			turn_no++;
+			block?.classList.remove('dipping');
+			mtn.classList.remove('dipping');
+			for (const d of dips) for (const a of d.getAnimations()) a.cancel();
 			ac.abort();
 			mo.disconnect();
 			clearTimeout(idle);
@@ -884,15 +923,10 @@
 			overflow: hidden;
 		}
 	}
-	/* while the page fades to another hour (see `snap`), the sun, the moon and the path are not in the
-	   picture that fades: each is its own, over it, and goes on moving. (playwright's webkit leaves
-	   named pictures out of its screenshots: look at this in safari itself) */
-	:global(:root.sun-fade) .orbit {
-		view-transition-name: orbit;
-	}
-	/* the box round both bodies: safari draws nothing for either body named by itself */
-	:global(:root.sun-fade) .sky {
-		view-transition-name: sky;
+	/* while the page fades to another hour (see `snap`), the sun and the path stay over the sheet */
+	.mtn:global(.dipping) .sky,
+	.mtn:global(.dipping) .orbit {
+		z-index: 5;
 	}
 	/* a kept look puts the sun at its own time of day, which only the island knows: until it wakes,
 	   the server's sun (mid-morning) is not shown */

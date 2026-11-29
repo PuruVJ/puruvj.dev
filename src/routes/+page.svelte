@@ -35,6 +35,7 @@
 	<section class="b b-id">
 		<div class="h room" aria-hidden="true">&nbsp;</div>
 		<Mountain />
+		<i class="dip" aria-hidden="true"></i>
 		<!-- the ridge: the line this block is cut along, drawn on its bottom edge -->
 		<svg class="ridge desk" viewBox="0 0 100 {rise(DESK) + 1}" preserveAspectRatio="none" aria-hidden="true">
 			<polyline points={line(DESK)} />
@@ -108,6 +109,7 @@
 	</section>
 
 	<div class="b b-shelf"><Shelf /></div>
+	<i class="dip" aria-hidden="true"></i>
 </main>
 
 <style>
@@ -156,9 +158,22 @@
 	.b-id:global(.sun-held)::after {
 		opacity: 1;
 	}
+	/* on a phone, the sheet the page changes its hour behind (see Mountain.svelte) */
+	.dip {
+		position: fixed;
+		inset: 0;
+		z-index: 5;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.b-id > .dip {
+		position: absolute;
+		z-index: 4;
+	}
 	.b-id {
 		transition: z-index 0s 0.25s;
 	}
+	.b-id:global(.dipping),
 	.b-id:global(.sun-held) {
 		z-index: 6;
 		transition: none;
@@ -190,7 +205,7 @@
 	:global(:root[data-pref-theme='sunset']) {
 		--night: #140a0c;
 	}
-	.b-id > :not(:global(.mtn), :global(.hand), .clay, .ridge) {
+	.b-id > :not(:global(.mtn), :global(.hand), .clay, .ridge, .dip) {
 		position: relative;
 		z-index: 1;
 	}

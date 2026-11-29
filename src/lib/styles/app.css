@@ -169,27 +169,6 @@
 	animation: theme-in 340ms ease-in-out both;
 	mix-blend-mode: normal;
 }
-/* the sun itself only changes colour, where it is: it is never moved or thinned by the fade */
-:root.sun-fade::view-transition-group(sky) {
-	z-index: 1;
-}
-:root.sun-fade::view-transition-group(sky),
-:root.sun-fade::view-transition-group(orbit) {
-	animation: none;
-}
-:root.sun-fade::view-transition-old(sky),
-:root.sun-fade::view-transition-old(orbit) {
-	animation: none;
-	opacity: 0;
-}
-:root.sun-fade::view-transition-new(sky),
-:root.sun-fade::view-transition-new(orbit) {
-	animation: none;
-	mix-blend-mode: normal;
-}
-:root.sun-fade::view-transition-new(root) {
-	animation-duration: 260ms;
-}
 @keyframes theme-in {
 	from {
 		opacity: 0;
