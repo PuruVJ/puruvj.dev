@@ -12,7 +12,7 @@
 @label k { text: "chunks of 5"; before: :code(1); }
 
 :text("But those servers")::say("The times reduced to a third of the time.") { @loud; }
-:code(0) { @bare; margin-block: 34px 44px; font-size: clamp(13px, 2.98cqi, 38px) !important; letter-spacing: -0.06em; }
+:code(0) { @bare; margin-block: 34px 44px; font-size: clamp(var(--cm), 2.98cqi, 38px) !important; letter-spacing: -0.06em; }
 :text("Now I want") { font-size: clamp(24px, 3cqi, 34px); line-height: 1.1; letter-spacing: -0.03em; }
 .k { margin: 0 0 8px !important; font: inherit !important; color: inherit !important; }
 .code li + li { margin-top: 0.9em; }

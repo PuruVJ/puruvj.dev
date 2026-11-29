@@ -30,7 +30,7 @@
 :text("We can assert from")::say("But what is the function?") { font-weight: 600; }
 :code(14) { @bare; margin: 20px 0; font-size: clamp(40px, 5.6cqi, 62px); line-height: 0.98; letter-spacing: 0; font-weight: 600; }
 :code(14)::line(4) { --c: var(--st-hot); }
-:code(16) { font-size: clamp(13px, 1.8cqi, 20px); }
+:code(16) { font-size: clamp(var(--cm), 1.8cqi, 20px); }
 :text("And the animation is") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
 .stack ul { font-weight: 600; }
 @container (min-width: 1000px) {

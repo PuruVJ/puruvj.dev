@@ -52,7 +52,7 @@
 .pairup { margin-top: 44px; padding-bottom: 44px; }
 .floor + h3 { margin-top: 0.9em !important; }
 :code(9)::word("hydrate"), :code(14)::word("useReducer"), :code(18)::word("argsChanged"), :code(22)::word("argsChanged"), :code(25)::word("useMemo"), :code(27)::word("useMemo"), :code(28)::word("argsChanged"), :code(28)::word("getHookState"), :code(29)::word("getHookState"), :code(23)::word("_pendingEffects"), :code(24)::word("_renderCallbacks") { --c: var(--st-hot); }
-:code(20) { font-size: clamp(13px, 2cqi, 22px); }
+:code(20) { font-size: clamp(var(--cm), 2cqi, 22px); }
 :text("Subtraction is harder than") { @loud; font-style: normal; color: var(--ink); font-size: clamp(34px, 5.4cqi, 60px); max-width: 14em; }
 :text("Subtraction is harder than") p { font: inherit; letter-spacing: inherit; line-height: inherit; max-width: none; font-variation-settings: inherit; }
 .house { display: grid; grid-template-areas: 's e l r c x' 'red e l mem mem x' 'red arg arg arg arg x' 'get get get get get get'; grid-template-rows: 92px 64px 64px 64px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-block: 40px; }

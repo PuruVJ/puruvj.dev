@@ -29,7 +29,7 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - Side by side means "compare these". Only what differs goes side by side; what is the same is shown once. The sentence that says
   what to look for comes before the code, never after it or between.
 - It flows: each part joins the next. It can be scanned. No big empty gaps.
-- Desktop: text 18 to 20px, code up to about 25px, headings 60 to 116px, content 1080px wide, centred. Really side by side from
+- Desktop: text 18 to 20px, code up to about 25px, content 1080px wide, centred. Really side by side from
   1000px. A laptop screen holds a whole thought. Phone: the same idea, nothing cut off.
 - Reading text is never under 18px on desktop and fills the composition: no narrow column floating in an empty page, no tiny
   title. Scale tricks are for numbers and names, never for the words that explain.
@@ -55,10 +55,15 @@ is put between them, so it can not lose or reorder a word. It is plain css (nest
     @place Dock { before: :code(2); }                               Dock.svelte, beside the post
     @copy name { of: <piece>::say("..."); after: <piece>; }         a line shown again, as <p class="name">
     @label name { text: "before"; before: :code(2); }               a word or two of ours
+    a place (before, after)   a piece: next to it, inside its groups.   .name: next to that whole group
+    @loud;    in a rule: one of the few lines that are said loudly
+    @bare;    in a listing's rule: no pane. a line of code that is a headline
+    groups with a layout of their own from 1000px (post.css): .cols .pair .beside .along .hang .side
 
 In listings the colour of a line or word is `--c`. A pointer that finds nothing, or two things, stops the build. Use container
 queries (`cqi`, `@container (min-width: 1000px)`); `--m` is the page's margin, `--w` the width inside it, `--p1 --p2 --p3`
-its shades, `--st-hot` the red. A component is a small svelte file that imports its island `with { wake: 'visible' }`.
+its shades, `--st-hot` the red, `--cm` the smallest code may be (`clamp(var(--cm), 2cqi, 20px)`). A group's name is a class: never
+one the site has (`.b`, `.arr`, `.big`, `.num`). The css of a component that is not an island is lost: it stands in the design. A component is a small svelte file that imports its island `with { wake: 'visible' }`.
 What a stylesheet can not do may have a page of its own, `+cut.svx` (flatten-settimeout).
 
 ## Building it

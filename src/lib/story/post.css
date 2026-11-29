@@ -1,6 +1,8 @@
 /* a post with a design, before its design: the whole post, easy to read, on the page's own measure */
 .post {
 	--text: 37em;
+	/* code is never smaller than this */
+	--cm: 15px;
 	padding: clamp(52px, 6cqi, 84px) var(--m) 96px;
 	font-size: 20px;
 	line-height: 1.5;
@@ -88,7 +90,7 @@
 	line-height: 0.95;
 }
 /* what is played with is no name in a sentence */
-.post.post .play code {
+.post.post :is(.play, .sum) code {
 	padding: 0;
 	font-size: inherit;
 	background: none;
@@ -134,6 +136,7 @@
 }
 @container (max-width: 720px) {
 	.post {
+		--cm: 13px;
 		font-size: 18px;
 	}
 	.post pre {

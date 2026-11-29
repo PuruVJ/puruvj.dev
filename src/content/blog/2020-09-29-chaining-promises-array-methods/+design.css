@@ -16,11 +16,11 @@
 @place Right { after: :code(7); }
 
 .post pre { font-size: 16px; }
-:code(0) { font-size: clamp(13px, 1.9cqi, 20px); }
+:code(0) { font-size: clamp(var(--cm), 1.9cqi, 20px); }
 :code(1) { @bare; margin-block: 20px 34px; font-size: clamp(16px, 4.9cqi, 60px) !important; }
 :code(1)::line(1) { --c: var(--st-hot); }
 :code(4)::line(5) { --c: var(--st-hot); }
-:code(6) { font-size: clamp(13px, 1.9cqi, 20px); }
+:code(6) { font-size: clamp(var(--cm), 1.9cqi, 20px); }
 :text("The trick above")::say("The trick above works like a charm.") { @loud; }
 :text("Promise.all tries to")::say("It will try to run the 2nd map alongside the first map.") { @loud; max-width: none; font-size: clamp(31px, 4.6cqi, 56px); }
 @container (min-width: 1000px) {

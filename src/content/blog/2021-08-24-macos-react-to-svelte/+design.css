@@ -37,7 +37,7 @@
 .k4 { --k: 62; }
 .k5 { --k: 28.5; color: var(--st-hot) !important; font-size: max(16px, calc(var(--u) * var(--k))) !important; }
 :text("Ignore the line above,") { @loud; }
-:code(4), :code(5) { font-size: clamp(13px, 1.6cqi, 18px); }
+:code(4), :code(5) { font-size: clamp(var(--cm), 1.6cqi, 18px); }
 :code(8)::word("await") { --c: var(--st-hot); }
 @container (min-width: 1000px) {
 	.open { display: block; }

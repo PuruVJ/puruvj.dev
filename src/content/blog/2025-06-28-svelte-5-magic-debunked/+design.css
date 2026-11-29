@@ -1,23 +1,52 @@
+/* what you write on the left of the compiler, what comes out on the right. at the end letter over letter, what was added is red */
 @post { idea: "what you write and what it compiles to are the same line, but for a dot"; }
+@group talk { from: :text("This tweet of mine"); to: :text("Let's settle this once"); }
+@group four { from: :text("Take this innocent-looking Svelte"); to: :code(1); }
+@group one { from: :text("Take this innocent-looking Svelte"); to: :code(0); }
+@group two { from: :text("Simple enough, right? Now"); to: :code(1); }
+@group why { from: :text("What in the Sam"); to: :code(2); }
+@group five { from: :text("Now, let's look at"); to: :code(4); }
+@group one { from: :text("Now, let's look at"); to: :code(3); }
+@group two { from: :text("And here's what it"); to: :code(4); }
+@group after { from: :text("Hold up. That's… actually"); to: :text("State Declaration: let name"); }
+@group names { from: :text("React's useState:"); to: :code(7); }
+@group n1 { from: :text("React's useState:"); to: :code(5); }
+@group n2 { from: :text("Solid's createSignal:"); to: :code(6); }
+@group n3 { from: :text("Angular's signals:"); to: :code(7); }
+@group sugar { from: :text("Here's the beautiful part:"); to: :code(9); }
+@group show { from: :text("Svelte 4 approach:"); to: :text("You explicitly mark reactive"); }
+@group s4 { from: :text("Svelte 4 approach:"); to: :text("Compiler analyzes your code"); }
+@group s5 { from: :text("Svelte 5 approach:"); to: :text("You explicitly mark reactive"); }
+@group bot { from: :text("Svelte 4's magic was"); to: :text("And honestly? That's the"); }
 @place clay(tophat) { after: title; }
+@label side { text: "you write"; before: :code(0); }
+@label side { text: "it compiles to"; before: :code(1); }
+@label side { text: "you write"; before: :code(3); }
+@label side { text: "it compiles to"; before: :code(4); }
 
-:text("Svelte 5's \"magic\" is")::say("Svelte 5's \"magic\" is just good old-fashioned syntactic sugar."),
-:text("That's it. No complex")::say("That's it."),
-:text("So the next time")::say("The magic isn't in making the impossible possible—it's in making the mundane enjoyable.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(3)::line(2),
-:code(1)::word("$$invalidate"),
-:code(4)::word("$"),
-:code(9)::word("$"),
-:code(9)::word("set") {
-	--c: var(--st-hot);
+.side.label { margin: 14px 0 -4px !important; display: block !important; font-size: 16px; }
+:code(1) { max-height: 640px; overflow: auto; }
+:code(1)::word("$$invalidate"), :code(3)::line(2), :code(4)::word("$"), :code(9)::word("$"), :code(9)::word("set") { --c: var(--st-hot); }
+:code(8), :code(9) { @bare; margin-block: 10px 26px; font-size: clamp(19px, 5.4cqi, 66px) !important; line-height: 1.2; letter-spacing: -0.05em; }
+:text("That's it. No complex")::say("That's it.") { @loud; }
+:text("Svelte 5's \"magic\" is")::say("Svelte 5's \"magic\" is just good old-fashioned syntactic sugar.") { @loud; margin-top: 0; }
+@container (min-width: 1000px) {
+	.four, .five { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; align-items: start; }
+	.four > *, .five > * { margin: 0; }
+	.four pre, .five pre { font-size: 15px; padding-inline: 16px; }
+		.talk { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 64px; align-items: start; margin-top: 34px; }
+	.talk > * { grid-column: 2; margin: 0 0 1em; }
+	.talk > :nth-child(2) { grid-column: 1; grid-row: 1 / span 4; }
+	.why, .bot { columns: 2; column-gap: 56px; }
+	.why > *, .bot > * { break-inside: avoid; }
+	.why pre { font-size: 15px; white-space: pre-wrap; }
+	.why { margin-top: 30px; }
+	.after ol { max-width: none; columns: 2; column-gap: 56px; }
+	.after li { break-inside: avoid; }
+	.after { margin-top: 24px; }
+	.names { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; margin: 24px 0; }
+	.names > * { margin: 0; }
+	.names pre { font-size: 15px; padding-inline: 14px; }
+	.show { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+	.show > * { margin: 0; }
 }

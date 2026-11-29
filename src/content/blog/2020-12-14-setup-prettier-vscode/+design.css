@@ -35,7 +35,7 @@
 :text("And this is where") { @loud; font-size: clamp(38px, 5.6cqi, 60px); margin: 0; }
 .neat { margin-top: 64px; }
 .cli { margin-top: 22px; }
-@container (max-width: 720px) { .mess > *, .mess .group > * { margin-left: 0 !important; } }
+@container (max-width: 720px) { .mess > *, .mess .group > *, .mess [data-s] { margin-left: 0 !important; } }
 @container (min-width: 1000px) {
 	.neat { display: grid; grid-template-columns: 1fr 340px; align-items: center; }
 	.neat .cut-prop { --prop: 340px; margin: 0; }

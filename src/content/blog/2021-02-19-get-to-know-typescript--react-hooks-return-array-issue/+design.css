@@ -8,22 +8,21 @@
 @group o1 { from: :text("Option 1"); to: :text("This will return a"); }
 @group o2 { from: :text("Option 2"); to: :text("as const here might"); }
 @group ex { from: :text("If you see closely,"); to: :text("But wait, that's not"); }
-@group arr { from: :text("And when you hover"); to: :text("This is weird. How"); }
+@group arrays { from: :text("And when you hover"); to: :text("This is weird. How"); }
 @group twins { from: :text("Tuples look exactly like"); to: :code(9); }
 @group one { from: :text("Tuples look exactly like"); to: :code(8); }
 @group two { from: :text("And here's a tuple:"); to: :code(9); }
 @group why { from: :text("The difference between the"); to: :text("Tuples, on the other"); }
 @group def { from: :text("Defining a tuple type"); to: :text("Simple, right :)"); }
-@place clay(shakers) { after: title; }
+@place clay(shakers) { after: :text("Simple, right :)"); }
 
-title h1 { max-width: 8.5em !important; }
 :code(0) { @bare; margin-block: 26px; font-size: clamp(16px, 3.9cqi, 44px); }
 :text("Until you try to") { @loud; }
-:code(2) { font-size: clamp(13px, 1.7cqi, 19px); }
-:code(3) { @bare; font-size: clamp(13px, 1.75cqi, 20px); line-height: 1.5; white-space: pre-wrap; margin-block: 14px; }
+:code(2) { font-size: clamp(var(--cm), 1.7cqi, 19px); }
+:code(3) { @bare; font-size: clamp(var(--cm), 1.75cqi, 20px); line-height: 1.5; white-space: pre-wrap; margin-block: 14px; }
 :code(3)::lines(1-3) { --c: var(--st-hot); }
 :text("That's weird. Why is") { @loud; }
-:code(6), :code(7) { @bare; margin-block: 22px 26px; font-size: clamp(13px, 3cqi, 33px); }
+:code(6), :code(7) { @bare; margin-block: 22px 26px; font-size: clamp(var(--cm), 3cqi, 33px); }
 .twins pre { @bare; font-size: clamp(30px, 4.6cqi, 52px); margin: 14px 0; }
 :text("The difference between the") { font-size: 1.15em; line-height: 1.4; max-width: none; }
 :code(10) { @bare; font-size: clamp(16px, 3cqi, 34px); margin-block: 20px; }
@@ -48,11 +47,15 @@ title h1 { max-width: 8.5em !important; }
 	.ex { display: block; }
 	:text("But that's weird. We"), :text("But wait, that's not") { display: inline-block; width: calc(50% - 28px); vertical-align: top; margin: 0 56px 0 0 !important; }
 	:text("But wait, that's not") { margin-right: 0 !important; }
-	.arr { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 56px; margin-top: 40px; align-items: center; }
-	.arr > * { grid-column: 1; margin: 0 0 14px; }
+	.arrays { display: grid; grid-template-columns: minmax(0, 1fr) 420px; column-gap: 56px; margin-top: 40px; align-items: center; }
+	.arrays > * { grid-column: 1; margin: 0 0 14px; }
 	:text("And when you hover"), :code(7) { grid-column: 1 / -1 !important; }
 	:img(2) { grid-column: 2 !important; }
 	:text("This is weird. How") { grid-row: 3; font-size: 26px; line-height: 1.2; letter-spacing: -0.03em; }
+	.def { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+	.def > * { grid-column: 1; }
+	.def > pre { grid-column: 1 / -1; }
+	.def .cut-prop { grid-column: 2; grid-row: 1 / span 2; --prop: 320px; margin: 0; }
 	.why { columns: 2; column-gap: 56px; margin-top: 10px; }
 	:text("The difference between the") { column-span: all; margin-bottom: 1em; }
 	.why > * { break-inside: avoid; }

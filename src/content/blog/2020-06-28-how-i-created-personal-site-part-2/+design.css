@@ -32,7 +32,7 @@
 .raw mark { background: none; color: inherit; }
 .raw li::before { content: '-' !important; }
 .render { margin-top: 48px; }
-:code(6) { font-size: clamp(13px, 2cqi, 22px); }
+:code(6) { font-size: clamp(var(--cm), 2cqi, 22px); }
 :code(6)::line(3), :code(8)::word("codeToHtml") { --c: var(--st-hot); }
 :code(4)::lines(2-4), :code(5)::lines(3-5) { --c: var(--st-hot); }
 :text("BUT WAIT") { @loud; }

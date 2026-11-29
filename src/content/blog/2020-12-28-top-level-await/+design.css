@@ -26,7 +26,7 @@
 :text("Wrap it in") { font-size: 1.3em; }
 .hope h2 { font-size: clamp(38px, 5.6cqi, 60px); }
 :code(0), :code(3) { font-size: clamp(16px, 2.6cqi, 28px); }
-:code(4) { font-size: clamp(13px, 2.1cqi, 22px); }
+:code(4) { font-size: clamp(var(--cm), 2.1cqi, 22px); }
 :text("Perfection") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
 :code(10)::line(6), :code(13)::word("await"), :code(15)::word("await"), :code(16)::word("await"), :code(17)::word("await"), :code(1)::lines(1-1), :code(1)::line(3), :code(2)::line(1), :code(2)::line(10) { --c: var(--st-hot); }
 .step, .pkg { margin-top: 30px; }

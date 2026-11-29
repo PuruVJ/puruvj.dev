@@ -23,7 +23,7 @@
 .size.mp4 { margin: 34px 0 0; font-size: max(14px, min(2.64cqi, 29.4px)); color: var(--st-hot); }
 :text("It's 85%") { @loud; font-style: normal; color: var(--ink); margin-top: 1em; }
 :text("It's 85%") p { font: inherit; letter-spacing: inherit; line-height: inherit; }
-:code(0), :code(6) { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(13px, 1.9cqi, 20px) !important; }
+:code(0), :code(6) { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(var(--cm), 1.9cqi, 20px) !important; }
 :code(0) code, :code(6) code { white-space: inherit; }
 :text("But wait! There's") { @loud; }
 .hole { display: flex !important; align-items: end; padding: 14px; box-sizing: border-box; width: 260px; aspect-ratio: 9 / 13; background: var(--p1); margin: 20px 0 0 !important; color: var(--ink-3) !important; }

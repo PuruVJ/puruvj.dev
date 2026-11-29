@@ -16,7 +16,7 @@
 .post pre { counter-reset: none; }
 :code(0) { @bare; margin-block: 26px 34px; font-size: clamp(15px, 2.2cqi, 24px); line-height: 1.6; letter-spacing: -0.03em; white-space: pre-wrap; }
 :code(0) span { white-space: inherit; }
-:code(1), :code(6), :code(8), :code(9) { padding-left: clamp(60px, 13cqi, 150px); font-size: clamp(13px, 1.5cqi, 17px); }
+:code(1), :code(6), :code(8), :code(9) { padding-left: clamp(60px, 13cqi, 150px); font-size: clamp(var(--cm), 1.5cqi, 17px); }
 :is(:code(1), :code(6), :code(8), :code(9)) [data-s]::before { position: absolute; margin-left: calc(-1 * clamp(46px, 11.4cqi, 128px) + var(--d) * clamp(12px, 3cqi, 34px)); font-weight: 600; font-size: 1.25em; line-height: 1.35; color: var(--st-hot); }
 :is(:code(1), :code(6), :code(8), :code(9)) [data-s] { position: relative; --c: inherit; }
 :code(1) [data-s] span, :code(6) [data-s] span { --c: inherit; }

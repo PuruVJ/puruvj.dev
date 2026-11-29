@@ -9,7 +9,7 @@
 @place clay(folder) { after: :text("That's it"); }
 
 .req h2, .tldr h2, .explain :is(h2, h3) { font-size: clamp(25px, 2.8cqi, 32px); }
-:code(0) { @bare; margin-block: 14px 30px; font-size: clamp(13px, 4.1cqi, 46px); line-height: 1.22; letter-spacing: -0.06em; }
+:code(0) { @bare; margin-block: 14px 30px; font-size: clamp(var(--cm), 4.1cqi, 46px); line-height: 1.22; letter-spacing: -0.06em; }
 :code(0)::line(5) { --c: var(--st-hot); font-size: 1.9em; line-height: 1.15; }
 :text("Simple!") { @loud; }
 @container (min-width: 1000px) {

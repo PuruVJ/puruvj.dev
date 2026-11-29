@@ -1,6 +1,6 @@
 /* one pile of commits, then that pile and more, then that pile and more: the two that are meant are the last two */
 @post { idea: "you made two commits and nineteen go along, and the next pull request has all of those too"; }
-@group see { from: :text("But when you make"); to: :text("Don't worry"); }
+@group see { from: :img(0); to: :text("Disclaimer"); }
 @group reasons { from: :text("Making PRs from"); to: :text("If this explanation"); }
 @group one { from: :text("Making PRs from"); to: :text("For example, you"); }
 @group two { from: :text("Fault in our"); to: :text("If this explanation"); }
@@ -13,7 +13,9 @@
 :code(0)::line(2) { --c: var(--st-hot); }
 .out li + li { margin-top: 0.8em; }
 @container (min-width: 1000px) {
-	.see img { width: 100%; max-width: 1080px; }
+	.see { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); column-gap: 48px; align-content: start; }
+	.see > * { grid-column: 2; margin: 0 0 0.8em; }
+	.see > p:first-child { grid-column: 1; grid-row: 1 / span 4; }
 	.reasons { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
 	.reasons > *, .reasons h3 { margin-top: 0 !important; }
 	.reasons { margin-top: 40px !important; }

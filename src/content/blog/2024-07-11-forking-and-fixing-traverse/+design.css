@@ -27,10 +27,10 @@
 @label kb neok { text: "neotraverse 1.54KB"; before: :text("Introducing neotraverse, a fork"); }
 
 .kb { margin: 40px 0 0 !important; font: 600 clamp(20px, 2.9cqi, 34px)/1 var(--sans) !important; letter-spacing: -0.04em !important; color: var(--ink) !important; font-variant-numeric: lining-nums; }
-.kb.big { margin: 8px 0 34px -0.05em !important; font-size: clamp(230px, 34.5cqi, 400px) !important; font-variation-settings: 'wdth' 86; letter-spacing: -0.06em !important; line-height: 0.84 !important; white-space: nowrap; }
+.kb.big { margin: 8px 0 34px -0.05em !important; font-size: clamp(110px, 34.5cqi, 400px) !important; font-variation-settings: 'wdth' 86; letter-spacing: -0.06em !important; line-height: 0.84 !important; white-space: nowrap; }
 .kb.big::before { content: 'traverse 0.6.9'; display: block; margin: 14px 0 0 0.05em; margin-left: 20px; font-size: clamp(20px, 2.9cqi, 34px); letter-spacing: -0.04em; line-height: 1.2; }
 .neok { color: var(--st-hot) !important; margin: 10px 0 20px !important; }
-:code(0) { font-size: clamp(13px, 1.75cqi, 18px); }
+:code(0) { font-size: clamp(var(--cm), 1.75cqi, 18px); }
 :text("So I decided to") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
 :text("Your own assumptions aren't") { @loud; }
 .where p + p { margin-top: 0; }
