@@ -44,31 +44,32 @@ rule: 'the page is one lane, down the middle, until another lane is made. from t
 }
 .lane > :global(*) {
 	display: block;
-	max-width: 560px !important;
+	max-width: 860px !important;
 	margin-inline: auto !important;
 }
 h1 {
 	margin-top: 22px !important;
-	font-size: clamp(46px, 6cqi, 70px);
-	line-height: 0.92;
+	font-size: clamp(46px, 8.6cqi, 108px);
+	line-height: 0.88;
 }
 .one p {
+	font-size: clamp(20px, 2.4cqi, 27px);
 	margin-top: 22px;
 }
 .one :global(.cut-prop) {
-	--prop: 420px;
+	--prop: 560px;
 	width: min(100%, var(--prop));
 	position: static;
 }
 .hold {
-	font-size: clamp(40px, 5cqi, 60px);
-	line-height: 0.95;
+	font-size: clamp(40px, 7cqi, 86px) !important;
+	line-height: 0.9;
 }
 .turn {
 	margin-top: 80px !important;
 	max-width: none !important;
 	width: max-content;
-	font-size: min(7.4cqi, 92px);
+	font-size: min(9cqi, 118px) !important;
 	color: var(--st-hot);
 }
 .two {
@@ -129,7 +130,7 @@ h1 {
 	.two .wide {
 		grid-column: 1 / -1;
 		justify-self: center;
-		width: 560px;
+		width: 860px;
 	}
 	.two .l {
 		grid-column: 1;

@@ -4,7 +4,7 @@
 	// `fold` only breaks a long line for the page. `mine` is code the post does not have.
 	import { getContext } from 'svelte';
 	import { blocks } from './source.server.ts';
-	import { lines as paint } from '../stories/shiki.server.ts';
+	import { lines as paint } from './shiki.server.ts';
 
 	let { n, lines, hot = [], dim = [], mark = '', fold, mine, lang = 'js' }: { n?: number; lines?: string; hot?: number[]; dim?: number[]; mark?: string; fold?: string; mine?: string; lang?: string } = $props();
 	const slug = getContext<string>('post');

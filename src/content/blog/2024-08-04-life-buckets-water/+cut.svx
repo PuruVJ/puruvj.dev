@@ -61,8 +61,8 @@ p {
 	padding-top: 60px;
 }
 h1 {
-	margin: 18px 0 14px;
-	font-size: 30px;
+	margin: 18px 0 20px;
+	font-size: clamp(30px, 4cqi, 46px);
 	line-height: 1;
 	font-weight: 600;
 	letter-spacing: -0.04em;

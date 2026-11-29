@@ -8,7 +8,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "vite dev",
-		"build": "node scripts/check-stories.ts && vite build",
+		"build": "vite build",
 		"preview": "vite preview",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"stats": "node scripts/stats.ts",

@@ -49,31 +49,32 @@ rule: 'every other trick is small print, three across. then the one to take away
 }
 h1 {
 	margin: 18px 0 0;
-	font-size: 30px;
+	font-size: clamp(40px, 5.4cqi, 64px);
+	line-height: 0.95;
 	font-weight: 600;
-	letter-spacing: -0.04em;
+	letter-spacing: -0.045em;
 }
 .intro p {
-	margin-top: 8px;
-	font-size: 17px;
+	margin-top: 14px;
+	font-size: 22px;
 	max-width: 40em;
 }
 .small {
 	display: grid;
-	gap: 30px 40px;
+	gap: 40px 40px;
 	padding-block: 20px 30px;
 }
 .small h2 {
 	margin: 0;
-	font: 500 17px var(--mono);
+	font: 500 22px var(--mono);
 	letter-spacing: -0.04em;
 }
 .small p {
 	margin: 4px 0 8px;
-	font-size: 16px;
+	font-size: 18px;
 }
 .small :global(.cut-code) {
-	--code: 14px;
+	--code: 17px;
 }
 .huge {
 	padding-block: 70px 96px;

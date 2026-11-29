@@ -1,7 +1,0 @@
-/**
- * Ensure that a folder exists
- * @param {string} folderPath
- */
-async function ensureFolder(folderPath) {
-  await mkdir(folderPath, { recursive: true });
-}

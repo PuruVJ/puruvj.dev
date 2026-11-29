@@ -1,9 +1,0 @@
-const IDs = [1, 2, 3];
-
-const usersPosts = await Promise.all(
-  IDs.map(async (id) => {
-    const userData = await getUserData(id);
-
-    return getPosts(userData);
-  }),
-);

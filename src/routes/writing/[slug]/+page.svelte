@@ -2,7 +2,6 @@
 	import { Region } from 'ogygia';
 	import Shell from '#lib/components/Shell.svelte';
 	import '#lib/styles/prose.css';
-	import '#lib/stories/story.css';
 	import { low } from '#lib/site.ts';
 	import '#lib/story/cut.css';
 
@@ -21,6 +20,21 @@
 	<link rel="canonical" href="https://puruvj.dev/writing/{data.slug}" />
 </svelte:head>
 
+{#snippet series()}
+	{#if data.series}
+		<nav class="series" id="series" aria-labelledby="series-h">
+			<p class="mono" id="series-h">{data.series.name}, part {part} of {data.series.posts.length}</p>
+			<ol>
+				{#each data.series.posts as p (p.slug)}
+					<li>
+						{#if p.slug === data.slug}<b aria-current="page">{low(p.title)}</b>{:else}<a href="/writing/{p.slug}">{low(p.title)}</a>{/if}
+					</li>
+				{/each}
+			</ol>
+		</nav>
+	{/if}
+{/snippet}
+
 <Shell
 	here="/writing"
 	title="{low(data.title)} · puru vijayvargia"
@@ -31,6 +45,7 @@
 >
 	{#if data.design}
 	<Region of={data.design} />
+	{#if data.series}<div class="b parts">{@render series()}</div>{/if}
 	{:else}
 	<!-- hero: the title runs across columns 1 and 2, the facts sit in column 3 -->
 	<header class="b head">
@@ -47,13 +62,12 @@
 			<div><dt>published</dt><dd><time datetime={data.date}>{dotted(data.date)}</time></dd></div>
 			<div><dt>reading</dt><dd>{data.minutes} min</dd></div>
 			{#if data.series}<div><dt>series</dt><dd><a class="ln" href="#series">{data.series.name}, {part} of {data.series.posts.length}</a></dd></div>{/if}
-			<div><dt>also as</dt><dd>{#if data.story}<a class="ln" href="/writing/{data.slug}/full">the full post</a>,&nbsp;{:else if data.has_story}<a class="ln" href="/writing/{data.slug}">the short version</a>,&nbsp;{/if}<a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
+			<div><dt>also as</dt><dd>{#if data.designed}<a class="ln" href="/writing/{data.slug}">the designed page</a>,&nbsp;{/if}<a class="ln" href="/writing/{data.slug}.md">markdown ↗</a></dd></div>
 		</dl>
 		<!-- the papers sit in the margin of a short post; a long one has its contents there, so the mic waits here -->
-		{#if data.props.length}{#each data.props as p, i (p)}<i class="clay prop" class:second={i > 0} style="--day: url(/clay/props/{p}.webp); --night: url(/clay/props/{p}-dark.webp)" aria-hidden="true"></i>{/each}{:else if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
+		{#if toc}<i class="clay mic" aria-hidden="true"></i>{/if}
 	</aside>
 
-	{#if !data.story}
 	<!-- column 1: contents -->
 	<nav class="b toc-b" aria-label="contents">
 		<div class="stick">
@@ -64,39 +78,21 @@
 						<li class:sub={h.depth === 3}><a href="#{h.id}">{h.text}</a></li>
 					{/each}
 				</ol>
-			{:else if !data.story}
+			{:else}
 				<div class="h"><span>contents</span></div>
 				<p class="none">one short piece, no sections. about {data.minutes} min.</p>
 			{/if}
 		</div>
 	</nav>
 
-	{/if}
 	<!-- column 2 (and 3 when column 2 is too narrow to read in) -->
-	<article class="b body" class:wide={data.story}>
-		<div class="prose" class:story={data.story}>
-			{#if data.glance.length}
-				<div class="glance">
-					{#each data.glance as g (g[1])}<div class:hot={g[2] === true}><b>{g[0]}</b><span>{g[1]}</span></div>{/each}
-				</div>
-			{/if}
+	<article class="b body">
+		<div class="prose">
 			<Region of={data.body} />
 		</div>
-		{#if data.series}
-			<nav class="series" id="series" aria-labelledby="series-h">
-				<p class="mono" id="series-h">{data.series.name}, part {part} of {data.series.posts.length}</p>
-				<ol>
-					{#each data.series.posts as p (p.slug)}
-						<li>
-							{#if p.slug === data.slug}<b aria-current="page">{low(p.title)}</b>{:else}<a href="/writing/{p.slug}">{low(p.title)}</a>{/if}
-						</li>
-					{/each}
-				</ol>
-			</nav>
-		{/if}
+		{@render series()}
 	</article>
 
-	{#if !data.story}
 	<!-- column 3: the margin -->
 	<aside class="b rail">
 		<div class="stick">
@@ -110,10 +106,9 @@
 				<a class="ln" href={data.edit}>edit on github ↗</a>
 			</div>
 		</div>
-		{#if !toc && !data.story}<i class="clay papers" aria-hidden="true"></i>{/if}
+		{#if !toc}<i class="clay papers" aria-hidden="true"></i>{/if}
 	</aside>
 
-	{/if}
 
 	{/if}
 
@@ -159,20 +154,6 @@
 	.meta {
 		grid-column: 3;
 		padding-bottom: 40px;
-	}
-	/* what this post is about, lying there */
-	.prop {
-		right: 14px;
-		bottom: 6px;
-		width: 168px;
-		height: 138px;
-	}
-	.prop.second {
-		right: 158px;
-		bottom: 0;
-	}
-	.meta:has(.prop) {
-		padding-bottom: 150px;
 	}
 	.mic {
 		right: 30px;
@@ -255,21 +236,16 @@
 		padding: 18px 22px;
 	}
 
-	.body.wide {
+	.parts {
 		grid-column: 1 / -1;
-		padding: 0;
 	}
-	.body.wide .prose {
-		--measure: none;
-	}
-	.body.wide .series {
+	.parts .series {
 		margin: 0;
-		padding: 34px var(--pad) 40px;
-		max-width: none;
-		border-top: 1px solid var(--rule);
+		padding: 8px 0 12px;
+		border: 0;
 	}
-	:global(.cut) ~ .pn,
-	.body.wide ~ .pn {
+	.parts ~ .pn,
+	:global(.cut) ~ .pn {
 		display: flex;
 		min-height: 150px;
 	}
@@ -379,7 +355,7 @@
 	}
 
 	@media (max-width: 1299px) {
-		.body:not(.wide) {
+		.body {
 			grid-column: 2 / -1;
 		}
 		.body .prose {

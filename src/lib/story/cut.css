@@ -157,8 +157,9 @@
 /* the date, and the post's name where the page opens on something else */
 .cut .kick {
 	display: block;
-	font-size: 13px;
-	line-height: 1.4;
+	font: 500 clamp(17px, 1.9cqi, 22px) / 1.3 var(--sans);
+	letter-spacing: -0.02em;
+	color: var(--ink-2);
 }
 /* a small screen: code is never too small to read, it wraps instead */
 @container (max-width: 720px) {
@@ -167,4 +168,72 @@
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}
+}
+/* on a wide screen the words that explain are bigger and wider, so they hold the page with the code */
+@container (min-width: 1000px) {
+	.cut :where(.sec p) {
+		font-size: 23px;
+	}
+}
+
+/* the one colour, and a live panel (the setTimeout post runs its code) */
+:root {
+	--st-hot: #c8391d;
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) {
+	--st-hot: #ff7a5c;
+}
+@media (prefers-color-scheme: dark) {
+	:root:is([data-pref-theme='auto'], :not([data-pref-theme])) {
+		--st-hot: #ff7a5c;
+	}
+}
+/* a live panel: what the code does, measured on the reader's own machine */
+.st-live {
+	border: 1px solid var(--rule);
+	padding: 14px 16px 16px;
+	font: 12px/1.5 var(--mono);
+	letter-spacing: 0;
+	color: var(--ink-2);
+}
+.st-live button {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+	padding: 9px 12px;
+	min-height: 38px;
+	border: 1px solid var(--rule);
+	font: 12px/1.5 var(--mono);
+	color: var(--ink);
+}
+.st-live button:focus-visible,
+.st-live input:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+.st-live button[aria-pressed='true'],
+.st-live button:active {
+	background: var(--ink);
+	color: var(--paper);
+}
+.st-live input[type='range'] {
+	accent-color: var(--ink);
+	width: 150px;
+	touch-action: pan-y;
+}
+.st-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+.st-out {
+	margin-top: 10px;
+	min-height: 1.5em;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--ink);
+}
+.st-hot {
+	color: var(--st-hot);
 }

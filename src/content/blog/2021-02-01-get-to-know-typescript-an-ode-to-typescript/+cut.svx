@@ -72,8 +72,9 @@ h2 {
 	font-size: clamp(48px, 7.4cqi, 92px);
 }
 .ode p {
-	margin-top: 20px;
-	max-width: 27em;
+	margin-top: 22px;
+	font-size: clamp(20px, 2.4cqi, 27px);
+	max-width: 29em;
 	text-wrap: balance;
 }
 .ode .verse {

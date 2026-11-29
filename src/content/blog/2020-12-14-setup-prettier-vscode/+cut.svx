@@ -61,7 +61,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 }
 .mess .c {
 	margin: -6px 0 0 46%;
-	font-size: 17px;
+	font-size: 22px;
 	rotate: 1.5deg;
 }
 .mess .d {
@@ -73,7 +73,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 }
 .mess .e {
 	margin: 16px 0 0 58%;
-	font-size: 21px;
+	font-size: 25px;
 	rotate: -1deg;
 }
 .mess .f {

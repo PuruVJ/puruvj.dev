@@ -104,7 +104,7 @@ h1 {
 	opacity: 0.75;
 }
 .wall :global(.cut-code) {
-	--code: 13px;
+	--code: 16px;
 	line-height: 1.3;
 }
 .check {
@@ -125,14 +125,12 @@ h1 {
 	.doc :global(.cut-prop) {
 		margin-top: -190px;
 	}
+	.wall {
+		--cw: calc(var(--w) / 2 - 24px);
+	}
 	.wall :global(.cut-code) {
 		columns: 2;
-	}
-}
-@container (max-width: 720px) {
-	.wall :global(.cut-code) {
-		font-size: 7px !important;
-		white-space: pre !important;
+		column-gap: 48px;
 	}
 }
 </style>

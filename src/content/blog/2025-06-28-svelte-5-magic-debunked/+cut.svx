@@ -65,7 +65,7 @@ h1 {
 	margin-block: 16px 26px;
 }
 .wall :global(.cut-code) {
-	--code: 13px;
+	--code: 17px;
 	line-height: 1.3;
 }
 .four :global(.cut-prop) {
@@ -115,14 +115,12 @@ h2 {
 		right: var(--m);
 		bottom: 10px;
 	}
+	.wall {
+		--cw: calc(var(--w) / 2 - 24px);
+	}
 	.wall :global(.cut-code) {
 		columns: 2;
-	}
-}
-@container (max-width: 720px) {
-	.wall :global(.cut-code) {
-		font-size: 7.5px !important;
-		white-space: pre !important;
+		column-gap: 48px;
 	}
 }
 </style>
