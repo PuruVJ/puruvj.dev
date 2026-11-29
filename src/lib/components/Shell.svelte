@@ -110,7 +110,9 @@
 		display: grid;
 		grid-template-columns: subgrid;
 		gap: 1px;
-		background: var(--rule);
+		/* the rules are painted over a paper background-color, because that colour is the one safari
+		   on a phone carries up behind the clock and battery */
+		background: linear-gradient(var(--rule) 0 0) var(--paper);
 		position: sticky;
 		top: 0;
 		z-index: 40;
