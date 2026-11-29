@@ -1,0 +1,85 @@
+---
+idea: 'one line deleted from index.html, and the whole site stops prerendering'
+rule: 'the page is numbered like index.html. line 3 is a hole. at the end the line is put back, and it is the only red'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="pitfalls-stencil-helmet-prerendering">
+<section class="sec file">
+	<i>1</i><div><time class="when">2020.06.02</time><h1 class="big"><T title /></h1></div>
+	<i>2</i><div class="back"><p><T q="When I was building this blog" to="`<head>` tag" /></p><p><T q="So, what happened was" /> <T q="Just like that." /></p><p class="not big"><T q="**It wasn't prerendering**" to="**It wasn't prerendering**" /></p></div>
+	<i class="hole">3</i><div class="gap"><p><T q="So I dug deep into my git commits" /> <T q="There was the culprit" to="3rd line" /></p><Prop name="helmet" /><p class="abs"><T q="Or rather, the absence of it." /> <T q="You see, I had deleted" /></p></div>
+	<i>4</i><div><h2 class="big"><T q="Always keep the `title` tag" /></h2></div>
+	<i class="hole">3</i><div class="fix"><Code n={1} hot={[1]} /><p><T q="I just added in the" /></p></div>
+</section>
+</Cut>
+
+<style>
+.file {
+	display: grid;
+	grid-template-columns: clamp(30px, 8cqi, 110px) minmax(0, 1fr);
+	padding-block: 64px 96px;
+	row-gap: 48px;
+}
+i {
+	font: clamp(15px, 1.6cqi, 19px) / 1.3 var(--mono);
+	color: var(--ink-3);
+}
+.hole {
+	color: var(--st-hot);
+}
+h1 {
+	margin-top: 20px !important;
+	max-width: 10em;
+	font-size: clamp(44px, 7cqi, 92px);
+}
+p {
+	max-width: 30em;
+}
+p + p {
+	margin-top: 14px;
+}
+.not {
+	font-size: clamp(36px, 5cqi, 64px);
+	margin-top: 22px !important;
+	max-width: none;
+}
+.gap {
+	position: relative;
+	min-height: 460px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.gap :global(.cut-prop) {
+	--prop: clamp(250px, 34cqi, 400px);
+	left: 30%;
+	top: 70px;
+}
+h2 {
+	font-size: clamp(36px, 5cqi, 64px);
+}
+.fix :global(.cut-code) {
+	--cw: calc(var(--w) - clamp(30px, 8cqi, 110px));
+	--code: 64px;
+	line-height: 1.1;
+}
+.fix p {
+	margin-top: 22px;
+}
+@container (max-width: 720px) {
+	.gap {
+		min-height: 520px;
+	}
+	.gap :global(.cut-prop) {
+		left: 5%;
+		top: 150px;
+	}
+}
+</style>

@@ -104,3 +104,53 @@
 	color: var(--st-hot) !important;
 	filter: none !important;
 }
+
+/* what most designs turned out to need: a section on the measure whose code always fits, the opening,
+   and two columns on a wide screen */
+.cut .sec {
+	--cw: var(--w);
+	--code: 18px;
+	position: relative;
+	padding-inline: var(--m);
+}
+.cut .sec .cut-code {
+	font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.568)));
+}
+.cut .top {
+	padding-block: clamp(52px, 6cqi, 84px) clamp(44px, 5cqi, 72px);
+}
+.cut .top .when {
+	display: block;
+	margin-bottom: 22px;
+}
+.cut .top h1 {
+	font-size: clamp(54px, 7.4cqi, 96px);
+}
+.cut .top p {
+	margin-top: 28px;
+}
+.cut .top .cut-prop {
+	--prop: clamp(230px, 30cqi, 400px);
+	position: relative;
+	z-index: 0;
+	margin: 20px 0 0 auto;
+}
+@container (min-width: 1000px) {
+	.cut .duo {
+		--gap: 56px;
+		--cw: calc((var(--w) - var(--gap)) / 2);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: var(--gap);
+		align-items: start;
+	}
+	.cut .top {
+		padding-right: calc(var(--m) + 420px);
+	}
+	.cut .top .cut-prop {
+		position: absolute;
+		margin: 0;
+		right: var(--m);
+		bottom: 20px;
+	}
+}

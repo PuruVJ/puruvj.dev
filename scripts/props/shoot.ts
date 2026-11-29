@@ -14,6 +14,8 @@ const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
 	key.intensity = night ? 330 : 400;
 	(table.material as any).opacity = night ? 0.5 : (W.userData.shadow ?? 0.26);
 	key.position.set(...((W.userData.key ?? [-5, 10.5, 4.5]) as [number, number, number]));
+	key.shadow.radius = W.userData.nb ? 4 : 8;
+	key.shadow.normalBias = W.userData.nb ?? 0.09;
 	G.uBoilOff.value.set(f * 2.3, f * 3.1, f * 1.7);
 	G.uBoilPhase.value = f * 1.9;
 	G.uBoilAmp.value = 0.004;

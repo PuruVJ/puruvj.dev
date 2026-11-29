@@ -1,0 +1,108 @@
+---
+idea: 'the component looks finished and still does not work: nothing ever passes it a location'
+rule: 'one long listing down one side, read top to bottom, with the one line it lacks set across the whole page under it'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="stencil-router-events">
+<section class="sec ask">
+	<time class="when">2020.06.03</time>
+	<h1 class="big"><T q="So, is there an" /></h1>
+	<p><T q="Or something like" /></p>
+	<h2 class="big"><T q="Nope." /></h2>
+	<p><T q="Its much simpler." /> <T q="And it was staring me" /> <T q="Its built right into" /></p>
+</section>
+<section class="sec run">
+	<div class="say">
+		<p><T q="So here's your typical" /> <T q="This becomes" to="becomes" /></p>
+		<h2 class="big"><T q="**STOP!! It will" to="work.**" /></h2>
+		<p><T q="The important bit here is" /> <T q="Think about it." /> <T q="Its a **Prop**." /> <T q="You pass a value to it." /></p>
+		<p><T q="But here, nothing really" /> <T q="Stencil certainly" /></p>
+		<Prop name="plug" />
+	</div>
+	<Code n={1} hot={[13]} fold="} from " dim={[1, 2, 10, 11, 12, 15, 16, 17]} />
+</section>
+<section class="sec line">
+	<p><T q="So, the solution is to have" /> <T q="Notice the `injectHistory`" /></p>
+	<p><T q="Just add this line" to="your file" /></p>
+	<Code n={2} hot={[1]} />
+	<p><T q="Here. Hope it helps." to="helps." /></p>
+</section>
+</Cut>
+
+<style>
+.ask {
+	padding-block: 72px 40px;
+}
+h1 {
+	margin-top: 22px !important;
+	font-size: clamp(50px, 8.4cqi, 108px);
+}
+h1 :global(code) {
+	font: inherit;
+	letter-spacing: inherit;
+	color: var(--ink-3);
+}
+.ask p {
+	margin-top: 20px;
+	max-width: 32em;
+}
+.ask h2 {
+	margin-top: 40px;
+	font-size: min(30cqi, 260px);
+	line-height: 0.8;
+	margin-left: -0.03em;
+}
+.ask h2 + p {
+	margin-top: 64px;
+}
+.run {
+	padding-block: 60px 30px;
+}
+.run h2 {
+	margin-block: 24px;
+	font-size: clamp(54px, 7cqi, 92px);
+}
+.run p + p {
+	margin-top: 14px;
+}
+.run p {
+	max-width: 23em;
+}
+.run :global(.cut-prop) {
+	--prop: 260px;
+	position: static;
+	margin: 20px 0 10px;
+}
+.line {
+	padding-block: 40px 96px;
+}
+.line p {
+	max-width: 34em;
+}
+.line p + p {
+	margin-top: 14px;
+}
+.line :global(.cut-code) {
+	--code: 90px;
+	margin-block: 34px;
+	line-height: 1.1;
+}
+@container (min-width: 1000px) {
+	.run {
+		display: grid;
+		grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+		gap: 64px;
+		--cw: calc(var(--w) - 464px);
+	}
+	.run :global(.cut-prop) {
+		--prop: 380px;
+	}
+}
+</style>
