@@ -1,6 +1,6 @@
 ---
 idea: a building. every name stands on what it calls, and whatever is shared is as wide as everything standing on it. that is why preact is 3KB
-rule: a floor is as wide as what stands on it, and one shade deeper. red is what matters: the thing a function stands on, and the one line that differs. nothing is printed twice
+rule: a floor is as wide as what stands on it, and one shade deeper. red is the thing that matters, what a function stands on, and the one line that differs. nothing is printed twice
 ---
 
 <script lang="ts">
