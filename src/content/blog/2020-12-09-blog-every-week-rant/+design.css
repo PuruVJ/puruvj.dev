@@ -1,14 +1,32 @@
+/* the promise, a word a line. then the two posts he points at, the first date on top and the last at the foot: what
+   stands between them is the gap */
 @post { idea: "he promises himself, out loud, to blog every week, and the posts before it are ten weeks apart"; }
-@place clay(calendar) { after: title; }
+@group open { from: title; to: :text("That's it"); }
+@group gap { from: :text("Look at the 2"); to: :text("I'm not consistent"); }
+@group vow { from: :text("So I'm putting"); to: :img(1); }
+@place clay(calendar) { after: :text("Look at the 2"); }
+@label day { text: "2020.12.07, a post"; before: :text("Look at the 2"); }
+@label day { text: "2020.09.29, the post before it"; after: :text("I'm not consistent"); }
 
-:text("BLOG. EVERY. SINGLE.")::say("BLOG. EVERY. SINGLE. WEEK!!"),
-:text("I'm not consistent at")::say("I'm not consistent at all.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
+title h1 { max-width: 3.2em; font-size: clamp(64px, 11cqi, 132px); line-height: 0.84; letter-spacing: -0.055em; color: var(--st-hot); }
+:text("BLOG. EVERY") { font-weight: 600; }
+.day { font: 500 clamp(22px, 3.4cqi, 38px)/1.1 var(--mono) !important; letter-spacing: -0.05em; color: var(--ink) !important; margin: 0 !important; }
+.gap { margin-top: 48px; }
+.gap .day ~ .day { margin-top: 1.2em !important; }
+:text("I'm not consistent") { @loud; }
+@container (min-width: 1000px) {
+	.open { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+	.open .title { grid-row: 1 / span 4; }
+	.open > p { grid-column: 2; margin: 0; }
+	.open > p:first-of-type { align-self: end; }
+	:text("BLOG. EVERY") { grid-row: 3; }
+	:text("That's it") { grid-row: 4; margin: 6px 0 12px !important; }
+	.gap { display: grid; grid-template-columns: 1fr 380px; column-gap: 40px; }
+	.gap > * { grid-column: 1; }
+	.gap .cut-prop { grid-column: 2; grid-row: 1 / span 4; margin: 0; --prop: 380px; align-self: center; }
+	.gap > p { margin-block: 30px; }
+	.gap .day ~ .day { margin-top: 0 !important; }
+	.vow { display: grid; grid-template-columns: 1fr 420px; column-gap: 56px; align-items: center; margin-top: 64px; }
+	.vow > * { margin: 0; }
+	.vow p:first-child { font-size: 26px; line-height: 1.3; letter-spacing: -0.025em; }
 }

@@ -1,21 +1,31 @@
+/* twelve in one line as wide as the page. then in rows, and the rows can be changed */
 @post { idea: "twelve one after another, or five at a time"; }
+@group open { from: :text("I was passing"); to: :text("But those servers"); }
+@group rows { from: :text("Now I want"); to: :text("Now I want"); }
+@group pair { from: :code(1); to: :code(2); }
+@group one { from: :code(1); to: :code(1); }
+@group two { from: :text("Or chunks of 4"); to: :code(2); }
+@group along code { from: :code(3); to: :text("We're returning"); }
+@group beside { from: :text("Let's see how"); to: :code(5); }
 @place clay(chocolate) { after: title; }
 @place Chunks { after: :text("Now I want to split it"); }
+@label k { text: "chunks of 5"; before: :code(1); }
 
-:text("But those servers being")::say("The times reduced to a third of the time."),
-:text("Go chunk it up 😉 😜 🤣")::say("Go chunk it up 😉 😜 🤣") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(3)::line(7),
-:code(3)::line(8),
-:code(3)::line(6) {
-	--c: var(--st-hot);
+:text("But those servers")::say("The times reduced to a third of the time.") { @loud; }
+:code(0) { @bare; margin-block: 34px 44px; font-size: clamp(13px, 2.98cqi, 38px) !important; letter-spacing: -0.06em; }
+:text("Now I want") { font-size: clamp(24px, 3cqi, 34px); line-height: 1.1; letter-spacing: -0.03em; }
+.k { margin: 0 0 8px !important; font: inherit !important; color: inherit !important; }
+.code li + li { margin-top: 0.9em; }
+:code(3)::lines(6-9) { --c: var(--st-hot); }
+:code(4)::line(8), :code(5)::line(5) { --c: var(--st-hot); }
+:text("Go chunk") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
+@container (min-width: 1000px) {
+	.open { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 28px; align-items: start; }
+	.open > * { margin: 0; }
+	.pair pre { font-size: 20px; margin-top: 12px; }
+	.pair .one pre { margin: 0; }
+	.pair { margin-top: 44px; }
+	.code { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+	.code pre { font-size: 15px; }
+	.beside { margin-top: 20px; }
 }

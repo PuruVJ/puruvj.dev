@@ -1,26 +1,40 @@
+/* one lane down the middle of the page, until another is made. then every line is in its lane: page left, worker right */
 @post { idea: "everything in javascript queues in one lane. a worker is another lane"; }
-@place clay(cars) { after: title; }
-@place Road { after: :text("You would have"); }
+@group lane { from: title; to: :text("So how do we"); }
+@group two { from: :text("We'll just create"); to: :code(5); }
+@group pass { from: :text("What values"); to: :text("Function Class"); }
+@group yes { from: :text("Any JSON"); to: :text("string number"); }
+@group no { from: :text("What you can't"); to: :text("Function Class"); }
+@place clay(cars) { after: :text("Think of it like"); }
+@place Road { after: :text("So how do we"); }
+@label pg { text: "the page"; after: :text("Using a Web Worker"); }
+@label wk { text: "the worker"; after: :text("Using a Web Worker"); }
 
-:text("Think of it like this.")::say("Imagine the JS process is a single lane road, and all of its processes are cars."),
-:text("If the Ferrari is")::say("If the Ferrari is behind the Toyota, it can't run up to its full speed."),
-:text("We'll just create")::say("We'll just create another lane."),
-:text("string number boolean")::say("string"),
-:text("string number boolean")::say("null"),
-:text("string number boolean")::say("undefined"),
-:text("string number boolean")::say("Object (without any methods)"),
-:text("string number boolean")::say("Arrays"),
-:text("Function Class")::say("Function") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
+.post { padding-top: 0; }
+.lane { width: min(100%, 780px); box-sizing: border-box; margin-inline: auto; padding: clamp(44px, 5cqi, 64px) clamp(14px, 4cqi, 56px) 48px; background: var(--p1); }
+.lane > * + * { margin-top: 1.05em; }
+.lane > .title + * { margin-top: 34px; }
+.lane .cut-prop { --prop: min(100%, 480px); margin-inline: auto; }
+:text("If the Ferrari is behind") { @loud; }
+:text("We'll just create") { grid-column: 1 / -1; max-width: 24em; margin-top: 56px !important; font-size: clamp(24px, 2.6cqi, 30px); line-height: 1.2; letter-spacing: -0.03em; }
+:text("We'll just create")::say("We'll just create another lane.") { @loud; font-size: clamp(38px, 6.4cqi, 76px); margin-top: 0; }
+:text("Using a Web Worker") { font-style: normal; color: var(--ink-2); }
+.two .label { margin: 0; font-size: 17px; }
+.post pre { font-size: 16px; }
+:code(2)::line(1), :code(3)::line(3) { --c: var(--st-hot); }
+.pass li { font-family: var(--mono); letter-spacing: -0.02em; }
+.pass li::before { font-family: var(--sans); }
+@container (max-width: 999px) {
+	.two .label { display: none; }
 }
-
-:code(3)::line(3) {
-	--c: var(--st-hot);
+@container (min-width: 1000px) {
+	.pass { display: grid; grid-template-columns: 1fr 1fr; column-gap: 88px; }
+	.pass h2 { grid-column: 1 / -1; }
+	.pass .group { margin-top: 24px; }
+	.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 88px; align-items: start; margin-inline: calc(-1 * var(--m)); padding: 8px var(--m) 60px; background: linear-gradient(90deg, transparent 50%, var(--p1) 50%); }
+	.two > * { margin: 0 !important; grid-column: 1; }
+	.two > :text("We'll just create") { grid-column: 1; padding-top: 60px; }
+	.two .wk, :code(1), :text("Let's keep our worker"), :code(3), :text("e is here"), :code(4), :text("Here we are") { grid-column: 2 !important; }
+	.two .wk { grid-row: 5; }
+	.two .pg { grid-row: 5; }
 }

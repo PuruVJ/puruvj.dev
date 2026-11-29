@@ -1,6 +1,23 @@
+/* the three lines fill the screen, and the only red is the braces with nothing in them */
 @post { idea: "three lines. if the folder is there mkdir throws, and the empty braces eat it"; }
-@place clay(folder) { after: title; }
+@group req { from: :text("Minimum requirements"); to: :text("That's it"); }
+@group tldr { from: :text("TLDR Code"); to: :code(0); }
+@group explain { from: :text("Explanation"); to: :text("Simple!"); }
+@group one { from: :text("Explanation"); to: :text("Note: We are"); }
+@group two { from: :text("Why wrap it"); to: :text("Simple!"); }
+@group along { from: :text("As a utility"); to: :text("Hope it helped"); }
+@place clay(folder) { after: :text("That's it"); }
 
-:code(0)::line(5) {
-	--c: var(--st-hot);
+.req h2, .tldr h2, .explain :is(h2, h3) { font-size: clamp(25px, 2.8cqi, 32px); }
+:code(0) { @bare; margin-block: 14px 30px; font-size: clamp(13px, 4.1cqi, 46px); line-height: 1.22; letter-spacing: -0.06em; }
+:code(0)::line(5) { --c: var(--st-hot); font-size: 1.9em; line-height: 1.15; }
+:text("Simple!") { @loud; }
+@container (min-width: 1000px) {
+	.req { display: grid; grid-template-columns: minmax(0, 1fr) 420px; margin-top: 8px; }
+	.req > * { grid-column: 1; }
+	.req .cut-prop { grid-column: 2; grid-row: 1 / span 3; margin: -120px 0 -40px; --prop: 400px; align-self: center; }
+	.explain { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+	.explain > *, .explain :is(h2, h3) { margin-top: 0 !important; }
+	.along h2 { grid-column: 1 / -1; }
+	.along pre { grid-row: 2 / span 8 !important; }
 }

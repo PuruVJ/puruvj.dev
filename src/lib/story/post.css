@@ -3,7 +3,7 @@
 	--text: 37em;
 	padding: clamp(52px, 6cqi, 84px) var(--m) 96px;
 	font-size: 20px;
-	line-height: 1.55;
+	line-height: 1.5;
 	letter-spacing: -0.008em;
 }
 .post :is(p, li, blockquote) {
@@ -14,14 +14,14 @@
 .post :where(p, ul, ol, blockquote, h2, h3, h4) {
 	max-width: var(--text);
 }
-.post :where(.group, .post) > * + *,
+.post :where(.group) > * + *,
 .post > * + * {
 	margin-top: 1.05em;
 }
 .post .title h1 {
 	max-width: 12em;
 	margin: 18px 0 0;
-	font-size: clamp(44px, 6cqi, 76px);
+	font-size: clamp(42px, 5.8cqi, 72px);
 	font-weight: 600;
 	font-variation-settings: 'wdth' 78;
 	letter-spacing: -0.05em;
@@ -81,11 +81,24 @@
 }
 .post .copy {
 	max-width: 15em;
-	font-size: clamp(32px, 4.6cqi, 54px);
+	font-size: clamp(31px, 4.3cqi, 52px);
 	font-weight: 600;
 	font-variation-settings: 'wdth' 78;
 	letter-spacing: -0.045em;
 	line-height: 0.95;
+}
+/* what is played with is no name in a sentence */
+.post.post .play code {
+	padding: 0;
+	font-size: inherit;
+	background: none;
+	border: 0;
+}
+/* in a line that is said loudly, a name in code is only a name */
+.cut .post :is(h2, h3, .copy, .loud, [data-s]) > code {
+	padding: 0;
+	background: none;
+	border: 0;
 }
 .post .label {
 	display: block;
@@ -106,7 +119,7 @@
 }
 @container (min-width: 1000px) {
 	.post > .title:has(+ .cut-prop) h1 {
-		max-width: none;
+		max-width: 12em;
 		margin-right: 420px;
 	}
 	.post > .title + .cut-prop {
@@ -131,4 +144,87 @@
 .post pre [data-s][data-s],
 .post pre [data-s][data-s] span {
 	color: var(--c, var(--ink)) !important;
+}
+
+/* ways to use the width, for @group: two columns of text, two things compared, code beside its words (beside: each listing next to
+   its sentence; along: one listing next to everything), headings that hang beside their text, and one thing (a
+   picture, a clay object, a demo) beside the words it belongs to. a phone has one column */
+@container (min-width: 1000px) {
+	.post :where(.cols) {
+		columns: 2;
+		column-gap: 56px;
+	}
+	.post :where(.cols) > :is(h2, h3) {
+		column-span: all;
+	}
+	.post :where(.pair, .beside, .side) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 56px;
+		align-items: start;
+	}
+	.post :where(.pair, .beside) > * {
+		margin-top: 0 !important;
+		margin-bottom: 0;
+	}
+	.post :where(.pair, .beside) {
+		row-gap: 22px;
+	}
+	.post :where(.pair, .beside, .side) > :is(h2, .all) {
+		grid-column: 1 / -1;
+	}
+	.post :where(.beside) > * {
+		grid-column: 1;
+	}
+	.post :where(.beside) > pre {
+		grid-column: 2;
+	}
+	.post :where(.beside) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+	.post :where(.side) {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.post :where(.side) > * {
+		grid-column: 1;
+	}
+	.post :where(.side) > :is(.cut-prop, .play, p:has(img), img, video, figure) {
+		grid-column: 2;
+		grid-row: 1 / span 12;
+		align-self: center;
+		margin: 0;
+	}
+	.post :where(.side) > :is(p:has(img), img, video, figure) {
+		max-width: 480px;
+	}
+	.post :where(.along) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: 56px;
+		align-items: start;
+	}
+	.post :where(.along) > * {
+		grid-column: 1;
+	}
+	.post :where(.along) > pre {
+		grid-column: 2;
+		grid-row: 1 / span 30;
+		margin: 0;
+	}
+	.post :where(.hang) {
+		display: grid;
+		grid-template-columns: var(--hang, 34%) minmax(0, 1fr);
+		align-items: start;
+	}
+	.post :where(.hang) > * {
+		grid-column: 2;
+	}
+	.post :where(.hang) > :is(h2, h3):first-child {
+		grid-column: 1;
+		grid-row: 1 / span 30;
+		padding-right: 40px !important;
+	}
+	.post :where(.hang) > :is(h2, h3):first-child + * {
+		margin-top: 1.7em;
+	}
 }

@@ -16,8 +16,17 @@ export function pieces(html: string): Piece[] {
 	let depth = 0;
 	let start = 0;
 	let tag = '';
+	// words (and inline elements) that stand in no paragraph are one of their own
+	let loose = '';
+	let last = 0;
+	const flush = () => {
+		if (text_of(loose)) out.push({ html: `<p>${loose.trim()}</p>`, tag: 'p', text: text_of(loose) });
+		loose = '';
+	};
 	for (let m; (m = re.exec(html)); ) {
 		if (!m[2]) continue;
+		if (!depth) loose += html.slice(last, m.index).replace(/<!--[\s\S]*?-->/g, '');
+		last = re.lastIndex;
 		const name = m[2].toLowerCase();
 		const alone = VOID.has(name) || m[3].endsWith('/');
 		if (!m[1]) {
@@ -26,11 +35,19 @@ export function pieces(html: string): Piece[] {
 		} else depth--;
 		if (depth === 0) {
 			const piece = html.slice(start, re.lastIndex);
+			if (INLINE.has(tag)) {
+				loose += piece;
+				continue;
+			}
+			flush();
 			out.push({ html: piece, tag, text: text_of(piece) });
 		}
 	}
+	loose += html.slice(last);
+	flush();
 	return out;
 }
+const INLINE = new Set(['mark', 'a', 'em', 'strong', 'code', 'b', 'i', 's', 'span', 'sup', 'sub', 'kbd', 'del', 'strike']);
 const ENT: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'" };
 export const text_of = (html: string) =>
 	html

@@ -1,15 +1,56 @@
+/* before prettier nothing on the page is straight. from the line where it comes in, everything stands on one edge */
 @post { idea: "unformatted is a mess nobody wants to sit down in. one command and it is straight"; }
-@place clay(comb) { after: title; }
+@group mess { from: :text("look at the image"); to: :text("And it's good to"); }
+@group h1a { from: :text("On the left"); to: :img(0); }
+@group h1b { from: :text("On the right"); to: :img(1); }
+@group neat { from: :text("And this is where"); to: :text("And this is where"); }
+@group hang { from: :text("So it's a VSCode"); to: :code(1); }
+@group hang { from: :text("Why should I bother"); to: :text("Now let's cut"); }
+@group ext { from: :text("Setting up the VSCode"); to: :text("Easy. Open"); }
+@group hang { from: :text("Shortcut keys"); to: :text("You'll have to see"); }
+@group menu { from: :text("Right click any"); to: :text("Magic, right"); }
+@group hang { from: :text("Optional"); to: :text("Note: If you have"); }
+@group ways { from: :text("Global"); to: :code(3); }
+@group one { from: :text("Global"); to: :text("This approach is"); }
+@group two { from: :text("Local"); to: :code(3); }
+@group beside cli { from: :code(4); to: :code(8); }
+@group along rc { from: :text(".prettierrc"); to: :text("As you see"); }
+@place clay(comb) { after: :text("And this is where"); }
 
-:text("On the right, it's a")::say("A total mess."),
-:text("On the right, it's a")::say("No good conversation, no collaboration, nothing, NADA!!"),
-:text("And this is where")::say("And this is where Prettier comes in.") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
+.mess { margin-top: 30px; }
+.mess p, .mess blockquote { max-width: 33em; }
+:text("look at the image") { margin-left: 22%; rotate: 1.4deg; font-size: 1.2em; }
+:text("On the left") { margin-left: 3%; rotate: -1.1deg; }
+:img(0) { margin-left: 41%; rotate: 2.4deg; margin-top: -4px; }
+:text("On the right") { margin-left: 18%; rotate: -2deg; margin-top: 44px; }
+:text("On the right")::say("No good conversation, no collaboration, nothing, NADA!!") { @loud; margin-left: -12%; rotate: 1deg; }
+:img(1) { rotate: -3deg; margin-left: 6%; }
+:text("This is the same") { margin: 40px 0 0 38%; rotate: 1.8deg; font-size: 1.3em; line-height: 1.2; }
+:text("A little letter") { margin-left: 9%; rotate: -1.4deg; }
+:text("The code may look") { margin-left: 24%; rotate: 0.9deg; }
+:text("If you're the only") { margin-left: 1%; rotate: -1.6deg; margin-top: 34px; }
+:text("But if you are in") { margin-left: 33%; rotate: 1.3deg; font-size: 1.1em; }
+:text("And it's better") { margin-left: 14%; rotate: -2.2deg; font-size: 1.4em; }
+:text("And it's good to") { margin-left: 29%; rotate: 1.7deg; }
+:text("And this is where") { @loud; font-size: clamp(38px, 5.6cqi, 60px); margin: 0; }
+.neat { margin-top: 64px; }
+.cli { margin-top: 22px; }
+@container (max-width: 720px) { .mess > *, .mess .group > * { margin-left: 0 !important; } }
+@container (min-width: 1000px) {
+	.neat { display: grid; grid-template-columns: 1fr 340px; align-items: center; }
+	.neat .cut-prop { --prop: 340px; margin: 0; }
+	.hang { --hang: 300px; margin-top: 44px; }
+	.hang h3 { margin-top: 0 !important; }
+	.hang > h3 + * { margin-top: 0 !important; }
+	.ext { display: block; }
+	.ext li { max-width: 46em; }
+	.ext ol { max-width: none; }
+	.menu { margin-left: 300px; }
+	.ways { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+	.ways > *, .ways h4 { margin-top: 0 !important; }
+	.cli { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
+	.cli > pre { grid-column: 2; }
+	.rc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.rc h2 { grid-column: 1 / -1; }
+	.rc pre { grid-row: 2 / span 6 !important; font-size: 20px; }
 }

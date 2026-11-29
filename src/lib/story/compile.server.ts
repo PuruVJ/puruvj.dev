@@ -9,6 +9,9 @@
 //   @place clay(name) { after | before: <piece> }     a clay object
 //   @copy name { of: <piece>::say("..."); after | before: <piece> }   a pulled line, shown again as <p class="name">
 //   @label name { text: "..."; after | before: <piece> }              a word or two of ours, <b class="label name">
+//   @loud;                                            in a rule: the few lines that are said loudly
+//   @bare;                                            in a listing's rule: no pane, a line of code that is a headline
+//   a place is a piece (next to it, inside its group) or .name (next to that whole group)
 //   @post { idea: "what the reader must get" }
 //
 // a pointer that finds nothing, or two things, stops the build.
@@ -54,7 +57,7 @@ export async function compile(slug: string, source: string): Promise<Page> {
 	const all = [
 		{ html: `<header class="title"><time class="when">${date}</time><h1>${title(slug)}</h1></header>`, text: 'title', tag: 'header' },
 		...(await whole(slug)),
-	].map((p) => ({ ...p, plain: plain(p.text), id: '' }));
+	].map((p) => ({ ...p, html: p.html.replace(/^<div class="code-only">(<pre[\s\S]*<\/pre>)<\/div>$/, '$1'), plain: plain(p.text), id: '' }));
 	const is_code = (p: (typeof all)[number]) => p.html.includes('<pre');
 	const is_img = (p: (typeof all)[number]) => !is_code(p) && /<(img|picture|video)\b/.test(p.html);
 
@@ -62,7 +65,9 @@ export async function compile(slug: string, source: string): Promise<Page> {
 		const [whole_, text, code, img] = m;
 		if (text != null) {
 			const q = plain(unquote(text));
-			const hits = all.flatMap((p, i) => (i && p.plain.startsWith(q) ? [i] : []));
+			let hits = all.flatMap((p, i) => (i && p.plain.startsWith(q) ? [i] : []));
+			const same = hits.filter((i) => all[i].plain === q || all[i].plain.replace(/\s*#$/, '') === q);
+			if (hits.length > 1 && same.length) hits = same;
 			return hits.length === 1 ? hits[0] : fail(`${hits.length} pieces start with "${q}", not one`);
 		}
 		if (code == null && img == null) return 0;
@@ -89,12 +94,12 @@ export async function compile(slug: string, source: string): Promise<Page> {
 			const lo = +from;
 			const hi = +(to ?? from);
 			let k = 0;
-			p.html = p.html.replace(/<span class="line([^"]*)"/g, (s, rest) => (++k >= lo && k <= hi ? `<span data-s="${id}" class="line${rest}"` : s));
+			p.html = p.html.replace(/<span (?:data-s="([^"]*)" )?class="line([^"]*)"/g, (s, was, rest) => (++k >= lo && k <= hi ? `<span data-s="${was ? `${was} ` : ''}${id}" class="line${rest}"` : s));
 			if (k < hi) fail(`${kind[0]}: that listing has ${k} lines`);
 		} else if (word != null) {
 			const q = unquote(word).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 			const was = p.html;
-			p.html = p.html.replace(new RegExp(`(<span\\b[^>]*)(>)(\\s*)${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*)(</span>)`, 'g'), `$1 data-s="${id}"$2$3${q.replace(/\$/g, '$$$$')}$4$5`);
+			p.html = p.html.replace(new RegExp(`(<span\\b(?![^>]*data-s)[^>]*)(>)(\\s*)${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(\\s*)(</span>)`, 'g'), `$1 data-s="${id}"$2$3${q.replace(/\$/g, '$$$$')}$4$5`);
 			if (p.html === was) fail(`${kind[0]} is not a word of that listing`);
 		} else {
 			const q = plain(unquote(say));
@@ -113,22 +118,26 @@ export async function compile(slug: string, source: string): Promise<Page> {
 			if (open < 0) (x = p.html.lastIndexOf('<', x - 1)), (mid = p.html.slice(x, y));
 			p.html = `${p.html.slice(0, x)}<span data-s="${id}">${mid}</span>${p.html.slice(y)}`;
 		}
-		said.set(key, `[data-s='${id}']`);
-		return `[data-s='${id}']`;
+		said.set(key, `[data-s~='${id}']`);
+		return `[data-s~='${id}']`;
 	}
 
 	// the at-rules
 	const before = new Map<number, Part[]>();
 	const after = new Map<number, Part[]>();
 	const put = (decl: Record<string, string>, part: Part, what: string) => {
+		const where = decl.before ?? decl.after ?? fail(`${what}: say where, with after or before`);
+		// `.name` is a whole group: beside it, not in it
+		if (where.startsWith('.')) return void round.push({ name: where.slice(1), at: decl.before ? 'before' : 'after', part });
 		const side = decl.before ? before : after;
-		const i = one(decl.before ?? decl.after ?? fail(`${what}: say where, with after or before`));
+		const i = one(where);
 		side.set(i, [...(side.get(i) ?? []), part]);
 	};
 	let idea = '';
+	const round: { name: string; at: string; part: Part }[] = [];
 	const groups: { name: string; a: number; b: number }[] = [];
 	const later: (() => void)[] = [];
-	let css = src.replace(/@(post|group|place|copy|label)\b([^{;]*)\{([^{}]*)\}/g, (_m, kind: string, head: string, body: string) => {
+	let css = src.replace(new RegExp(String.raw`@(post|group|place|copy|label)\b([^{;]*)\{((?:${STR}|[^{}"'])*)\}`, 'g'), (_m, kind: string, head: string, body: string) => {
 		const decl = Object.fromEntries([...body.matchAll(new RegExp(String.raw`([a-z]+)\s*:\s*((?:${STR}|[^;"'])+);?`, 'g'))].map((d) => [d[1], d[2].trim()]));
 		const nm = head.trim();
 		if (kind === 'post') idea = unquote(decl.idea ?? '');
@@ -162,6 +171,7 @@ export async function compile(slug: string, source: string): Promise<Page> {
 	for (const f of later) f();
 
 	// the selectors, deepest first: each piece, then what is inside it
+	css = css.replace(/@loud\b;?/g, LOUD).replace(/@bare\b;?/g, BARE);
 	css = css.replace(new RegExp(`(${PIECE.source})((?:${INNER.source})?)`, 'g'), (hit: string) => {
 		if (!/:(text|code|img)\(|title/.test(hit)) return hit;
 		const p = [...hit.matchAll(PIECE)][0];
@@ -172,6 +182,8 @@ export async function compile(slug: string, source: string): Promise<Page> {
 
 	groups.sort((x, y) => x.a - y.a || y.b - x.b);
 	for (const g of groups) for (const h of groups) if (g !== h && g.a < h.a && h.a <= g.b && h.b > g.b) fail(`@group ${g.name} and @group ${h.name} cross`);
+	const about = (g: (typeof groups)[number], at: string) => round.filter((r) => r.at === at && g.name.split(/\s+/).includes(r.name)).map((r) => r.part);
+	for (const r of round) if (groups.filter((g) => g.name.split(/\s+/).includes(r.name)).length !== 1) fail(`.${r.name} is not one group`);
 	const parts: Part[] = [];
 	const add = (html: string) => {
 		const last = parts.at(-1);
@@ -179,14 +191,22 @@ export async function compile(slug: string, source: string): Promise<Page> {
 		else parts.push({ html });
 	};
 	all.forEach((p, i) => {
+		for (const g of groups) if (g.a === i) {
+			for (const x of about(g, 'before')) 'html' in x ? add(x.html) : parts.push(x);
+			parts.push({ open: g.name });
+		}
 		for (const x of before.get(i) ?? []) 'html' in x ? add(x.html) : parts.push(x);
-		for (const g of groups) if (g.a === i) parts.push({ open: g.name });
 		add(p.id ? p.html.replace(/^<([\w-]+)/, `<$1 data-p="${p.id}"`) : p.html);
 		for (const x of after.get(i) ?? []) 'html' in x ? add(x.html) : parts.push(x);
-		for (const g of groups) if (g.b === i) parts.push({ close: true });
+		for (const g of [...groups].reverse()) if (g.b === i) {
+			parts.push({ close: true });
+			for (const x of about(g, 'after')) 'html' in x ? add(x.html) : parts.push(x);
+		}
 	});
 	return { parts, css: css.trim(), idea };
 }
+const LOUD = `display: block; max-width: 22em; margin-block: 0.55em; font-size: clamp(29px, 3.9cqi, 46px); font-weight: 600; font-variation-settings: 'wdth' 78; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; code { padding: 0; background: none; border: 0; }`;
+const BARE = `padding: 0; border: 0; background: none !important; line-height: 1.15; letter-spacing: -0.045em;`;
 const html_len = (html: string, i: number) => (html[i] === '&' ? (/^&#?\w+;/.exec(html.slice(i, i + 12))?.[0].length ?? 1) : 1);
 const files = Object.keys(import.meta.glob('../../content/blog/*/+doc.svx'));
 const file_of = (slug: string) => files.find((f) => f.split('/').at(-2)!.slice(11) === slug) ?? (post(slug), '');

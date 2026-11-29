@@ -1,23 +1,50 @@
+/* the dark times stand between an opening and a closing bracket, indented and in the shade. after them every line is
+   at the top level: on the edge */
 @post { idea: "await had to live inside a function made only to hold it. now it stands at the top"; }
-@place clay(summit) { after: title; }
+@group dark { from: :text("The Dark Times"); to: :text("This code gets"); }
+@group within { from: :text("The Dark Times"); to: :text("This code gets"); }
+@group hope { from: :text("A New Hope"); to: :text("But, there are"); }
+@group node { from: :text("You need to have minimum"); to: :text("Note: I'm aware"); }
+@group step { from: :text("Step 0"); to: :text("It's slightly longer"); }
+@group pkg { from: :text("This should output"); to: :code(10); }
+@group one { from: :text("This should output"); to: :code(9); }
+@group two { from: :text("Step 2"); to: :code(10); }
+@group beside { from: :text("Whenever I jump"); to: :text("I have written a"); }
+@group tries { from: :text("So you come with"); to: :text("That's it! See"); }
+@group one { from: :text("So you come with"); to: :code(14); }
+@group two { from: :text("Ahem! One catch"); to: :text("That's it! See"); }
+@group end { from: :text("Top Level Await is an"); to: :text("Signing off"); }
+@place clay(summit) { after: :text("Perfection"); }
+@label br { text: "(async () => {"; before: .within; }
+@label br { text: "})();"; after: .within; }
 
-:text("Perfection 👌.")::say("Perfection 👌."),
-:text("Top Level Await is an")::say("Heck, even Darth Vader agrees") {
-	display: block;
-	margin-block: 0.5em;
-	font-size: clamp(30px, 4.2cqi, 50px);
-	font-weight: 600;
-	font-variation-settings: 'wdth' 78;
-	letter-spacing: -0.045em;
-	line-height: 0.96;
-	text-wrap: balance;
-}
-
-:code(1)::line(3),
-:code(10)::line(6),
-:code(13)::word("await"),
-:code(15)::word("await"),
-:code(16)::word("await"),
-:code(17)::word("await") {
-	--c: var(--st-hot);
+.dark { margin-inline: calc(-1 * var(--m)); padding: 34px var(--m); margin-top: 40px; background: var(--p1); }
+.br { display: block; } .dark .br { margin: 0 0 0 -0.04em !important; font: 500 clamp(38px, 10cqi, 112px)/1 var(--mono) !important; letter-spacing: -0.07em; color: var(--ink) !important; }
+.within { padding: 28px 0 34px clamp(20px, 12cqi, 150px); }
+.within h2 { margin-top: 0 !important; }
+:text("Just look at")::say("So many brackets, so much boilerplate.") { @loud; }
+:text("Wrap it in") { font-size: 1.3em; }
+.hope h2 { font-size: clamp(38px, 5.6cqi, 60px); }
+:code(0), :code(3) { font-size: clamp(16px, 2.6cqi, 28px); }
+:code(4) { font-size: clamp(13px, 2.1cqi, 22px); }
+:text("Perfection") { @loud; font-size: clamp(38px, 5.6cqi, 60px); }
+:code(10)::line(6), :code(13)::word("await"), :code(15)::word("await"), :code(16)::word("await"), :code(17)::word("await"), :code(1)::lines(1-1), :code(1)::line(3), :code(2)::line(1), :code(2)::line(10) { --c: var(--st-hot); }
+.step, .pkg { margin-top: 30px; }
+.post h4 { font-size: 22px; font-weight: 600; margin-top: 1.4em; }
+@container (min-width: 1000px) {
+	.hope .cut-prop { --prop: 300px; position: absolute; right: var(--m); margin: -150px 0 0; }
+	.node { columns: 2; column-gap: 56px; }
+	.step { columns: 2; column-gap: 56px; }
+	.step h4 { column-span: all; margin: 0 0 0.5em !important; }
+	.step > * { break-inside: avoid; }
+	.pkg, .tries { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: end; }
+	.pkg > *, .pkg h4, .tries > * { margin-top: 0 !important; }
+	.tries { align-items: start; margin-top: 30px; }
+	.tries pre { font-size: 15px; padding-inline: 14px; }
+	.pkg pre { font-size: 15px; margin-bottom: 0; }
+	:code(16), :code(17) { font-size: 18px; }
+	.end { display: grid; grid-template-columns: 1fr 480px; column-gap: 56px; }
+	.end > * { grid-column: 1; margin: 0; }
+	:text("Top Level Await is an") { font-size: 28px; line-height: 1.2; letter-spacing: -0.03em; }
+	:img(0) { grid-column: 2 !important; grid-row: 1 / span 2; }
 }
