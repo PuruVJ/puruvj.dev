@@ -9,7 +9,7 @@ The Vercel AI SDK's `@ai-sdk/svelte` package is good. A `Chat` class, Svelte 5 n
 
 Then your product evolves. Users want to edit messages and branch the conversation. You want to resume a stream after a network drop. You need to route short prompts to a cheap model and long ones to a smarter one. You want to show streaming JSON as it arrives, not wait for the full response.
 
-And `@ai-sdk/svelte` stops at the basic case. Everything beyond that — you're writing it yourself.
+And `@ai-sdk/svelte` stops at the basic case. You write everything beyond that yourself.
 
 I did that across too many projects. Then I built **aibind**.
 
@@ -17,7 +17,7 @@ I did that across too many projects. Then I built **aibind**.
 
 ## What it is
 
-aibind is a complete AI toolkit for SvelteKit — and every other major JS framework, but SvelteKit is home. It builds on the Vercel AI SDK and adds everything that comes after "basic streaming": branching history, durable streams, model routing, racing, agents, token tracking, inline completions, and more. All with `$state`-backed primitives that feel native to Svelte.
+aibind is a complete AI toolkit for SvelteKit. It works with every other major JS framework too, but SvelteKit is home. It builds on the Vercel AI SDK and adds everything that comes after "basic streaming": branching history, durable streams, model routing, racing, agents, token tracking, inline completions, and more. All with `$state`-backed primitives that feel native to Svelte.
 
 ### The full setup
 
@@ -61,7 +61,7 @@ export const handle = createStreamHandler({
 <p>{stream.text}</p>
 ```
 
-That's the whole thing. `stream.text`, `stream.loading`, `stream.error` — all `$state`. Abort on unmount, retry, everything handled.
+That's the whole thing. `stream.text`, `stream.loading`, and `stream.error` are all `$state`. Abort on unmount, retry, everything handled.
 
 ---
 
@@ -69,7 +69,7 @@ That's the whole thing. `stream.text`, `stream.loading`, `stream.error` — all 
 
 ### Streaming markdown
 
-`@aibind/markdown` is a streaming markdown parser built for partial, incomplete text — it doesn't wait for a closing fence to render a code block, doesn't break on half-delivered syntax.
+`@aibind/markdown` is a streaming markdown parser built for partial, incomplete text. It doesn't wait for a closing fence to render a code block, doesn't break on half-delivered syntax.
 
 ```svelte
 <StreamMarkdown {stream} />
@@ -79,7 +79,7 @@ One component. Done.
 
 ### Structured output that streams
 
-Don't wait for the full JSON — stream partial updates so your UI shows values as they arrive.
+Don't wait for the full JSON. Stream partial updates so your UI shows values as they arrive.
 
 ```svelte
 <script lang="ts">
@@ -106,7 +106,7 @@ Works with Zod, Valibot, or any Standard Schema.
 
 ### Branching chat history
 
-`ChatHistory` is a tree, not an array. Edit a past message → new branch, old one preserved. Regenerate → another branch. Navigate between them with arrow buttons. It's the edit UI you see on Claude.ai and ChatGPT — yours in a few lines.
+`ChatHistory` is a tree. Edit a past message → new branch, old one preserved. Regenerate → another branch. Navigate between them with arrow buttons. It's the edit UI you see on Claude.ai and ChatGPT, in a few lines.
 
 ```svelte
 <script lang="ts">
@@ -120,7 +120,7 @@ Works with Zod, Valibot, or any Standard Schema.
 
   function edit(nodeId: string, newContent: string) {
     chat.edit(nodeId, { role: "user", content: newContent });
-    // re-send from this point — stream picks up the new branch
+    // re-send from this point, stream picks up the new branch
   }
 </script>
 
@@ -138,7 +138,7 @@ Works with Zod, Valibot, or any Standard Schema.
 
 ### Projects
 
-Claude-style project context — a persistent system prompt and document set shared across conversations. Define it once on the server, it applies to every message in that project.
+Claude-style project context: a persistent system prompt and document set shared across conversations. Define it once on the server, it applies to every message in that project.
 
 ```ts
 import { Project } from '@aibind/core';
@@ -217,13 +217,13 @@ const race = new Race<ModelKey>({
   endpoint: '/__aibind__/stream',
 });
 race.send('Generate a tagline for my product');
-// race.winner — which model responded first
-// race.text — the winning response
+// race.winner: which model responded first
+// race.text: the winning response
 ```
 
 ### Agents (tool calling)
 
-Full server-side tool-calling with streaming — define tools, the model calls them, results stream back to the client.
+Full server-side tool-calling with streaming: define tools, the model calls them, results stream back to the client.
 
 ```ts
 import { ServerAgent } from '@aibind/core';
@@ -244,7 +244,7 @@ const agent = new ServerAgent({
 
 ### Inline completions
 
-Ghost-text completions, like Copilot. Call `update()` on every keystroke — it debounces, cancels in-flight requests, and updates `completion.suggestion` reactively.
+Ghost-text completions, like Copilot. Call `update()` on every keystroke. It debounces, cancels in-flight requests, and updates `completion.suggestion` reactively.
 
 ```svelte
 <script lang="ts">
@@ -266,7 +266,7 @@ Ghost-text completions, like Copilot. Call `update()` on every keystroke — it 
 
 ### Token tracking
 
-Track usage across turns — tokens in, tokens out, estimated cost. Useful for budget enforcement or showing users their usage.
+Track usage across turns: tokens in, tokens out, estimated cost. Useful for budget enforcement or showing users their usage.
 
 ```ts
 import { Stream, UsageTracker } from '@aibind/sveltekit';
@@ -279,12 +279,12 @@ const tracker = new UsageTracker({
 });
 
 const stream = new Stream<ModelKey>({ model: 'fast', tracker });
-// tracker.cost, tracker.inputTokens, tracker.outputTokens — all $state
+// tracker.cost, tracker.inputTokens, tracker.outputTokens are all $state
 ```
 
 ### Prompt caching
 
-For Anthropic models — automatically add `cache_control` to system prompts. ~90% reduction on repeated input tokens, one config flag.
+For Anthropic models, automatically add `cache_control` to system prompts. ~90% reduction on repeated input tokens, one config flag.
 
 ```ts
 export const handle = createStreamHandler({ models, cacheSystemPrompt: true });
@@ -292,13 +292,13 @@ export const handle = createStreamHandler({ models, cacheSystemPrompt: true });
 
 ### Streaming diff
 
-Get a structured diff of changes as structured output streams in — useful for "suggest edits to this document" UIs.
+Get a structured diff of changes as structured output streams in. Useful for "suggest edits to this document" UIs.
 
 ---
 
 ## Storage integrations
 
-Five backends ship at launch. None of them auto-migrate your database — you create the tables, you name them, you pass us the client.
+Five backends ship at launch. None of them auto-migrate your database. You create the tables, you name them, you pass us the client.
 
 | Package              | Works with                                |
 | -------------------- | ----------------------------------------- |
@@ -316,7 +316,7 @@ Halfway through, I realized the stream handler is just a `Request → Response` 
 Your service worker becomes the server. The LLM API is called directly from the browser. Conversation history and stream chunks live in IndexedDB. Your Svelte components are completely unchanged.
 
 ```ts
-// sw.ts — this IS your backend
+// sw.ts: this IS your backend
 import {
   createSWHandler,
   IDBStreamStore,
@@ -335,13 +335,13 @@ self.addEventListener(
 );
 ```
 
-The API key is client-side — that's the trade-off, yours to make. But for personal tools, internal apps, offline PWAs? Zero infrastructure. Ship to GitHub Pages.
+The API key is client-side, and that's the trade-off. For personal tools, internal apps and offline PWAs, you need no infrastructure. Ship to GitHub Pages.
 
 ---
 
 ## What I didn't include
 
-No opinion on your LLM provider — works with any [AI SDK provider](https://sdk.vercel.ai/providers). No opinion on auth. No CLI. No codegen. No magic. It's a library, not a platform.
+No opinion on your LLM provider, it works with any [AI SDK provider](https://sdk.vercel.ai/providers). No opinion on auth. No CLI. No codegen. No magic. It's a library.
 
 ---
 

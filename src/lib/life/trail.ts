@@ -90,10 +90,7 @@ export const bend = (a: number, b: number) => {
 	const A = u(a);
 	const B = u(b);
 	// the old clean curve, as a function of t, for the walk to wander around
-	const base = (t: number) => {
-		const m = 1 - t;
-		return m * m * m * A + 3 * m * m * t * A + 3 * m * t * t * B + t * t * t * B;
-	};
+	const base = (t: number) => A + (B - A) * (0.5 - 0.5 * Math.cos(Math.PI * t));
 	return walk(base, 10, [], seed, 9);
 };
 
@@ -145,11 +142,26 @@ const nearest = (c: number, peaks: { x: number }[]) =>
 	peaks.reduce((a, p) => (Math.abs(p.x - c) < Math.abs(a - c) ? p.x : a), peaks[0].x);
 
 /** the solid line: down the left lane, over the three summits, out down the right lane */
+/** where the trail comes out of the tunnel, at the left foot of the oil range's first peak */
+export const TUNNEL = 0.75;
+
+/** the mountains section: the trail comes down, swings right while it is still beside the words,
+ *  then runs straight down into the first peak's right flank. the range is painted over it, so it
+ *  disappears wherever the rock begins (that point shifts with the window, the look doesn't). */
+export const into_mountain = () =>
+	// down beside the words, out to the right, then it twists back left and drops into the rock
+	// at a slant (about 40 degrees off vertical in a section this tall), never straight down
+	`M${u(1)} 0C${u(1.04)} 14 ${u(0.97)} 24 ${u(1)} 32C${u(1.04)} 44 ${u(2.7)} 42 ${u(2.8)} 56` +
+	`C${u(2.85)} 64 ${u(2.6)} 70 ${u(2.35)} 76L${u(1.6)} 100`;
+
 export const climb = () => {
 	const pts: string[] = [];
 	for (let c = 1.15; c <= 11.0001; c += 0.05) pts.push(`${u(c)} ${f(ridge_y(c))}`);
 	return (
-		`M${u(IN)} 0L${u(IN)} ${BASE - 40}C${u(IN)} ${BASE - 10} ${u(IN + 0.04)} ${BASE} ${u(1.15)} ${BASE}` +
+		// out of the tunnel heading down and to the left, then it turns onto the valley floor and
+		// becomes the treks
+		`M${u(TUNNEL)} 0L${u(TUNNEL - 0.32)} ${f(BASE * 0.45)}C${u(TUNNEL - 0.45)} ${f(BASE * 0.62)} ${u(TUNNEL - 0.4)} ${BASE - 6} ${u(TUNNEL + 0.1)} ${BASE}` +
+		`L${u(1.15)} ${BASE}` +
 		`L${pts.join('L')}` +
 		`C${u(11.35)} ${BASE} ${u(OUT)} ${BASE + 4} ${u(OUT)} ${PH}`
 	);

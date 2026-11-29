@@ -60,7 +60,9 @@ export default defineConfig({
 			preprocess: [vitePreprocess({ style: false }), ...preprocess()],
 			compilerOptions: { experimental: { async: true } },
 			adapter: adapter(),
-			paths: { origin: 'https://puruvj.dev' },
+			// relative: false: absolute asset urls. 404.html is served at every missing address, however deep,
+			// and relative ones (./_app/...) would point under that address and load nothing
+			paths: { origin: 'https://puruvj.dev', relative: false },
 			prerender: { entries: ['*', '/404'] },
 		}),
 	],

@@ -167,7 +167,17 @@
 	/* a phone: the same shelf, smaller, on one line */
 	@media (max-width: 1000px) {
 		.shelf {
-			zoom: 0.37;
+			/* a transform, not zoom: with zoom safari keeps the titles at its smallest size and cuts them */
+			--z: 0.37;
+			width: calc(100% / var(--z));
+			transform: scale(var(--z));
+			transform-origin: 0 0;
+			margin-bottom: calc(-262px * (1 - var(--z)));
+		}
+	}
+	@media (max-width: 380px) {
+		.shelf {
+			--z: 0.28;
 		}
 	}
 </style>

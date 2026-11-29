@@ -8,7 +8,7 @@
 	import Pizzas from '#lib/life/Pizzas.svelte' with { wake: 'visible' };
 	import HawaMahal from '#lib/life/HawaMahal.svelte';
 	import Bridge from '#lib/life/Bridge.svelte';
-	import { W, PH, PEAKS, NEXT, lane, bend, stop, at, climb, pencil, climb_phone, plumb } from '#lib/life/trail.ts';
+	import { W, PH, PEAKS, NEXT, TUNNEL, into_mountain, lane, bend, stop, at, climb, pencil, climb_phone, plumb } from '#lib/life/trail.ts';
 	import * as L from '#lib/life.ts';
 
 	// the photos. each is a pencilled stand-in until its file is in: to put one in, drop the jpg in
@@ -67,6 +67,11 @@
 {#snippet path(d: string, cls = 'line')}
 	<svg class="trail {cls}" viewBox="0 0 {W} 100" preserveAspectRatio="none" aria-hidden="true"><path {d} /></svg>
 {/snippet}
+
+<svelte:head>
+	<!-- the hindi words' font, fetched with the page, so they never flash in a fallback face -->
+	<link rel="preload" href="/fonts/hindi-words.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+</svelte:head>
 
 <Shell here="/life" title="life · puru vijayvargia" description={`away from the keyboard: ${L.LIFE_LEDE}`} md="/life.md">
 	<div class="life">
@@ -132,12 +137,14 @@
 
 			<!-- the mountains: here the line climbs -->
 			<section class="leg mountains" id="mountains" aria-labelledby="mountains-h">
-				{@render path(lane(1, 0))}
+				{@render path(into_mountain())}
 				<span class="stop" style={stop(1, 2)} aria-hidden="true"></span>
 				<p class="tag at" style="grid-column: 3 / 9">{@render hi('mountains')} dec 2025 – now</p>
 				<h2 id="mountains-h" class="big">the mountains</h2>
 				<p class="lede note">{L.TREKS_NOTE}</p>
 				<div class="range"><OilRange /></div>
+				<!-- the trail goes into the mountain and comes out through a tunnel at its foot -->
+				<span class="tunnel" style="--tunnel: {TUNNEL}" aria-hidden="true"></span>
 			</section>
 			<div class="climb" aria-hidden="true">
 				<svg class="desk" viewBox="0 0 {W} {PH}" preserveAspectRatio="none">
@@ -367,7 +374,7 @@
 		);
 	}
 	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-pref-theme='light'])) .life {
+		:global(:root:not([data-pref-theme='light'], [data-pref-theme='sunrise'])) .life {
 			--print: #232321;
 			--shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 12px 28px -10px rgba(0, 0, 0, 0.8);
 			--swash: #26251f;
@@ -382,6 +389,22 @@
 		--dusk-hi: #0a0b0d;
 		--dusk-lo: #211c16;
 	}
+	/* sunrise: the page runs from the cold blue of the hour before into a peach morning at the
+	   bottom. sunset: from the wine of the evening into the red of its embers. */
+	:global(:root[data-pref-theme='sunrise']) .life {
+		--print: #f7f8fa;
+		--shadow: 0 1px 1px rgba(20, 28, 44, 0.07), 0 10px 26px -10px rgba(20, 28, 44, 0.3);
+		--swash: #ebd1bc;
+		--dusk-hi: #dde2e9;
+		--dusk-lo: #efdcca;
+	}
+	:global(:root[data-pref-theme='sunset']) .life {
+		--print: #2f2021;
+		--shadow: 0 1px 1px rgba(0, 0, 0, 0.45), 0 12px 28px -10px rgba(0, 0, 0, 0.85);
+		--swash: #45272a;
+		--dusk-hi: #150c0e;
+		--dusk-lo: #3a1c19;
+	}
 	[id] {
 		scroll-margin-top: calc(var(--top-h) + 24px);
 	}
@@ -391,7 +414,8 @@
 		font-family: 'Hindi Words';
 		src: url('/fonts/hindi-words.woff2') format('woff2');
 		font-weight: 400;
-		font-display: swap;
+		/* a short invisible wait, not a flash of the wrong face: the file is preloaded and small */
+		font-display: block;
 		unicode-range: U+0900-097F, U+200C-200D, U+25CC;
 	}
 	.hi {
@@ -422,7 +446,7 @@
 		--foot: 340px;
 	}
 	@media (prefers-color-scheme: dark) {
-		:global(html:not([data-pref-theme='light']):has(.life)) {
+		:global(html:not([data-pref-theme='light'], [data-pref-theme='sunrise']):has(.life)) {
 			--dusk-hi: #0a0b0d;
 			--dusk-lo: #211c16;
 		}
@@ -430,6 +454,14 @@
 	:global(html[data-pref-theme='dark']:has(.life)) {
 		--dusk-hi: #0a0b0d;
 		--dusk-lo: #211c16;
+	}
+	:global(html[data-pref-theme='sunrise']:has(.life)) {
+		--dusk-hi: #dde2e9;
+		--dusk-lo: #efdcca;
+	}
+	:global(html[data-pref-theme='sunset']:has(.life)) {
+		--dusk-hi: #150c0e;
+		--dusk-lo: #3a1c19;
 	}
 	:global(body:has(.life)) {
 		background: linear-gradient(
@@ -439,6 +471,27 @@
 			var(--dusk-hi) calc(1300px + var(--foot)),
 			var(--paper) calc(2300px + var(--foot))
 		);
+	}
+	/* the pinned header walks into the same evening: its colour is the dusk at the spot it is over.
+	   the fade is measured from the bottom of the document, so the header's run is the scroll's last
+	   stretch: paper 2640px from the bottom, the cool hour 1640px, the evening from 660px on */
+	@supports (animation-timeline: scroll()) {
+		:global(.sheet:has(.life) .top > .b) {
+			animation: life-top-dusk linear both;
+			animation-timeline: scroll(root block);
+			animation-range: calc(100% - 2640px + 100vh) calc(100% - 660px + 100vh);
+		}
+	}
+	@keyframes -global-life-top-dusk {
+		0% {
+			background-color: var(--paper);
+		}
+		50.5% {
+			background-color: var(--dusk-hi);
+		}
+		100% {
+			background-color: var(--dusk-lo);
+		}
 	}
 	:global(.sheet:has(.life) > .shelf),
 	:global(.sheet:has(.life) > footer),
@@ -514,6 +567,8 @@
 		right: 0;
 		bottom: 100%;
 		height: 360px;
+		/* it reaches up over the title block, whose links are under it */
+		pointer-events: none;
 	}
 	.leg,
 	.bend {
@@ -528,17 +583,18 @@
 		position: relative;
 		z-index: 1;
 	}
+	/* a crossing needs height to read as a path that turns, not a line ruled across the page */
 	.bend {
-		height: 180px;
+		height: 300px;
 	}
 	.bend.short {
 		height: 120px;
 	}
 	.bend.wide {
-		height: 260px;
+		height: 420px;
 	}
 	.bend.tall {
-		height: 300px;
+		height: 400px;
 	}
 	.trail {
 		position: absolute;
@@ -1038,8 +1094,36 @@
 	.mountains .range {
 		grid-column: 1 / -1;
 		margin: 36px calc(-1 * var(--gut)) -24px;
-		-webkit-mask: linear-gradient(to right, transparent 0, #000 12%, #000 92%, transparent);
-		mask: linear-gradient(to right, transparent 0, #000 12%, #000 92%, transparent);
+		-webkit-mask: linear-gradient(to right, transparent 0, #000 4%, #000 94%, transparent);
+		mask: linear-gradient(to right, transparent 0, #000 4%, #000 94%, transparent);
+	}
+	/* the tunnel mouth, at the foot of the range right where the trail runs: a dark arch in a ring
+	   of cut stone. the range is drawn over the trail, so the line is hidden inside the mountain and
+	   walks out of the arch */
+	.mountains .tunnel {
+		position: absolute;
+		left: calc(var(--tunnel) * 100% / 12);
+		/* tiny, at the very foot of the rock, the size a real tunnel would be on a mountain this
+		   big: a detail for whoever looks. its floor is the range's bottom edge (the range hangs 24px
+		   below the section, which has 8px of padding) */
+		bottom: -16px;
+		width: 11px;
+		height: 8px;
+		translate: -50% 0;
+		z-index: 2 !important;
+		border-radius: 6px 6px 0 0;
+		background: radial-gradient(ellipse 70% 100% at 50% 100%, #0d0d0c 0 60%, #3a3935 85%, transparent 86%);
+		box-shadow: 0 -1px 0 0 color-mix(in srgb, var(--ink) 35%, transparent);
+	}
+	/* the trail, out of the tunnel's dark: it starts again at the arch's floor */
+	.mountains .tunnel::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		bottom: -1px;
+		width: 1px;
+		height: 2px;
+		background: var(--trail);
 	}
 
 	/* ---------- cinema ---------- */
@@ -1315,11 +1399,17 @@
 			-webkit-mask: none;
 			mask: none;
 		}
+		/* on a phone the trail is one line down the left edge, 5px in from the walk */
+		.mountains .tunnel {
+			left: 5.5px;
+			bottom: -2px;
+		}
+		/* up by the tag, so it clears the hindi word beside the title */
 		.intro > .me {
 			position: absolute;
 			right: 4px;
-			top: 60px;
-			width: 110px;
+			top: 4px;
+			width: 96px;
 			margin: 0;
 		}
 		.intro h1 {

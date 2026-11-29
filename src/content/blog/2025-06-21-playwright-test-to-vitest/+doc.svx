@@ -231,7 +231,7 @@ The problems were obvious once I listed them all out. What I wanted was simple:
 
 And then it hit me: **I WAS basically running unit tests inside e2e tests (Playwright) when I could have been running e2e tests inside unit tests (Vitest).**
 
-## Enter Vitest Browser Mode: The Game Changer
+## Vitest Browser Mode
 
 Now, I'd considered component testing before, but there was only JSDom and happy-dom available, which weren't enough. Testing in Chrome, Firefox, and Safari is a must for me - a real browser was the bare minimum for drag-and-drop interactions.
 
@@ -314,7 +314,7 @@ The difference was night and day:
 
 ## The dragAndDrop Revolution
 
-But the real game-changer wasn't just the architecture simplification - it was rebuilding the drag interaction API. My old Playwright tests were doing this primitive dance for every single interaction:
+But the biggest win was rebuilding the drag interaction API. My old Playwright tests were doing this primitive dance for every single interaction:
 
 ```typescript
 // Old way - so much ceremony for a simple drag
@@ -336,7 +336,7 @@ await dragAndDrop(draggable, { deltaX: 100, deltaY: 100 });
 
 ## The Magic of Custom Pointer Events
 
-Here's where things get really interesting. I discovered that modern browsers have incredibly sophisticated pointer event APIs, and by leveraging them properly, I could create much more realistic and reliable test interactions.
+I found that modern browsers have very capable pointer event APIs. Using them properly, I could create much more realistic and reliable test interactions.
 
 The old approach used basic mouse events:
 
@@ -566,7 +566,7 @@ describe('threshold with delay', () => {
 });
 ```
 
-The new version is not just shorter and more reliable - it's more expressive. The test clearly communicates what it's testing, and the `longpress` option makes the timing requirements explicit.
+The new version is shorter, more reliable and more expressive. The test clearly communicates what it's testing, and the `longpress` option makes the timing requirements explicit.
 
 ## Advanced Features for Complex Scenarios
 
@@ -606,10 +606,10 @@ const relativePos = await getCursorPositionRelativeToElement(element);
 
 I'm now working on open-sourcing the mouse interaction utilities as a separate package. The patterns I've developed feel universally useful for anyone testing interactive components in Vitest browser mode.
 
-The journey from that Svelte Summit talk to this new testing paradise has been incredibly rewarding. Sometimes the best improvements come from stepping back and asking: "What if I just... did this the simple way?"
+Going from that Svelte Summit talk to this setup has been very rewarding. Sometimes the best improvements come from stepping back and asking: "What if I just... did this the simple way?"
 
 If you're struggling with flaky e2e tests for component interactions, I highly recommend giving Vitest browser mode a try. Your future self (and your CI pipeline) will thank you.
 
 ---
 
-_Have you had similar experiences with flaky test suites? I'd love to hear about your journey in the comments below!_
+_Have you had similar experiences with flaky test suites? I'd love to hear about it!_

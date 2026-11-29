@@ -17,7 +17,7 @@
 	<header class="b intro">
 		<div class="h"><span>work</span><a href="/stats">stats →</a></div>
 		<h1 class="display">work</h1>
-		<p class="lede">small libraries with large download counts, a few sites, and one framework.</p>
+		<p class="lede">the libraries and sites i have made, and one framework.</p>
 	</header>
 	<aside class="b totals">
 		<div class="h"><span>all time</span></div>
@@ -116,8 +116,18 @@
 		height: 81px;
 	}
 
+	/* the year is never the part that is cut */
+	.proj .h > :global(span:first-child) {
+		flex: none;
+	}
+	.proj .h > :global(:last-child) {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
 	.proj {
 		min-height: 400px;
+		overflow-x: clip;
 	}
 	/* the unannounced one: drawn in pencil, not ink */
 	.soon {
@@ -131,6 +141,8 @@
 	}
 	/* the name, blacked out like a redacted file */
 	.redact {
+		font-size: min(1em, 11vw);
+		white-space: nowrap;
 		color: var(--ink-3);
 		letter-spacing: -0.02em;
 	}
@@ -212,7 +224,13 @@
 		color: var(--ink);
 	}
 
-	@media (max-width: 760px) {
+	/* three narrow columns: the blacked-out name is drawn small enough to fit its block */
+	@media (min-width: 761px) and (max-width: 1100px) {
+		.redact {
+			font-size: 2.1vw;
+		}
+	}
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.totals,
 		.proj {

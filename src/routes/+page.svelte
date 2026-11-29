@@ -2,7 +2,7 @@
 	import Clock from '#lib/components/Clock.svelte' with { wake: 'idle' };
 	import Mountain from '#lib/home/Mountain.svelte' with { wake: 'visible' };
 	import LineMap from '#lib/home/LineMap.svelte' with { wake: 'load' };
-	import ThemeSwitch from '#lib/components/ThemeSwitch.svelte';
+	import ThemeSwitch from '#lib/components/ThemeSwitch.svelte' with { wake: 'load' };
 	import Shelf from '#lib/toys/Shelf.svelte' with { wake: 'idle' };
 	import { CAREER, span } from '#lib/career.ts';
 	import Meta from '#lib/components/Meta.svelte';
@@ -29,9 +29,13 @@
 	class="sheet home"
 	style="--rise: {rise(DESK)}px; --rise-p: {rise(PHONE)}px; --clip: {clip(DESK)}; --clip-p: {clip(PHONE)}"
 >
+	<!-- the header sits on the name block but is not in it: the block is cut along its ridge, and
+	     anything pinned inside it would be cut off with it -->
+	<header class="h hd"><span>puruvj.dev</span><span class="hl"><Clock /><ThemeSwitch /></span></header>
 	<section class="b b-id">
-		<header class="h"><span>puruvj.dev</span><span class="hl"><Clock /><ThemeSwitch /></span></header>
+		<div class="h room" aria-hidden="true">&nbsp;</div>
 		<Mountain />
+		<i class="dip" aria-hidden="true"></i>
 		<!-- the ridge: the line this block is cut along, drawn on its bottom edge -->
 		<svg class="ridge desk" viewBox="0 0 100 {rise(DESK) + 1}" preserveAspectRatio="none" aria-hidden="true">
 			<polyline points={line(DESK)} />
@@ -42,9 +46,7 @@
 		<h1 class="display">
 			puru<Img of={me} class="me" layout="fixed" width={72} height={72} priority alt="puru in a dark jacket and sunglasses, smiling, mountains behind" /><br />vijayvargia
 		</h1>
-		<p class="lede intro">
-			engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.
-		</p>
+		<p class="lede intro">engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.</p>
 		<nav class="nav" aria-label="site">
 			<a class="ln" href="/writing">writing</a>
 			<a class="ln" href="/work">work</a>
@@ -107,6 +109,7 @@
 	</section>
 
 	<div class="b b-shelf"><Shelf /></div>
+	<i class="dip" aria-hidden="true"></i>
 </main>
 
 <style>
@@ -116,7 +119,7 @@
 		min-height: 100vh;
 		min-height: 100dvh;
 		grid-template-columns: minmax(0, 0.62fr) minmax(0, 0.62fr) minmax(0, 1fr);
-		grid-template-rows: minmax(min-content, 1fr) auto auto auto;
+		grid-template-rows: minmax(min-content, 1fr) repeat(3, max-content);
 		grid-template-areas: 'id id map' 'work career map' 'write mail map' 'shelf shelf shelf';
 	}
 	.b {
@@ -133,20 +136,102 @@
 		--sky: color-mix(in srgb, var(--paper), var(--night) calc(var(--n, 0) * 100%));
 		background: var(--sky);
 	}
+	/* while the sun is held it is the top layer: a light shade falls over the rest of the page (the
+	   sheet's veil, under the name block) and over the rest of the name block (the block's own veil,
+	   under the raised sun). the block steps up over the sheet's veil while this lasts. */
+	.home::after,
+	.b-id::after {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: 5;
+		background: var(--scrim);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.25s ease;
+	}
+	.b-id::after {
+		position: absolute;
+		z-index: 4;
+	}
+	.home:has(:global(.sun-held))::after,
+	.b-id:global(.sun-held)::after {
+		opacity: 1;
+	}
+	/* on a phone, the sheet the page changes its hour behind (see Mountain.svelte) */
+	.dip {
+		position: fixed;
+		inset: 0;
+		z-index: 5;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.b-id > .dip {
+		position: absolute;
+		z-index: 4;
+	}
+	.b-id {
+		transition: z-index 0s 0.25s;
+	}
+	.b-id:global(.dipping),
+	.b-id:global(.sun-held) {
+		z-index: 6;
+		transition: none;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.home::after,
+		.b-id::after,
+		.b-id {
+			transition: none;
+		}
+	}
 	:global(:root) {
 		--night: #e2e0d9;
+		--scrim: rgb(0 0 0 / 0.08);
 	}
 	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-pref-theme='light'])) {
+		:global(:root:not([data-pref-theme='light'], [data-pref-theme='sunrise'])) {
 			--night: #060606;
+			--scrim: rgb(0 0 0 / 0.22);
 		}
 	}
 	:global(:root[data-pref-theme='dark']) {
 		--night: #060606;
+		--scrim: rgb(0 0 0 / 0.22);
 	}
-	.b-id > :not(:global(.mtn), .clay, .ridge) {
+	:global(:root[data-pref-theme='sunrise']) {
+		--night: #d3d9e2;
+	}
+	:global(:root[data-pref-theme='sunset']) {
+		--night: #140a0c;
+	}
+	.b-id > :not(:global(.mtn), :global(.hand), .clay, .ridge, .dip) {
 		position: relative;
 		z-index: 1;
+	}
+	/* the header stays over the sun's handle, so the clock and the theme switch always take the click */
+	.hd {
+		/* pinned: its area is the whole height of the page. it is clear over the mountain, and takes
+		   paper and a rule as the page goes under it */
+		grid-area: 1 / 1 / -1 / 3;
+		align-self: start;
+		position: sticky;
+		top: 0;
+		z-index: 7;
+		padding: var(--pad);
+		background: var(--paper);
+		box-shadow: 0 1px 0 var(--rule);
+		pointer-events: none;
+	}
+	@supports (animation-timeline: scroll()) {
+		.hd {
+			animation: hd-paper linear both;
+			animation-timeline: scroll();
+			animation-range: 0 48px;
+		}
+	}
+	.hd > :global(*) {
+		pointer-events: auto;
 	}
 	.b-map {
 		grid-area: map;
@@ -220,7 +305,25 @@
 	}
 	/* where the window is narrow the mountain runs in behind the words: a soft halo of paper around
 	   each letter keeps them clear of the brush marks, and is invisible on bare paper */
-	.intro,
+	/* it lies under all of the words: safari paints a line's halo over the line above it, so the
+	   tagline's is drawn by a copy of its text behind it, and both sit below the name */
+	.b-id > .intro,
+	.b-id > .nav {
+		z-index: 0;
+	}
+	.intro {
+		isolation: isolate;
+	}
+	.intro::before {
+		content: 'engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.';
+		content: 'engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.' / '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		color: transparent;
+		pointer-events: none;
+	}
+	.intro::before,
 	.nav a {
 		text-shadow:
 			0 0 1px var(--paper),
@@ -232,7 +335,7 @@
 	}
 	/* and a knock-out: each letter is cut out of the paint with a thin rim of paper, the way a
 	   printer keeps type clear of an image behind it */
-	.intro,
+	.intro::before,
 	.nav a {
 		-webkit-text-stroke: 5px var(--paper);
 		paint-order: stroke fill;
@@ -316,11 +419,12 @@
 		color: var(--ink);
 	}
 
+	/* the same size and rhythm as the work and career lists beside it */
 	.posts {
 		margin-top: 22px;
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 7px;
 	}
 	.posts a {
 		display: grid;
@@ -329,11 +433,16 @@
 		align-items: baseline;
 	}
 	.posts .t {
-		text-wrap: balance;
-		font-size: 18px;
+		font-size: 14px;
 		font-weight: 500;
-		letter-spacing: -0.02em;
-		line-height: 1.15;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.posts a {
+		min-width: 0;
 	}
 	.posts time {
 		font-family: var(--mono);
@@ -358,7 +467,7 @@
 	}
 
 
-	@media (min-width: 761px) and (max-height: 860px) {
+	@media (min-width: 1101px) and (max-height: 860px) {
 		.b {
 			--pad: 24px;
 		}
@@ -371,10 +480,10 @@
 		}
 		.posts {
 			margin-top: 16px;
-			gap: 10px;
+			gap: 4px;
 		}
 		.posts .t {
-			font-size: 16px;
+			font-size: 13px;
 		}
 		.mail {
 			margin-top: 16px;
@@ -391,12 +500,17 @@
 			font-size: 12px;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (max-width: 1100px) {
 		.home {
 			height: auto;
 			grid-template-columns: 1fr;
 			grid-template-rows: none;
 			grid-template-areas: 'id' 'map' 'work' 'career' 'write' 'mail' 'shelf';
+		}
+		.hd {
+			grid-column: 1 / -1;
+			padding-block: 18px;
+			pointer-events: auto;
 		}
 		.b-id {
 			min-height: 540px;
@@ -425,15 +539,92 @@
 			gap: 18px;
 			flex-wrap: wrap;
 		}
+		/* the mountain is above the words here, so they need no halo */
+		.intro::before {
+			content: none;
+		}
+		.nav a {
+			text-shadow: none;
+			-webkit-text-stroke: 0;
+		}
+		/* and no shade while the sun or the chip is held: a phone's own bars cannot take it, so it
+		   reads as a grey box flashing over the page */
+		.home::after,
+		.b-id::after {
+			content: none;
+		}
 		.b-map {
 			height: 780px;
 		}
+		.posts {
+			gap: 10px;
+		}
 		.posts .t {
-			font-size: 19px;
+			font-size: 17px;
+			white-space: normal;
+			text-wrap: pretty;
 		}
 		.mail {
 			font-size: 20px;
 			padding-bottom: 40px;
+		}
+	}
+	/* a tablet, or a phone on its side: the phone's order, with the short lists two by two */
+	@media (min-width: 761px) and (max-width: 1100px) {
+		.home {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-areas: 'id id' 'map map' 'work career' 'write mail' 'shelf shelf';
+		}
+		.b-id {
+			min-height: 660px;
+		}
+		.b-id h1 {
+			font-size: 96px;
+		}
+		.b-map {
+			height: 720px;
+		}
+	}
+	/* a narrow phone has no room for the role between the company and the years; the career page
+	   has it */
+	@media (max-width: 360px) {
+		.b-map {
+			height: 1060px;
+		}
+		.hd :global(.clock) {
+			display: none;
+		}
+		.nav {
+			gap: 14px;
+		}
+		.list span {
+			white-space: normal;
+			line-height: 1.25;
+		}
+	}
+	@media (max-width: 480px) {
+		.jobs li {
+			grid-template-columns: 1fr auto;
+		}
+		.jobs span {
+			display: none;
+		}
+	}
+	/* three columns in a small window, or two on a tablet: the whole role, set a little tighter */
+	@media (min-width: 761px) and (max-width: 1360px) {
+		.jobs li {
+			grid-template-columns: max-content minmax(0, 1fr) auto;
+		}
+		.jobs span,
+		.jobs b {
+			font-size: 12.5px;
+			letter-spacing: -0.02em;
+		}
+	}
+	@keyframes hd-paper {
+		from {
+			background: transparent;
+			box-shadow: 0 1px 0 transparent;
 		}
 	}
 </style>

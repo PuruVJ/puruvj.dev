@@ -5,7 +5,7 @@ stack: svelte, typescript, vite, web
 repo:
   url: https://github.com/sveltejs/svelte
 cover_image: ./image.png
-tagline: the site, rebuilt
+tagline: a redesign of the svelte site
 started: 2023-05-10
 lines: [svelte]
 stats: svelte-dev

@@ -22,6 +22,9 @@ const PEAK = {
 	] as Pt[][],
 };
 
+/** the summit's x, in the painting's units */
+export const SUMMIT_X = PEAK.left.at(-1)![0];
+
 const f1 = (n: number) => +n.toFixed(1);
 const poly = (pts: Pt[]) => 'M' + pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join('L') + 'Z';
 const LIT: Pt[] = [...PEAK.left, PEAK.crease[0], PEAK.crease[1]];
@@ -120,30 +123,123 @@ export function body(kind: 'sun' | 'moon'): string {
 <g${kind === 'moon' ? ` mask="url(#${id('m')})"` : ''}><g clip-path="url(#${id('c')})">${face(id('f'), strokes(-20, 0, 0, R + 1, kind === 'sun' ? 26 : 20, 2.5, 5))}</g></g>`;
 }
 
+// the 1440x900 layout, in the painting's units (1.218px each): the name block's left edge sits at
+// x -240 and its right edge at 400 (the painting is pinned to its right). the feet are 20px outside
+// them, and the top of the arc leaves the sun clear under the block's header.
+const LEFT_1440 = -256.4;
+const RIGHT_1440 = 416.4;
+const TOP_1440 = 33.9;
+
 /** one day and one night every 120s. 56% of the loop is day. */
-export const CYCLE = 120_000;
 const DAY = 0.56;
 
 export type Sky = { day: boolean; x: number; y: number; night: number };
 
-/** where the sun (or moon) is at loop phase `p` (0..1), and how dark the sky is.
- * a wide arc: up from behind the back range on the left, over the summit (its highest point is
- * right above the peak), and down behind the far right shoulder. */
-export function sky(p: number): Sky {
+/**
+ * the path the sun and the moon ride: an arc of a true circle whose centre sits below the horizon
+ * (y 300). `from` and `to` are the angles (radians, counterclockwise from the right, y up) of its
+ * two feet on the horizon: the left one, where it rises, and the right one, where it sets.
+ */
+export type Arc = { cx: number; cy: number; r: number; from: number; to: number };
+
+/**
+ * the circle through two feet on the horizon, at x `left` and `right`, that crests at y `top`. it
+ * never bulges past its feet: at most it is a half circle. `foot` is the horizon's y.
+ */
+export function arc_for(left: number, right: number, top: number, foot = VH): Arc {
+	const c = (right - left) / 2;
+	const h = Math.max(1, Math.min(foot - top, c));
+	const r = (c * c + h * h) / (2 * h);
+	const cy = foot - h + r;
+	const b = Math.atan2(cy - foot, c);
+	return { cx: left + c, cy, r, from: Math.PI - b, to: b };
+}
+
+/**
+ * the arc in the 1440x900 layout, which is what the server paints. the island measures the block
+ * and makes its own (see Mountain.svelte), so it rises and sets just outside the name block in
+ * every window.
+ */
+export const ARC = arc_for(LEFT_1440, RIGHT_1440, TOP_1440);
+
+/** where the sun (or moon) is at loop phase `p` (0..1), and how dark the sky is. it moves round the
+ *  circle at an even angle, so it crosses the top of the sky fast and lingers near the horizon. */
+export function sky(p: number, arc: Arc = ARC): Sky {
 	const day = p < DAY;
 	const u = day ? p / DAY : (p - DAY) / (1 - DAY);
-	const x = X0 + u * (X1 - X0);
-	// bend time so the top of the arc lands over the peak, not mid-block
-	const w = u < TOP ? (0.5 * u) / TOP : 0.5 + (0.5 * (u - TOP)) / (1 - TOP);
-	const y = 300 - Math.pow(Math.sin(w * Math.PI), 0.55) * 272;
+	const a = arc.from - u * (arc.from - arc.to);
+	const x = arc.cx + Math.cos(a) * arc.r;
+	const y = arc.cy - Math.sin(a) * arc.r;
 	let night = 0;
 	if (!day) night = Math.min(1, u / 0.12, (1 - u) / 0.12);
 	else night = Math.max(0, 1 - Math.min(u, 1 - u) / 0.05) * 0.35;
 	return { day, x, y, night };
 }
-const X0 = 200;
-const X1 = 430;
-const TOP = (282 - X0) / (X1 - X0);
 
 /** the phase the server paints: mid-morning */
 export const STILL = 0.22;
+
+/** the part of the loop that is day */
+export const DAY_PART = DAY;
+
+/** the path both the sun and the moon ride, drawn as a dotted guide while one is held */
+export function orbit(arc: Arc = ARC) {
+	let d = '';
+	for (let i = 0; i <= 96; i++) {
+		const k = sky(Math.min(i / 96, 1 - 1e-9) * DAY, arc);
+		d += `${i ? 'L' : 'M'}${f1(k.x)} ${f1(k.y)}`;
+	}
+	return d;
+}
+
+/**
+ * holding the sun turns a wheel whose hub is the circle's centre, under the horizon. the sun and
+ * the moon sit at opposite ends of it, half a turn apart: drag the sun down past the horizon and
+ * the moon comes up on the far side, and the other way round. the wheel's turn is the time. where
+ * the arc is less than half the circle there is a short stretch, round each horizon, where both
+ * are down: the time waits there at sunset (or just before sunrise) until the other one rises.
+ */
+const deg = (a: number) => (a * 180) / Math.PI;
+const mod = (a: number, n: number) => ((a % n) + n) % n;
+
+/** the angle (degrees, counterclockwise from the right, y up) of a viewBox point around the hub */
+export function angle_of(x: number, y: number, arc: Arc = ARC) {
+	return deg(Math.atan2(arc.cy - y, x - arc.cx));
+}
+
+/** the point on the circle at angle `a` (degrees) */
+export function on_circle(a: number, arc: Arc = ARC) {
+	const r = (a * Math.PI) / 180;
+	return { x: arc.cx + Math.cos(r) * arc.r, y: arc.cy - Math.sin(r) * arc.r };
+}
+
+export type Hand = 'sun' | 'moon';
+
+/** the sun's angle on the wheel at loop phase `p`. the moon is always 180 degrees on from it. */
+export function wheel_at(p: number, arc: Arc = ARC): number {
+	const A0 = deg(arc.from);
+	const S = A0 - deg(arc.to);
+	const day = p < DAY;
+	const u = day ? p / DAY : (p - DAY) / (1 - DAY);
+	return A0 - u * S - (day ? 0 : 180);
+}
+
+/** the loop phase for the sun at wheel angle `w`: the inverse of wheel_at */
+export function wheel_phase(w: number, arc: Arc = ARC): number {
+	const A0 = deg(arc.from);
+	const S = A0 - deg(arc.to);
+	// how far the sun has gone round, clockwise, from where it rises
+	const t = mod(A0 - w, 360);
+	if (t <= S) return (t / S) * DAY;
+	if (t < 180) return t < (S + 180) / 2 ? DAY - 1e-9 : DAY;
+	if (t <= 180 + S) return DAY + ((t - 180) / S) * (1 - DAY);
+	return t < (S + 540) / 2 ? 1 - 1e-9 : 0;
+}
+
+/** the loop as a clock: the sun comes up at six */
+export function clock(p: number) {
+	const m = Math.round(((6 + p * 24) % 24) * 4) * 15;
+	const h = Math.floor(m / 60) % 24;
+	const mm = String(m % 60).padStart(2, '0');
+	return `${h % 12 || 12}:${mm} ${h < 12 ? 'am' : 'pm'}`;
+}

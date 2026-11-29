@@ -21,33 +21,13 @@ export const NAV = [
 	{ name: 'life', href: '/life' },
 ];
 
-/** light / dark / follow the system. lives on <html data-pref-theme>, set before paint. */
+/** follow the system, light, dark, or one of the two hours: sunrise (a light theme) and sunset (a
+ *  dark one). lives on <html data-pref-theme>, set before paint. */
 export const theme = preference({
 	name: 'theme',
-	values: ['auto', 'light', 'dark'],
+	values: ['auto', 'light', 'dark', 'sunrise', 'sunset'],
 	default: 'auto',
 });
-
-/** the one theme button: steps through device → light → dark → device. the icon shows the mode. */
-export const theme_toggle = () =>
-	script(() => {
-		document.addEventListener('click', (e) => {
-			const t = e.target as Element | null;
-			const btn = t?.closest?.('[data-theme-toggle]');
-			if (!btn) return;
-			const root = document.documentElement;
-			const cur = root.getAttribute('data-pref-theme') ?? 'auto';
-			const next = cur === 'light' ? 'dark' : cur === 'dark' ? 'auto' : 'light';
-			try {
-				localStorage.setItem('og-pref-theme', next);
-			} catch {}
-			const flip = () => root.setAttribute('data-pref-theme', next);
-			// a soft crossfade where the browser can do it; instant for reduced motion
-			if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches)
-				flip();
-			else document.startViewTransition(flip);
-		});
-	});
 
 /** marks the page as scripted before paint, so css can hold back things js will reveal */
 export const js_flag = () =>

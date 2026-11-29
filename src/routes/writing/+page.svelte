@@ -16,8 +16,7 @@
 		<div class="h"><span>writing</span><a href="/rss.xml">rss ↗</a></div>
 		<h1 class="display">writing</h1>
 		<p class="lede">
-			notes from building things for the web. svelte, typescript, small libraries, and now and then
-			life.
+			posts about the web, svelte, typescript, my libraries, and sometimes life.
 		</p>
 		<dl class="facts mono">
 			<div><dt>posts</dt><dd class="num">{data.count}</dd></div>
@@ -181,7 +180,7 @@
 		text-decoration-thickness: 1px;
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.series {
 			grid-column: 1 / -1;

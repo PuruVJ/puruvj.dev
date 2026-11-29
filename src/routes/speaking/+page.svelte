@@ -16,7 +16,7 @@
 	<header class="b intro">
 		<div class="h"><span>talks</span></div>
 		<h1 class="display">talks</h1>
-		<p class="lede">on stage and on air. mostly svelte, sometimes react, always about making the web lighter.</p>
+		<p class="lede">talks and podcasts, mostly about svelte.</p>
 	</header>
 	<aside class="b count">
 		<div class="h"><span>so far</span></div>
@@ -130,7 +130,7 @@
 		color: var(--ink);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.count {
 			grid-column: 1 / -1;

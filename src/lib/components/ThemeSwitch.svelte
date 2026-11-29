@@ -1,55 +1,449 @@
-<!-- one button: device → light → dark → device. the icon shows the mode in use: a screen while the
-     page follows the device, a sun, a moon. no island: the click handler is a tiny inline script in
-     the layout (see #lib/site.ts), and css picks the icon from <html data-pref-theme>. -->
-<button type="button" class="theme" data-theme-toggle aria-label="theme: device, light or dark" title="theme: device, light, dark">
-	<svg class="sys" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-		<rect x="1.5" y="2.5" width="13" height="8.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.2" />
-		<path d="M5.5 14h5M8 11v3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-	</svg>
-	<svg class="sun" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-		<circle cx="8" cy="8" r="3" fill="currentColor" />
-		<g stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-			<path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" />
-		</g>
-	</svg>
-	<svg class="moon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
-		<path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a6 6 0 1 0 7.8 7.8z" fill="currentColor" />
-	</svg>
-</button>
+<script lang="ts">
+	// the theme chip: the four hours in the order the day meets them, sunrise, day, sunset, night,
+	// with an ink thumb on the one in use, and a small 'device' cell before them. click an hour and
+	// the thumb runs there, the page walking through every hour between. drag the thumb and the page
+	// follows it through the day; let go between two hours and that in-between look is kept.
+	// the first paint needs no js: css puts the thumb on <html data-pref-theme>, or on --theme-x for
+	// a kept in-between look (both set before paint, see #lib/theme/daylight.ts).
+	import { dip, dipping, flush_dip } from '#lib/theme/dip.ts';
+	import { between_of, look } from '#lib/home/dusk.ts';
+	import { STOPS, paint, own_pos, following, preview, choose, follow_device, follow, india, readable } from '#lib/theme/daylight.ts';
+
+	const LABEL = { sunrise: 'sunrise', light: 'day', sunset: 'sunset', dark: 'night' } as const;
+
+	// what the island knows once awake: where the thumb is, and is the page following the device
+	let pos = $state<number | null>(null);
+	let auto = $state(true);
+	const at = $derived(pos == null ? 1 : Math.round(pos));
+	const whole = $derived(pos != null && Math.abs(pos - Math.round(pos)) < 1e-3);
+
+	function chip(el: HTMLElement) {
+		const track = el.querySelector<HTMLElement>('.track')!;
+		const root = document.documentElement;
+		const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const dark_mq = matchMedia('(prefers-color-scheme: dark)');
+		const ac = new AbortController();
+		const signal = ac.signal;
+
+		const sync = () => {
+			pos = own_pos();
+			auto = following();
+		};
+		sync();
+
+		// the look on screen right now: the thumb mid-run or mid-drag, or the reader's own
+		let x: number | null = null;
+		const now_pos = () => x ?? own_pos();
+
+		// on every page but home (whose sun paints the walk), a tap fades one look into the other behind
+		// a sheet of paper. walking a long page through the hours restyles and redraws all of it every
+		// frame, which a phone cannot do
+		const home = () => !!document.querySelector('.sheet.home');
+		function fade(to: number, then: () => void) {
+			if (home()) return false;
+			root.classList.add('theme-fade');
+			dip(
+				to,
+				() => {
+					x = null;
+					then();
+				},
+				() => root.classList.remove('theme-fade'),
+			);
+			return true;
+		}
+
+		// dragged on a phone or a tablet, only the thumb moves under the finger: the page goes hour by
+		// hour behind the sheet, and the hour is what is kept, as with the sun on the home page
+		const narrow = matchMedia('(max-width: 1100px)');
+		const stepped = () => narrow.matches && !still() && !home();
+		let shown: number | null = null;
+		function step_to(v: number) {
+			root.classList.add('theme-move');
+			el.style.setProperty('--theme-x', v.toFixed(3));
+			const to = Math.round(v);
+			if (to === shown || dipping()) return;
+			fade(to, () => {
+				shown = to;
+				x = drag ? v : null;
+				const h = between_of(to);
+				paint(look(h, h, 1));
+				// the finger may have gone on to another hour by now
+				setTimeout(() => drag?.on && x != null && step_to(x), 180);
+			});
+		}
+
+		// run the thumb (and the page) from where it is to `to`, then keep `to` (or the device)
+		let raf = 0;
+		function go(to: number, then: () => void = () => choose(to), dragged = false) {
+			cancelAnimationFrame(raf);
+			const from = now_pos();
+			const d = Math.abs(to - from);
+			if (still() || d < 1e-3) {
+				x = null;
+				return then();
+			}
+			if (!dragged && fade(to, then)) return;
+			const ms = Math.min(760, 240 + 200 * d);
+			const t0 = performance.now();
+			const step = (t: number) => {
+				const u = Math.min(1, (t - t0) / ms);
+				// a gentle ease: a steep one rushes the light to dark turn, half way, into a flash
+				const e = 0.5 - Math.cos(Math.PI * u) / 2;
+				x = from + (to - from) * e;
+				if (u < 1) {
+					preview(x);
+					raf = requestAnimationFrame(step);
+				} else {
+					x = null;
+					then();
+				}
+			};
+			raf = requestAnimationFrame(step);
+		}
+
+		// drag: pick up the thumb (or anywhere on the track) and slide it
+		let drag: { id: number; x0: number; off: number; on: boolean } | null = null;
+		let swallow = false;
+		// the track's box, read once when a drag starts, so a move never asks for layout
+		let box = { left: 0, cell: 1 };
+		const under = (e: PointerEvent) => (e.clientX - box.left) / box.cell - 0.5;
+		track.addEventListener(
+			'pointerdown',
+			(e) => {
+				if (e.button !== 0) return;
+				cancelAnimationFrame(raf);
+				const r = track.getBoundingClientRect();
+				box = { left: r.left, cell: r.width / 4 };
+				const v = under(e);
+				const from = now_pos();
+				// held on the thumb: it stays where it was grabbed. anywhere else: it comes to the pointer
+				drag = { id: e.pointerId, x0: e.clientX, off: Math.abs(v - from) < 0.5 ? from - v : 0, on: false };
+				x = from;
+			},
+			{ signal },
+		);
+		track.addEventListener(
+			'pointermove',
+			(e) => {
+				if (!drag || drag.id !== e.pointerId) return;
+				if (!drag.on) {
+					if (Math.abs(e.clientX - drag.x0) < 4) return;
+					drag.on = true;
+					// held only once it moves: a capture any sooner would take the click from the button
+					track.setPointerCapture(e.pointerId);
+					root.classList.add('theme-drag');
+					shown = Math.abs(own_pos() - Math.round(own_pos())) < 1e-3 ? Math.round(own_pos()) : null;
+				}
+				let v = Math.min(3, Math.max(0, under(e) + drag.off));
+				// a light pull at each hour, so a whole theme is easy to land on
+				if (Math.abs(v - Math.round(v)) < 0.07) v = Math.round(v);
+				x = v;
+				if (stepped()) step_to(v);
+				else preview(v);
+			},
+			{ signal },
+		);
+		const up = (e: PointerEvent) => {
+			if (!drag || drag.id !== e.pointerId) return;
+			const was = drag.on;
+			drag = null;
+			root.classList.remove('theme-drag');
+			if (!was) return (x = null);
+			// the click that follows a drag is not a pick
+			swallow = true;
+			setTimeout(() => (swallow = false));
+			const v = x!;
+			if (el.style.getPropertyValue('--theme-x')) {
+				const to = Math.round(v);
+				const keep = () => {
+					el.style.removeProperty('--theme-x');
+					x = null;
+					choose(to);
+				};
+				if (to === shown && !dipping()) keep();
+				else {
+					el.style.setProperty('--theme-x', String(to));
+					fade(to, keep);
+				}
+				return;
+			}
+			// let go where the words cannot be read: it runs on to the nearer look where they can
+			go(readable(v), () => choose(v), true);
+		};
+		addEventListener('pointerup', up, { signal });
+		addEventListener('pointercancel', up, { signal });
+
+		el.addEventListener(
+			'click',
+			(e) => {
+				const b = (e.target as Element).closest<HTMLButtonElement>('button');
+				if (!b || swallow) return;
+				if (b.dataset.i != null) go(+b.dataset.i);
+				else if (b.classList.contains('auto') && !following()) go(india().pos, follow_device);
+			},
+			{ signal },
+		);
+
+		// the radios: an arrow moves one hour and takes it at once
+		el.addEventListener(
+			'keydown',
+			(e) => {
+				const b = (e.target as Element).closest<HTMLButtonElement>('[role=radio]');
+				if (!b) return;
+				const c = now_pos();
+				const to =
+					e.key === 'ArrowRight' || e.key === 'ArrowDown'
+						? Math.floor(c + 1e-3) + 1
+						: e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+							? Math.ceil(c - 1e-3) - 1
+							: e.key === 'Home'
+								? 0
+								: e.key === 'End'
+									? 3
+									: null;
+				if (to == null) return;
+				e.preventDefault();
+				const t = Math.min(3, Math.max(0, to));
+				el.querySelector<HTMLElement>(`[data-i='${t}']`)?.focus();
+				go(t);
+			},
+			{ signal },
+		);
+
+		// a hand coming to the chip: the home page's mountain gets its paint for every hour ready
+		const warm = () => dispatchEvent(new Event('daylight-warm'));
+		el.addEventListener('pointerenter', warm, { signal });
+		el.addEventListener('focusin', warm, { signal });
+
+		// the look changed (here, on the sun, or the device turned dark or light)
+		addEventListener('daylight', (e) => (e as CustomEvent).detail.pos == null && sync(), { signal });
+		dark_mq.addEventListener('change', () => (follow(), sync()), { signal });
+		// the hour in india moves on while the page is open, or while it was in the background
+		const tick = () => document.hidden || (follow(), dispatchEvent(new Event('india')));
+		document.addEventListener('visibilitychange', tick, { signal });
+		const clock = setInterval(tick, 30_000);
+		return () => {
+			flush_dip();
+			root.classList.remove('theme-fade');
+			ac.abort();
+			clearInterval(clock);
+			cancelAnimationFrame(raf);
+		};
+	}
+</script>
+
+{#snippet icon(s: string)}
+	{#if s === 'sunrise'}
+		<!-- half a sun on the horizon, its rays out -->
+		<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+			<path d="M4.8 11.5a3.2 3.2 0 0 1 6.4 0z" fill="currentColor" />
+			<g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none">
+				<path d="M1.5 11.5h13M8 6.3V4.6M11.2 7.6l1.1-1.2M4.8 7.6 3.7 6.4M12.9 10.3l1.5-.4M3.1 10.3l-1.5-.4" />
+			</g>
+		</svg>
+	{:else if s === 'light'}
+		<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+			<circle cx="8" cy="8" r="3" fill="currentColor" />
+			<path
+				d="M8 1.3v1.5M8 13.2v1.5M1.3 8h1.5M13.2 8h1.5M3.27 3.27l1.06 1.06M11.67 11.67l1.06 1.06M3.27 12.73l1.06-1.06M11.67 4.33l1.06-1.06"
+				stroke="currentColor"
+				stroke-width="1.2"
+				stroke-linecap="round"
+			/>
+		</svg>
+	{:else if s === 'sunset'}
+		<!-- a sun going down, cut by the lines of the water under it -->
+		<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+			<path d="M3.6 9.4a4.4 4.4 0 0 1 8.8 0z" fill="currentColor" />
+			<path d="M1.5 9.4h13M4.5 11.8h7M6.5 14h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none" />
+		</svg>
+	{:else}
+		<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+			<path d="M13.4 10.3A5.6 5.6 0 0 1 5.7 2.6a5.8 5.8 0 1 0 7.7 7.7z" fill="currentColor" />
+		</svg>
+	{/if}
+{/snippet}
+
+<div class="chip" role="radiogroup" aria-label="theme, by time of day" {@attach chip}>
+	<button type="button" class="auto" aria-pressed={auto} aria-label="follow the device's light or dark" title="your device's light or dark, india's hour">
+		<!-- half light, half dark: the device decides -->
+		<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+			<circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.2" />
+			<path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor" />
+		</svg>
+	</button>
+	<div class="track">
+		<span class="thumb" aria-hidden="true"></span>
+		<span class="row">
+			{#each STOPS as s, i (s)}
+				<button
+					type="button"
+					role="radio"
+					class="stop"
+					data-i={i}
+					aria-checked={!auto && whole && at === i}
+					tabindex={at === i ? 0 : -1}
+					aria-label={LABEL[s]}
+					title={LABEL[s]}>{@render icon(s)}</button
+				>
+			{/each}
+		</span>
+		<!-- the same icons in paper, showing only where the thumb is, so they turn over under it -->
+		<span class="row lit" aria-hidden="true">
+			{#each STOPS as s (s)}<span class="stop">{@render icon(s)}</span>{/each}
+		</span>
+	</div>
+</div>
 
 <style>
-	.theme {
-		all: unset;
-		cursor: pointer;
-		display: inline-grid;
-		place-items: center;
-		width: 22px;
-		height: 22px;
-		margin: -4px -4px -4px 0;
-		color: var(--ink-2);
+	.chip {
+		/* one cell per hour */
+		--c: 30px;
+		/* where the thumb sits, from <html data-pref-theme>; a kept or moving look sets --theme-x */
+		--i: 1;
+		display: inline-flex;
 		align-self: center;
+		height: 24px;
+		margin-block: -5px;
+		border: 1px solid var(--rule);
+		background: var(--paper);
+		color: var(--ink-3);
+		flex: none;
+		-webkit-tap-highlight-color: transparent;
 	}
-	.theme:hover {
+	:global(:root[data-pref-theme='sunrise']) .chip {
+		--i: 0;
+	}
+	:global(:root[data-pref-theme='sunset']) .chip {
+		--i: 2;
+	}
+	:global(:root[data-pref-theme='dark']) .chip {
+		--i: 3;
+	}
+	@media (prefers-color-scheme: dark) {
+		:global(:root[data-pref-theme='auto']) .chip {
+			--i: 3;
+		}
+	}
+	button {
+		all: unset;
+		box-sizing: border-box;
+		cursor: pointer;
+	}
+	.auto {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		border-right: 1px solid var(--rule);
+		color: var(--ink-3);
+	}
+	.auto:hover {
 		color: var(--ink);
 	}
-	.theme:focus-visible {
+	.track {
+		--x: clamp(0, var(--theme-x, var(--i)), 3);
+		position: relative;
+		display: flex;
+		width: calc(4 * var(--c));
+		touch-action: none;
+	}
+	.thumb {
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		width: var(--c);
+		background: var(--ink);
+		transform: translateX(calc(var(--x) * var(--c)));
+		cursor: grab;
+	}
+	:global(.theme-drag),
+	:global(.theme-drag) * {
+		cursor: grabbing !important;
+	}
+	.row {
+		position: relative;
+		display: flex;
+	}
+	.stop {
+		display: grid;
+		place-items: center;
+		width: var(--c);
+		height: 100%;
+	}
+	.row:not(.lit) .stop:hover {
+		color: var(--ink);
+	}
+	.lit {
+		position: absolute;
+		inset: 0;
+		color: var(--paper);
+		pointer-events: none;
+		clip-path: inset(0 calc((3 - var(--x)) * var(--c)) 0 calc(var(--x) * var(--c)));
+	}
+	.stop:focus-visible,
+	.auto:focus-visible {
 		outline: 1.5px solid var(--ink);
-		outline-offset: 2px;
+		outline-offset: 3px;
 	}
 	svg {
-		grid-area: 1 / 1;
-		display: none;
-	}
-	/* following the device unless a choice is stored */
-	.sys {
 		display: block;
 	}
-	:global(:root[data-pref-theme='light']) .sys,
-	:global(:root[data-pref-theme='dark']) .sys {
+	/* following the device: the device cell is lit, and the thumb is only an outline on the hour the
+	   device stands for, the light or dark it asks for */
+	:global(:root[data-follow]:not(.theme-move)) .auto {
+		background: var(--ink);
+		color: var(--paper);
+		cursor: default;
+	}
+	:global(:root[data-follow]:not(.theme-move)) .track {
+		--x: var(--i);
+	}
+	:global(:root[data-follow]:not(.theme-move)) .thumb {
+		background: none;
+		box-shadow: inset 0 0 0 1px var(--ink);
+	}
+	:global(:root[data-follow]:not(.theme-move)) .lit {
 		display: none;
 	}
-	:global(:root[data-pref-theme='light']) .sun,
-	:global(:root[data-pref-theme='dark']) .moon {
-		display: block;
+	:global(:root[data-follow]:not(.theme-move)) .row .stop {
+		color: var(--ink-3);
+	}
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+		.chip {
+			--c: 28px;
+		}
+	}
+	/* a finger needs more than the chip's 24px: each cell takes taps from a little above and below */
+	@media (pointer: coarse) {
+		.auto,
+		.stop {
+			position: relative;
+		}
+		.auto::after,
+		.stop::after {
+			content: '';
+			position: absolute;
+			inset: -10px 0;
+		}
+	}
+	/* a kept look between two hours: at rest the thumb is a small tick on the chip's bottom edge, at
+	   the exact spot between them, under the icons and never through one. while it is dragged or
+	   running it is a cell again */
+	:global(:root[data-pref-hour]:not([data-follow], .theme-move, .theme-drag)) .track {
+		--x: clamp(-0.44, var(--theme-x, var(--i)), 3.44);
+	}
+	:global(:root[data-pref-hour]:not([data-follow], .theme-move, .theme-drag)) .thumb {
+		left: calc(var(--c) / 2 - 1.5px);
+		width: 3px;
+		top: auto;
+		height: 3px;
+	}
+	:global(:root[data-pref-hour]:not([data-follow], .theme-move, .theme-drag)) .lit {
+		display: none;
+	}
+	/* the chip's edge stays visible on every hour, even where the rule colour is close to the paper */
+	.chip {
+		border-color: color-mix(in srgb, var(--rule), var(--ink) 30%);
 	}
 </style>

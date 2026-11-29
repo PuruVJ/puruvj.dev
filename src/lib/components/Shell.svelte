@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Clock from './Clock.svelte' with { wake: 'idle' };
-	import ThemeSwitch from './ThemeSwitch.svelte';
+	import ThemeSwitch from './ThemeSwitch.svelte' with { wake: 'load' };
 	import Shelf from '#lib/toys/Shelf.svelte' with { wake: 'idle' };
 	import { NAV, ELSEWHERE, DM } from '#lib/site.ts';
 	import Meta from './Meta.svelte';
@@ -110,7 +110,9 @@
 		display: grid;
 		grid-template-columns: subgrid;
 		gap: 1px;
-		background: var(--rule);
+		/* the rules are painted over a paper background-color, because that colour is the one safari
+		   on a phone carries up behind the clock and battery */
+		background: linear-gradient(var(--rule) 0 0) var(--paper);
 		position: sticky;
 		top: 0;
 		z-index: 40;
@@ -183,13 +185,28 @@
 		max-width: 38ch;
 	}
 
+	/* a tablet, or a phone on its side: the nav gets its own full-width row under the name, and
+	   the whole header stays pinned */
 	@media (min-width: 761px) and (max-width: 1100px) {
+		.top-id {
+			grid-column: 1 / 3;
+		}
+		.top-meta {
+			grid-column: 3;
+			justify-content: flex-end;
+		}
 		.top-nav {
-			gap: 16px;
-			font-size: 14px;
+			grid-column: 1 / -1;
+			grid-row: 2;
+			padding-block: 14px;
 		}
 	}
-	@media (max-width: 760px) {
+	@media (min-width: 761px) and (max-width: 900px) {
+		.top-meta :global(.clock) {
+			display: none;
+		}
+	}
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.page {
 			grid-template-columns: minmax(0, 1fr) auto;
 			grid-template-rows: auto 1fr;
@@ -204,6 +221,13 @@
 		.top-meta :global(.clock) {
 			display: none;
 		}
+		.top-id,
+		.top-meta {
+			padding-block: 14px;
+		}
+		.name {
+			white-space: nowrap;
+		}
 		.top-nav {
 			grid-column: 1 / -1;
 			grid-row: 2;
@@ -215,6 +239,41 @@
 		.foot-links,
 		.foot-note {
 			grid-column: 1 / -1;
+		}
+	}
+	/* a phone on its side has no height to spare: name, nav and theme on one row */
+	@media (min-width: 620px) and (max-width: 1000px) and (max-height: 500px) {
+		.top {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+		}
+		.top .top-id,
+		.top .top-nav,
+		.top .top-meta {
+			grid-column: auto;
+			grid-row: 1;
+		}
+		.top .top-nav {
+			gap: 12px;
+		}
+	}
+	@media (max-width: 380px) {
+		.top-id,
+		.top-meta {
+			padding-inline: 14px;
+		}
+		.top-nav {
+			gap: 11px;
+			padding-inline: 14px;
+		}
+	}
+	/* a finger needs a bigger target than a word: the nav links take taps 10px above and below,
+	   and the row gives up that much of its own padding, so it stays the same height */
+	@media (pointer: coarse) and (max-width: 1100px) {
+		.top-nav {
+			padding-block: 4px;
+		}
+		.top-nav a {
+			padding-block: 10px;
 		}
 	}
 </style>

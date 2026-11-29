@@ -219,7 +219,7 @@
 	outline-offset: -1px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 	.prose {
 		font-size: 17.5px;
 		line-height: 1.6;

@@ -32,8 +32,7 @@
 		</div>
 		<h1 class="display">career</h1>
 		<p class="lede">
-			frontend all the way down. product teams, developer tools, a database company, and the svelte
-			team on the side since 2023.
+			product teams, developer tools, a database company. on the svelte team since 2023.
 		</p>
 	</header>
 	<aside class="b note">
@@ -41,7 +40,7 @@
 		<p class="now">
 			<b>{CAREER[0].org}</b>, {CAREER[0].role}.<br />still on the <b>svelte team</b>.
 		</p>
-		<a class="pdf" href="/resume.pdf">the long version, as a pdf ↗</a>
+		<a class="pdf" href="/resume.pdf">full resume, pdf ↗</a>
 		<i class="clay papers" aria-hidden="true"></i>
 	</aside>
 
@@ -53,10 +52,9 @@
 			</div>
 		</div>
 		<ol>
-			{#each CAREER as j, i (j.org)}
+			{#each CAREER as j (j.org)}
 				<li class="row">
 					<div class="who">
-						<span class="i mono">{String(i + 1).padStart(2, '0')}</span>
 						<span class="org">{#if j.href}<a href={j.href}>{j.org}</a>{:else}{j.org}{/if}</span>
 						<span class="role">{j.role}{#if j.note}<span class="dim">&nbsp;·&nbsp;{j.note}</span>{/if}</span>
 					</div>
@@ -103,6 +101,9 @@
 		font-size: 11px;
 		color: var(--ink-3);
 		align-self: flex-start;
+		/* over the paper clay, so it takes the tap */
+		position: relative;
+		z-index: 6;
 	}
 	.pdf:hover {
 		color: var(--ink);
@@ -153,13 +154,9 @@
 	}
 	.who {
 		display: grid;
-		grid-template-columns: 34px minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 		row-gap: 4px;
 		align-items: baseline;
-	}
-	.i {
-		font-size: 10.5px;
-		color: var(--ink-3);
 	}
 	.org {
 		font-size: 26px;
@@ -174,7 +171,6 @@
 		text-decoration-thickness: 1px;
 	}
 	.role {
-		grid-column: 2;
 		font-size: 14px;
 		color: var(--ink-2);
 	}
@@ -206,7 +202,7 @@
 		background: linear-gradient(to right, var(--ink) 70%, transparent);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.intro,
 		.note {
 			grid-column: 1 / -1;

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Img, type ImageDescriptor } from '@ogygia/image';
 	import { clothesline } from './clothesline.ts';
+	import { needs_tap, wake_audio } from '../audio.ts';
 	import { MUTE_KEY } from './line-sound.ts';
 
 	// neapolitan pizzas, pinned to one line like prints drying in a darkroom, hung in a hurry: a wire
@@ -22,53 +23,77 @@
 		const v = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
 		return v - Math.floor(v);
 	};
-	const rows = [PIZZAS];
-	const PER = PIZZAS.length;
+	// one line across a wide page, two on a big phone, three on a phone, zigzagging down as one rope
+	// would from nail to nail. css shows one set, and a line that is not shown is never woken.
+	// slope: how much lower its right nail is, px. lo: how far in the end prints hang. w, drop: the
+	// prints' size and string, times their own
+	const all = PIZZAS.map((p, i) => ({ p, i }));
+	const rows = [
+		{ set: all, cls: 'one', sag: 46, slope: 0, lo: 0.07, mess: 0.7, w: 1, drop: 1 },
+		{ set: all.slice(0, 4), cls: 'two', sag: 34, slope: 26, lo: 0.13, mess: 0.25, w: 1.35, drop: 0.5 },
+		{ set: all.slice(4), cls: 'two', sag: 34, slope: -26, lo: 0.18, mess: 0.25, w: 1.35, drop: 0.5 },
+		{ set: all.slice(0, 2), cls: 'three', sag: 20, slope: 30, lo: 0.28, mess: 0.3, w: 2, drop: 0.4 },
+		{ set: all.slice(2, 5), cls: 'three', sag: 22, slope: -30, lo: 0.18, mess: 0.3, w: 1.75, drop: 0.4 },
+		{ set: all.slice(5), cls: 'three', sag: 20, slope: 30, lo: 0.3, mess: 0.3, w: 1.9, drop: 0.4 },
+	];
+	type Row = (typeof rows)[number];
 	const tilt = (i: number) => +((rnd(i, 1) - 0.5) * 11).toFixed(2);
-	// where the wire is, 0..1 across: it sags in the middle, SAG px at its lowest
-	const SAG = 46;
-	const sag = (x: number) => SAG * (1 - (2 * x - 1) ** 2);
+	// where the wire is, 0..1 across: it sags in the middle, `sag` px at its lowest
+	const sag = (r: Row, x: number) =>
+		r.sag * (1 - (2 * x - 1) ** 2) + r.slope * x + Math.max(0, -r.slope);
 	// spread along the wire, but bunched and uneven, not spaced out evenly
-	const at = (i: number, n: number) => 0.07 + ((i + (rnd(i, 2) - 0.5) * 0.7) * 0.86) / (n - 1);
+	const at = (r: Row, k: number) =>
+		r.lo + ((k + (rnd(r.set[k].i, 2) - 0.5) * r.mess) * (1 - 2 * r.lo)) / (r.set.length - 1);
 	// some hang on a longer string, some are bigger
 	const drop = (i: number) => Math.round(rnd(i, 3) * 54);
 	const size = (i: number) => +(12 + rnd(i, 4) * 6).toFixed(2);
 	const f = (n: number) => +n.toFixed(2);
 	// one sound switch for the whole site: the toy shelf's, kept under the same key
 	let muted = $state(false);
+	// a touch screen nobody has tapped yet makes no sound: the switch asks for the tap first
+	let ask = $state(false);
 	function toggle() {
+		wake_audio();
+		if (ask && !muted) return;
 		muted = !muted;
 		try {
 			localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
 		} catch {}
 	}
 	// once awake, the line is a rope you can pull and the prints swing on it (see clothesline.ts)
-	const hang = (el: HTMLElement) => {
+	const hang = (r: Row) => (el: HTMLElement) => {
 		try {
 			muted = localStorage.getItem(MUTE_KEY) === '1';
 		} catch {}
-		return clothesline(el, {
-			at: PIZZAS.map((_, i) => at(i, PER)),
-			tilt: PIZZAS.map((_, i) => tilt(i)),
-			rest: (x) => 6 + sag(x),
+		ask = needs_tap();
+		const free = () => (ask = needs_tap());
+		addEventListener('audio-free', free);
+		const stop = clothesline(el, {
+			at: r.set.map((_, k) => at(r, k)),
+			tilt: r.set.map(({ i }) => tilt(i)),
+			rest: (x) => 6 + sag(r, x),
 			muted: () => muted,
 		});
+		return () => {
+			removeEventListener('audio-free', free);
+			stop?.();
+		};
 	};
-	const wire = 'M0 6' + Array.from({ length: 41 }, (_, i) => `L${f(i * 25)} ${f(6 + sag(i / 40))}`).join('');
+	const wire = (r: Row) => 'M0 6' + Array.from({ length: 41 }, (_, i) => `L${f(i * 25)} ${f(6 + sag(r, i / 40))}`).join('');
 </script>
 
 {#each rows as row, r (r)}
-	<div class="line" {@attach hang}>
+	<div class="line {row.cls}" {@attach hang(row)}>
 		<svg class="wire" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
-			<path d={wire} />
+			<path d={wire(row)} />
 		</svg>
-		<span class="nail l" aria-hidden="true"></span>
-		<span class="nail r" aria-hidden="true"></span>
-		<button type="button" class="mute" aria-pressed={!muted} onclick={toggle}>{muted ? 'sound off' : 'sound on'}</button>
+		<span class="nail l" style="top: {f(2 + sag(row, 0))}px" aria-hidden="true"></span>
+		<span class="nail r" style="top: {f(2 + sag(row, 1))}px" aria-hidden="true"></span>
+		<button type="button" class="mute" aria-pressed={!muted} onclick={toggle}>{muted ? 'sound off' : ask ? 'tap for sound' : 'sound on'}</button>
 		<ul>
-			{#each row as p, i (p.of)}
-				{@const x = at(i, row.length)}
-				<li style="left: {x * 100}%; top: {f(6 + sag(x))}px; --r: {tilt(r * PER + i)}deg; --drop: {drop(i)}px; --w: {size(i)}%; z-index: {1 + Math.round(rnd(i, 5) * 6)}">
+			{#each row.set as { p, i }, k (i)}
+				{@const x = at(row, k)}
+				<li style="left: {x * 100}%; top: {f(6 + sag(row, x))}px; --r: {tilt(i)}deg; --drop: {Math.round(drop(i) * row.drop)}px; --w: {f(size(i) * row.w)}%; z-index: {1 + Math.round(rnd(i, 5) * 6)}">
 					<span class="peg" aria-hidden="true"></span>
 					<span class="string" aria-hidden="true"></span>
 					<div class="print"><Img of={p.of} alt={p.alt} aspect="3/4" width={300} layout="constrained" /></div>
@@ -196,9 +221,15 @@
 		height: auto;
 	}
 
+	/* the wire is redrawn as it bends, alone */
+	.line:global(.live) .wire {
+		will-change: transform;
+	}
 	/* awake: the prints can be picked up and moved along the wire */
 	.line:global(.live) li {
 		cursor: grab;
+		/* each print is drawn once and then only moved: a swing costs no redraw of its photo */
+		will-change: translate, rotate;
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
@@ -211,23 +242,59 @@
 		-webkit-user-drag: none;
 	}
 
-	/* a phone: the line is short, so the prints get bigger and two to a row */
-	@media (max-width: 1000px) {
-		.line {
-			height: auto;
-			padding-top: 30px;
+	.two,
+	.three {
+		display: none;
+	}
+	/* a line's sound switch stands in for all of them */
+	.two + .two .mute,
+	.three + .three .mute {
+		display: none;
+	}
+	/* they are no taller than they must be: a finger on a print pulls its line, so the page is
+	   scrolled from beside or between them */
+	@media (max-width: 760px) {
+		.one {
+			display: none;
 		}
-		ul {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 28px 18px;
+		.two {
+			display: block;
+			height: 250px;
+		}
+		.two + .two {
+			height: 270px;
+			margin-top: 0;
 		}
 		li {
-			position: relative;
-			left: auto !important;
-			top: auto !important;
-			width: auto;
-			translate: none;
+			width: clamp(64px, var(--w), 190px);
+		}
+		.print {
+			padding: 5px 5px 15px;
+		}
+		.mute {
+			top: -28px;
+			right: 8px;
+		}
+		.mute::after {
+			content: '';
+			position: absolute;
+			inset: -14px;
+		}
+	}
+	@media (max-width: 480px) {
+		.two {
+			display: none;
+		}
+		.three {
+			display: block;
+			height: 190px;
+		}
+		.three + .three {
+			height: 176px;
+			margin-top: 0;
+		}
+		.three + .three + .three {
+			height: 216px;
 		}
 	}
 </style>

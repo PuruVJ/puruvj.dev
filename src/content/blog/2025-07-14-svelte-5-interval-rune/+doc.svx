@@ -1,11 +1,11 @@
 ---
 title: 'Building Smart Intervals with Svelte 5'
-description: How to build an interval that automatically adapts its timing when your app state changes—no manual cleanup required.
+description: How to build an interval that automatically adapts its timing when your app state changes, with no manual cleanup required.
 cover_image: ./cover.jpg
 lines: [svelte, js]
 ---
 
-How to build an interval that automatically adapts its timing when your app state changes—no manual cleanup required.
+How to build an interval that automatically adapts its timing when your app state changes, with no manual cleanup required.
 
 ## The Wrong Way: Using $effect
 

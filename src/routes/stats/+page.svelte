@@ -11,7 +11,7 @@
 <Shell
 	here="/stats"
 	title="stats · puru vijayvargia"
-	description="live numbers: all-time npm downloads, github stars and lines of code across my projects."
+	description="all-time npm downloads, github stars and lines of code across my projects."
 	md="/stats.md"
 >
 	<header class="b hero">
@@ -21,7 +21,7 @@
 		</div>
 		<p class="big num">{s?.npm ? full(s.npm.total) : '–'}</p>
 		<p class="lede">
-			every download of every package i maintain on npm, since the very first one.
+			every download of my npm packages, since the first one.
 		</p>
 		{#if data.graphs.npm}<Graph g={data.graphs.npm} />{/if}
 	</header>
@@ -175,7 +175,7 @@
 		color: var(--ink-3);
 	}
 
-	@media (max-width: 760px) {
+	@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 		.hero,
 		.cell {
 			grid-column: 1 / -1;
@@ -183,6 +183,17 @@
 		.big {
 			margin-top: 64px;
 			font-size: 56px;
+		}
+		/* the curve sits under the words, not through them */
+		.hero {
+			padding-bottom: 104px;
+		}
+		.hero :global(.graph) {
+			width: 100%;
+			height: 92px;
+		}
+		.soon .spark {
+			display: none;
 		}
 		.projects li {
 			grid-template-columns: minmax(0, 1fr) auto;

@@ -107,11 +107,15 @@ export async function talks() {
 import type { Station } from './home/map.ts';
 
 /** the home page's transit map, from the real content */
+/** posts about projects i've retired: still readable, not on the home map or the home latest list */
+const RETIRED_POSTS = new Set(['aibind']);
+
 export async function stations(): Promise<Station[]> {
 	const [p, w, t] = await Promise.all([posts(), projects(), talks()]);
 	const oldest = p.at(-1)?.slug;
 	const all: Station[] = [
-		...p.map((x) => ({
+		// retired projects keep their posts on /writing, but leave the map
+		...p.filter((x) => !RETIRED_POSTS.has(x.slug)).map((x) => ({
 			kind: 'post' as const,
 			date: x.date,
 			title: x.title,
@@ -134,9 +138,9 @@ import { site } from '@ogygia/content';
 export const puru = site({
 	outline: [
 		{ label: 'pages', items: [
-			{ label: 'home: who puru is, in one screen', href: '/index.md' },
+			{ label: 'home', href: '/index.md' },
 			{ label: 'work: every project, with download and star counts', href: '/work.md' },
-			{ label: 'career: every job, newest first', href: '/career.md' },
+			{ label: 'career: every job', href: '/career.md' },
 			{ label: 'talks and podcasts', href: '/speaking.md' },
 			{ label: 'stats: npm downloads, github stars, lines of code', href: '/stats.md' },
 			{ label: 'life: cycling, treks, solo travel, films, hans zimmer, books, jaipur', href: '/life.md' },
@@ -147,7 +151,7 @@ export const puru = site({
 	data: {
 		title: 'puru vijayvargia',
 		description:
-			'puru vijayvargia makes small, fast things for the web and is on the svelte team. every page here also exists as markdown: add .md to any url.',
+			'i make small, reliable, blazing fast open source tools for the web, and i am on the svelte team. every page here also exists as markdown: add .md to any url.',
 		origin: 'https://puruvj.dev',
 	},
 });

@@ -1,7 +1,7 @@
 # Puru's Blog
 
 This is my personal site and blog, built with SvelteKit and [ogygia](https://ogygiajs.dev). Every page is
-prerendered plain HTML; only the clock, the home page's sky and line map ship JavaScript.
+prerendered plain HTML, and only the interactive parts ship JavaScript.
 
 ```sh
 pnpm dev      # dev server (reads the stats cache, never counts)
@@ -12,11 +12,11 @@ pnpm check    # svelte-check
 
 - Content lives in `src/content` as ogygia folders: `blog/<date>-<slug>/+doc.svx`, `work/NN-<slug>/+doc.svx`,
   `speaking/{talk,podcast}/NN-<slug>/+doc.svx`. Images stay next to them but are not rendered yet.
-- Every page also exists as markdown (`/blog/<slug>.md`, `/work.md`, ...), listed in `/llms.txt`.
+- Every page also exists as markdown (`/writing/<slug>.md`, `/work.md`, ...), listed in `/llms.txt`.
 
 ## Stats
 
-`src/lib/stats` counts all-time npm downloads (every package i maintain), GitHub stars and lines
+`src/lib/stats` counts all-time npm downloads (every package I maintain), GitHub stars and lines
 changed. The result is cached for a day and shared by every build:
 
 - On Cloudflare builds, the cache is `stats/stats.json` in the `puruvj-stats` Workers KV namespace, so all
