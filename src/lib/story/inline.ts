@@ -10,6 +10,7 @@ export function marked_inline(md: string) {
 		.replace(/\[([^\]]+)\]\(&lt;([^)\s]+(?:\)[^)\s]*)?)&gt;\)/g, '<a href="$2">$1</a>')
 		.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
 		.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+		.replace(/~~(.+?)~~/g, '<s>$1</s>')
 		.replace(/(^|[^\w/])_([^_]+)_(?=\W|$)/g, '$1<em>$2</em>')
 		.replace(/(^|[^\w*])\*([^*\s][^*]*)\*(?=\W|$)/g, '$1<em>$2</em>')
 		.replace(/\u0001(\d+)\u0001/g, (_, i) => `<code>${code[+i]}</code>`);

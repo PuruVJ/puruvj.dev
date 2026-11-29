@@ -1,0 +1,132 @@
+---
+idea: 'one patch update took a package from 1.5KB to 18KB, and the comments say more is coming'
+rule: 'the column is as wide and as heavy as the package: thin, then swollen over the whole page, then thin again'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="forking-and-fixing-traverse">
+<section class="sec thin">
+	<time class="when">2024.07.11</time>
+	<h1><T title /></h1>
+	<p><T q="You might have heard of" to="property." /> <T q="It is quite a famous" /></p>
+	<p><T q="Until 0.6.8, traverse had" /> <T q="It was a simple package" /></p>
+	<p class="kb"><small>traverse 0.6.8</small>1.5KB</p>
+</section>
+<section class="sec fat">
+	<p class="lead"><T q="Recently, the author who" /></p>
+	<p class="kb"><small>traverse 0.6.9</small>18KB</p>
+	<p class="lead"><T q="However, 0.6.9 added 3" /> <T q="It may not seem a" /></p>
+	<p class="lead"><T q="And what's messed up" /></p>
+	<Code n={0} />
+	<p class="lead"><T q="6 comments, and 11" /> <T q="Means the author already" /> <T q="And these comments signify" /></p>
+	<Prop name="balloon" />
+</section>
+<section class="sec thin back">
+	<p class="own"><T q="So I decided to take" /></p>
+	<p><T q="I deleted them all" /></p>
+	<p><T q="gopd ->" to="Descriptors`" /></p>
+	<p><T q="typedarray.prototype.slice ->" to="slice`" /></p>
+	<p><T q="which-typed-array ->" to="DataView);`" /></p>
+	<p><T q="I tried converting the code" to="this plan" />. <T q="Your own assumptions" /></p>
+	<p><T q="After the first attempt" /> <T q="Which means, everytime" /></p>
+	<p class="kb hot"><small>neotraverse</small>1.54KB</p>
+	<p><T q="Zero dependencies -" to="dependencies" />. <T q="Introducing [neotraverse]" /></p>
+	<Code n={2} lines="20-22" />
+	<p><T q="whereas I promise that" /></p>
+</section>
+</Cut>
+
+<style>
+p {
+	margin-top: 18px;
+}
+.thin {
+	padding-block: 60px 50px;
+}
+.thin > :global(*) {
+	max-width: 300px;
+	margin-inline: auto !important;
+	display: block;
+}
+.thin p {
+	font-size: 18px;
+	font-weight: 400;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.005em;
+}
+h1 {
+	margin: 18px 0 0;
+	font-size: 34px;
+	line-height: 1;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 76;
+	letter-spacing: -0.04em;
+}
+.kb {
+	font-weight: 600 !important;
+	letter-spacing: -0.05em !important;
+	line-height: 0.8 !important;
+}
+.thin .kb {
+	margin-top: 26px !important;
+	font-size: 46px !important;
+}
+.fat {
+	padding-block: 20px 30px;
+	overflow: clip;
+}
+.fat .kb {
+	/* twelve times the 46px above, as wide as the page lets it be */
+	max-width: none;
+	margin: 44px 0 44px -0.05em;
+	font-size: min(43cqi, 552px);
+	font-variation-settings: 'wdth' 100;
+	font-weight: 700 !important;
+	color: var(--st-hot);
+	white-space: nowrap;
+}
+.kb small {
+	display: block;
+	margin-bottom: 8px;
+	font: 500 18px/1.2 var(--mono);
+	letter-spacing: -0.04em;
+	color: var(--ink-2);
+}
+.lead {
+	max-width: none;
+	font-size: clamp(26px, 3.8cqi, 44px);
+	line-height: 1.08;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+.fat :global(.cut-code) {
+	--code: 26px;
+	margin-block: 34px 20px;
+	font-weight: 600;
+}
+.fat :global(.cut-prop) {
+	--prop: clamp(250px, 36cqi, 440px);
+	position: relative;
+	display: block;
+	margin: 10px auto 0;
+}
+.own {
+	font-weight: 600 !important;
+}
+.hot {
+	color: var(--st-hot);
+}
+.back {
+	padding-block: 20px 96px;
+	--cw: 300px;
+}
+.back :global(.cut-code) {
+	margin-top: 18px;
+}
+</style>
