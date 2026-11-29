@@ -126,7 +126,7 @@ export function settle() {
 
 /** where the chip marks a kept look. between night and sunrise it is past the moon, then, nearer the
  *  morning, before the sunrise: the day wraps round and the chip's row does not */
-const mark_at = (x: number) => (x > 3.5 ? x - 4 : x).toFixed(3);
+export const mark_at = (x: number) => (x > 3.5 ? x - 4 : x).toFixed(3);
 
 /**
  * a look shown for a moment (the chip being dragged): painted, not kept. it can be asked for many
@@ -134,23 +134,28 @@ const mark_at = (x: number) => (x > 3.5 ? x - 4 : x).toFixed(3);
  * the sun takes the look over (it paints the mountain with it, and the page in the same frame).
  */
 let want: number | null = null;
+let want_mark = 0;
+/** a run of the chip's to a look: `e` (0..1) of the way there. the home page's sun goes from where it is
+ *  to where it belongs by the shortest way; `auto` is where it really is over india */
+export type Run = { e: number; to: number; auto: boolean };
 let raf = 0;
-export function preview(pos: number) {
+export function preview(pos: number, mark = pos, run?: Run) {
 	want = pos;
-	if (!tell(pos) || raf) return;
+	want_mark = mark;
+	if (!tell(pos, mark, run) || raf) return;
 	raf = requestAnimationFrame(() => {
 		raf = 0;
 		if (want == null) return;
 		root().classList.add('theme-move');
 		paint(look(own(), between_of(want), 1));
-		root().style.setProperty('--theme-x', want.toFixed(3));
+		root().style.setProperty('--theme-x', want_mark.toFixed(3));
 	});
 }
 
 /** tell the page (the home page's sun) where the look is: a pos while it moves, null once settled.
  *  false: something there (the sun) has taken it over and will paint it */
-export const tell = (pos: number | null) =>
-	dispatchEvent(new CustomEvent('daylight', { detail: { pos }, cancelable: pos != null }));
+export const tell = (pos: number | null, mark = pos, run?: Run) =>
+	dispatchEvent(new CustomEvent('daylight', { detail: { pos, mark, run }, cancelable: pos != null }));
 
 /** keep a look: a stop (a whole number) is that theme; anything else is kept as it is */
 export function choose(pos: number) {

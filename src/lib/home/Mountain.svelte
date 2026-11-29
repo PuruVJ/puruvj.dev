@@ -22,7 +22,7 @@
 	import { hour_at, hour_of, look, oil_of, HOURS, BODY_KEYS, between_of, hold as hold_hour, pos_at, phase_of, ORDER, type Hour } from './dusk.ts';
 	// theme-chip: the page's look is kept and painted by the shared engine, which the theme chip uses too
 	import { melter } from '#lib/theme/melt.ts';
-	import { own as own_look, paint, settle, choose, kept, following, own_pos, india, readable } from '#lib/theme/daylight.ts';
+	import { type Run, own as own_look, paint, settle, choose, kept, following, own_pos, india, readable } from '#lib/theme/daylight.ts';
 
 	// painted once on the server. the paint never moves, so it is drawn (rasterised) once per load,
 	// resize or theme switch, and never while the sun travels.
@@ -250,6 +250,8 @@
 		let held: { by: number | 'key' | 'chip'; hand: Hand; off: number; w: number } | null = null;
 		// theme-chip: while the chip is dragged, the look it shows (a pos), which the sun follows
 		let ext: number | null = null;
+		let ext_mark = 0;
+		let going: { run: Run; from: number; d: number } | null = null;
 		// theme-chip: the reader's kept look last painted at rest, so it is painted once, not every frame
 		let rested: string | undefined;
 		// sun-ios: the page's look last written onto it
@@ -444,7 +446,7 @@
 			if (pv !== painted) paint(L), (painted = pv);
 			if (ext != null) {
 				document.documentElement.classList.add('theme-move');
-				document.documentElement.style.setProperty('--theme-x', ext.toFixed(3));
+				document.documentElement.style.setProperty('--theme-x', ext_mark.toFixed(3));
 			}
 			for (const [n, v] of L.body) (n === '--m-dusk' ? veil : svg).style.setProperty(n, v);
 			veil.style.setProperty('--veil', L.veil.toFixed(3));
@@ -647,9 +649,15 @@
 			'daylight',
 			(e) => {
 				const pos = (e as CustomEvent<{ pos: number | null }>).detail.pos;
+				const { mark, run } = (e as CustomEvent<{ mark: number | null; run?: Run }>).detail;
 				if (pos == null) {
 					ext = null;
-					if (held?.by === 'chip') release();
+					going = null;
+					if (held?.by === 'chip') {
+						release();
+						// a place the sun was once let go at is not where the chip has just put it
+						if (!following()) keep_phase(p);
+					}
 					rested = undefined;
 					painted = undefined;
 					return kick();
@@ -657,7 +665,18 @@
 				// the sun paints the page for the chip, so the page is written once a frame
 				e.preventDefault();
 				ext = pos;
-				p = phase_of(pos, set);
+				ext_mark = mark ?? pos;
+				if (run) {
+					// a tap: straight from where it is to where it belongs, the short way round
+					if (going?.run !== run) {
+						const end = run.auto ? sky_now() : phase_of(run.to, set);
+						going = { run, from: p, d: ((end - p + 1.5) % 1) - 0.5 };
+					}
+					p = (going.from + going.d * run.e + 1) % 1;
+				} else {
+					going = null;
+					p = phase_of(pos, set);
+				}
 				if (!held) hold('chip');
 				// the chip turns the wheel by the clock; the grip follows whichever body is up
 				held!.w = wheel_at(p, arc);
