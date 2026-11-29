@@ -47,12 +47,18 @@
 			});
 		};
 		document.fonts?.ready.then(wire);
+		let shown = false;
 		const ro = new ResizeObserver(() => {
 			W = el.clientWidth;
 			H = el.clientHeight;
 			wire();
 			// the first real-size drawing lands on the next frame; only then does the map show
-			if (!el.classList.contains('ready')) requestAnimationFrame(() => el.classList.add('ready'));
+			// (and once the fonts are in, so its wires meet the words, but it never waits long for them)
+			if (!shown) {
+				shown = true;
+				const late = new Promise((r) => setTimeout(r, 700));
+				Promise.race([document.fonts?.ready, late]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('ready'))));
+			}
 		});
 		ro.observe(el);
 		return () => ro.disconnect();
@@ -232,12 +238,22 @@
 	}
 	/* the server can only guess the block's size, so with js the map stays hidden until the island
 	   has drawn it at the real size, then fades in. without js the guess is shown as is. */
-	:global(:root.js) .map:not(:global(.ready)) :global(svg) {
-		opacity: 0;
+	/* how much of the drawing is there is kept on the map, not on the svgs: they are made anew at
+	   each drawing, and a new one would be there all at once */
+	@property --in {
+		syntax: '<number>';
+		inherits: true;
+		initial-value: 1;
+	}
+	:global(:root.js) .map:not(:global(.ready)) {
+		--in: 0;
+	}
+	.map > :global(svg) {
+		opacity: var(--in);
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		.map :global(svg) {
-			transition: opacity 0.35s ease;
+		.map {
+			transition: --in 0.9s ease;
 		}
 	}
 	/* the machine is drawn a step lighter than the story, so the story reads first */
