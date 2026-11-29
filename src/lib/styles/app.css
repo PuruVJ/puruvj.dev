@@ -58,7 +58,7 @@
 /* two themes of the hour, picked by hand (never by the device). each keeps the ink-on-paper feel:
    the light is in the paper, never in the words.
    sunrise: blue-grey paper, the cold of the hour before the sun, with a little orange coming up
-   from the bottom of the window (--glow). a light theme.
+   from the foot of the page (--glow). a light theme.
    sunset: the deep red after the sun has gone, warm cream ink. a dark theme: it is the door into
    night, and a pink paper would read as sweets, not as evening. */
 :root[data-pref-theme='sunrise'] {
@@ -94,26 +94,29 @@
 	inherits: true;
 	initial-value: transparent;
 }
-/* the low light: a soft band coming up from the bottom edge, where the horizon would be. it is
-   there in the two themes of the hour, and on the home page while someone holds the sun (the
-   page sets .glow and its own --glow then) */
+/* the low light. it belongs to the page and scrolls with it: nothing at the top, two warm drifts on the
+   way down, one from each side, and the horizon at the very end, off to the right, where the sun is.
+   its shapes are parts of the page's height, so a short page and a long one both walk into it. it is
+   there in the two themes of the hour, and on the home page while someone holds the sun (the page
+   sets .glow and its own --glow then) */
+body {
+	position: relative;
+}
 :root:is([data-pref-theme='sunrise'], [data-pref-theme='sunset'], .glow) body::before {
+	--faint: color-mix(in srgb, var(--glow), transparent 55%);
+	--fainter: color-mix(in srgb, var(--glow), transparent 72%);
 	content: '';
-	position: fixed;
-	inset: auto 0 0 0;
-	height: 55vh;
+	position: absolute;
+	inset: 0;
 	z-index: 49;
 	pointer-events: none;
-	background: radial-gradient(120% 100% at 50% 100%, var(--glow), transparent 70%);
+	background:
+		radial-gradient(95% 44% at 76% 100%, var(--glow), color-mix(in srgb, var(--glow), transparent 48%) 42%, transparent 100%),
+		radial-gradient(85% 30% at 0% 82%, var(--faint), transparent 100%),
+		radial-gradient(75% 26% at 100% 52%, var(--fainter), transparent 100%),
+		linear-gradient(to top, var(--faint), transparent 62%);
 	mix-blend-mode: var(--glow-blend);
 	transition: --glow 0.34s ease-in-out;
-}
-/* a phone's browser ends the window above its own bar, and the page goes on under it: there the
-   band fades back out before that edge, or it would stop in a hard line */
-@media (pointer: coarse) {
-	:root:is([data-pref-theme='sunrise'], [data-pref-theme='sunset'], .glow) body::before {
-		mask-image: linear-gradient(to top, transparent, #000 140px);
-	}
 }
 
 /* stand-ins sized like the real faces, so nothing moves when the web fonts swap in.

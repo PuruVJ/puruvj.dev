@@ -99,7 +99,7 @@ export function paint(L: ReturnType<typeof look>) {
 	const r = root();
 	for (const [n, v] of L.vars) r.style.setProperty(n, v);
 	r.style.colorScheme = L.dark ? 'dark' : 'light';
-	// the low light along the bottom of the window: it darkens a light page, lights a dark one
+	// the low light toward the foot of the page: it darkens a light page, lights a dark one
 	r.style.setProperty('--glow-blend', L.dark ? 'screen' : 'multiply');
 	r.classList.add('glow');
 }
