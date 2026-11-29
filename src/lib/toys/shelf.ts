@@ -2,7 +2,7 @@
 // loaded only after the page has settled (see Shelf.svelte). renders on demand: when nothing
 // moves, nothing runs. the physics (rapier, a wasm build) is fetched only when someone reaches
 // for a toy: until then they just sit there, which needs no physics at all.
-import { audio, wake_audio } from '../audio.ts';
+import { audio, needs_tap, wake_audio } from '../audio.ts';
 import * as THREE from 'three';
 import type * as RAPIER from '@dimforge/rapier3d';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -667,11 +667,16 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 	mute.type = 'button';
 	mute.className = 'toys-mute';
 	const mute_text = () => {
-		mute.textContent = muted ? 'sound off' : 'sound on';
+		mute.textContent = muted ? 'sound off' : needs_tap() ? 'tap for sound' : 'sound on';
 		mute.setAttribute('aria-pressed', String(!muted));
 	};
 	mute_text();
+	addEventListener('audio-free', mute_text);
 	mute.addEventListener('click', () => {
+		// the label asked for a tap, and this is it: it is not a switch yet (the page's own tap listener
+		// has already run, see $lib/audio.ts)
+		if (mute.textContent === 'tap for sound') return sound.unlock();
+		if (muted) sound.unlock();
 		muted = !muted;
 		try {
 			localStorage.setItem('toys-muted', muted ? '1' : '0');
@@ -974,6 +979,7 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 		renderer.dispose();
 		canvas.remove();
 		label.remove();
+		removeEventListener('audio-free', mute_text);
 		mute.remove();
 	};
 }

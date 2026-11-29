@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Img, type ImageDescriptor } from '@ogygia/image';
 	import { clothesline } from './clothesline.ts';
+	import { needs_tap, wake_audio } from '../audio.ts';
 	import { MUTE_KEY } from './line-sound.ts';
 
 	// neapolitan pizzas, pinned to one line like prints drying in a darkroom, hung in a hurry: a wire
@@ -49,7 +50,11 @@
 	const f = (n: number) => +n.toFixed(2);
 	// one sound switch for the whole site: the toy shelf's, kept under the same key
 	let muted = $state(false);
+	// a touch screen nobody has tapped yet makes no sound: the switch asks for the tap first
+	let ask = $state(false);
 	function toggle() {
+		wake_audio();
+		if (ask && !muted) return;
 		muted = !muted;
 		try {
 			localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
@@ -60,12 +65,19 @@
 		try {
 			muted = localStorage.getItem(MUTE_KEY) === '1';
 		} catch {}
-		return clothesline(el, {
+		ask = needs_tap();
+		const free = () => (ask = needs_tap());
+		addEventListener('audio-free', free);
+		const stop = clothesline(el, {
 			at: r.set.map((_, k) => at(r, k)),
 			tilt: r.set.map(({ i }) => tilt(i)),
 			rest: (x) => 6 + sag(r, x),
 			muted: () => muted,
 		});
+		return () => {
+			removeEventListener('audio-free', free);
+			stop?.();
+		};
 	};
 	const wire = (r: Row) => 'M0 6' + Array.from({ length: 41 }, (_, i) => `L${f(i * 25)} ${f(6 + sag(r, i / 40))}`).join('');
 </script>
@@ -77,7 +89,7 @@
 		</svg>
 		<span class="nail l" style="top: {f(2 + sag(row, 0))}px" aria-hidden="true"></span>
 		<span class="nail r" style="top: {f(2 + sag(row, 1))}px" aria-hidden="true"></span>
-		<button type="button" class="mute" aria-pressed={!muted} onclick={toggle}>{muted ? 'sound off' : 'sound on'}</button>
+		<button type="button" class="mute" aria-pressed={!muted} onclick={toggle}>{muted ? 'sound off' : ask ? 'tap for sound' : 'sound on'}</button>
 		<ul>
 			{#each row.set as { p, i }, k (i)}
 				{@const x = at(row, k)}
