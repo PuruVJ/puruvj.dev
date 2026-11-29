@@ -8,5 +8,11 @@
 		"directory": ".vercel/output/static",
 		"html_handling": "drop-trailing-slash",
 		"not_found_handling": "404-page"
-	}
+	},
+	"routes": [
+		{ "pattern": "puruvj.dev/*", "zone_name": "puruvj.dev" },
+		{ "pattern": "www.puruvj.dev/*", "zone_name": "puruvj.dev" }
+	],
+	"workers_dev": true,
+	"preview_urls": true
 }
