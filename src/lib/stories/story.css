@@ -176,3 +176,9 @@
 		margin-right: 10px;
 	}
 }
+.prose.story > * + :is(.st-code, ogygia-region) {
+	margin-top: 1.3em;
+}
+.prose.story > .st-code.flush + ogygia-region {
+	margin-top: 0;
+}
