@@ -1,6 +1,6 @@
 ---
 idea: a building. every name stands on what it calls, and whatever is shared is as wide as everything standing on it. that is why preact is 3KB
-rule: a floor is as wide as what stands on it, and one shade deeper. red is only ever the thing a function stands on, in its code and then as the next name down. nothing is printed twice
+rule: a floor is as wide as what stands on it, and one shade deeper. red is what matters: the thing a function stands on, and the one line that differs. nothing is printed twice
 ---
 
 <script lang="ts">
@@ -17,8 +17,7 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 	<p><T q="In case you're not familiar" to="by [Jason Miller](https://twitter.com/_developit)" /></p>
 	<Prop name="house" />
 </section>
-<div class="kb react"><b>42<span>KB</span></b></div>
-<div class="kb preact"><b>3<span>KB</span></b></div>
+<section class="size"><div class="react">React <span>42KB</span></div><div class="preact">Preact 3KB</div></section>
 <section class="why">
 	<h2 class="big"><T q="It reuses itself a lot" /></h2>
 	<p><T q="One of the reasons Preact is so small" /> <T q="A LOTT!!" to="A LOTT!!" /></p>
@@ -39,13 +38,11 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 	<div class="arr"><Code n={16} lines="6-9" fold=" : " /><b class="v1">state</b><b class="v2">setState</b></div>
 	<p><T q="Holy smokes!!!" to="Holy smokes!!!" /> <T q="Its the `[state, setState]`" /></p>
 </section>
-<section class="up pair">
-	<div><h3 class="big">useEffect</h3><Code n={18} lines="3" mark="getHookState" /></div>
-	<div><h3 class="big">useLayoutEffect</h3><Code n={22} lines="3" mark="getHookState" /></div>
-	<p class="both"><T q="If you read the code of `useEffect`" /></p>
-	<div class="both"><Code n={18} lines="4-6" fold="&& " mark="argsChanged" /></div>
-	<div><Code n={23} /><p><T q="In `useEffect`, the effects" /></p></div>
-	<div><Code n={24} /><p><T q="Whereas in `useLayoutEffect`" /></p></div>
+<section class="up same">
+	<div><h3 class="big">useEffect<br />useLayoutEffect</h3><p class="say"><T q="If you read the code of `useEffect`" /></p></div>
+	<Code n={18} lines="4-6" fold="&& " mark="argsChanged" />
+	<div class="last"><p><T q="In `useEffect`, the effects" /></p><Code n={23} hot={[1]} /></div>
+	<div class="last"><p><T q="Whereas in `useLayoutEffect`" /></p><Code n={24} hot={[1]} /></div>
 </section>
 <section class="floor two">
 	<h3 class="big">argsChanged</h3>
@@ -109,43 +106,29 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 		right: var(--m);
 		bottom: 8px;
 	}
-	/* the two of them, drawn to scale: 13px a kilobyte */
-	.kb {
-		--u: 13px;
-		display: flex;
-		align-items: end;
-		padding-inline: var(--m);
-		color: var(--paper);
-	}
-	.kb b {
+	/* the two names, to scale: 42 to 3 is 14 to 1 */
+	.size {
+		--react: min(46cqi, 252px);
+		padding-top: 20px;
+		font-family: var(--sans);
 		font-weight: 600;
 		font-variation-settings: 'wdth' 78;
 		letter-spacing: -0.05em;
-		line-height: 0.8;
 	}
 	.react {
-		height: calc(var(--u) * 42);
-		padding-bottom: 30px;
-		background: var(--ink);
-	}
-	.react b {
-		font-size: clamp(150px, 22cqi, 300px);
-		margin-left: -0.04em;
+		margin-left: -0.05em;
+		font-size: var(--react);
+		line-height: 0.82;
 	}
 	.react span {
-		font-size: 0.36em;
+		display: inline-block;
 	}
 	.preact {
-		height: calc(var(--u) * 3);
-		align-items: center;
 		margin-top: 18px;
-		background: var(--st-hot);
-	}
-	.preact b {
-		font-size: 34px;
-	}
-	.preact span {
-		font-size: 0.5em;
+		font-size: calc(var(--react) / 14);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		color: var(--st-hot);
 	}
 	.why {
 		padding-top: 84px;
@@ -232,8 +215,15 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 		display: inline-block;
 		margin: 14px 22px 0 0;
 	}
-	.pair,
-	.memo {
+	.same .say {
+		margin-top: 22px;
+		font-size: 22px;
+		line-height: 1.35;
+	}
+	.last {
+		margin-top: 36px;
+	}
+	.pair {
 		display: grid;
 		gap: 34px;
 	}
@@ -332,6 +322,12 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 
 	/* wide: what stands side by side in the code stands side by side on the page */
 	@container (min-width: 1000px) {
+		.size {
+			--react: min(19.5cqi, 252px);
+		}
+		.react {
+			white-space: nowrap;
+		}
 		section {
 			--gap: 48px;
 			--half: calc((var(--w) - var(--gap)) / 2);
@@ -365,7 +361,7 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 			column-gap: var(--gap);
 			align-items: start;
 		}
-		.up:not(.pair) > div:last-child > :global(.cut-code:first-child),
+		.up:not(.pair, .same) > div:last-child > :global(.cut-code:first-child),
 		.floor > div > :global(.cut-code:first-child),
 		.ctx > :global(.cut-code) {
 			margin-top: 4px;
@@ -426,10 +422,21 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is only
 			grid-template-columns: 1fr 1fr;
 			gap: 22px var(--gap);
 		}
-		.both {
-			grid-column: 1 / -1;
-			--cw: var(--w);
-			max-width: 34em !important;
+		.same {
+			row-gap: 0;
+		}
+		.same .last {
+			margin-top: 56px;
+		}
+		.up.same > :global(.cut-code) {
+			margin-top: 8px;
+			--code: 22px;
+		}
+		.last {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: 2 / 4;
+			row-gap: 0;
 		}
 		.house b {
 			font-size: 19px;

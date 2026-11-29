@@ -475,3 +475,19 @@ a.ext::after {
 ogygia-region {
 	display: contents;
 }
+
+/* a marked word: a soft pencil band behind it in the page's own ink, not the browser's yellow */
+mark {
+	color: inherit;
+	padding: 0 0.14em;
+	margin: 0 -0.14em;
+	background: linear-gradient(
+		92deg,
+		color-mix(in srgb, var(--ink) 7%, transparent),
+		color-mix(in srgb, var(--ink) 17%, transparent) 12% 78%,
+		color-mix(in srgb, var(--ink) 9%, transparent)
+	) 0 88% / 100% 0.52em no-repeat;
+	border-radius: 0.5em 0.2em 0.4em 0.15em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}

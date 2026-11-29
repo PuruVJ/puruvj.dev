@@ -80,10 +80,6 @@
 .cut-code .hot span {
 	color: var(--st-hot) !important;
 }
-:root .cut-code span.mark[style] {
-	color: var(--st-hot) !important;
-	filter: none;
-}
 :root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) .cut-code span[style] {
 	color: var(--shiki-dark, inherit) !important;
 }
@@ -100,4 +96,11 @@
 .cut .when {
 	font: 11px var(--mono);
 	color: var(--ink-3);
+}
+
+/* red wins over the code's own colours in every look */
+:root:root:root .cut-code .hot span[style],
+:root:root:root .cut-code span.mark[style] {
+	color: var(--st-hot) !important;
+	filter: none !important;
 }
