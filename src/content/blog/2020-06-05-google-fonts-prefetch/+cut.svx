@@ -12,7 +12,7 @@ rule: 'the page is in the system fonts until the line that swaps rel to styleshe
 
 <Cut slug="google-fonts-prefetch">
 <section class="sec comic">
-	<time class="when">2020.06.05</time>
+	<span class="when kick">2020.06.05&ensp;<T title /></span>
 	<p class="c1"><T q="You. Yes you" /> <T q="Yes you, who" /></p>
 	<h1><T q="Use Comic Sans" /></h1>
 	<p class="sys"><T q="Just Kidding." /> <T q="Use as many fonts" /></p>

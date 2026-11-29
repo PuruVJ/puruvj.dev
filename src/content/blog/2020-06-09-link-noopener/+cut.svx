@@ -12,7 +12,7 @@ rule: 'the two addresses, huge, one under the other, so you have to look to see 
 
 <Cut slug="link-noopener">
 <section class="sec swap">
-	<time class="when">2020.06.09</time>
+	<span class="when kick">2020.06.09&ensp;<T title /></span>
 	<h1><T q="Well, do you know that it" /></h1>
 	<p><T q="When you click a link with" /> <T q="But under the hood" /> <T q="One of these properties" /></p>
 	<p><T q="With the `window.opener` property" /></p>

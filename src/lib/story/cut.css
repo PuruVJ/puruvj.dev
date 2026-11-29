@@ -154,3 +154,17 @@
 		bottom: 20px;
 	}
 }
+/* the date, and the post's name where the page opens on something else */
+.cut .kick {
+	display: block;
+	font-size: 13px;
+	line-height: 1.4;
+}
+/* a small screen: code is never too small to read, it wraps instead */
+@container (max-width: 720px) {
+	.cut .sec .cut-code {
+		font-size: max(11.5px, min(var(--code), calc(var(--cw) / (var(--n) * 0.568))));
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+}

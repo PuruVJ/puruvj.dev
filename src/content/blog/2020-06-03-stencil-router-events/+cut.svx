@@ -12,7 +12,7 @@ rule: 'one long listing down one side, read top to bottom, with the one line it 
 
 <Cut slug="stencil-router-events">
 <section class="sec ask">
-	<time class="when">2020.06.03</time>
+	<span class="when kick">2020.06.03&ensp;<T title /></span>
 	<h1 class="big"><T q="So, is there an" /></h1>
 	<p><T q="Or something like" /></p>
 	<h2 class="big"><T q="Nope." /></h2>

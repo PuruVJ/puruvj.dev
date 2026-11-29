@@ -7,6 +7,12 @@ const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
 (window as any).snap = (k: string, night: boolean, f: number) => {
 	reset();
 	all[k]();
+	// the first props say nothing about how they lie: the same light and the same room round them
+	if (W.userData.shadow == null) {
+		W.userData = { shadow: 0.5, key: [-6.5, 8, -2.4], nb: 0.02 };
+		W.scale.multiplyScalar(0.8);
+		W.position.x -= 0.18;
+	}
 	hemi.intensity = night ? 0.28 : 1.8;
 	hemi.color.set(night ? '#5a6478' : '#f6f5f1');
 	hemi.groundColor.set(night ? '#0c0b0a' : '#8f8d86');
@@ -14,6 +20,7 @@ const hemi = scene.children.find((c: any) => c.isHemisphereLight) as any;
 	key.intensity = night ? 330 : 400;
 	(table.material as any).opacity = night ? 0.5 : (W.userData.shadow ?? 0.26);
 	key.position.set(...((W.userData.key ?? [-5, 10.5, 4.5]) as [number, number, number]));
+	key.shadow.bias = W.userData.nb ? -0.0002 : -0.002;
 	key.shadow.radius = W.userData.nb ? 4 : 8;
 	key.shadow.normalBias = W.userData.nb ?? 0.09;
 	G.uBoilOff.value.set(f * 2.3, f * 3.1, f * 1.7);

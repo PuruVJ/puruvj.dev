@@ -12,7 +12,7 @@ rule: 'the page is one lane, down the middle, until another lane is made. from t
 
 <Cut slug="web-workers-intro-basic-usage">
 <section class="sec lane one">
-	<time class="when">2020.06.05</time>
+	<span class="when kick">2020.06.05&ensp;<T title /></span>
 	<h1 class="big"><T q="Imagine the JS process" /></h1>
 	<p><T q="Let's take 2 cars" /> <T q="The Ferrari can easily" /></p>
 	<Prop name="cars" />

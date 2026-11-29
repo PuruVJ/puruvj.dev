@@ -74,4 +74,42 @@ export default {
 		lie(0.88, 0.3, -0.16, 0.02);
 		for (const m of W.children) m.position.y += 0.16;
 	},
+	// tech stack & design, and the golden ratio: a nautilus
+	shell: () => {
+		const pts: any = [];
+		const n = 260;
+		for (let i = 0; i <= n; i++) { const a = (i / n) * PI * 4.6; const r = 0.055 * Math.exp(a * 0.185); pts.push([Math.cos(a) * r, 0.1 + r * 0.42, Math.sin(a) * r]); }
+		P2(sweep(pts, (t: number) => 0.05 + 0.36 * Math.pow(t, 2.6), 420, 30), PALE);
+		P2(cyl(0.26, 0.03), DK, [0, 0, 0], 0.01);
+		lie(0.82, 0.5, -0.1, 0.05);
+	},
+	// blogging with markdown: a pen's nib
+	nib: () => {
+		slab([[-1.0, 0.12], [-0.35, 0.34], [0.25, 0.3], [0.5, 0.2], [0.5, -0.2], [0.25, -0.3], [-0.35, -0.34], [-1.0, -0.12], [-1.28, 0]], 0.08, PALE, [0, 0.12, 0], [0, 0, 0.1]);
+		P2(rbox(0.62, 0.02, 0.03, 0.01), DK, [-0.78, 0.17, 0], 1, [0, 0, 0.1]);
+		P2(cyl(0.07, 0.04), DK, [-0.42, 0.2, 0], 1, [0, 0, 0.1]);
+		P2(cyl(0.24, 0.9, 0.28), DK, [0.42, 0.26, 0], 1, [0, 0, -PI / 2 + 0.05]);
+		P2(cyl(0.29, 0.1), RED, [0.46, 0.27, 0], 1, [0, 0, -PI / 2 + 0.05]);
+		lie(0.82, 0.45, -0.1, 0);
+	},
+	// image optimization: a camera
+	camera: () => {
+		P2(rbox(1.5, 0.92, 0.5, 0.14), MID, [0, 0.46, 0]);
+		P2(rbox(0.5, 0.22, 0.42, 0.06), DK, [0, 0.98, 0]);
+		P2(cyl(0.12, 0.12), RED, [0.52, 0.9, 0]);
+		P2(cyl(0.38, 0.34, 0.34), DK, [0, 0.46, 0.22], 1, [PI / 2, 0, 0]);
+		P2(tor(0.33, 0.05), PALE, [0, 0.46, 0.55]);
+		ball(0.2, WHITE, [0, 0.46, 0.5], [1, 1, 0.4]);
+		lie(0.84, 0.4, -0.2, 0);
+	},
+	// gif to mp4: the cupcake
+	cupcake: () => {
+		P2(cyl(0.42, 0.55, 0.6), MID, [0, 0, 0]);
+		for (let i = 0; i < 18; i++) { const a = (i / 18) * PI * 2; P2(sweep([[Math.cos(a) * 0.43, 0.02, Math.sin(a) * 0.43], [Math.cos(a) * 0.61, 0.54, Math.sin(a) * 0.61]], () => 0.04, 8, 8), MID); }
+		const pts: any = [];
+		for (let i = 0; i <= 160; i++) { const t = i / 160; const a = t * PI * 6; const r = 0.46 * (1 - t) + 0.02; pts.push([Math.cos(a) * r, 0.62 + t * 0.6, Math.sin(a) * r]); }
+		P2(sweep(pts, (t: number) => 0.2 - t * 0.1, 260, 16), PALE);
+		ball(0.14, RED, [0.02, 1.34, 0]);
+		lie(0.78, 0, -0.25, 0.1);
+	},
 } as Record<string, () => void>;

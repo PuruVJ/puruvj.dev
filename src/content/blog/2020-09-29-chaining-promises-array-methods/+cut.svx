@@ -1,0 +1,124 @@
+---
+idea: 'the second map does not wait for the first: it runs beside it, and is handed promises'
+rule: 'what runs at the same time is side by side on one line. what waits is under what it waits for'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="chaining-promises-array-methods">
+<section class="sec all">
+	<span class="when kick">2020.09.29&ensp;<T title /></span>
+	<p><T q="What would this output?" /></p>
+	<Code n={0} lines="1-5" />
+	<h1><Code n={1} hot={[1]} /></h1>
+	<p><T q="All these are promises." /> <T q="The solution here is" /></p>
+	<p><T q="`Promise.all` takes in an" /></p>
+	<Code n={4} lines="3-5" hot={[5]} />
+</section>
+<section class="sec tricky">
+	<h2 class="big"><T q="The trick above works" /></h2>
+	<p><T q="However, difficulty arises" to="like this" /></p>
+	<div class="same"><div><Code n={6} lines="3" fold="async (id) => " /></div><div><Code n={6} lines="4-5" /></div></div>
+	<p class="why"><T q="It will return an error." /> <T q="Why?" to="Why?" /></p>
+	<p class="big run"><T q="It will try to run the" /></p>
+	<p><T q="You can see for yourself" /></p>
+	<Prop name="chain" />
+</section>
+<section class="sec wait">
+	<p class="lead"><T q="How do we resolve" /></p>
+	<p><T q="`Promise.all` at every" to="step" /></p>
+	<Code n={7} lines="3-5" />
+	<Code n={7} lines="7-9" />
+	<p><T q="A plain old `for of`" /></p>
+	<Code n={8} lines="5-11" />
+	<p><T q="I prefer the 2nd" /> <T q="If you wanna add an" /></p>
+</section>
+</Cut>
+
+<style>
+.all {
+	padding-block: 60px 30px;
+}
+.all p {
+	margin-top: 22px;
+	max-width: 32em;
+}
+.all :global(.cut-code) {
+	--code: 24px;
+	margin-top: 18px;
+}
+h1 {
+	margin: 20px 0 0;
+}
+h1 :global(.cut-code) {
+	--code: 64px !important;
+	margin: 0;
+	line-height: 1.2;
+}
+.tricky {
+	padding-block: 60px 30px;
+}
+.tricky h2 {
+	font-size: clamp(48px, 7cqi, 88px);
+}
+.tricky p {
+	margin-top: 20px;
+	max-width: 34em;
+}
+.same {
+	display: grid;
+	gap: 10px;
+	margin-top: 34px;
+}
+.same :global(.cut-code) {
+	--code: 23px;
+}
+.tricky .run {
+	max-width: none;
+	margin-top: 34px;
+	font-size: clamp(40px, 5.6cqi, 72px);
+	line-height: 0.92;
+}
+.run :global(strong) {
+	font-weight: inherit;
+	color: var(--st-hot);
+}
+.run :global(code) {
+	font: inherit;
+	letter-spacing: inherit;
+}
+.tricky :global(.cut-prop) {
+	--prop: clamp(240px, 30cqi, 400px);
+	position: relative;
+	margin: 10px 0 0 auto;
+}
+.wait {
+	padding-block: 40px 96px;
+}
+.lead {
+	font-size: clamp(30px, 4cqi, 48px);
+	line-height: 1.05;
+	max-width: none;
+	margin-bottom: 44px !important;
+}
+.wait :global(.cut-code) {
+	--code: 26px;
+	margin-block: 16px 34px;
+}
+.wait p {
+	max-width: 34em;
+}
+@container (min-width: 1000px) {
+	.same {
+		grid-template-columns: 1fr 1fr;
+		--cw: calc((var(--w) - 40px) / 2);
+		column-gap: 40px;
+	}
+	
+}
+</style>
