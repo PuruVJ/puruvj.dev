@@ -233,3 +233,103 @@
 		padding: 16px var(--pad);
 	}
 }
+
+/* a post on x: cut out and laid on the page, a little off straight, its pictures grey until pointed at */
+.xpost {
+	display: block;
+	box-sizing: border-box;
+	width: fit-content;
+	min-width: min(100%, 420px);
+	max-width: min(100%, 600px);
+	margin: 30px 0 34px;
+	padding: 22px 26px 16px;
+	font-size: 20px;
+	line-height: 1.45;
+	letter-spacing: -0.012em;
+	background: var(--paper-2);
+	box-shadow: 0 1px 0 var(--hair), 0 18px 30px -18px rgb(0 0 0 / 0.35);
+	rotate: -0.7deg;
+}
+.xpost:nth-of-type(even) {
+	rotate: 0.6deg;
+}
+.xpost .xp-who {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+	font-size: 16px;
+}
+.xpost .xp-who b {
+	font-weight: 600;
+}
+.xpost :is(.xp-who span, figcaption) {
+	font: 400 13px/1.4 var(--mono);
+	letter-spacing: -0.01em;
+	color: var(--ink-3);
+}
+.xpost .xp-face {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	margin: 0;
+	filter: grayscale(1);
+}
+.xpost p {
+	max-width: none !important;
+	margin: 0;
+	font-size: inherit !important;
+	line-height: inherit !important;
+}
+.xpost p + p {
+	margin-top: 0.7em;
+}
+.xpost .xp-photos {
+	display: grid;
+	gap: 8px;
+	margin-top: 16px;
+}
+.xpost .xp-photos.n2 {
+	grid-template-columns: 1fr 1fr;
+	align-items: start;
+}
+.xpost .xp-photo {
+	display: block;
+	text-decoration: none;
+}
+.xpost .xp-photo img {
+	display: block;
+	width: 100%;
+	max-width: none;
+	height: auto;
+	margin: 0;
+	filter: grayscale(1);
+	transition: filter 0.3s;
+}
+.xpost .xp-photo:hover img {
+	filter: none;
+}
+.xpost .xp-photo::after {
+	content: none;
+}
+.xpost .xp-in {
+	margin-top: 18px;
+	padding-top: 16px;
+	border-top: 1px dashed var(--ink-3);
+	font-size: 17px;
+}
+.xpost figcaption {
+	display: flex;
+	gap: 18px;
+	margin-top: 18px;
+}
+.xpost figcaption a {
+	margin-left: auto;
+	color: var(--ink-2);
+}
+@media (max-width: 720px) {
+	.xpost {
+		padding: 18px 18px 14px;
+		font-size: 18px;
+	}
+}

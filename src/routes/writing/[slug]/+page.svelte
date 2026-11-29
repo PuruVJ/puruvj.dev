@@ -42,7 +42,22 @@
 >
 	{#if data.design}
 	<Region of={data.design} />
-	{#if data.series}<div class="b parts">{@render series()}</div>{/if}
+	<!-- the series stands under its page as a year stands on /writing: its name, and its parts in order -->
+	{#if data.series}
+		<nav class="b parts" id="series" aria-labelledby="parts-h">
+			<div class="pt">
+				<div class="h"><span>part {part} of {data.series.posts.length}</span></div>
+				<h2 id="parts-h">{data.series.name}</h2>
+			</div>
+			<ol>
+				{#each data.series.posts as p, i (p.slug)}
+					<li>
+						{#if p.slug === data.slug}<b aria-current="page"><span class="no">{i + 1}</span>{low(p.title)}</b>{:else}<a href="/writing/{p.slug}"><span class="no">{i + 1}</span><span class="t">{low(p.title)}</span></a>{/if}
+					</li>
+				{/each}
+			</ol>
+		</nav>
+	{/if}
 	{:else}
 	<!-- hero: the title runs across columns 1 and 2, the facts sit in column 3 -->
 	<header class="b head">
@@ -235,11 +250,72 @@
 
 	.parts {
 		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		column-gap: calc(var(--pad) + 0.5px);
+		padding-block: 30px 34px;
+		scroll-margin-top: var(--top-h);
 	}
-	.parts .series {
-		margin: 0;
-		padding: 8px 0 12px;
-		border: 0;
+	@media (min-width: 1300px) {
+		.parts {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+		}
+	}
+	.parts h2 {
+		margin-top: 14px;
+		max-width: 6em;
+		font-size: clamp(38px, 3.6vw, 56px);
+		line-height: 0.9;
+		font-weight: 600;
+		letter-spacing: -0.04em;
+		font-variation-settings: 'wdth' 80;
+		text-wrap: balance;
+	}
+	.parts ol {
+		list-style: none;
+	}
+	.parts li + li {
+		border-top: 1px solid var(--hair);
+	}
+	.parts :is(a, b) {
+		display: grid;
+		grid-template-columns: 52px minmax(0, 1fr);
+		align-items: baseline;
+		padding: 12px 0;
+		font-size: clamp(20px, 1.9vw, 27px);
+		line-height: 1.12;
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		color: var(--ink-2);
+	}
+	.parts li:first-child > * {
+		padding-top: 0;
+	}
+	.parts .no {
+		font: 400 14px var(--mono);
+		letter-spacing: 0;
+		color: var(--ink-3);
+	}
+	.parts b,
+	.parts b .no {
+		color: var(--st-hot);
+	}
+	.parts a:hover {
+		color: var(--ink);
+	}
+	.parts a:hover .t {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 5px;
+	}
+	@media (max-width: 760px) {
+		.parts {
+			grid-template-columns: 1fr;
+			row-gap: 22px;
+		}
+		.parts :is(a, b) {
+			grid-template-columns: 34px minmax(0, 1fr);
+		}
 	}
 	.parts ~ .pn,
 	:global(.cut) ~ .pn {

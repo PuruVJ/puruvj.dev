@@ -1,6 +1,7 @@
 import { sequence } from '@sveltejs/kit/hooks';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { handle as ogygiaHandle } from 'ogygia/server';
+import { tweets } from '#lib/tweets/card.ts';
 
 const OWN = /^https?:\/\/(www\.)?puruvj\.dev(\/|$)/;
 
@@ -48,6 +49,6 @@ function soft_breaks(html: string) {
 }
 
 const external_links: Handle = ({ event, resolve }) =>
-	resolve(event, { transformPageChunk: ({ html }) => soft_breaks(outward(html)) });
+	resolve(event, { transformPageChunk: ({ html }) => soft_breaks(outward(tweets(html))) });
 
 export const handle = sequence(ogygiaHandle(), external_links);

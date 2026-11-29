@@ -41,7 +41,9 @@ const el = (type: string, style: Record<string, unknown>, ...children: unknown[]
 		children: children.length === 1 ? children[0] : children,
 	},
 });
-const text = (style: Record<string, unknown>, s: string) => el('div', style, s);
+// the words on a painted card have the paper's own light round them, so the rock behind never gets in the way
+let halo = false;
+const text = (style: Record<string, unknown>, s: string) => el('div', halo ? { ...style, textShadow: `0 0 6px ${PAPER}, 0 0 16px ${PAPER}, 0 0 34px ${PAPER}` } : style, s);
 
 /** the fonts are latin only: emoji and other symbols would draw as boxes, so they go */
 const clean = (s: string) =>
@@ -115,7 +117,7 @@ const ground_of = () =>
 			const cut = Math.min(cw, m.width! - left);
 			return { input: await sharp(png).extract({ left, top: m.height! - h, width: cut, height: h }).png().toBuffer(), w: cut, h };
 		};
-		const near = await faint(1000, 0, 860, 0.17);
+		const near = await faint(1000, 0, 860, 0.13);
 		const far = await faint(760, 140, 620, 0.07, true);
 		// the dry brush of the site's header, in its corner
 		const dry = await sharp(resolve('static/paint/dry.jpg')).resize({ width: 620, height: 190, fit: 'cover' }).greyscale().raw().toBuffer();
@@ -165,19 +167,19 @@ export type Card = {
 	size?: number;
 };
 
-/** the object, by day, in black and white as on its page: the first frame of its strip, without the empty room round it */
+/** the object, by day, in its own colours: the first frame of its strip, without the empty room round it */
 async function toy_of(name: string, TOY: Plan) {
 	const frame = await sharp(resolve(`static/clay/props/${name}.webp`)).extract({ left: 0, top: 0, width: 504, height: 414 }).png().toBuffer();
 	const { data, info } = await sharp(await sharp(frame).trim({ threshold: 8 }).toBuffer())
 		.resize({ width: TOY.w, height: TOY.h, fit: 'inside', kernel: 'lanczos3' })
 		.sharpen({ sigma: 0.8 })
-		.greyscale()
 		.png()
 		.toBuffer({ resolveWithObject: true });
 	return { src: `data:image/png;base64,${data.toString('base64')}`, width: info.width, height: info.height };
 }
 
 export async function render(c: Card): Promise<Buffer> {
+	halo = !!c.toy;
 	const P = c.plan ?? PLAN;
 	const toy = c.toy ? await toy_of(c.toy, P) : null;
 	const title = clean(c.title.replaceAll('`', ''));
