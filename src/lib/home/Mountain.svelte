@@ -271,7 +271,7 @@
 			const hd = home.querySelector<HTMLElement>(':scope > .hd')!;
 			const t = hd.getBoundingClientRect();
 			return [
-				{ of: home, into: home, scroll: true, hide: '.sky, .orbit, .hd, .b-id', css: 'position:fixed;inset:0 0 auto 0;height:calc(100% + 160px);overflow:hidden;z-index:5' },
+				{ of: home, into: home, scroll: true, hide: '.sky, .orbit, .hd, .b-id', css: 'position:absolute;left:0;top:0;width:100%;overflow:hidden;z-index:5' },
 				{ of: block, into: block, hide: '.sky, .orbit', css: `position:absolute;left:0;top:0;width:${r.width}px;height:${r.height}px;margin:0;clip-path:none;z-index:4;transition:none` },
 				{ of: hd, into: home, css: `position:fixed;left:${t.left}px;top:${t.top}px;width:${t.width}px;height:${t.height}px;z-index:8;grid-area:auto;transition:none` },
 			];
