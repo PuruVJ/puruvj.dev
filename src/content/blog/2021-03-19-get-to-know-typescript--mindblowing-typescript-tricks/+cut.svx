@@ -1,0 +1,121 @@
+---
+idea: 'ignore the whole article except one part: a better Object.keys'
+rule: 'every other trick is small print, three across. then the one to take away is as big as the page'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="get-to-know-typescript--mindblowing-typescript-tricks">
+<section class="sec intro">
+	<time class="when">2021.03.19</time>
+	<h1><T title /></h1>
+	<p><T q="The level of this article" /> <T q="You only have to copy" /></p>
+</section>
+<section class="sec small">
+	<div><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p><Code n={0} lines="8" /></div>
+	<div><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p><Code n={1} lines="8" /></div>
+	<div><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p><Code n={2} lines="8" /></div>
+	<div><h2>Record</h2><p><T q="It's simply a way to" /></p><Code n={3} lines="13-14" /></div>
+	<div><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p><Code n={6} fold="= " /></div>
+	<div><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p><Code n={8} fold="=> " /></div>
+	<div><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p><Code n={12} /></div>
+	<div><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p><Code n={17} /></div>
+	<div><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div>
+</section>
+<section class="sec huge">
+	<Prop name="bomb" />
+	<p><T q="Its pretty boring, but" /></p>
+	<h2 class="big"><T q="Ignore the whole article" /></h2>
+	<p><T q="Say I wanna apply" /></p>
+	<Code n={20} lines="1" />
+	<p><T q="If you hover over `apps`" to="[]." /></p>
+	<p><T q="As you can see, its hard" /></p>
+	<Code n={21} lines="3" hot={[3]} />
+	<p><T q="If you have a root" /></p>
+	<Code n={22} mark="keyof" />
+	<p><T q="Now let's try the code" to="`Object.keys`" />.</p>
+	<Code n={23} fold="const apps: (" />
+</section>
+</Cut>
+
+<style>
+.intro {
+	padding-block: 60px 20px;
+}
+h1 {
+	margin: 18px 0 0;
+	font-size: 30px;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}
+.intro p {
+	margin-top: 8px;
+	font-size: 17px;
+	max-width: 40em;
+}
+.small {
+	display: grid;
+	gap: 30px 40px;
+	padding-block: 20px 30px;
+}
+.small h2 {
+	margin: 0;
+	font: 500 17px var(--mono);
+	letter-spacing: -0.04em;
+}
+.small p {
+	margin: 4px 0 8px;
+	font-size: 16px;
+}
+.small :global(.cut-code) {
+	--code: 14px;
+}
+.huge {
+	padding-block: 70px 96px;
+}
+.huge p {
+	max-width: 30em;
+	margin-top: 24px;
+	font-size: clamp(20px, 2.2cqi, 26px);
+}
+.huge h2 {
+	margin: 26px 0 0 -0.03em;
+	font-size: min(16.4cqi, 180px);
+	line-height: 0.8;
+	color: var(--st-hot);
+}
+.huge h2 + p {
+	margin-top: 54px;
+}
+.huge :global(.cut-code) {
+	--code: 54px;
+	margin-top: 16px;
+	line-height: 1.22;
+	white-space: pre-wrap;
+}
+.huge :global(.cut-prop) {
+	--prop: clamp(230px, 30cqi, 380px);
+	position: relative;
+	margin: -30px 0 -20px auto;
+}
+.huge :global(.cut-code:last-child) {
+	--code: 24px;
+	font-size: clamp(14px, 2cqi, 24px) !important;
+}
+@container (min-width: 1000px) {
+	.small {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		--cw: calc((var(--w) - 80px) / 3);
+	}
+	.huge :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		top: -70px;
+	}
+}
+</style>

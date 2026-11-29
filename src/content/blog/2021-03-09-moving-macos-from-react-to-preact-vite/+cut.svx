@@ -1,0 +1,123 @@
+---
+idea: 'forty components moved from react to preact in under ten minutes, because only four files change'
+rule: 'each of the four files is one row, react on the left and preact on the right, and nothing else is side by side'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="moving-macos-from-react-to-preact-vite">
+<section class="sec clock">
+	<time class="when">2021.03.09</time>
+	<p class="ten big">10 minutes</p>
+	<h1><T title /></h1>
+	<p><T q="In case you are wondering" /> <T q="It didn't take 10" /> <T q="It took somewhere" /></p>
+	<p><T q="I put 10 minutes in" /></p>
+	<Prop name="stopwatch" />
+</section>
+<section class="sec files">
+<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><Code n={0} lines="2-11" mark="" /></div><div><Code n={1} lines="2-8" /></div></div>
+<div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><Code n={2} lines="5-10" /></div><div><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
+<div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><Code n={4} lines="3-5" /></div></div>
+<div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><Code n={5} fold="document" /></div><div><Code n={6} fold="document" /></div></div>
+</section>
+<section class="sec bam">
+	<h2 class="big"><T q="And BAM!! That's it." to="That's it." /></h2>
+	<p><T q="Only these 4 files" /></p>
+	<p><T q="Both of these combined" /> <T q="`preact` is just" /></p>
+	<p><T q="There are over 30+" /> <T q="Only difference is that" /></p>
+	<p class="gone big"><T q="Literally **GONE**." /></p>
+	<p><T q="When I hovered over the" /> <T q="When I open" /> <T q="When I switched" /></p>
+	<p><T q="Until now I've been" /> <T q="If I had initialized" /></p>
+</section>
+</Cut>
+
+<style>
+.clock {
+	padding-block: 56px 30px;
+}
+.ten {
+	margin: 22px 0 0 -0.03em;
+	max-width: none;
+	font-size: min(21.5cqi, 250px) !important;
+	line-height: 0.8 !important;
+	color: var(--st-hot);
+}
+h1 {
+	margin: 44px 0 0;
+	max-width: 15em;
+	font-size: clamp(30px, 4cqi, 48px);
+	line-height: 1.02;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}
+p {
+	max-width: 32em;
+	margin-top: 20px;
+}
+.clock :global(.cut-prop) {
+	--prop: clamp(230px, 34cqi, 420px);
+	position: relative;
+	margin-left: auto;
+}
+.files {
+	padding-block: 30px;
+}
+.f {
+	display: grid;
+	gap: 18px 44px;
+	margin-top: 56px;
+}
+.f h2 {
+	margin: 0;
+	font: 500 clamp(30px, 4.4cqi, 54px) / 1 var(--mono);
+	letter-spacing: -0.07em;
+}
+.say p {
+	margin: 0;
+}
+.f > div:empty {
+	display: none;
+}
+.bam {
+	padding-block: 50px 96px;
+}
+.bam h2 {
+	font-size: min(17cqi, 188px);
+	line-height: 0.82;
+	margin-left: -0.03em;
+}
+.gone {
+	max-width: none;
+	font-size: clamp(54px, 9cqi, 112px);
+	margin-top: 44px;
+}
+.gone :global(strong) {
+	font-weight: inherit;
+}
+@container (min-width: 1000px) {
+	.clock :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: 0;
+	}
+	.f {
+		grid-template-columns: 1fr 1fr;
+		--cw: calc((var(--w) - 44px) / 2);
+	}
+	.f h2,
+	.say {
+		grid-column: 1 / -1;
+	}
+	.f > div:nth-child(4) {
+		grid-column: 2;
+	}
+	.f > div:nth-child(3):empty {
+		display: block;
+	}
+}
+</style>

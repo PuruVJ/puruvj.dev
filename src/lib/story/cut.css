@@ -107,7 +107,7 @@
 
 /* what most designs turned out to need: a section on the measure whose code always fits, the opening,
    and two columns on a wide screen */
-.cut .sec {
+:where(.cut) .sec {
 	--cw: var(--w);
 	--code: 18px;
 	position: relative;
@@ -136,7 +136,7 @@
 	margin: 20px 0 0 auto;
 }
 @container (min-width: 1000px) {
-	.cut .duo {
+	:where(.cut) .duo {
 		--gap: 56px;
 		--cw: calc((var(--w) - var(--gap)) / 2);
 		display: grid;

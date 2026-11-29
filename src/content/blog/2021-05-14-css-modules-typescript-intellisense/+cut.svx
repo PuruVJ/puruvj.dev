@@ -1,0 +1,122 @@
+---
+idea: 'you type the dot and the list of classes comes up'
+rule: 'a giant styles with its dot. everything you have to do hangs from the dot, like the list would'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="css-modules-typescript-intellisense">
+<section class="sec ask">
+	<span class="when kick">2021.05.14&ensp;<T title /></span>
+	<h1><T q="Are you a TypeScript user" /></h1>
+	<p class="word"><T q="`styles.` and expect" to="`styles.`" /></p>
+	<div class="list">
+		<p><T q="This is the best and most" /> <T q="It is really fast" /> <T q="It just works!!" /></p>
+		<Code n={0} lines="1" fold="--save-dev " />
+		<p><T q="Install this little npm" /></p>
+		<Code n={1} fold={'"plugins": [{ '} />
+		<p><T q={"Open up your `tsconfig.json`, and"} to="one liner" />.</p>
+		<p class="im"><T q="This one is superrrrrr" /></p>
+		<p><T q="The TypeScript version your VSCode" /></p>
+		<p><T q="Click on <mark>Select TypeScript" /> <T q="Click on <mark>Use Workspace" /></p>
+		<p class="done big"><T q="In less than 5 minutes." /> <T q="Super simple, right?" /></p>
+	</div>
+	<Prop name="candy" />
+</section>
+<section class="sec else">
+	<p><T q="Here are some more methods" to="guess 😅" />.</p>
+	<p><T q="They were a little slower" to="slower" />. <T q="I am an extreme minimalist." /></p>
+	<p><T q="This approach is good, but" /></p>
+	<p class="god big"><T q="God forbid if you have" /></p>
+	<p><T q="If you change something" /></p>
+</section>
+</Cut>
+
+<style>
+.ask {
+	padding-block: 60px 20px;
+}
+h1 {
+	margin: 22px 0 0;
+	max-width: 24em;
+	font-size: clamp(27px, 3.2cqi, 38px);
+	line-height: 1.06;
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+.word {
+	max-width: none;
+	margin: 26px 0 0 -0.02em;
+	line-height: 1;
+}
+.word :global(code) {
+	font: 500 min(22.5cqi, 258px) / 0.95 var(--mono) !important;
+	letter-spacing: -0.08em !important;
+}
+.list {
+	--in: min(62cqi - var(--m), 610px);
+	margin: 26px 0 0 var(--in);
+	--cw: calc(var(--w) - var(--in));
+}
+.list p {
+	max-width: 26em;
+	margin-bottom: 18px;
+}
+.list :global(.cut-code) {
+	--code: 24px;
+	margin: 26px 0 6px;
+	line-height: 1.3;
+	color: var(--st-hot);
+}
+.list .im {
+	font-size: 30px;
+	line-height: 1.05;
+	color: var(--st-hot);
+}
+.done {
+	font-size: clamp(36px, 4.6cqi, 56px) !important;
+	line-height: 0.95 !important;
+}
+.ask :global(.cut-prop) {
+	--prop: clamp(230px, 34cqi, 420px);
+	left: calc(var(--m) + 40px);
+	bottom: 60px;
+}
+.else {
+	padding-block: 40px 96px;
+}
+.else p {
+	max-width: 34em;
+	margin-top: 18px;
+}
+.god {
+	font-size: clamp(44px, 7cqi, 88px) !important;
+	line-height: 0.9 !important;
+	max-width: none;
+}
+@container (max-width: 720px) {
+	.list {
+		--in: 0px;
+	}
+	.ask :global(.cut-prop) {
+		position: relative;
+		left: 0;
+		bottom: 0;
+	}
+}
+@container (min-width: 721px) and (max-width: 999px) {
+	.list {
+		--in: 22cqi;
+	}
+	.ask :global(.cut-prop) {
+		position: relative;
+		left: 0;
+		bottom: 0;
+	}
+}
+</style>
