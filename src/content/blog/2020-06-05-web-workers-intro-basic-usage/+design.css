@@ -1,0 +1,26 @@
+@post { idea: "everything in javascript queues in one lane. a worker is another lane"; }
+@place clay(cars) { after: title; }
+@place Road { after: :text("You would have"); }
+
+:text("Think of it like this.")::say("Imagine the JS process is a single lane road, and all of its processes are cars."),
+:text("If the Ferrari is")::say("If the Ferrari is behind the Toyota, it can't run up to its full speed."),
+:text("We'll just create")::say("We'll just create another lane."),
+:text("string number boolean")::say("string"),
+:text("string number boolean")::say("null"),
+:text("string number boolean")::say("undefined"),
+:text("string number boolean")::say("Object (without any methods)"),
+:text("string number boolean")::say("Arrays"),
+:text("Function Class")::say("Function") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(3)::line(3) {
+	--c: var(--st-hot);
+}

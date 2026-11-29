@@ -4,6 +4,7 @@
 	import '#lib/styles/prose.css';
 	import { low } from '#lib/site.ts';
 	import '#lib/story/cut.css';
+	import '#lib/story/post.css';
 
 	let { data } = $props();
 	const dotted = (d: string) => d.replaceAll('-', '.');

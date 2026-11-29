@@ -1,0 +1,16 @@
+@post { idea: "the same tap into more and more buckets leaves them all nearly dry. fill one and the water grows"; }
+@place clay(bucket) { after: title; }
+
+:text("Pick one bucket to")::say("Pick"),
+:text("Pick one bucket to")::say("bucket to focus on, and direct all water supply towards it."),
+:text("Choosing to make the")::say("Choosing to make the bucket bigger means you get better and better returns on the same bucket."),
+:text("Now you can choose to")::say("Success comes with decluttering, and decluttering is the key to a happy, calm life.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

@@ -1,0 +1,13 @@
+@post { idea: "one patch update took a package from 1.5KB to 18KB, and the comments say more is coming"; }
+@place clay(balloon) { after: title; }
+
+:text("So I decided to take")::say("So I decided to take things into my own hands.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

@@ -1,0 +1,24 @@
+@post { idea: "typescript''s private is invisible, not inaccessible. and asked a million times, #count costs a millisecond"; }
+@place clay(padlock) { after: title; }
+@place Bench { after: :code(8); }
+
+:text("Which one is faster:")::say("Which one is faster: private count or #count?"),
+:text("TypeScript lies to you.")::say("TypeScript lies to you."),
+:text("TLDR: There is no")::say("TLDR: There is no performance difference for most any practical use case. Literally none.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(7)::line(1),
+:code(8)::line(1),
+:code(2)::word("private"),
+:code(5)::word("#a"),
+:code(5)::word("#b") {
+	--c: var(--st-hot);
+}

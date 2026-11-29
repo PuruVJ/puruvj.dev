@@ -1,0 +1,23 @@
+@post { idea: "fourteen plugins are fourteen bits, so every combination is a number, and every number has an exact size"; }
+@place clay(switches) { after: title; }
+@place Bits { after: :text("That's when I had a"); }
+
+:text("That meant analyzing")::say("That meant analyzing 2^14 = 16,384 different combinations."),
+:text("Now when someone asks")::say("4,291 bytes compressed."),
+:text("Now when someone asks")::say("Not \"around 4KB\"."),
+:text("But the real win is")::say("No more guessing about bundle sizes."),
+:text("But the real win is")::say("Just honest, precise numbers that help developers make informed decisions.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(1)::word("i"),
+:code(1)::word("j") {
+	--c: var(--st-hot);
+}

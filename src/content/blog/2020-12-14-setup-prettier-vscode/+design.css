@@ -1,0 +1,15 @@
+@post { idea: "unformatted is a mess nobody wants to sit down in. one command and it is straight"; }
+@place clay(comb) { after: title; }
+
+:text("On the right, it's a")::say("A total mess."),
+:text("On the right, it's a")::say("No good conversation, no collaboration, nothing, NADA!!"),
+:text("And this is where")::say("And this is where Prettier comes in.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

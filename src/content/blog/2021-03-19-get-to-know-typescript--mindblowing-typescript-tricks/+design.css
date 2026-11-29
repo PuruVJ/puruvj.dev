@@ -1,0 +1,18 @@
+@post { idea: "ignore the whole article except one part: a better Object.keys"; }
+@place clay(bomb) { after: title; }
+
+:text("Looking the article, it")::say("Ignore the whole article except for this part.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(21)::line(3),
+:code(22)::word("keyof") {
+	--c: var(--st-hot);
+}

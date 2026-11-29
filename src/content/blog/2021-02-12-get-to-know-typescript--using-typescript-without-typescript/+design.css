@@ -1,0 +1,7 @@
+@post { idea: "do not write typescript files. write the types in comments, and turn the checking on with one line"; }
+@place clay(shades) { after: title; }
+
+:code(9)::line(2),
+:code(9)::line(3) {
+	--c: var(--st-hot);
+}

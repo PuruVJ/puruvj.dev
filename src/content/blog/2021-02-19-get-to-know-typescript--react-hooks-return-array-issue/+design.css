@@ -1,0 +1,21 @@
+@post { idea: "an array gives both things the same muddled type. a tuple lets each keep its own"; }
+@place clay(shakers) { after: title; }
+
+:text("Until you try to use")::say("Until you try to use this hook 😈"),
+:text("That's weird. Why is")::say("That's weird."),
+:text("That's weird. Why is")::say("Why is that happening?") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(4)::word("string"),
+:code(5)::word("as"),
+:code(5)::word("const") {
+	--c: var(--st-hot);
+}

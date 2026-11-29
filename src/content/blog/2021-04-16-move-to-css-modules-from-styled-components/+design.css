@@ -1,0 +1,24 @@
+@post { idea: "the css was living inside the javascript. pulled out, the bundle lost 60KB, and it cost a great api"; }
+@place clay(scissors) { after: title; }
+
+:text("All of this CSS still")::say(""),
+:text("Completely minified, JS")::say("JS lives in js files, CSS lives in its own file"),
+:text("This total maneuver")::say("This total maneuver took away 60KB from my bundles") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(0)::line(6),
+:code(0)::line(7),
+:code(1)::line(6),
+:code(1)::line(7),
+:code(4)::line(4),
+:code(4)::line(5) {
+	--c: var(--st-hot);
+}

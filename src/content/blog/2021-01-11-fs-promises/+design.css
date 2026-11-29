@@ -1,0 +1,10 @@
+@post { idea: "the steps go one after another, and the callbacks put seven of them inside the first. with fs.promises the code is the list again"; }
+@place clay(floppy) { after: title; }
+
+:code(1)::line(4),
+:code(1)::line(16),
+:code(2)::line(1),
+:code(2)::line(6),
+:code(9)::line(1) {
+	--c: var(--st-hot);
+}

@@ -1,0 +1,21 @@
+@post { idea: "an ode: one thing it is loved for after another, and the first is that it catches 2 + 8 = 28"; }
+@place clay(heart) { after: title; }
+@place Try { after: :text("So when inputs are 2"); }
+
+:text("This where TypeScript")::say("This where TypeScript comes in handy."),
+:text("And finally, the")::say("And finally, the Intellisense"),
+:text("And boy, was I blown")::say("And boy, was I blown away completely 🤯"),
+:text("And that's why its")::say("Just start writing, and TypeScript, your loyal friend, will guide you.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(3)::word("number") {
+	--c: var(--st-hot);
+}

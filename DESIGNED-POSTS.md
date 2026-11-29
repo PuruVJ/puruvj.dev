@@ -12,8 +12,7 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - One page at a time. Puru looks at each before the next.
 
 ## Words and code
-- Only Puru's sentences, word for word: caps, "!!", emojis, jokes. Fetched with `<T q="start" to="end" />`, never typed.
-- Code is fetched by block and line with `<Code n lines />`. Code the post lacks is `mine`, and is reported to Puru.
+- The words and the code are the post's own, whole and in order. A label is the only text of ours.
 - Run the post's claims. What is wrong or stale is reported, never quietly fixed.
 
 ## Look
@@ -43,10 +42,25 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - It is grey, and turns to its own colours when pointed at. It stands big enough to feel, and never over words.
 - How to make one: scripts/props/README.md. `W.userData.shadow` and `W.userData.key` set its shadow and its light.
 
-## Building it
-- `.svx`, styled with scoped CSS. No blank lines inside the markup. Class names that are not used site-wide.
-- `pnpm check; pnpm build`, then look at 360, 402, 820, 1440 and 1920, light and dark.
-- Before handing over, look at the real picture, not only the numbers.
+## The language
+A design is a stylesheet beside the post: `src/content/blog/<post>/+design.css`. The page is always the whole post in
+its own order (src/lib/story/compile.server.ts), already readable (post.css). A design only says how pieces of it look and what
+is put between them, so it can not lose or reorder a word. It is plain css (nesting too), plus:
 
-## Which posts
-- Every post gets a designed page, except the ones with `archived: true` in their frontmatter.
+    pieces    title   :text("starts with")   :code(3)   :img(0)       anywhere in a selector; numbers from 0
+    inside    ::say("a sentence")   ::line(4)   ::lines(4-6)   ::word("useMemo")
+    @post { idea: "the one thing the reader must get"; }
+    @group name { from: <piece>; to: <piece>; }                    a run of pieces becomes <div class="name">
+    @place clay(egg) { after: title; }                              a clay object
+    @place Dock { before: :code(2); }                               Dock.svelte, beside the post
+    @copy name { of: <piece>::say("..."); after: <piece>; }         a line shown again, as <p class="name">
+    @label name { text: "before"; before: :code(2); }               a word or two of ours
+
+In listings the colour of a line or word is `--c`. A pointer that finds nothing, or two things, stops the build. Use container
+queries (`cqi`, `@container (min-width: 1000px)`); `--m` is the page's margin, `--w` the width inside it, `--p1 --p2 --p3`
+its shades, `--st-hot` the red. A component is a small svelte file that imports its island `with { wake: 'visible' }`.
+What a stylesheet can not do may have a page of its own, `+cut.svx` (flatten-settimeout).
+
+## Building it
+- Write +design.css. `pnpm check; pnpm build`, then look at 360, 390, 820, 1010, 1440, 1920, light and dark.
+- Before handing over, look at the real picture, not only the numbers.

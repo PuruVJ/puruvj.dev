@@ -1,0 +1,19 @@
+@post { idea: "every callback is one step further down a hole. promises climb out, and one word does it for any function"; }
+@place clay(handset) { after: title; }
+
+:text("But there's a funny")::say("YoU fInD oUt ItS fLaWs."),
+:text("Oh boy, my eyes bleed 🙈")::say("Oh boy, my eyes bleed 🙈"),
+:text("So flat 😇")::say("So flat 😇") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(5)::line(3) {
+	--c: var(--st-hot);
+}

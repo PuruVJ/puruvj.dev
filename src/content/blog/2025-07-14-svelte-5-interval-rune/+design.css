@@ -1,0 +1,23 @@
+@post { idea: "change the duration and the interval recreates itself, through a chain of three"; }
+@place clay(metronome) { after: title; }
+@place Beat { after: title; }
+
+:text("This pattern shows the")::say("The result is an interval that just works, reactively.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(4)::line(3),
+:code(0)::word("$effect"),
+:code(1)::word("createSubscriber"),
+:code(5)::word("$derived"),
+:code(5)::word("clearInterval"),
+:code(6)::word("$derived") {
+	--c: var(--st-hot);
+}

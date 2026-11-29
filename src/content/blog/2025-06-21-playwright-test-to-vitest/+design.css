@@ -1,0 +1,21 @@
+@post { idea: "half the tests failed, every run. then each test became one line that does not"; }
+@place clay(mouse) { after: title; }
+
+:text("Two days later, I had")::say("Two days later, I had completely rewritten my entire test suite."),
+:text("That's it. THAT'S THE")::say("That's it."),
+:text("That's it. THAT'S THE")::say("THAT'S THE ENTIRE TEST.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(1)::line(10),
+:code(8)::line(2),
+:code(5)::word("dragAndDrop") {
+	--c: var(--st-hot);
+}

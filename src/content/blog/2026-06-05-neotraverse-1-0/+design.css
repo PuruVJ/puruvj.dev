@@ -1,0 +1,6 @@
+@post { idea: "a class you cannot chain should not be a class. so it is a menu of functions now, and you get what you order"; }
+@place clay(cloche) { after: title; }
+
+:code(0)::word("get") {
+	--c: var(--st-hot);
+}

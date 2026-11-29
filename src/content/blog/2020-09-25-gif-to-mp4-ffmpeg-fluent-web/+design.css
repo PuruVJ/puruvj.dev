@@ -1,0 +1,21 @@
+@post { idea: "the mp4 is 85% smaller, and on a phone it is blank until four options are set"; }
+@place clay(cupcake) { after: title; }
+
+:text("It's 85% smaller 😮")::say("It's 85% smaller"),
+:text("But wait! There's a")::say("But wait! There's a catch!") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(7)::line(4),
+:code(7)::line(5),
+:code(7)::line(6),
+:code(7)::line(7) {
+	--c: var(--st-hot);
+}

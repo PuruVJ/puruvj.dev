@@ -1,0 +1,25 @@
+@post { idea: "a building. every name stands on what it calls, and whatever is shared is as wide as everything standing on it. that is why preact is 3KB"; }
+@place clay(house) { after: title; }
+
+:text("And now, its time for")::say("HOOKS!!"),
+:text("Subtraction is harder")::say("Subtraction is harder than addition, division is harder than multiplication.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(9)::word("hydrate"),
+:code(14)::word("useReducer"),
+:code(18)::word("argsChanged"),
+:code(25)::word("useMemo"),
+:code(27)::word("useMemo"),
+:code(28)::word("argsChanged"),
+:code(28)::word("getHookState"),
+:code(29)::word("getHookState") {
+	--c: var(--st-hot);
+}

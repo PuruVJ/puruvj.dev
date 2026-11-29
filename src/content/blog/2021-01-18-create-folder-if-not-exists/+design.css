@@ -1,0 +1,6 @@
+@post { idea: "three lines. if the folder is there mkdir throws, and the empty braces eat it"; }
+@place clay(folder) { after: title; }
+
+:code(0)::line(5) {
+	--c: var(--st-hot);
+}

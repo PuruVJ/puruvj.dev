@@ -1,0 +1,16 @@
+@post { idea: "the golden ratio is in every size of the site"; }
+@place clay(shell) { after: title; }
+
+:text("Golden Ratio is a")::say("1.618"),
+:text("Golden Ratio is a")::say("Our eyes find things following this number aesthetically pleasing."),
+:text("Then why not any of")::say("Why Stencil?"),
+:text("A minimalistic design")::say("Not only that, a minimalist design puts the user in control.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

@@ -1,0 +1,14 @@
+@post { idea: "the page you open can quietly swap the page you came from, and you will not notice"; }
+@place clay(pin) { after: title; }
+
+:text("I'm sure you have added")::say("Well, do you know that it has a potential of crashing your site and even have your user robbed?"),
+:text("A bit scary, huh?")::say("A bit scary, huh?") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

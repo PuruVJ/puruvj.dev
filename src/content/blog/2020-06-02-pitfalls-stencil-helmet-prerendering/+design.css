@@ -1,0 +1,14 @@
+@post { idea: "one line deleted from index.html, and the whole site stops prerendering"; }
+@place clay(helmet) { after: title; }
+
+:text("So, what happened was,")::say("It wasn't prerendering"),
+:text("Always keep the title")::say("Always keep the title tag in your index.html.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}

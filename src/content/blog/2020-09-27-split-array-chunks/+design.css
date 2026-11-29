@@ -1,0 +1,21 @@
+@post { idea: "twelve one after another, or five at a time"; }
+@place clay(chocolate) { after: title; }
+@place Chunks { after: :text("Now I want to split it"); }
+
+:text("But those servers being")::say("The times reduced to a third of the time."),
+:text("Go chunk it up 😉 😜 🤣")::say("Go chunk it up 😉 😜 🤣") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(3)::line(7),
+:code(3)::line(8),
+:code(3)::line(6) {
+	--c: var(--st-hot);
+}

@@ -1,0 +1,23 @@
+@post { idea: "what you write and what it compiles to are the same line, but for a dot"; }
+@place clay(tophat) { after: title; }
+
+:text("Svelte 5's \"magic\" is")::say("Svelte 5's \"magic\" is just good old-fashioned syntactic sugar."),
+:text("That's it. No complex")::say("That's it."),
+:text("So the next time")::say("The magic isn't in making the impossible possible—it's in making the mundane enjoyable.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(3)::line(2),
+:code(1)::word("$$invalidate"),
+:code(4)::word("$"),
+:code(9)::word("$"),
+:code(9)::word("set") {
+	--c: var(--st-hot);
+}

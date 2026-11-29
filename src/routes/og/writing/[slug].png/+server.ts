@@ -6,8 +6,8 @@ export const prerender = true;
 export const entries = async () => (await posts()).map((p) => ({ slug: p.slug }));
 
 // the object on the post's page. an archived post has no page of its own, so it is given one here
-const cuts = import.meta.glob('../../../../content/blog/*/+cut.svx', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
-const toys = new Map(Object.entries(cuts).map(([k, v]) => [k.split('/').at(-2)!.slice(11), /<Prop name="([^"]+)"/.exec(v)?.[1]]));
+const designs = import.meta.glob('../../../../content/blog/*/+{design.css,cut.svx}', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
+const toys = new Map(Object.entries(designs).map(([k, v]) => [k.split('/').at(-2)!.slice(11), /clay\(([\w-]+)\)|<Prop name="([^"]+)"/.exec(v)?.slice(1).find(Boolean)]));
 toys.set('whats-up-with-neodrag-v3', 'magnet').set('neodrag-v3-alpha', 'reel').set('aibind', 'bulb').set('get-free-github-pro-and-perks', 'stones');
 
 const dotted = (d: string) => d.replaceAll('-', '.');

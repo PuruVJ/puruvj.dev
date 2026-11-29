@@ -1,0 +1,19 @@
+@post { idea: "the component looks finished and still does not work: nothing ever passes it a location"; }
+@place clay(plug) { after: title; }
+
+:text("So, is there an")::say("So, is there an onRouteChange event somewhere?"),
+:text("Nope. Its much simpler.")::say("Nope."),
+:text("STOP!! It will still")::say("STOP!! It will still not work.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(1)::line(13) {
+	--c: var(--st-hot);
+}

@@ -1,0 +1,26 @@
+@post { idea: "one markdown file is torn in two, the part about it and the part itself, and both end up in one json"; }
+@place clay(nib) { after: title; }
+
+:text("The problem was")::say("The problem was figuring out how to write the blog."),
+:text("Final solution was:")::say("Write content in markdown files, and store the metadata in those files only."),
+:text("BUT WAIT!!!")::say("BUT WAIT!!!") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(4)::line(2),
+:code(4)::line(3),
+:code(4)::line(4),
+:code(5)::line(3),
+:code(5)::line(4),
+:code(5)::line(5),
+:code(6)::line(3),
+:code(8)::word("codeToHtml") {
+	--c: var(--st-hot);
+}

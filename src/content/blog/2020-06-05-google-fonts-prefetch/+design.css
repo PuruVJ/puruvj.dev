@@ -1,0 +1,17 @@
+@post { idea: "fonts can come late: the page works without them, and puts them on when they arrive"; }
+@place clay(type) { after: title; }
+
+:text("You. Yes you, who is")::say("Use Comic Sans instead.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(3)::line(5) {
+	--c: var(--st-hot);
+}

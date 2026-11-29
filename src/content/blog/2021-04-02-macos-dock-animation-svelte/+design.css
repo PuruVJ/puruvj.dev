@@ -1,0 +1,20 @@
+@post { idea: "the size of an icon is a function of how far it is from the cursor"; }
+@place clay(lens) { after: title; }
+@place Dock { after: :text("Ladies and Gentlemen,"); }
+
+:text("We can assert from this")::say("We can assert from this that the size of the icon is a function of its distance from the cursor."),
+:text("We can assert from this")::say("But what is the function?"),
+:text("And the animation is")::say("And the animation is done.") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
+
+:code(13)::line(19) {
+	--c: var(--st-hot);
+}

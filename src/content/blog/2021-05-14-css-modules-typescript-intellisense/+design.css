@@ -1,0 +1,16 @@
+@post { idea: "you type the dot and the list of classes comes up"; }
+@place clay(candy) { after: title; }
+
+:text("Are you a TypeScript")::say("Are you a TypeScript user, who's using CSS modules and ever ran into this little problem where you type styles."),
+:text("And here's your setup.")::say("In less than 5 minutes."),
+:text("And here's your setup.")::say("Super simple, right?"),
+:text("God forbid if you have")::say("God forbid if you have to resort to this!") {
+	display: block;
+	margin-block: 0.5em;
+	font-size: clamp(30px, 4.2cqi, 50px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	line-height: 0.96;
+	text-wrap: balance;
+}
