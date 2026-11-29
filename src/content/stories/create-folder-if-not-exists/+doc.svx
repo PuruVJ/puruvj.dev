@@ -1,0 +1,40 @@
+---
+props: [folder]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import Forms from '#lib/stories/create-folder-if-not-exists/Forms.svelte' with { wake: 'visible' };
+	import Rooms from '#lib/stories/create-folder-if-not-exists/Rooms.svelte' with { wake: 'visible' };
+	import fixed from '#lib/stories/create-folder-if-not-exists/fixed.txt?raw';
+	const post = 'create-folder-if-not-exists';
+</script>
+
+Here's a very simple trick to create a folder if it doesn't exists (Or ensure if a folder exists) in NodeJS. **Just 3 lines, no dependencies**
+
+## TLDR Code:
+
+<Code {post} n={0} flush />
+<Forms />
+
+> Note: We are using an await here, so it's necessary for this code to be in an async function, or you can also use the <mark>Top Level Await</mark> feature in NodeJS >= 14.8.0. Read my article about why [Top level Await is AWESOME!! 😍](../writing/top-level-await)
+
+### Why wrap it in try-catch?
+
+Remember: We're trying to create a folder if it doesn't exists. That means there's a fair chance it may already exists, in which case mkdir will throw an error, and will stop the rest of code from executing. We don't want that now, do we? 😉
+
+So if `mkdir` works perfectly, good, means the folder didn't exist, so it was created. But if it throws error, try catch will simply catch the error, ignore it, and move on to the rest of the code.
+
+Simple!
+
+## As a utility function
+
+Make this snippet part of your utility belt 👇
+
+<Code {post} n={1} flush />
+<Rooms kind="post" />
+
+<Code {post} code={fixed} name="recursive" from={1} flush />
+<Rooms kind="recursive" />
+
+Hope it helped!

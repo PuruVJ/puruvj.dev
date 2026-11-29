@@ -1,0 +1,48 @@
+---
+props: [handset]
+---
+
+<script>
+	import Code from '#lib/stories/Code.svelte';
+	import HellRun from '#lib/stories/promisify-callbacks-in-nodejs/HellRun.svelte';
+	import Both from '#lib/stories/promisify-callbacks-in-nodejs/Both.svelte' with { wake: 'visible' };
+	const post = 'promisify-callbacks-in-nodejs';
+</script>
+
+## History lesson 😴
+
+NodeJS initially shipped with callbacks for its amazing asynchronous model which made it an overnight star in the first place. And callbacks were cool.
+
+But there's a funny thing that happens when you dive super deep into something. **YoU fInD oUt ItS fLaWs.** 👇
+
+<Code {post} n={1} flush />
+<HellRun />
+
+Oh boy, my eyes bleed 🙈
+
+## Callback to Promise
+
+Converting callbacks to promises in NodeJS is very simple. If you're using `fs.readdir`.
+
+We'll redefine it:
+
+<Code {post} n={4} />
+
+Just do it for every single function 😉
+
+**NOTE**: The above part was a joke. You don't need to redefine every single callback function like that.
+
+### Serious way...
+
+Since Node 8, there's been a built-in helper function into Node, called `promisify`. It's the easiest way to promisify your callbacks. Check it out 👇
+
+<Code {post} n={5} flush />
+<Both />
+
+That's it. Just pass your callback to `promisify`, and it will magically be `.then`able and `await`able.
+
+## About filesystem API...
+
+Most of the time, you'll end up needing promisification for the `fs` API in NodeJS. But there's a good news. `fs` **already ships with promise based version of its functions**.
+
+Check out my article to know this uncanny art: [Simple code with fs.promises and async await](../writing/fs-promises).
