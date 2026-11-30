@@ -219,10 +219,65 @@
 	align-items: center;
 	gap: 12px;
 }
+/* a fader off a mixing desk: a ruled track with ticks, and a square ink cap with a notch that
+   turns hot while it is held or focused */
 .cut .play input[type='range'] {
-	accent-color: var(--st-hot);
+	-webkit-appearance: none;
+	appearance: none;
 	width: min(240px, 40vw);
 	height: 42px;
+	margin: 0;
+	background: none;
+	cursor: grab;
+	--tick: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(10% - 0.1px));
+}
+.cut .play input[type='range']:active {
+	cursor: grabbing;
+}
+.cut .play input[type='range']:focus-visible {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+.cut .play input[type='range']::-webkit-slider-runnable-track {
+	height: 14px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+		var(--tick) 0 0 / calc(100% + 1px) 5px no-repeat,
+		var(--tick) 0 100% / calc(100% + 1px) 5px no-repeat;
+	opacity: 1;
+}
+.cut .play input[type='range']::-moz-range-track {
+	height: 14px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+		var(--tick) 0 0 / calc(100% + 1px) 5px no-repeat,
+		var(--tick) 0 100% / calc(100% + 1px) 5px no-repeat;
+}
+.cut .play input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 14px;
+	height: 28px;
+	margin-top: -7px;
+	border: 1px solid var(--paper);
+	border-radius: 2px;
+	background: linear-gradient(var(--paper), var(--paper)) 50% 50% / 8px 2px no-repeat, var(--ink);
+	transition: background-color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cut .play input[type='range']::-moz-range-thumb {
+	width: 14px;
+	height: 28px;
+	border: 1px solid var(--paper);
+	border-radius: 2px;
+	background: linear-gradient(var(--paper), var(--paper)) 50% 50% / 8px 2px no-repeat, var(--ink);
+	transition: background-color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cut .play input[type='range']:is(:active, :focus-visible)::-webkit-slider-thumb {
+	background-color: var(--st-hot);
+	transform: scaleY(1.15);
+}
+.cut .play input[type='range']:is(:active, :focus-visible)::-moz-range-thumb {
+	background-color: var(--st-hot);
+	transform: scaleY(1.15);
 }
 /* a small screen: code is never too small to read, it wraps instead */
 @container (max-width: 720px) {
