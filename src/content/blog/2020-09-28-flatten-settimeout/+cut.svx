@@ -116,7 +116,7 @@ rule: one step of indentation (--in), everywhere. beside each line is its number
 	.three {
 		--bg: var(--p3);
 	}
-	.in :global(.cut-code span[style]) {
+	.in :global(.cut-code span[style]:not(.l)) {
 		filter: var(--deep);
 	}
 	.in > p {

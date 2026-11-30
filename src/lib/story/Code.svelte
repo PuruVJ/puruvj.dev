@@ -26,10 +26,10 @@
 				return [{ ...r, text: r.text.slice(0, at + fold.length).trimEnd() }, { ...r, text: ind + '  ' + r.text.slice(at + fold.length) }];
 			});
 		const html = await paint(rows.map((r) => r.text).join('\n'), b.lang);
-		return { wide: Math.max(...rows.map((r) => r.text.length)), rows: rows.map((r, i) => ({ html: html[i], no: r.no })) };
+		return { wide: Math.max(...rows.map((r) => r.text.length)), rows: rows.map((r, i) => ({ html: html[i], no: r.no, ind: /^\s*/.exec(r.text)![0].replace(/\t/g, '  ').length })) };
 	}
 	const marked = (html: string) => mark.split(',').filter(Boolean).reduce((h, w) => h.replaceAll(`>${w}<`, ` class="mark">${w}<`), html);
 	const v = $derived(await build(n, lines, fold, mine, lang));
 </script>
 
-<pre class="cut-code" class:pane={!bare && v.rows.length > 2} style:--n={v.wide}><code>{#each v.rows as r, i}<span class:hot={hot.includes(r.no)} class:dim={dim.includes(r.no)}>{@html marked(r.html) || ' '}</span>{i < v.rows.length - 1 ? '\n' : ''}{/each}</code></pre>
+<pre class="cut-code" class:pane={!bare && v.rows.length > 2} style:--n={v.wide}><code>{#each v.rows as r, i}<span class="l" style:--in={r.ind} class:hot={hot.includes(r.no)} class:dim={dim.includes(r.no)}>{@html marked(r.html) || ' '}</span>{i < v.rows.length - 1 ? '\n' : ''}{/each}</code></pre>

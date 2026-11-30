@@ -22,7 +22,7 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<h2 class="big wrong">The Wrong Way: Using $effect</h2>
 	<p><T q="Your first instinct might" to="interval" />.</p>
 	<Code n={0} lines="11-14" mark="$effect" />
-	<p><T q="This approach has problems." /></p>
+	<p><T q="This approach has problems." /> <T q={"The `$effect` runs in the"} /></p>
 	<h2 class="big"><T q="Step 1: Basic" to="Version" /></h2>
 	<Code n={1} lines="10-13" mark="createSubscriber" />
 	<p><T q="The `createSubscriber` sets up" /></p>

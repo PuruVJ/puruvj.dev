@@ -266,7 +266,7 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	.floor h3 {
 		color: var(--st-hot);
 	}
-	.floor :global(.cut-code span[style]) {
+	.floor :global(.cut-code span[style]:not(.l)) {
 		filter: var(--deep);
 	}
 	.one {
