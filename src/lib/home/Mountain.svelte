@@ -23,6 +23,7 @@
 	// theme-chip: the page's look is kept and painted by the shared engine, which the theme chip uses too
 	import { melter } from '#lib/theme/melt.ts';
 	import { type Run, own as own_look, paint, settle, choose, kept, following, own_pos, india, readable } from '#lib/theme/daylight.ts';
+	import { script } from 'ogygia';
 
 	// painted once on the server. the paint never moves, so it is drawn (rasterised) once per load,
 	// resize or theme switch, and never while the sun travels.
@@ -39,7 +40,17 @@
 			(l) =>
 				`<picture class="still ${l}"><source media="(min-width: 761px)" srcset="${baked(l, 'tablet')}"><img src="${baked(l, 'phone')}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')"></picture>`,
 		)
-		.join('');
+		.join('') +
+		// lazy, so only the one that shows is fetched; but lazy waits for layout, and that picture is
+		// often the biggest thing on a phone's first screen. this runs as the page is read, once the
+		// css (and the look, set before paint) are known: the one that shows is fetched at once, first
+		script(() => {
+			for (const i of document.currentScript!.parentNode!.querySelectorAll('img'))
+				if (getComputedStyle(i.parentNode as Element).display !== 'none') {
+					i.loading = 'eager';
+					i.fetchPriority = 'high';
+				}
+		});
 	const LOOK_OF = { dawn: 'sunrise', day: 'light', dusk: 'sunset', night: 'dark' } as const;
 	const path0 = orbit();
 	// the same painting in each hour's tones (night, sunrise, day, sunset). the copies are made once,
