@@ -35,7 +35,7 @@ const DEFS: Def[] = [
 	{ id: 'pebble', label: 'just a pebble.', build: T.pebble, at: 0.37, z: 0.3, stuff: 'hard', scale: 1.4 },
 	{ id: 'mic', label: 'talks →', href: '/speaking', build: T.mic, at: 0.47, turn: 0.4, com: 0.1, scale: 1.05 },
 	{ id: 'computer', label: 'macos web →', href: 'https://macos-web.app', build: T.computer, at: 0.59, turn: -0.35, phone: true, com: 0.42, scale: 0.95 },
-	{ id: 'papers', label: 'career →', href: '/career', build: T.papers, at: 0.71, turn: 0.15, scale: 1.25 },
+	{ id: 'papers', label: 'career →', href: '/work#career', build: T.papers, at: 0.71, turn: 0.15, scale: 1.25 },
 	{ id: 'popper', label: 'neoconfetti →', href: 'https://npm.im/@neoconfetti/svelte', build: T.popper, at: 0.81, turn: 0.3, phone: true, com: 0.3, scale: 1.3 },
 	{ id: 'tree', label: 'ogygia, growing →', href: 'https://ogygiajs.dev', build: T.tree, at: 0.92, turn: 0.2, com: 0.22, scale: 0.82 },
 ];

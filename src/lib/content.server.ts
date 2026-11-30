@@ -143,10 +143,8 @@ export const puru = site({
 	outline: [
 		{ label: 'pages', items: [
 			{ label: 'home', href: '/index.md' },
-			{ label: 'work: every project, with download and star counts', href: '/work.md' },
-			{ label: 'career: every job', href: '/career.md' },
+			{ label: 'work: every project, npm downloads, github stars, lines of code, and every job', href: '/work.md' },
 			{ label: 'talks and podcasts', href: '/speaking.md' },
-			{ label: 'stats: npm downloads, github stars, lines of code', href: '/stats.md' },
 			{ label: 'life: cycling, treks, solo travel, films, hans zimmer, books, jaipur', href: '/life.md' },
 		] },
 		{ label: 'writing', base: 'writing', items: blog },

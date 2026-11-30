@@ -8,7 +8,7 @@ import { LIFE_LEDE } from '#lib/life.ts';
 
 export const prerender = true;
 export const entries = () =>
-	['home', 'writing', 'work', 'career', 'speaking', 'stats', 'life'].map((page) => ({ page }));
+	['home', 'writing', 'work', 'speaking', 'life'].map((page) => ({ page }));
 
 async function card(page: string): Promise<Card | null> {
 	const [p, s] = await Promise.all([posts(), read_stats()]);
@@ -39,13 +39,6 @@ async function card(page: string): Promise<Card | null> {
 					)} and more.`,
 			};
 		}
-		case 'career':
-			return {
-				kicker: 'puruvj.dev / career',
-				title: 'career',
-				sub: 'product teams, developer tools, a database company. on the svelte team since 2023.',
-				size: 104,
-			};
 		case 'speaking': {
 			const t = await talks();
 			return {
@@ -54,13 +47,6 @@ async function card(page: string): Promise<Card | null> {
 				sub: 'talks and podcasts, mostly about svelte.',
 			};
 		}
-		case 'stats':
-			return {
-				kicker: 'puruvj.dev / stats',
-				title: s?.npm ? full(s.npm.total) : 'stats',
-				sub: 'every download of my npm packages, since the first one.',
-				size: 104,
-			};
 		case 'life':
 			return {
 				kicker: 'puruvj.dev / life',

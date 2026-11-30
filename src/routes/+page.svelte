@@ -49,9 +49,7 @@
 		<nav class="nav" aria-label="site">
 			<a class="ln" href="/writing">writing</a>
 			<a class="ln" href="/work">work</a>
-			<a class="ln" href="/career">career</a>
 			<a class="ln" href="/speaking">talks</a>
-			<a class="ln" href="/stats">stats</a>
 			<a class="ln" href="/life">life</a>
 		</nav>
 	</section>
@@ -72,14 +70,14 @@
 			{/each}
 		</ul>
 		{#if data.downloads}
-			<a class="total" href="/stats"><b class="num">{short(data.downloads)}</b> npm downloads, all time →</a>
+			<a class="total" href="/work#numbers"><b class="num">{short(data.downloads)}</b> npm downloads, all time →</a>
 		{/if}
 	</section>
 
 	<section class="b b-career">
 		<header class="h">
 			<span>career</span>
-			<span class="hl"><a href="/resume.pdf">resume.pdf ↗</a><a href="/career">all →</a></span>
+			<span class="hl"><a href="/resume.pdf">resume.pdf ↗</a><a href="/work#career">all →</a></span>
 		</header>
 		<ul class="list jobs">
 			{#each jobs as j (j.org)}

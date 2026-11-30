@@ -1,7 +1,13 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"installCommand": "npx --yes pnpm@10.22.0 install --frozen-lockfile",
-	"redirects": [{ "source": "/works", "destination": "/work", "permanent": true }],
+	"redirects": [
+		{ "source": "/works", "destination": "/work", "permanent": true },
+		{ "source": "/stats", "destination": "/work#numbers", "permanent": true },
+		{ "source": "/career", "destination": "/work#career", "permanent": true },
+		{ "source": "/stats.md", "destination": "/work.md", "permanent": true },
+		{ "source": "/career.md", "destination": "/work.md", "permanent": true }
+	],
 	"headers": [
 		{
 			"source": "/(.*)\\.md",

@@ -20,9 +20,9 @@ export async function home() {
 engineer. svelte guy. i make small, reliable, blazing fast open source tools for the web.
 
 - work: ${w.slice(0, 3).map((x) => `${x.title} (${x.tagline})`).join(', ')}. all of it: ${SITE}/work.md
-- career: ${CAREER.slice(0, 3).map((j) => `${j.org}, ${span(j)}`).join('; ')}. all of it: ${SITE}/career.md
+- career: ${CAREER.slice(0, 3).map((j) => `${j.org}, ${span(j)}`).join('; ')}. all of it: ${SITE}/work.md
 - latest writing: ${p.filter((x) => !x.archived).slice(0, 2).map((x) => `[${x.title}](${SITE}/writing/${x.slug}.md)`).join(', ')}. all ${p.length} posts: ${SITE}/writing.md
-${s?.npm ? `- ${full(s.npm.total)} npm downloads, all time: ${SITE}/stats.md\n` : ''}- talks: ${SITE}/speaking.md
+${s?.npm ? `- ${full(s.npm.total)} npm downloads, all time: ${SITE}/work.md\n` : ''}- talks: ${SITE}/speaking.md
 - life, away from the keyboard: ${SITE}/life.md
 
 ## say hi
@@ -50,7 +50,7 @@ export async function blog() {
 
 export async function work() {
 	const [w, s] = await Promise.all([projects(), read_stats()]);
-	let out = `# work\n`;
+	let out = `# work\n\nthe projects, their numbers, and every job.\n`;
 	for (const x of w) {
 		const n = project_numbers(x, s);
 		const nums = [n.downloads && `${full(n.downloads)} npm downloads, all time`, n.stars && `${full(n.stars)} github stars`]
@@ -58,6 +58,8 @@ export async function work() {
 			.join(', ');
 		out += `\n## ${x.title}\n\n${x.tagline}. since ${x.started.slice(0, 4)}.\n\n- site: ${x.url}\n- source: ${x.repo.url}\n${x.npm ? `- npm: ${x.npm}\n` : ''}- stack: ${x.stack}\n${nums ? `- ${nums}\n` : ''}`;
 	}
+	out += `\n${(await stats()).replace(/^# stats\n/, '# numbers\n').replace(/^#/gm, '##')}`;
+	out += `\n${career().replace(/^#/gm, '##')}`;
 	return out;
 }
 
