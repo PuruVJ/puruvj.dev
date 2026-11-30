@@ -729,7 +729,7 @@
 	.route ol {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px 0;
+		gap: 12px 0;
 		font-family: var(--mono);
 		font-size: 11px;
 		color: var(--ink-3);

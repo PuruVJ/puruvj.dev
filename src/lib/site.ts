@@ -69,8 +69,6 @@ export const js_flag = () =>
 			wait = window.setTimeout(() => ((window as any).requestIdleCallback ?? setTimeout)(other), 1200);
 		};
 		addEventListener('load', () => {
-			// the paint on the header and footer (paint.css): decoration, fetched after the page
-			((window as any).requestIdleCallback ?? setTimeout)(() => root.classList.add('painted'));
 			later();
 			// the router swaps pages in place
 			new MutationObserver(later).observe(document.body, { childList: true, subtree: true });

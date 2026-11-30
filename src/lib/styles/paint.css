@@ -1,5 +1,5 @@
 /* ---------- paint: oil texture sprinkled on the header and footer ----------
-   the same brushwork as the home mountain, baked to one small grey tile (/paint/oil.jpg). the tile
+   the same brushwork as the home mountain, baked to one small grey tile (/paint/oil.jpg; the share cards use a finer copy, src/lib/og). the tile
    is mid grey where the paint is flat; `hard-light` leaves that untouched and only shows the ridges
    and troughs, so one tile works on light paper and dark paper alike.
    it is a pinch, everywhere: one faint corner patch (the header's top right, the footer's bottom
@@ -18,12 +18,13 @@
 	--paint-dark: 0.72;
 }
 
-/* laid on once the page has loaded (site.ts sets .painted), so the tile never competes with what
-   the page needs first. without js it is there from the start */
-:root:is(:not(.js), .painted) :is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note) {
+/* the tile is small (256px, 12kb, drawn at twice its size: at this faintness nobody sees the
+   softness), so it costs the first paint nothing. it is there from the start: laid on later, it
+   was the last big image to arrive, and on a page of text that is what the browser times */
+:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note) {
 	isolation: isolate;
 }
-:root:is(:not(.js), .painted) :is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note)::after {
+:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note)::after {
 	content: '';
 	position: absolute;
 	inset: 0;

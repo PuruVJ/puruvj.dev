@@ -110,7 +110,8 @@ h1 .no {
 	margin-block: 14px;
 }
 .alt :global(.cut-code code > span:nth-child(even)) {
-	opacity: 0.4;
+	/* greyed by losing its colour, not its ink: it still reads at 4.5:1 */
+	filter: grayscale(1);
 }
 .run {
 	font-size: clamp(25px, 3.4cqi, 40px);
