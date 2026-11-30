@@ -92,16 +92,27 @@ export function own(): Between {
 }
 
 /** the extras a painted look sets, besides the tokens */
-const EXTRA = ['--glow-blend', '--theme-x'];
+const EXTRA = ['--glow-blend', '--glow-c', '--glow-o', '--theme-x'];
 
 /** write a look onto <html> */
 export function paint(L: ReturnType<typeof look>) {
 	const r = root();
-	for (const [n, v] of L.vars) r.style.setProperty(n, v);
+	for (const [n, v] of L.vars) {
+		r.style.setProperty(n, v);
+		if (n === '--glow') glow(r, L.glow, v);
+	}
 	r.style.colorScheme = L.dark ? 'dark' : 'light';
 	// the low light toward the foot of the page: it darkens a light page, lights a dark one
 	r.style.setProperty('--glow-blend', L.dark ? 'screen' : 'multiply');
 	r.classList.add('glow');
+}
+
+/** the low light as a hue (dawn's or dusk's, see `look`) and a strength, the fade.
+ *  see body::before in app.css */
+function glow(r: HTMLElement, hue: string, v: string) {
+	const m = v.match(/[\d.]+/g)!.map(Number);
+	r.style.setProperty('--glow-c', hue);
+	r.style.setProperty('--glow-o', ((m[3] ?? 1) / 0.16).toFixed(3));
 }
 
 /** take every painted token off <html>, so the css theme shows */
@@ -269,6 +280,10 @@ export const prepaint = () =>
 					});
 					var rgb = (m[0] | 0) + ' ' + (m[1] | 0) + ' ' + (m[2] | 0);
 					r.style.setProperty(T[k].n, 'rgb(' + rgb + (m[3] < 1 ? ' / ' + m[3].toFixed(3) : '') + ')');
+					if (T[k].n == '--glow') {
+						r.style.setProperty('--glow-c', i == 0 || j == 0 ? '#f0965a' : '#d64830');
+						r.style.setProperty('--glow-o', (m[3] / 0.16).toFixed(3));
+					}
 					if (T[k].n == '--paper') lum = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
 				}
 				var dark = lum < 0.48;

@@ -296,7 +296,12 @@ export function look(own: Between, h: Between, k: number) {
 	}
 	weights[h.a] = (weights[h.a] ?? 0) + k * (1 - h.t);
 	weights[h.b] = (weights[h.b] ?? 0) + k * h.t;
-	return { vars, body, veil, own: mixed ? 0 : 1 - k, weights, dark: lum(paper) < 0.2 };
+	// the low light's hue: dawn's or dusk's, whichever of the two is more of this look
+	const of = (b: Between, hr: Hour) => (b.a === hr ? 1 - b.t : 0) + (b.b === hr ? b.t : 0);
+	const dawn = (1 - k) * of(own, 'dawn') + k * of(h, 'dawn');
+	const dusk = (1 - k) * of(own, 'dusk') + k * of(h, 'dusk');
+	const glow = dawn >= dusk ? '#f0965a' : '#d64830';
+	return { vars, body, veil, own: mixed ? 0 : 1 - k, weights, dark: lum(paper) < 0.2, glow };
 }
 
 /** the page tones as plain numbers, for the tiny script that paints a kept in-between look before

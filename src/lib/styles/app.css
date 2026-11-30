@@ -72,6 +72,8 @@
 	--hill-2: #c6ccd5;
 	--hill-3: #a8b0bc;
 	--glow: rgba(240, 150, 90, 0.16);
+	--glow-c: #f0965a;
+	--glow-o: 1;
 	--glow-blend: multiply;
 	color-scheme: light;
 }
@@ -86,6 +88,8 @@
 	--hill-2: #3b2527;
 	--hill-3: #5a3836;
 	--glow: rgba(214, 72, 48, 0.16);
+	--glow-c: #d64830;
+	--glow-o: 1;
 	--glow-blend: screen;
 	color-scheme: dark;
 }
@@ -103,20 +107,29 @@ body {
 	position: relative;
 }
 :root:is([data-pref-theme='sunrise'], [data-pref-theme='sunset'], .glow) body::before {
-	--faint: color-mix(in srgb, var(--glow), transparent 55%);
-	--fainter: color-mix(in srgb, var(--glow), transparent 72%);
+	/* drawn once in its hue at full strength, then only faded (--glow-o): a fade is the compositor's
+	   alone, so a look moving every frame (the chip dragged, the sun held) never redraws the glow */
+	--full: color-mix(in srgb, var(--glow-c) 16%, transparent);
+	--half: color-mix(in srgb, var(--glow-c) 8.3%, transparent);
+	--faint: color-mix(in srgb, var(--glow-c) 7.2%, transparent);
+	--fainter: color-mix(in srgb, var(--glow-c) 4.5%, transparent);
 	content: '';
 	position: absolute;
 	inset: 0;
 	z-index: 49;
 	pointer-events: none;
 	background:
-		radial-gradient(95% 44% at 76% 100%, var(--glow), color-mix(in srgb, var(--glow), transparent 48%) 42%, transparent 100%),
+		radial-gradient(95% 44% at 76% 100%, var(--full), var(--half) 42%, transparent 100%),
 		radial-gradient(85% 30% at 0% 82%, var(--faint), transparent 100%),
 		radial-gradient(75% 26% at 100% 52%, var(--fainter), transparent 100%),
 		linear-gradient(to top, var(--faint), transparent 62%);
 	mix-blend-mode: var(--glow-blend);
-	transition: --glow 0.34s ease-in-out;
+	opacity: var(--glow-o, 0);
+	will-change: opacity;
+	transition: opacity 0.34s ease-in-out;
+}
+:root:is(.theme-move, .theme-drag, .sun-led) body::before {
+	transition: none;
 }
 
 /* stand-ins sized like the real faces, so nothing moves when the web fonts swap in.
