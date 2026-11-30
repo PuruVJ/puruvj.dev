@@ -18,6 +18,7 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	<p class="x"><T q="When localStorage changes in another tab" to="update our state" /></p>
 </section>
 <section class="sec mess">
+	<h2 class="sub">The localStorage Nightmare We All Know</h2>
 	<p><T q="You just want to save some" to="this mess" />.</p>
 	<Code n={0} lines="2-5" />
 	<p><T q="What if someone messes" to="localStorage manually?" /> (they will)</p>
@@ -25,21 +26,35 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	<Prop name="jar" />
 </section>
 <section class="sec one">
+	<h2 class="sub">Enter the Persisted Utility</h2>
 	<p><T q="So here's what I came up" to="Zod v4 mini" />.</p>
 	<Code n={1} lines="1-8" />
 	<Prefs />
+	<h3 class="sub">Type Safety First</h3>
 	<p><T q="If someone manually edits" /></p>
-	<p><T q="The utility listens for" /> <T q="This was actually way" /></p>
+	<h3 class="sub">Cross-Tab Sync</h3>
+	<p><T q="The utility listens for" /></p>
 	<Code n={6} lines="65-75" mark="createSubscriber" />
+	<h3 class="sub">Automatic Cleanup</h3>
+	<Code n={8} lines="22" mark="onDestroy" />
+	<h3 class="sub">Flexible Serialization</h3>
+	<Code n={5} lines="2-3" />
+	<h3 class="sub">Avoiding the First-Run Problem</h3>
 	<p><T q="One annoying thing I had" to="first loads" />.</p>
 	<Code n={4} mark="is_first_run" />
-	<p><T q="This way we only write" /> <T q="Took me a bit" /></p>
+	<p><T q="This way we only write" /></p>
+	<h3 class="sub">Browser-Only Execution</h3>
+	<p><T q="On the server, they just" /></p>
+	<h3 class="sub">Why Zod v4 Mini?</h3>
+	<p><T q="I went with Zod v4 mini" to="full Zod" />.</p>
 </section>
 <section class="sec theme">
+	<h2 class="sub">Building an Automatic Theme System</h2>
 	<p><T q="With the Persisted utility" /></p>
 	<Code n={2} lines="1" hot={[1]} fold="(); " />
 	<p><T q="So when macOS switches to" to="works." /></p>
 	<Code n={3} />
+	<h3 class="sub">The Power of Runes</h3>
 	<p><T q="With runes, you just" to="happen" />.</p>
 	<h2 class="big"><T q={'"When the theme changes'} to={'the DOM"'} /></h2>
 	<h2 class="big"><T q={'"When the component unmounts'} /></h2>

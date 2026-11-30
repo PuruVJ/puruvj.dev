@@ -16,11 +16,13 @@ rule: 'in the first half of the page every other line has failed, and is gone gr
 	<h1 class="big"><span class="ok">From 50%</span> <span class="no">Test Failures</span> <span class="ok">to 99%</span> <span class="no">Reliability in</span> <span class="ok">One Weekend</span></h1>
 	<p class="ok"><T q="I had hundreds of" /></p>
 	<p class="no"><T q="It wasn't just using Playwright" /></p>
+	<div class="steps"><p>1 <T q="**Start the SvelteKit" to="server**" /></p><p class="no">2 <T q="**Serialize test configuration**" to="configuration**" /></p><p>3 <T q="**Navigate Playwright" to="route**" /></p><p class="no">4 <T q="**Server-side route" to="handler**" /></p><p>5 <T q="**Page renders" to="component**" /></p><p class="no">6 <T q="**Wait for full" to="hydration**" /></p><p>7 <T q={'**"Shake the'} to={'mouse"**'} /></p><p class="no">8 <T q="**Finally run the" to="test**" /></p></div>
 	<p class="ok"><T q="Here's how a single test" to="worked" />.</p>
 	<div class="alt"><Code n={0} lines="2-17" hot={[]} /></div>
 	<p class="no"><T q="That innocent-looking" to="cursed things" />.</p>
 	<div class="alt"><Code n={1} lines="7-10" hot={[10]} /></div>
-	<p class="ok"><T q="Do you feel the" /> <T q="Instead of just creating" /></p>
+	<p class="ok"><T q="Instead of just creating" /></p>
+	<h2 class="sub">1. Extreme Flakiness</h2>
 	<p class="run"><T q="Make a code change" to="change" /></p>
 	<p class="run no"><T q="Watch half of them" to="headless mode" /></p>
 	<p class="run"><T q="Switch to headful" to="run again" /></p>
@@ -29,23 +31,51 @@ rule: 'in the first half of the page every other line has failed, and is gone gr
 	<p class="run no"><T q="Watch CI fail because" to="there" /></p>
 	<p class="run"><T q="Disable tests on CI" to="unreliable" /></p>
 	<p class="run no"><T q="Repeat tomorrow" to="tomorrow" /></p>
+	<h2 class="sub ok">2. Complete CI Incompatibility</h2>
+	<h2 class="sub no">3. Architectural Complexity</h2>
+	<h2 class="sub ok">4. Type Safety Lost</h2>
+	<h2 class="sub no">5. No Development Workflow Integration</h2>
 	<Prop name="mouse" />
 </section>
 <section class="sec clear">
+	<h2 class="sub">The Moment of Clarity</h2>
 	<p><T q="One phrase stuck with me" to={'actual code."'} /></p>
 	<p><T q="And then it hit me" to="(Vitest).**" /></p>
-	<p><T q="I decided to give it" /></p>
+	<h2 class="sub">Enter Vitest Browser Mode</h2>
+	<p><T q="Real browsers, but in a" /> <T q="I decided to give it" /></p>
 	<h2 class="big"><T q="**Two days later**" /></h2>
 	<Code n={5} lines="6-25" mark="dragAndDrop" />
 	<h2 class="big"><T q="That's it. **THAT'S THE ENTIRE" to="That's it." /> <T q="**THAT'S THE ENTIRE" /></h2>
-	<p><T q="No URL parameters, no server" /> <T q="Just components with" /></p>
+	<p><T q="No URL parameters, no server" /></p>
+</section>
+<section class="sec res">
+	<h2 class="sub">The Results Were Immediate and Dramatic</h2>
+	<p class="t"><s>40+ seconds</s> <b>15 seconds</b> <span>a run</span></p>
+	<p class="t"><s>~50% failure rate</s> <b>1/10th</b> <span>the indeterminacy</span></p>
+	<p><T q="Tests now **run reliably" to="deployments" />.</p>
 </section>
 <section class="sec oneline">
+	<h2 class="sub">The dragAndDrop Revolution</h2>
 	<p><T q="My old Playwright tests were" to="interaction" />.</p>
 	<Code n={7} lines="2-6" />
 	<p><T q="The new approach? One" to="approach?" /> <T q="One beautiful" /></p>
 	<Code n={8} lines="2" hot={[2]} fold="draggable, " />
-	<p><T q="**Test execution time**" to="locally**" />. <T q="**Test reliability**" to="indeterminacy**" />. <T q="Tests now **run reliably" to="deployments" />.</p>
+	<h2 class="sub">The Magic of Custom Pointer Events</h2>
+	<Code n={10} lines="8" mark="pressure" />
+	<h2 class="sub">Cross-Browser Compatibility Magic</h2>
+	<b class="tag">firefox</b>
+	<Code n={12} lines="5" />
+	<b class="tag">safari</b>
+	<Code n={13} lines="4" />
+	<h2 class="sub">Better Error Testing</h2>
+	<b class="tag">old</b>
+	<Code n={14} lines="7-8" fold="expect(" />
+	<b class="tag">new</b>
+	<Code n={15} lines="2" mark="spyOn" fold="mockImplementation(" />
+	<h2 class="sub">Advanced Features for Complex Scenarios</h2>
+	<Code n={19} lines="6-8" />
+	<h2 class="sub">Lessons Learned</h2>
+	<p><T q="**Playwright is just flaky" to="tests**" />. <T q="**Colocation matters**" to="matters**" />. <T q="**Reliability enables" to="CI**" />.</p>
 	<p><T q="Abstractions should reduce" to="hide it" />.</p>
 	<h2 class="big"><T q={'"What if I just... did'} to={'way?"'} /></h2>
 </section>
@@ -128,5 +158,37 @@ h2 :global(strong) {
 		right: calc(var(--m) - 40px);
 		bottom: -150px;
 	}
+}
+.steps {
+	margin-top: 24px;
+}
+.steps p {
+	margin-top: 2px;
+	font-size: clamp(20px, 2.4cqi, 28px);
+	line-height: 1.25;
+}
+.res {
+	padding-block: 20px 70px;
+}
+.t {
+	margin-top: 14px;
+	max-width: none;
+	font-size: clamp(30px, 5cqi, 60px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	line-height: 1.05;
+	letter-spacing: -0.045em;
+}
+.t s {
+	color: var(--ink-3);
+	text-decoration-thickness: 2px;
+}
+.t b {
+	color: var(--st-hot);
+}
+.t span {
+	font-size: 20px;
+	font-weight: 400;
+	letter-spacing: -0.01em;
 }
 </style>

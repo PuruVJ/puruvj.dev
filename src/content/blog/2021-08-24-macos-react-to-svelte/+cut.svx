@@ -20,10 +20,13 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 <section class="sec era">
 	<div class="n" style="--kb: 146"><small>React</small>146KB</div>
 	<p><T q="It loaded <mark>146KB" /> <T q="So much stuff for so" /></p>
-	<p><T q="Then I had an accident" /> <T q="I was so bored out of" /></p>
+	<p><T q="Then I had an accident" /></p>
 	<div class="n" style="--kb: 120"><small>React, on Vite</small>120KB</div>
-	<p><T q="That brings us to" to="JS." /> <T q="I was still not" /> <T q="The app felt slow" /></p>
-	<p><T q="Then, I did something" to="**Preact**" />. <T q="The site got fast." /> <T q="Animations lost" /> <T q="Menus opened" /></p>
+	<p><T q="That brings us to" to="JS." /> <T q="I was still not" /></p>
+	<h2 class="sub">The era of Preact</h2>
+	<p><T q="The site got fast." /> <T q="Animations lost" /> <T q="Menus opened" /></p>
+	<p><T q="Preact Core + Compat" /></p>
+	<h2 class="sub">Goodbye styled-components 🏳️</h2>
 	<div class="n" style="--kb: 85"><small>Preact, CSS Modules</small>85KB</div>
 	<p><T q="And the most important one" to="minify." /> <T q="So it was then that I" to="CSS Modules**" />. <T q="It took the JS size" /></p>
 	<div class="n" style="--kb: 62"><small>Preact, code splitting</small>62KB</div>
@@ -36,15 +39,26 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 <section class="sec proc">
 	<p class="lie big"><T q="The process of migrating" /></p>
 	<p><T q="**Ignore the line" to="🤣**" /></p>
-	<p><T q="It was literally copying" /> <T q="So this 👇" to="this" />.</p>
+	<p><T q="It was literally copying" /></p>
+	<h2 class="sub">State</h2>
 	<Code n={4} />
-	<p><T q="became this in" to="svelte" />.</p>
 	<Code n={5} />
-	<p><T q="I copied the `atom`s" /></p>
+	<h2 class="sub">But what about Global state?</h2>
+	<Code n={6} lines="2" mark="atom" /><Code mine="const themeAtom = writable('light');" hot={[1]} />
+	<h2 class="sub">What about Styles?</h2>
+	<p><T q="Just copy-pasted styles" /></p>
+	<h2 class="sub">Svelte Code is much simpler</h2>
+	{@html '<p class="tweet"><a href="https://x.com/i/status/1425866919853260800">view the post on x ↗</a></p>'}
+	<h2 class="sub">Svelte Motion = 🔥</h2>
+	<p><T q="32KB Gzip is a lot" to="a lot" />.</p>
+	<Code n={7} lines="5-10" />
 	<h2 class="big"><T q="I'm a JS guy" /></h2>
 	<p><T q="I see the world as cause" /> <T q="You click, something" /></p>
 	<Code n={8} lines="8-16" mark="await" />
 	<p><T q="I **tell** the program" /></p>
+	<h2 class="sub">Those transitions 😍</h2>
+	<p><T q="Now, when you close a window" /></p>
+	<Code n={9} lines="13" mark="out:windowCloseTransition" />
 	<h2 class="big"><T q="A lot of React developers" /></h2>
 </section>
 </Cut>
