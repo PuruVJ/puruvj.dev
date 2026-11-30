@@ -21,10 +21,18 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	<div class="real"><Dock /></div>
 </section>
 <section class="sec mouse">
+	<h2 class="sub">Tech Stack</h2>
+	<div class="row"><Code mine="Svelte" lang="text" /><Code mine="popmotion" lang="text" /><Code mine="TypeScript 4" lang="text" /><Code mine="Vite" lang="text" /></div>
+	<h2 class="sub">The Dock</h2>
 	<p><T q="And here we have a `mouseX`" to="screen)." /></p>
 	<Code n={6} />
 	<p><T q="It will be `null` when" /></p>
 	<Code n={7} />
+	<Code n={8} />
+	<h2 class="sub">Block 1</h2>
+	<Code n={11} lines="6" />
+	<h2 class="sub">Block 2</h2>
+	<Code n={13} lines="3-4" mark="baseWidth" />
 	<h2 class="big"><T q="We can assert from this" /></h2>
 	<p class="but big"><T q="But what is the function?" /></p>
 	<p><T q="Don't worry, we won't" /> <T q="We'll let a helper" /></p>
@@ -32,15 +40,18 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 <section class="sec wide">
 	<p><T q="Notice the pattern in here." /> <T q="First element is small" /> <T q="3rd is even" /> <T q="4th is the" /></p>
 	<div style="--code: 27px"><Code n={13} lines="16" /></div><div style="--code: 30px"><Code n={13} lines="17" /></div><div style="--code: 43px"><Code n={13} lines="18" /></div><div style="--code: 70px"><Code n={13} lines="19" hot={[19]} /></div><div style="--code: 43px"><Code n={13} lines="20" /></div><div style="--code: 30px"><Code n={13} lines="21" /></div><div style="--code: 27px"><Code n={13} lines="22" /></div>
-	<p><T q="You can see this symmetricity" /> <T q="So these arrays are related.Now" /></p>
+	<p><T q="You can see this symmetricity" /></p>
 </section>
 <section class="sec tie">
 	<Code n={16} hot={[1]} />
 	<p><T q="We're using Svelte's reactive" /> <T q="As `widthPX` is a spring" /></p>
 	<Code n={15} lines="3-6" />
+	<Code n={17} lines="2" />
+	<h2 class="sub">Block 3</h2>
 	<p><T q="Next up, in the `if`" /></p>
 	<Code n={18} lines="5-21" dim={[9, 10, 13, 14]} />
 	<p><T q="If any of the conditions" /></p>
+	<h2 class="sub">Markup</h2>
 	<p><T q={'Lastly, `style="width: {width}"`'} to="magic here" />.</p>
 	<Code n={19} lines="7" />
 	<p class="but big"><T q="And the animation is" /></p>
@@ -128,5 +139,11 @@ h2 {
 	h1 {
 		margin-top: 22px;
 	}
+}
+.row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 34px;
+	margin-top: 14px;
 }
 </style>

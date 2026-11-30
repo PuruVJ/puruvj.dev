@@ -21,17 +21,28 @@ rule: 'every size on the page is the one above it divided by 1.618, and every sp
 	<p class="n4"><T q="And nope, I'm" /></p>
 	<Code n={0} hot={[1]} />
 </section>
+<section class="sec req">
+	<h2 class="sub">Requirements</h2>
+	<b>Looks good.</b><b>Blazing Fast</b><b>Prerendered</b><b>PWA</b>
+	<p><T q="No one's gonna wait 2 minutes" /></p>
+	<h2 class="sub">Tech Stack</h2>
+	<b>StencilJS</b><b>Vercel</b><b>ShikiJS</b>
+	<p><T q="No bootstrap, no Materialize" /></p>
+</section>
 <section class="sec split">
 	<div><h2 class="big"><T q="Why Stencil?" /></h2><p><T q="**First**, Stencil" /></p><p><T q="**Thirdly**, Prerendering" /> <T q="Stencil `v1.13`" /></p></div>
 	<div class="small"><p><T q="The Stencil **Hello" /> <T q="Not 87 kilobites" /></p><p><T q="Next and Gatsby, pull" /></p></div>
 </section>
 <section class="sec split flip">
 	<div><h2 class="big"><T q="There is a running joke" /></h2></div>
-	<div class="small"><p><T q="It's a little exaggerated" /></p><p><T q="So after 3 hours" /> <T q="Mostly white background" to="#6002ee</mark>" />.</p><p><T q="So after 1 more hour" to="best fonts" /></p></div>
+	<div class="small"><p><T q="So after 3 hours" /> <T q="Mostly white background" to="#6002ee</mark>" />.</p><p><T q="So after 1 more hour" to="best fonts" />:</p><p class="ff"><b>Comfortaa</b> <b>Quicksand</b> <b>JetBrains Mono</b></p></div>
 </section>
 <section class="sec end">
 	<p class="n1 big"><T q="Not only that, a minimalist" /></p>
 	<div><p><T q="Use animations, like fade-in" /> <T q="In nature, nothing" /></p><p><T q="Scrollbars occupy" /></p></div>
+</section>
+<section class="sec bar">
+<div class="top1"><h3 class="sub">Use what is good for you</h3><p><T q="Top bars reduces the amount" to="even further" />.</p></div><p class="side"><T q="Rather, use a sidebar." /></p>
 </section>
 </Cut>
 
@@ -148,6 +159,53 @@ h2 {
 		display: grid;
 		grid-template-columns: 38.2fr 61.8fr;
 		gap: 56px;
+	}
+}
+.req {
+	padding-block: 30px 60px;
+}
+.req > b {
+	display: block;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	font-size: min(84px, 13cqi);
+	line-height: 1.05;
+	letter-spacing: -0.05em;
+}
+.req > b + b {
+	font-size: calc(min(84px, 13cqi) / 1.618);
+}
+.req > b + b + b {
+	font-size: calc(min(84px, 13cqi) / 2.618);
+}
+.req > b + b + b + b {
+	font-size: max(19px, calc(min(84px, 13cqi) / 4.236));
+}
+.req > p {
+	margin-top: 18px;
+}
+.ff b {
+	display: block;
+	font-size: 26px;
+	font-weight: 600;
+}
+.bar {
+	padding-bottom: 90px;
+}
+.side {
+	margin-top: 18px;
+	font-size: 26px;
+	font-weight: 600;
+}
+@container (min-width: 1000px) {
+	.bar {
+		display: grid;
+		grid-template-columns: 61.8fr 38.2fr;
+		align-items: end;
+	}
+	.side {
+		font-size: 34px;
+		line-height: 1.1;
 	}
 }
 </style>

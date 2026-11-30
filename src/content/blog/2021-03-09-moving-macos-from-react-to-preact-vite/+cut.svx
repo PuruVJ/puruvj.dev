@@ -20,7 +20,8 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	<Prop name="stopwatch" />
 </section>
 <section class="sec files">
-<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
+<div class="app"><p><T q="Alright, so the app in question" to="clone for Web" />.</p></div>
+<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /> <T q="It ships its own TypeScript" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
 <div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><b class="tag">before</b><Code n={2} lines="5-10" /></div><div><b class="tag">after</b><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
 <div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><b class="tag">after</b><Code n={4} lines="3-5" /></div></div>
 <div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><b class="tag">before</b><Code n={5} fold="document" /></div><div><b class="tag">after</b><Code n={6} fold="document" /></div></div>
@@ -28,11 +29,17 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 <section class="sec bam">
 	<h2 class="big"><T q="And BAM!! That's it." to="That's it." /></h2>
 	<p><T q="Only these 4 files" /></p>
-	<p><T q="Both of these combined" /> <T q="`preact` is just" /></p>
+	<h3 class="sub">No need to change imports</h3>
 	<p><T q="There are over 30+" /> <T q="Only difference is that" /></p>
+	<h3 class="sub">Reduced bundle size</h3>
+	<p class="kb">42.4KB <span>react + react-dom</span></p>
+	<p class="kb hot">4KB <span>preact</span></p>
+	<h3 class="sub">Runtime performance</h3>
+	<p><T q="The whole app was very laggy" /></p>
 	<p class="gone big"><T q="Literally **GONE**." /></p>
 	<p><T q="When I hovered over the" /> <T q="When I open" /> <T q="When I switched" /></p>
-	<p><T q="Until now I've been" /> <T q="If I had initialized" /></p>
+	<h3 class="sub">Unsung hero</h3>
+	<p><T q="Until now I've been" /> <T q="But with vite, it was easy" /></p>
 </section>
 </Cut>
 
@@ -119,5 +126,25 @@ p {
 	.f > div:nth-child(3):empty {
 		display: block;
 	}
+}
+.bam .kb {
+	margin-top: 10px;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	font-size: clamp(60px, 10.6cqi, 127px);
+	line-height: 0.9;
+	letter-spacing: -0.05em;
+}
+.bam .kb.hot {
+	font-size: clamp(18px, 1.2cqi, 18px);
+	letter-spacing: -0.02em;
+	color: var(--st-hot);
+}
+.bam .kb span {
+	font-size: 18px;
+	letter-spacing: -0.02em;
+}
+.app {
+	margin-bottom: 30px;
 }
 </style>

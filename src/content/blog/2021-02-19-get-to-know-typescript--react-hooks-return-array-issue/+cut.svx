@@ -17,16 +17,18 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	<Code n={0} />
 	<p><T q="It's clearly visible" /></p>
 	<p class="until big"><T q="**Until you try to use" to="hook 😈**" /></p>
+	<Code n={1} lines="9" />
 	<Code n={2} />
 	<p><T q="And you run into a weird" to="error" />.</p>
 	<Code n={3} lines="1-2" />
 	<h1 class="big"><T q="That's weird. Why" /> <T q="Why is that happening?" /></h1>
 	<p><T q="If you see closely, the" to="showed as" />.</p>
 	<Code n={6} />
-	<p><T q="We clearly know that" /> <T q="But wait, that's not" to="not it." /> <T q="If you hover over `theme`" /></p>
+	<p><T q="We clearly know that" /> <T q="If you hover over `theme`" /></p>
 	<Prop name="shakers" />
 </section>
 <section class="sec alike">
+	<h2 class="sub">Tuples in TypeScript</h2>
 	<p><T q="Tuples look exactly like" /> <T q="Here's an Array" to="Array" />.</p>
 	<Code n={8} />
 	<Code mine="(number | string | boolean)[]" lang="ts" />
@@ -34,11 +36,14 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	<p class="gap"><T q="And here's a tuple" to="tuple" />.</p>
 	<Code n={9} />
 	<Code mine="[number, string, boolean]" lang="ts" hot={[1]} />
-	<p><T q="Tuples, on the other" /> <T q="That means, in the order" /></p>
+	<p><T q="Tuples, on the other" /></p>
+	<Code n={10} />
 </section>
 <section class="sec fix">
+	<h2 class="sub">Solution, option 1</h2>
 	<p><T q="Make this function's" to="Tuple</mark>" />.</p>
 	<Code n={4} lines="5" mark="string" />
+	<h2 class="sub">Option 2</h2>
 	<p><T q="This is the less verbose" /></p>
 	<Code n={5} lines="8" mark="as,const" />
 	<p><T q="In this case, it makes" /> <T q="This will work perfectly." /></p>

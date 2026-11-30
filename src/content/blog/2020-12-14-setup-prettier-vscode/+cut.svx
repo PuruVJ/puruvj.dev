@@ -25,12 +25,22 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 <section class="sec neat">
 	<h1 class="big"><T q="And this is where" /></h1>
 	<Prop name="comb" />
-	<p><T q="Prettier is basically a" /></p>
+	<p><T q="Prettier is basically a" to="you've written" />.</p>
+	<h2 class="sub">Setting up the VSCode extension</h2>
 	<p><T q="Hit `Ctrl+P`" to="MacOS)" />.</p>
 	<p><T q="Type `ext install" /></p>
+	<h2 class="sub">How to use it?</h2>
 	<p><T q="Right click anywhere" /> <T q="Click on it, and your" to="auto-formatted" />. <T q="Magic, right?" to="right?" /></p>
+	<h2 class="sub">Optional</h2>
+	<p><T q="You can modify your settings" /></p>
+	<h2 class="sub">Why should I bother with the NPM package?</h2>
 	<p><T q="VSCode extension is much" /> <T q="You need to <mark>bulk" /></p>
+	<h2 class="sub">Installing the CLI</h2>
+	<b class="tag">global</b>
+	<Code n={2} />
+	<b class="tag">local</b>
 	<Code n={3} />
+	<h2 class="sub">Running it</h2>
 	<Code n={4} />
 	<p><T q="You can tell it to run" to="directory" />.</p>
 	<Code n={6} />
@@ -38,6 +48,7 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	<Code n={7} />
 	<p><T q="You can target multiple" to="too" />.</p>
 	<Code n={8} />
+	<h2 class="sub">.prettierrc</h2>
 	<p><T q="Lastly, you can add" /></p>
 	<Code n={9} />
 	<p><T q="And that's the best" /> <T q="Prettier comes with" to="config file" />.</p>

@@ -25,6 +25,7 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<Code n={4} hot={[2, 3, 4]} />
 </section>
 <section class="sec tear">
+	<h3 class="sub">Processing the data</h3>
 	<p><T q={"`front-matter` takes in"} /></p>
 	<Code n={5} fold="description: " hot={[3, 4, 5]} />
 	<p><T q="And the `body` is the" /></p>
@@ -34,14 +35,18 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<p><T q="Now we can use markdown-it" /></p>
 	<Code n={6} hot={[3]} />
 	<h2 class="big">This is a heading</h2>
+	<Code n={7} hot={[5]} />
 	<p><T q="Then in our main Stencil" /> <T q="Easy Peasy." to="Easy Peasy." /></p>
 </section>
 <section class="sec wait">
 	<h2 class="big"><T q="BUT WAIT!!!" /></h2>
 	<p><T q="But we have forgotten one" to="</mark>" /> <T q="There's no developer" /></p>
-	<p><T q="These are good libraries." /> <T q="They just lack one" to="consistency." /> <T q="Nothing beats VS Code" /></p>
+	<p><T q="These are good libraries." /> <T q="They just lack one" to="consistency." /></p>
 	<p><T q="Aha! There is" to="There is a way." /> <T q="Take my word, this" /> <T q="It's syntax highlighting" to="Config files." /></p>
 	<Code n={8} lines="5-15" mark="codeToHtml" />
+	<h3 class="sub">Structure</h3>
+	<div class="sk"><b>---</b><b>title</b><b>description</b><b>date</b><b>cover_image</b><b>published: <i>false</i></b><b>---</b></div>
+	<p><T q="**published**" to="to `true`" />.</p>
 	<p><T q="There is some more dark" /></p>
 </section>
 </Cut>
@@ -149,5 +154,16 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 		right: var(--m);
 		bottom: 20px;
 	}
+}
+.sk {
+	margin-top: 20px;
+}
+.sk b {
+	display: block;
+	font: 400 clamp(20px, 2.6cqi, 30px) / 1.35 var(--mono);
+}
+.sk i {
+	font-style: normal;
+	color: var(--st-hot);
 }
 </style>

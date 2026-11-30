@@ -323,3 +323,14 @@
 .st-hot {
 	color: var(--st-hot);
 }
+/* the name of a part of the post, where the design has no heading of its own for it */
+.cut .sub {
+	margin: 56px 0 0;
+	font: 600 clamp(27px, 3.3cqi, 42px) / 1 var(--sans);
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+.cut .sub + :where(p, .cut-code) {
+	margin-top: 14px;
+}

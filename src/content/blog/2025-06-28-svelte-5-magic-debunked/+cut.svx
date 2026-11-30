@@ -14,6 +14,7 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 <section class="sec four">
 	<time class="when">2025.06.28</time>
 	<h1 class="big"><T title /></h1>
+	{@html '<p class="tweet"><a href="https://x.com/i/status/1938263236656164877">view the post on x ↗</a></p>'}
 	<p><T q="For years, people have" /> <T q="And honestly? With" to="honestly?" /> <T q="With Svelte 4, they weren't" /></p>
 	<p class="lead"><T q="Take this innocent-looking" to="component" />:</p>
 	<b class="tag">you write</b>
@@ -22,7 +23,9 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<b class="tag">svelte 4 makes it into</b>
 	<div class="wall"><Code n={1} lines="15-44" /><Code n={1} lines="46-59" mark="$$invalidate" /></div>
 	<p class="lead"><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
-	<p><T q="The compiler was essentially" /> <T q="Sometimes it got it" /></p>
+	<p><T q="The compiler was essentially" /></p>
+	<h2 class="sub"><T q="Essentially giving birth" to="hack" /></h2>
+	<Code n={2} lines="3-4" hot={[4]} />
 	<Prop name="tophat" />
 </section>
 <section class="sec five">
@@ -45,6 +48,7 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<p><T q="No complex dependency" /> <T q="Just a simple, predictable" /></p>
 </section>
 <section class="sec same">
+	<h2 class="sub">The Familiar Faces: This Isn't New</h2>
 	<p class="lead"><T q="This is essentially the same" to="for years" />.</p>
 	<div class="club">
 		<b class="tag">react</b><Code n={5} lines="1" />
@@ -52,7 +56,8 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 		<b class="tag">angular</b><Code n={7} lines="1" />
 		<b class="tag">svelte 5</b><Code n={3} lines="2" hot={[2]} />
 	</div>
-	<p><T q="Svelte 5 has simply joined" /></p>
+	<h2 class="sub">The Svelte 4 vs Svelte 5 Reactivity Showdown</h2>
+	<div class="vs"><b class="tag">svelte 4</b><b class="tag">svelte 5</b><p><T q="Uses compile-time" to="tracking" /></p><p><T q="Runtime reactivity" to="primitives" /></p><p><T q="Sometimes surprising" to="edge cases" /></p><p><T q="Predictable behavior" to="frameworks" /></p><p><T q="Hard to reason about" to="code" /></p><p><T q="Generated code is" to="debuggable" /></p></div>
 	<h2 class="big"><T q="The magic isn't in" /></h2>
 	<p><T q="That's the best kind" /></p>
 </section>
@@ -145,5 +150,14 @@ h2 {
 		right: var(--m);
 		bottom: -40px;
 	}
+}
+.vs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px clamp(16px, 4cqi, 56px);
+	margin-block: 14px 60px;
+}
+.vs p {
+	margin: 0;
 }
 </style>

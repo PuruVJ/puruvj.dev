@@ -15,6 +15,7 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 <section class="sec q">
 	<span class="when kick">2024.07.05&ensp;<T title /></span>
 	<h1 class="big"><T q="Which one is faster" to="`#count`?" /></h1>
+	<div class="two"><Code n={0} lines="2" mark="#name" /><Code n={1} lines="2" mark="private" /></div>
 </section>
 <section class="sec lies">
 	<h2 class="big"><T q="TypeScript lies to" /></h2>
@@ -23,21 +24,27 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	<p><T q="TypeScript will mark" /></p>
 	<Code n={2} lines="1-3" mark="private" />
 	<Code n={3} lines="2-6" />
+	<b class="tag">d.ts</b>
+	<Code n={4} lines="1-3" mark="private" />
 	<p><T q="There is nothing stopping" /> <T q="Sure there will be" /></p>
 	<p class="snape"><T q="Snape’s eyes were" /> <T q="His nostrils" /> <T q="Harry held his breath" /></p>
 	<Prop name="padlock" />
 </section>
 <section class="sec bench">
+	<h2 class="sub">What is the actual performance difference?</h2>
+	<p><T q="In fact, I also lied" /> <T q="It is a difference between" /></p>
 	<p><T q="We're just creating a class" /></p>
 	<b class="tag">private</b>
 	<Code n={5} lines="9-13" mark="#a,#b" />
 	<b class="tag">public</b>
 	<Code n={5} lines="16-20" />
 	<div class="ms"><Code n={7} lines="1" hot={[1]} /><Code n={7} lines="2" /></div>
-	<p><T q="So private property access" /> <T q="It may seem a lot but" /></p>
+	<p><T q="So private property access" /></p>
 	<p><T q="If I run it for only" to="most of the time" />.</p>
 	<div class="ms"><Code n={8} lines="1" hot={[1]} /><Code n={8} lines="2" /></div>
 	<Bench />
+	<h2 class="sub">There's more: Caching</h2>
+	<div class="ms"><Code n={10} lines="1" /><Code n={10} lines="2" hot={[2]} /></div>
 	<p><T q="Private properties are always" /></p>
 	<p><T q="I bet this is because" /></p>
 	<h2 class="big"><T q="TLDR: There is no" to="Literally none." /></h2>
@@ -112,5 +119,13 @@ h2 {
 		right: var(--m);
 		bottom: 0;
 	}
+}
+.two {
+	display: grid;
+	gap: 4px;
+	margin-top: 30px;
+}
+.two :global(.cut-code) {
+	--code: 34px;
 }
 </style>

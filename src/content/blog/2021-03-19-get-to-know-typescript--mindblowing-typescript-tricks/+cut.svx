@@ -17,10 +17,12 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<p><T q="The level of this article" /> <T q="You only have to copy" /></p>
 </section>
 <section class="sec small">
+	<div class="words"><h2 class="hd">In-built types 🥱</h2></div><div></div>
 	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div><div><Code n={0} lines="8" /></div>
 	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div><div><Code n={1} lines="8" /></div>
 	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div><div><Code n={2} lines="8" /></div>
 	<div class="words"><h2>Record</h2><p><T q="It's simply a way to" /></p></div><div><Code n={3} lines="13-14" /></div>
+	<div class="words"><h2 class="hd">Juicy stuff 😋</h2></div><div></div>
 	<div class="words"><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p></div><div><Code n={6} fold="= " /></div>
 	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div><div><Code n={8} fold="=> " /></div>
 	<div class="words"><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p></div><div><Code n={12} /></div>
@@ -28,6 +30,7 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<div class="words"><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div><div></div>
 </section>
 <section class="sec huge">
+	<h2 class="sub">A better Object.keys</h2>
 	<Prop name="bomb" />
 	<p><T q="Its pretty boring, but" /></p>
 	<h2 class="big"><T q="Ignore the whole article" /></h2>
@@ -120,5 +123,8 @@ h1 {
 		right: var(--m);
 		top: -70px;
 	}
+}
+.small .hd {
+	color: var(--st-hot);
 }
 </style>

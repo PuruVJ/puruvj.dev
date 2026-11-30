@@ -8,6 +8,7 @@ rule: 'a giant styles with its dot. everything you have to do hangs from the dot
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import version from './photo-3.png?url';
 </script>
 
 <Cut slug="css-modules-typescript-intellisense">
@@ -23,15 +24,22 @@ rule: 'a giant styles with its dot. everything you have to do hangs from the dot
 		<p><T q={"Open up your `tsconfig.json`, and"} to="one liner" />.</p>
 		<p class="im"><T q="This one is superrrrrr" /></p>
 		<p><T q="The TypeScript version your VSCode" /></p>
-		<p><T q="Click on <mark>Select TypeScript" /> <T q="Click on <mark>Use Workspace" /></p>
+		<img src={version} alt="Version choosing list" loading="lazy" />
+		<p><T q="Click on <mark>Use Workspace" /></p>
 		<p class="done big"><T q="In less than 5 minutes." /> <T q="Super simple, right?" /></p>
 	</div>
 	<Prop name="candy" />
 </section>
 <section class="sec else">
+	<h2 class="sub">Honorable Mentions</h2>
 	<p><T q="Here are some more methods" to="guess 😅" />.</p>
-	<p><T q="They were a little slower" to="slower" />. <T q="I am an extreme minimalist." /></p>
-	<p><T q="This approach is good, but" /></p>
+	<div class="ways">
+		<b>VSCode extension</b><p><T q="They were a little slower" to="slower" />. <T q="I am an extreme minimalist." /></p>
+		<b>typings-for-css-modules-loader</b><p><T q="This is a <mark>Webpack" /></p>
+		<b>typed-css-modules</b><p><T q="Though OFC, it only works" /></p>
+		<b>typed-scss-modules</b><p><T q="This approach is good, but" /></p>
+		<b>Manually</b>
+	</div>
 	<p class="god big"><T q="God forbid if you have" /></p>
 	<p><T q="If you change something" /></p>
 </section>
@@ -118,5 +126,23 @@ h1 {
 		left: 0;
 		bottom: 0;
 	}
+}
+img {
+	display: block;
+	width: min(100%, 620px);
+	height: auto;
+	margin-top: 16px;
+}
+.ways {
+	margin-top: 26px;
+}
+.ways b {
+	display: block;
+	margin-top: 18px;
+	font: 400 clamp(18px, 2.4cqi, 27px) / 1.3 var(--mono);
+	letter-spacing: -0.05em;
+}
+.ways p {
+	margin-top: 2px;
 }
 </style>

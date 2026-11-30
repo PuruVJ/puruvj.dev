@@ -16,21 +16,31 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<h1 class="big"><T title /></h1>
 	<p><T q="Styled Components is a radical" to="React components" />. <T q="All your CSS lives" /></p>
 	<Code n={0} hot={[6, 7]} />
-	<p><T q="Need dynamic prop based" /> <T q="No worries, just pass" to="in there" />.</p>
+	<p><T q="Need dynamic prop based" /></p>
 	<Code n={1} lines="5-8" hot={[6, 7]} />
+	<p class="lead"><T q="But this is where it starts" /></p>
 </section>
 <section class="sec heavy">
+	<h3 class="sub">CSS injected by JS</h3>
 	<p><T q="All of this CSS still" /></p>
 	<h2 class="big"><T q="<mark>JavaScript is HEAVY!!!</mark>" to="</mark>" /></h2>
 	<p><T q="It takes quite some CPU" /> <T q="That's way too much" /></p>
+	<h3 class="sub">CSS not minified</h3>
 	<p><T q="As these aren't CSS to" /> <T q="Make them as small" to="smaller" />.</p>
-	<p><T q="The dock animation was" /> <T q="So I had to finally" /> <T q="And the most obvious" /></p>
+	<h3 class="sub">Why not use the babel plugin? 🤨</h3>
+	<p><T q="But it wasn't working for me" /></p>
+	<h3 class="sub">Performance had become important</h3>
+	<p><T q="The dock animation was" /> <T q="And the most obvious" /></p>
 	<Prop name="scissors" />
 </section>
 <section class="sec apart">
+	<h2 class="sub wide">CSS Modules</h2>
 	<p class="wide"><T q="CSS Modules are a slightly-less" /> <T q="Its basically separate CSS" /></p>
 	<div><Code n={3} /></div>
-	<div><Code n={4} hot={[4, 5]} /></div>
+	<div><Code n={4} hot={[4, 5]} />
+		<b class="tag">generated</b>
+		<Code n={5} lines="3-6" /></div>
+	<h2 class="sub wide">Did it work? Absolutely!!</h2>
 	<p class="wide say big"><T q="JS lives in js files" to="its own file" />.</p>
 	<p class="wide"><T q="Only the classes are applied" /></p>
 </section>
@@ -41,8 +51,12 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<p class="lead"><T q="I lost something" to="design." /></p>
 	<p><T q="Writing styles in Styled" /> <T q="The API design is" /> <T q="If you aren't using a style" /></p>
 	<p><T q="As you can see, the prop values" /></p>
+	<b class="tag">styled components</b>
+	<Code n={6} lines="14-20" />
+	<b class="tag">css modules</b>
 	<Code n={7} lines="18-28" />
 	<p><T q="This method is good too" /></p>
+	<p><T q="In future, I might try" to="(https://linaria.dev/)" />.</p>
 </section>
 </Cut>
 

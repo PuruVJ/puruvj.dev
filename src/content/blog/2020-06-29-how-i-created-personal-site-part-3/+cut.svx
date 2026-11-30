@@ -18,28 +18,42 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	<div class="money"><Prop name="camera" /><div><p><T q="For example, in India" to="ON 3G!" /> <T q="And now, it's" to="4G data!" /></p><p><T q="So you see, image" /></p></div></div>
 	<p class="why"><T q="That's a valid question." /> <T q="The reason is simple:" /></p>
 	<h2 class="big"><T q="I wanted to get my hands" /></h2>
-	<p><T q="Before I ever worked" /> <T q="I had done image" /> <T q="I made 4 different" /> <T q="I myself made" /></p>
+	<p><T q="I had done image" /> <T q="I made 4 different" /> <T q="I myself made" /></p>
 	<p class="all big"><T q="I was going to do it" to="it" />. <T q="ALL. BY. MYSELF." to="MYSELF." /></p>
 </section>
 <section class="sec four">
+	<h2 class="sub">Next gen formats</h2>
+	<p><T q="<mark>WebP</mark> to the" /> <T q="WebP is a relatively" /></p>
+	<h2 class="sub">Responsive images</h2>
 	<p><T q="Say you are visiting" /> <T q="But then you visit it" /> <T q="The image still looks" /></p>
 	<p><T q="That image would be half" /></p>
-	<p><T q="The pipeline would generate" /> <T q="And then my algorithm" /></p>
+	<p><T q="The pipeline would generate" /></p>
 	<p class="f l"><T q="`large.jpg` of" to="`large.jpg`" /></p>
 	<p class="f l w"><T q={"`large.webp` and `small.webp`, which"} to="`large.webp`" /></p>
 	<p class="f s"><T q="`small.jpg` of" to="`small.jpg`" /></p>
 	<p class="f s w"><T q={"`small.webp`, which"} to="`small.webp`" /></p>
 	<p><T q="So finally, I would end up" /></p>
+	<h2 class="sub">Lazy-loading</h2>
+	<p><T q="Lazy loading is a technique" /></p>
+	<h2 class="sub">Graceful</h2>
+	<p><T q="What I do **not**" /></p>
 </section>
 <section class="sec once">
 	<h2 class="big"><T q="In the beginning, the build times" /></h2>
 	<p><T q="Just process the new" /></p>
-	<p><T q="If my image is, say" /> <T q="If the folder exists" /></p>
+	<p><T q="If my image is, say" /></p>
 	<p><T q="<mark>Note</mark>: The" to="aweful." /></p>
+	<h2 class="sub">Converting to webp</h2>
 	<Code n={0} lines="6-13" mark="webp" />
+	<h2 class="sub">Optimizing the JPEGs</h2>
 	<Code n={1} lines="6-13" mark="mozjpeg" />
-	<p><T q="What I do **not**" /> <T q="A graceful image showing" /></p>
+	<h2 class="sub">Metadata</h2>
+	<p><T q="A graceful image showing" /></p>
 	<Code n={2} />
+	<h2 class="sub">Returning the markup</h2>
+	<Code n={3} lines="7-11" hot={[10]} />
+	<h2 class="sub">Lazyloading</h2>
+	<p><T q="When you scroll down to the image" /></p>
 	<p class="g big"><T q="It's a graceful image!" /></p>
 </section>
 </Cut>

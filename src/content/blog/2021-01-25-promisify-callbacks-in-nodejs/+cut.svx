@@ -14,7 +14,8 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 <section class="sec top0">
 	<time class="when">2021.01.25</time>
 	<h1 class="big"><T title /></h1>
-	<p><T q="And callbacks were cool." /> <T q="This model was groundbreaking" /></p>
+	<p><T q="And callbacks were cool." /></p>
+	<Code n={0} />
 	<p><T q="But there's a funny" /></p>
 	<p class="flaw big"><T q="**YoU fInD oUt ItS fLaWs.**" to="fLaWs.**" /></p>
 </section>

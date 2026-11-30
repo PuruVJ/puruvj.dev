@@ -22,7 +22,7 @@ rule: 'the three lines fill the screen, and the only red is the braces with noth
 <section class="sec belt">
 	<p><T q="Make this snippet part" /></p>
 	<Code n={1} lines="5-9" />
-	<p><T q="Note: We are using an" to="14.8.0" />.</p>
+	<p><T q="NodeJS >= v10" to="LTS." /> <T q="Note: We are using an" to="14.8.0" />.</p>
 </section>
 </Cut>
 

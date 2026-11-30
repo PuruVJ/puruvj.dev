@@ -19,6 +19,7 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<Prop name="metronome" />
 </section>
 <section class="sec steps">
+	<h2 class="big wrong">The Wrong Way: Using $effect</h2>
 	<p><T q="Your first instinct might" to="interval" />.</p>
 	<Code n={0} lines="11-14" mark="$effect" />
 	<p><T q="This approach has problems." /></p>
@@ -27,8 +28,9 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<p><T q="The `createSubscriber` sets up" /></p>
 	<h2 class="big"><T q="Step 2: Making" to="Flexible" /></h2>
 	<Code n={4} lines="2-3" hot={[3]} />
+	<Code n={3} lines="9-12" />
 	<h2 class="big"><T q="The Problem: No" to="createSubscriber" /></h2>
-	<p><T q={"`createSubscriber` runs once when"} /> <T q="Even if `speed` changes" /></p>
+	<p><T q={"`createSubscriber` runs once when"} /></p>
 	<p><T q="The subscriber doesn't know" /></p>
 	<h2 class="big"><T q="Step 3: Making" to="Reactive" /></h2>
 	<p><T q="We need the interval to" /></p>
@@ -41,7 +43,11 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<div class="big3"><Code mine="#duration_input" lang="text" /><Code mine="→ #duration" lang="text" /><Code mine="→ #interval" lang="text" hot={[1]} /></div>
 	<p><T q={"**`#duration` resolves"} /> <T q="Uses `$derived` to" to="numbers" />.</p>
 	<p><T q="Depends on `#duration` and" to="changes" />.</p>
-	<Code n={8} lines="5" /><Code n={8} lines="8" /><Code n={8} lines="11" />
+	<h2 class="sub">The Magic in Action</h2>
+	<b class="tag">fixed</b><Code n={8} lines="2" /><b class="tag">reactive</b><Code n={8} lines="5" /><b class="tag">dynamic</b><Code n={8} lines="8" /><Code n={8} lines="11" />
+	<h2 class="sub">Why This Approach Works</h2>
+	<p><T q="**`$derived` handles reactivity**" to="dependencies change" />.</p>
+	<p><T q="**`createSubscriber` manages lifecycle**" to="unmount" />.</p>
 	<h2 class="big"><T q="The result is an interval" /></h2>
 </section>
 </Cut>
@@ -122,5 +128,8 @@ h2 {
 		display: block;
 		margin-left: auto;
 	}
+}
+.steps .wrong {
+	margin-top: 0 !important;
 }
 </style>
