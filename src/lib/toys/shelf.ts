@@ -28,16 +28,18 @@ type Def = {
 };
 
 const DEFS: Def[] = [
-	{ id: 'duck', label: 'a duck. dm me on x ↗', href: 'https://x.com/puruvjdev', build: T.duck, at: 0.06, turn: 0.5, phone: true, com: 0.38, scale: 1.7 },
-	{ id: 'die-w', label: 'neodrag →', href: 'https://neodrag.dev', build: T.DICE.white, at: 0.15, z: 0.3, turn: 0.5, phone: true, stuff: 'hard', scale: 1.45 },
-	{ id: 'die-r', label: 'neodrag →', href: 'https://neodrag.dev', build: T.DICE.red, at: 0.185, z: -0.4, turn: -0.3, stuff: 'hard', scale: 1.45 },
-	{ id: 'banana', label: 'just a banana.', build: T.banana, at: 0.29, turn: 0.2, phone: true, scale: 1.35 },
-	{ id: 'pebble', label: 'just a pebble.', build: T.pebble, at: 0.37, z: 0.3, stuff: 'hard', scale: 1.4 },
-	{ id: 'mic', label: 'talks →', href: '/speaking', build: T.mic, at: 0.47, turn: 0.4, com: 0.1, scale: 1.05 },
-	{ id: 'computer', label: 'macos web →', href: 'https://macos-web.app', build: T.computer, at: 0.59, turn: -0.35, phone: true, com: 0.42, scale: 0.95 },
-	{ id: 'papers', label: 'career →', href: '/work#career', build: T.papers, at: 0.71, turn: 0.15, scale: 1.25 },
-	{ id: 'popper', label: 'neoconfetti →', href: 'https://npm.im/@neoconfetti/svelte', build: T.popper, at: 0.81, turn: 0.3, phone: true, com: 0.3, scale: 1.3 },
-	{ id: 'tree', label: 'ogygia, growing →', href: 'https://ogygiajs.dev', build: T.tree, at: 0.92, turn: 0.2, com: 0.22, scale: 0.82 },
+	{ id: 'duck', label: 'a duck. dm me on x ↗', href: 'https://x.com/puruvjdev', build: T.duck, at: 0.05, turn: 0.5, phone: true, com: 0.38, scale: 1.7 },
+	{ id: 'die-w', label: 'neodrag →', href: 'https://neodrag.dev', build: T.DICE.white, at: 0.125, z: 0.3, turn: 0.5, phone: true, stuff: 'hard', scale: 1.45 },
+	{ id: 'die-r', label: 'neodrag →', href: 'https://neodrag.dev', build: T.DICE.red, at: 0.153, z: -0.4, turn: -0.3, stuff: 'hard', scale: 1.45 },
+	{ id: 'banana', label: 'just a banana.', build: T.banana, at: 0.23, turn: 0.2, phone: true, scale: 1.35 },
+	{ id: 'soap', label: 'neosanitize, it cleans html →', href: 'https://neosanitize.puruvj.dev', build: T.soap, at: 0.31, turn: 0.35, scale: 1.5 },
+	{ id: 'mic', label: 'talks →', href: '/speaking', build: T.mic, at: 0.39, turn: 0.4, com: 0.1, scale: 1.05 },
+	{ id: 'abacus', label: 'heisenbench, it counts work →', href: 'https://npm.im/heisenbench', build: T.abacus, at: 0.47, turn: -0.2, com: 0.3, scale: 1.15 },
+	{ id: 'computer', label: 'macos web →', href: 'https://macos-web.app', build: T.computer, at: 0.55, turn: -0.35, phone: true, com: 0.42, scale: 0.95 },
+	{ id: 'papers', label: 'career →', href: '/work#career', build: T.papers, at: 0.63, turn: 0.15, scale: 1.25 },
+	{ id: 'cylinder', label: 'oxygen i carried up a mountain →', href: '/life', build: T.cylinder, at: 0.71, turn: -0.3, com: 0.35, scale: 1.3 },
+	{ id: 'popper', label: 'neoconfetti →', href: 'https://npm.im/@neoconfetti/svelte', build: T.popper, at: 0.79, turn: 0.3, phone: true, com: 0.3, scale: 1.3 },
+	{ id: 'tree', label: 'ogygia, growing →', href: 'https://ogygiajs.dev', build: T.tree, at: 0.9, turn: 0.2, com: 0.22, scale: 0.82 },
 ];
 
 /** the shelf in world units: 1 unit is PX css pixels */
@@ -531,7 +533,7 @@ export async function mount(host: HTMLElement, opts: { phone: boolean; onReady?:
 					{ x: k * (s.y * s.y + s.z * s.z), y: k * (s.x * s.x + s.z * s.z), z: k * (s.x * s.x + s.y * s.y) },
 					{ x: 0, y: 0, z: 0, w: 1 },
 				)
-				// clay is soft and dead: grippy, and it barely bounces. the dice and the pebble are
+				// clay is soft and dead: grippy, and it barely bounces. the dice are
 				// hard: they skid a little and clack back up.
 				.setFriction(hard ? 0.45 : 0.75)
 				.setRestitution(hard ? 0.45 : 0.04)

@@ -14,7 +14,6 @@ const C = {
 	teal: '#4d8580',
 	terracotta: '#b9643f',
 	bone: '#efe4cb',
-	pebble: '#8b8073',
 	trunk: '#6b4630',
 	soil: '#3b2a1f',
 	charcoal: '#34302d',
@@ -232,13 +231,70 @@ export function banana() {
 	return { g };
 }
 
-export function pebble() {
-	const g = new THREE.Group();
-	part(GEO.sphere, clay(C.pebble, { lump: 0.02, lumpFreq: 5, speck: 0.7, speckColor: '#cfc6b6', mottle: 0.12, sss: 0.2 }), [0, 0.06, 0], [0.17, 0.08, 0.13], [0, 0, 0], g);
-	return { g };
-}
-
 export const DICE = {
 	white: () => die(C.bone, C.brick, [5, 1, 3, 4, 6, 2]),
 	red: () => die(C.brick, C.bone, [2, 3, 6, 1, 4, 5]),
 };
+
+/** neosanitize: a bar of soap, a little worn at the corners, with its foam still on it */
+export function soap() {
+	const g = new THREE.Group();
+	part(rbox(0.5, 0.17, 0.32, 0.08, 5), clay('#b9c9b0', { lump: 0.006, print: 0.6, sss: 0.6, sheen: 0.5 }), [0, 0.085, 0], 1, [0, 0, 0], g);
+	// the pressed name: a shallow oval on the top
+	part(GEO.sphere, clay('#a7b99d', { lump: 0.002, print: 0.3 }), [0, 0.168, 0], [0.16, 0.008, 0.09], [0, 0, 0], g);
+	const foam = clay('#f4efe6', { lump: 0.004, fine: 0.4, sss: 0.7, wrap: 0.7 });
+	for (const [x, z, r] of [[0.12, 0.05, 0.075], [0.2, -0.01, 0.055], [0.07, -0.06, 0.05], [0.19, 0.09, 0.04], [0.02, 0.07, 0.035], [-0.16, -0.08, 0.03]])
+		part(GEO.sphereLo, foam, [x, 0.17 + r * 0.55, z], [r, r * 0.85, r], [0, 0, 0], g);
+	return { g };
+}
+
+/** heisenbench: an abacus. it counts work, not time */
+export function abacus() {
+	const g = new THREE.Group();
+	const wood = clay(C.trunk, { lump: 0.006, print: 0.8 });
+	const W = 0.62;
+	const H = 0.5;
+	part(rbox(W + 0.08, 0.05, 0.16, 0.02, 3), wood, [0, 0.025, 0], 1, [0, 0, 0], g);
+	part(rbox(W + 0.08, 0.045, 0.1, 0.02, 3), wood, [0, H, 0], 1, [0, 0, 0], g);
+	for (const s of [-1, 1]) part(rbox(0.05, H, 0.1, 0.02, 3), wood, [(s * (W + 0.03)) / 2, H / 2 + 0.02, 0], 1, [0, 0, 0], g);
+	const rod = clay(C.brass, { lump: 0.001, sheen: 0.6, rough: 0.45 });
+	const beads = [C.brick, C.mustard, C.teal].map((c) => clay(c, { lump: 0.004, print: 0.7, sheen: 0.5 }));
+	// how many beads have been pushed over on each rod: a count in progress
+	const counts = [3, 6, 1];
+	[0.14, 0.26, 0.38].forEach((y, row) => {
+		part(sweep([[-W / 2, y, 0], [W / 2, y, 0]], () => 0.009, 4, 8), rod, [0, 0, 0], 1, [0, 0, 0], g);
+		for (let i = 0; i < 7; i++) {
+			const left = i < counts[row];
+			const x = left ? -W / 2 + 0.05 + i * 0.062 : W / 2 - 0.05 - (6 - i) * 0.062;
+			part(GEO.sphereLo, beads[row], [x, y, 0], [0.03, 0.042, 0.042], [0, 0, 0], g);
+		}
+	});
+	return { g };
+}
+
+/** dayara bugyal: the oxygen cylinder i carried up for the trek leader */
+export function cylinder() {
+	const g = new THREE.Group();
+	const body = clay(C.charcoal, { lump: 0.006, print: 0.9, sheen: 0.4 });
+	const R = 0.12;
+	const L = 0.66;
+	part(lathe([[0.001, 0], [R - 0.02, 0], [R, 0.03], [R, L - 0.12], [R * 0.82, L - 0.05], [0.04, L - 0.01], [0.001, L]]), body, [0, 0, 0], 1, [0, 0, 0], g);
+	// the white shoulder, painted on
+	part(lathe([[R + 0.003, L - 0.17], [R + 0.003, L - 0.12], [R * 0.84, L - 0.045], [0.045, L - 0.005], [0.03, L + 0.002]]), clay(C.bone, { lump: 0.003, print: 0.5 }), [0, 0, 0], 1, [0, 0, 0], g);
+	const brass = clay(C.brass, { lump: 0.002, sheen: 0.6, rough: 0.42 });
+	part(weld(new THREE.CylinderGeometry(0.03, 0.035, 0.07, 14, 2)), brass, [0, L + 0.03, 0], 1, [0, 0, 0], g);
+	part(weld(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 16, 1)), brass, [0, L + 0.075, 0], 1, [0, 0, 0], g);
+	// the gauge, facing out, its needle near full
+	const gauge = new THREE.Group();
+	gauge.position.set(0, L + 0.04, 0.05);
+	g.add(gauge);
+	part(sweep([[0, 0, -0.03], [0, 0, 0.02]], () => 0.014, 2, 8), brass, [0, 0, 0], 1, [0, 0, 0], gauge);
+	part(weld(new THREE.CylinderGeometry(0.075, 0.075, 0.035, 24, 1)), brass, [0, 0, 0.045], 1, [PI / 2, 0, 0], gauge);
+	part(weld(new THREE.CylinderGeometry(0.062, 0.062, 0.008, 24, 1)), clay('#f1ead8', { lump: 0.001 }), [0, 0, 0.064], 1, [PI / 2, 0, 0], gauge);
+	part(rbox(0.008, 0.05, 0.006, 0.002, 1), clay(C.brick, { lump: 0 }), [0.012, 0.012, 0.07], 1, [0, 0, -0.9], gauge);
+	// the hose to the mask, curling down the side
+	part(sweep([[0.03, L + 0.06, 0], [0.12, L + 0.08, 0.02], [0.18, L - 0.05, 0.05], [0.15, L - 0.25, 0.1], [0.19, 0.2, 0.06]], () => 0.014, 40, 8), clay(C.sage, { lump: 0.003, sss: 0.5 }), [0, 0, 0], 1, [0, 0, 0], g);
+	// a strap, as it hung off the pack
+	part(weld(new THREE.TorusGeometry(R + 0.006, 0.012, 8, 32)), clay(C.mustard, { lump: 0.003, pattern: 1, print: 0.4 }), [0, 0.3, 0], 1, [PI / 2, 0, 0], g);
+	return { g };
+}
