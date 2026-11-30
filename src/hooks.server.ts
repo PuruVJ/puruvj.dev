@@ -1,3 +1,4 @@
+import { building } from '$app/env';
 import { sequence } from '@sveltejs/kit/hooks';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { handle as ogygiaHandle } from 'ogygia/server';
@@ -51,4 +52,19 @@ function soft_breaks(html: string) {
 const external_links: Handle = ({ event, resolve }) =>
 	resolve(event, { transformPageChunk: ({ html }) => soft_breaks(outward(tweets(html))) });
 
-export const handle = sequence(ogygiaHandle(), external_links);
+/** the build's prerender step prints nothing until it is done: count each page as it is made, so the
+ *  log shows the build moving, and name any page that takes more than a second */
+let made = 0;
+const start = Date.now();
+const progress: Handle = async ({ event, resolve }) => {
+	const t = Date.now();
+	const res = await resolve(event);
+	const ms = Date.now() - t;
+	made++;
+	const s = ((Date.now() - start) / 1000).toFixed(0);
+	if (ms > 1000) console.log(`[prerender] ${made} made, ${s}s: ${event.url.pathname} took ${(ms / 1000).toFixed(1)}s`);
+	else if (made % 25 === 0) console.log(`[prerender] ${made} made, ${s}s`);
+	return res;
+};
+
+export const handle = building ? sequence(progress, ogygiaHandle(), external_links) : sequence(ogygiaHandle(), external_links);
