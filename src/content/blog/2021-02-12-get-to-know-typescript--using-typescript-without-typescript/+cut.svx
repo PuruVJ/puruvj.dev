@@ -224,6 +224,7 @@ img.demo {
 	margin: 26px 0 0 var(--in);
 	min-width: min(100% - var(--in), 420px);
 	max-width: min(100% - var(--in), 600px);
+	overflow-wrap: anywhere;
 	box-sizing: border-box;
 }
 </style>
