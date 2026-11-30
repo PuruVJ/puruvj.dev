@@ -4,6 +4,11 @@ description: Do you know adding a link with target=_blank has the potential of c
 cover_image: ./link-fence.jpg
 ---
 
+<script>
+	import clip from './link-noopener.mp4?url';
+	import still from './link-noopener-still.jpg?url';
+</script>
+
 I'm sure you have added `<a href="..." target="_blank">` to your website before or at least know about it. Well, do you know that it has a potential of crashing your site and even have your user robbed?
 
 Just kidding. I exaggerated a bit there. But seriously, this is a security issue that can be exploited. And it really affects performance, too.
@@ -14,9 +19,7 @@ One of these properties is the `location` prop.
 
 With the `window.opener` property, the new page can redirect the page from which it was opened to some other page. An e-banking site `icici.com` can be redirected to `1c1c1.com`, and the user will almost always miss this transition. Watch this video I have here to get a feel.
 
-<video controls>
-  <source src="./link-noopener.mp4" type="video/mp4" />
-</video>
+<video src={clip} poster={still} width="1366" height="768" controls playsinline preload="none"></video>
 
 A bit scary, huh?
 

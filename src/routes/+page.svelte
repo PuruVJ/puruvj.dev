@@ -278,6 +278,11 @@
 	.b-id h1 {
 		margin-top: auto;
 	}
+	/* the room the pinned header takes: its line and the padding under it, so the name starts below
+	   the header and is never cut by it once the page moves */
+	.room {
+		padding-bottom: var(--pad);
+	}
 	.intro {
 		margin-top: 20px;
 		max-width: 44ch;
@@ -454,7 +459,8 @@
 
 
 	@media (min-width: 1101px) and (max-height: 860px) {
-		.b {
+		.b,
+		.hd {
 			--pad: 24px;
 		}
 		.intro {
