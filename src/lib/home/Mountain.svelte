@@ -850,6 +850,7 @@
 		inset: 0;
 		z-index: 0;
 		isolation: isolate;
+		container-type: size;
 	}
 	.sky,
 	.orbit {
@@ -1002,8 +1003,11 @@
 		position: absolute;
 		right: 0;
 		bottom: 0;
-		width: calc(var(--ps, 1) * 640px);
-		height: calc(var(--ps, 1) * 300px);
+		/* the painting's scale (min(w / 400, h / 300), what the island measures as --ps) worked out by
+		   css from the box itself, so the copy is the right size from the first paint and never moves
+		   when the island wakes */
+		width: min(160cqw, 213.333cqh);
+		height: min(75cqw, 100cqh);
 		max-width: none;
 		display: block;
 		pointer-events: none;
