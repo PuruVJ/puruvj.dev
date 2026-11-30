@@ -146,6 +146,18 @@ body {
 	line-gap-override: 0%;
 }
 
+/* hindi, on /life beside the english: gotu, a clean devanagari with a touch of the pen, cut down to
+   just the words on that page. declared for every page so any page can load it ahead (site.ts): coming
+   to /life from another page, the words are there with the page, never a beat after it */
+@font-face {
+	font-family: 'Hindi Words';
+	src: url('/fonts/hindi-words.woff2') format('woff2');
+	font-weight: 400;
+	/* a short invisible wait, not a flash of the wrong face: the file is preloaded and small */
+	font-display: block;
+	unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
 /* ogygia's router crossfades pages in place; a full load (a new tab, a reload, a browser without
    the router) gets the same crossfade from the browser. the pinned header is its own layer and
    holds still, so only the page under it changes. */

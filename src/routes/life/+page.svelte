@@ -409,15 +409,7 @@
 		scroll-margin-top: calc(var(--top-h) + 24px);
 	}
 
-	/* hindi, beside the english: gotu, a clean devanagari with a touch of the pen, cut down to just the words on this page */
-	@font-face {
-		font-family: 'Hindi Words';
-		src: url('/fonts/hindi-words.woff2') format('woff2');
-		font-weight: 400;
-		/* a short invisible wait, not a flash of the wrong face: the file is preloaded and small */
-		font-display: block;
-		unicode-range: U+0900-097F, U+200C-200D, U+25CC;
-	}
+	/* hindi, beside the english: the 'Hindi Words' face (app.css) */
 	.hi {
 		font-family: 'Hindi Words', 'Kohinoor Devanagari', 'Noto Serif Devanagari', serif;
 		font-size: 2em;

@@ -52,6 +52,8 @@ export const js_flag = () =>
 		const other = () => {
 			const net = (navigator as any).connection;
 			if (net?.saveData) return;
+			// the hindi on /life: loaded ahead, so arriving there from here shows it with the page
+			document.fonts.load('1em "Hindi Words"', '\u091c').catch(() => {});
 			for (const el of document.querySelectorAll('.clay')) {
 				const st = getComputedStyle(el);
 				for (const k of ['--day', '--night']) {
@@ -65,6 +67,12 @@ export const js_flag = () =>
 				}
 			}
 		};
+		// and at once, when a way to /life is pointed at or touched before that
+		const hindi = (e: Event) => {
+			if (!(e.target as Element).closest?.('a[href^="/life"]')) return;
+			document.fonts.load('1em "Hindi Words"', '\u091c').catch(() => {});
+		};
+		for (const k of ['pointerover', 'touchstart', 'focusin']) addEventListener(k, hindi, { passive: true, capture: true });
 		let wait = 0;
 		const later = () => {
 			clearTimeout(wait);
