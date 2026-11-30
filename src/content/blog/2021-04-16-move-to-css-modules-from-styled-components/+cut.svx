@@ -21,7 +21,7 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<p class="lead"><T q="But this is where it starts" /></p>
 </section>
 <section class="sec heavy">
-	<h3 class="sub">CSS injected by JS</h3>
+	<h2 class="sub">CSS injected by JS</h2>
 	<p><T q="All of this CSS still" /></p>
 	<h2 class="big"><T q="<mark>JavaScript is HEAVY!!!</mark>" to="</mark>" /></h2>
 	<p><T q="It takes quite some CPU" /> <T q="That's way too much" /></p>

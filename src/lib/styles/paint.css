@@ -18,10 +18,12 @@
 	--paint-dark: 0.72;
 }
 
-:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note) {
+/* laid on once the page has loaded (site.ts sets .painted), so the tile never competes with what
+   the page needs first. without js it is there from the start */
+:root:is(:not(.js), .painted) :is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note) {
 	isolation: isolate;
 }
-:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note)::after {
+:root:is(:not(.js), .painted) :is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note)::after {
 	content: '';
 	position: absolute;
 	inset: 0;

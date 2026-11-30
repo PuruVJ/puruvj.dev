@@ -39,7 +39,7 @@
 		<p class="lede">the libraries and sites i have made, and one framework. then the numbers, and where i've worked.</p>
 	</header>
 	<!-- what is on this page, each line a way down to it -->
-	<aside class="b index">
+	<aside class="b index" aria-label="on this page">
 		<div class="h"><span>on this page</span></div>
 		<ol class="toc">
 			<li><a href="#projects"><b class="num">{data.items.length + 1}</b><span>projects</span></a></li>
@@ -156,7 +156,7 @@
 			product teams, developer tools, a database company. on the svelte team since 2023.
 		</p>
 	</header>
-	<aside class="b note">
+	<aside class="b note" aria-label="now">
 		<div class="h"><span>now</span></div>
 		<p class="now">
 			<b>{CAREER[0].org}</b>, {CAREER[0].role}.<br />still on the <b>svelte team</b>.

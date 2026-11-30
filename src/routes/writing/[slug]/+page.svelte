@@ -68,7 +68,7 @@
 		<h1>{low(data.title.replaceAll('`', ''))}</h1>
 		<p class="lede">{data.description}</p>
 	</header>
-	<aside class="b meta">
+	<aside class="b meta" aria-label="about this post">
 		<div class="h"><span>this post</span></div>
 		<dl class="facts mono">
 			<div><dt>published</dt><dd><time datetime={data.date}>{dotted(data.date)}</time></dd></div>
@@ -106,7 +106,7 @@
 	</article>
 
 	<!-- column 3: the margin -->
-	<aside class="b rail">
+	<aside class="b rail" aria-label="more">
 		<div class="stick">
 			<div class="h"><span>← older</span></div>
 			{#if data.prev}<a class="pnl" href={data.prev.href}>{low(data.prev.title)}</a>{:else}<span class="pnl dim">this is the first one.</span>{/if}

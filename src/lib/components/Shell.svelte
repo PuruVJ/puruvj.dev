@@ -37,10 +37,10 @@
 
 <div class="sheet page" class:reading>
 	<!-- the header stays pinned to the top of the window while the page scrolls under it -->
-	<div class="top">
-		<header class="b top-id">
+	<header class="top">
+		<div class="b top-id">
 			<a href="/" class="name">puru vijayvargia</a>
-		</header>
+		</div>
 		<nav class="b top-nav" aria-label="site">
 			{#each NAV as item (item.href)}
 				<a class="ln" href={item.href} aria-current={here === item.href ? 'page' : undefined}>{item.name}</a>
@@ -50,17 +50,19 @@
 			<Clock />
 			<ThemeSwitch />
 		</div>
-	</div>
+	</header>
 
 	<main class="main">{@render children()}</main>
 
 	<!-- the toy shelf: its bottom edge is the rule above the footer -->
 	<div class="b shelf"><Shelf /></div>
 
-	<footer class="b foot-mail">
+	<!-- one footer landmark around the three blocks; it takes no box, so they stay on the grid -->
+	<footer class="foot">
+	<div class="b foot-mail">
 		<div class="h"><span>say hi</span></div>
 		<a class="mail hov" href={DM}>drop me a dm on x</a>
-	</footer>
+	</div>
 	<div class="b foot-links">
 		<div class="h"><span>elsewhere</span></div>
 		<div class="links">
@@ -74,9 +76,13 @@
 			built with <a class="u" href="https://ogygiajs.dev">ogygia</a>. © puru vijay 2020–{new Date().getFullYear()}
 		</p>
 	</div>
+	</footer>
 </div>
 
 <style>
+	.foot {
+		display: contents;
+	}
 	/* header, the page, footer. the page row takes whatever height is left, so a short page
 	   still ends with the footer on the bottom edge of the window */
 	.page {

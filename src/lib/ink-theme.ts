@@ -30,6 +30,7 @@ function theme(name: string, type: 'light' | 'dark', c: Ink) {
 }
 
 export const ink = {
-	light: theme('ink-light', 'light', { fg: '#0d0d0c', mid: '#6d6b64', dim: '#8f8d86', kw: '#c42b7a', str: '#0f7d8c', fn: '#2f55c9', ty: '#a3620a' }),
+	// every colour reads at 4.5:1 or more on the darkest light pane (sunrise's), comments too
+	light: theme('ink-light', 'light', { fg: '#0d0d0c', mid: '#5f5d57', dim: '#63615b', kw: '#a8236a', str: '#0b6772', fn: '#2a4cb5', ty: '#865207' }),
 	dark: theme('ink-dark', 'dark', { fg: '#ecebe6', mid: '#9a988f', dim: '#77756f', kw: '#ff79c0', str: '#5fd7e0', fn: '#8fb0ff', ty: '#ffc46b' }),
 };

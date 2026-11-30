@@ -80,7 +80,7 @@
 		{@html fill}
 	</section>
 
-	<aside class="b side">
+	<aside class="b side" aria-label="elsewhere">
 		<div class="h"><span>if found</span></div>
 		<div class="found">
 			<p class="lede">pull a strip to go somewhere that exists.</p>

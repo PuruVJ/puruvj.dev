@@ -486,9 +486,9 @@
 		}
 	}
 	:global(.sheet:has(.life) > .shelf),
-	:global(.sheet:has(.life) > footer),
-	:global(.sheet:has(.life) > .foot-links),
-	:global(.sheet:has(.life) > .foot-note) {
+	:global(.sheet:has(.life) .foot-mail),
+	:global(.sheet:has(.life) .foot-links),
+	:global(.sheet:has(.life) .foot-note) {
 		background: var(--dusk-lo);
 	}
 
@@ -729,10 +729,16 @@
 	.route ol {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 6px 0;
+		gap: 8px 0;
 		font-family: var(--mono);
 		font-size: 11px;
 		color: var(--ink-3);
+	}
+	/* a finger-sized target, the line's spacing untouched */
+	.route a {
+		display: inline-block;
+		padding-block: 5px;
+		margin-block: -5px;
 	}
 	.route li:not(:last-child)::after {
 		content: '—';

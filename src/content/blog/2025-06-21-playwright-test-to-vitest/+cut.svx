@@ -87,7 +87,8 @@ p {
 	margin-top: 16px;
 }
 .no {
-	color: color-mix(in srgb, var(--paper), var(--ink) 42%);
+	/* greyed, and still 4.5:1 */
+	color: color-mix(in srgb, var(--paper), var(--ink) 64%);
 }
 .half {
 	padding-block: 60px 20px;
@@ -101,7 +102,8 @@ h1 span {
 	display: block;
 }
 h1 .no {
-	color: color-mix(in srgb, var(--paper), var(--ink) 18%);
+	/* big type: 3:1 is enough to read */
+	color: color-mix(in srgb, var(--paper), var(--ink) 46%);
 }
 .alt :global(.cut-code) {
 	--code: 21px;

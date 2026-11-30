@@ -74,7 +74,8 @@
 	all: unset;
 }
 .cut-code .dim {
-	opacity: 0.8;
+	/* drawn back by losing its colour, not its ink, so it still reads at 4.5:1 */
+	filter: saturate(0.25);
 }
 .cut-code .mark,
 .cut-code .hot,
@@ -271,7 +272,7 @@
 
 /* the one colour, and a live panel (the setTimeout post runs its code) */
 :root {
-	--st-hot: #c8391d;
+	--st-hot: #a93018;
 }
 :root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) {
 	--st-hot: #ff7a5c;

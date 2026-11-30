@@ -1,5 +1,5 @@
 /* ---------- flourishes: small, quiet extras on top of the grid ----------
-   a link underline that runs in, the clock's colon, blocks settling in on load,
+   a link underline that runs in, the clock's colon,
    section labels that darken, paper grain, arrows that lean, finer typesetting. */
 
 /* wipe: links keep their hairline, and on hover a solid line runs in from the left over it */
@@ -48,62 +48,9 @@
 	}
 }
 
-/* settle: on the first page of a visit the blocks arrive one after another, a soft fade, nothing
-   slides. later pages in the same visit appear at once, so moving around never flickers. */
-@media (prefers-reduced-motion: no-preference) {
-	:root.js:not(.seen) .b {
-		animation: settle 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) both;
-		animation-delay: calc(var(--i, 0) * 45ms);
-	}
-}
-/* stagger order: the block's place among its siblings */
-.b:nth-child(1) {
-	--i: 0;
-}
-.b:nth-child(2) {
-	--i: 1;
-}
-.b:nth-child(3) {
-	--i: 2;
-}
-.b:nth-child(4) {
-	--i: 3;
-}
-.b:nth-child(5) {
-	--i: 4;
-}
-.b:nth-child(6) {
-	--i: 5;
-}
-.b:nth-child(7) {
-	--i: 6;
-}
-.b:nth-child(8) {
-	--i: 7;
-}
-.b:nth-child(9) {
-	--i: 8;
-}
-.b:nth-child(10) {
-	--i: 9;
-}
-.b:nth-child(11) {
-	--i: 10;
-}
-.b:nth-child(12) {
-	--i: 11;
-}
-.b:nth-child(13) {
-	--i: 12;
-}
-.b:nth-child(14) {
-	--i: 13;
-}
-@keyframes settle {
-	from {
-		opacity: 0;
-	}
-}
+/* (the blocks once settled in, one after another, on the first page of a visit. dropped: the page
+   showed dark through the fading blocks and was not finished until the last one arrived. the first
+   paint is the page now.) */
 
 /* label: point at a block and its label darkens a shade */
 :root .h {

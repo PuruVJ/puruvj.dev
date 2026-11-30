@@ -44,7 +44,7 @@ rule: one step of indentation (--in), everywhere. beside each line is its number
 	<div class="step wait"><Code n={1} lines="9" /><Code n={0} lines="2" hot={[2]} /></div>
 </section>
 <section class="turn">
-	<Prop name="hourglass" />
+	<Prop name="hourglass" lead={false} />
 	<h2 class="big"><T q="So, I declared a utility function" /></h2>
 	<div class="fn"><Code n={2} lines="4-6" fold="=> " /><p><T q="Here we're returning a `Promise`" /></p></div>
 </section>

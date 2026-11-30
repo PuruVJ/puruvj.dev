@@ -32,4 +32,6 @@
 	const v = $derived(await build(n, lines, fold, mine, lang));
 </script>
 
-<pre class="cut-code" class:pane={!bare && v.rows.length > 2} style:--n={v.wide}><code>{#each v.rows as r, i}<span class="l" style:--in={r.ind} class:hot={hot.includes(r.no)} class:dim={dim.includes(r.no)}>{@html marked(r.html) || ' '}</span>{i < v.rows.length - 1 ? '\n' : ''}{/each}</code></pre>
+<!-- a pane can scroll sideways, so the keyboard can reach it -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<pre class="cut-code" class:pane={!bare && v.rows.length > 2} tabindex={!bare && v.rows.length > 2 ? 0 : undefined} style:--n={v.wide}><code>{#each v.rows as r, i}<span class="l" style:--in={r.ind} class:hot={hot.includes(r.no)} class:dim={dim.includes(r.no)}>{@html marked(r.html) || ' '}</span>{i < v.rows.length - 1 ? '\n' : ''}{/each}</code></pre>
