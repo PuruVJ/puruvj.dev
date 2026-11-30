@@ -159,8 +159,8 @@ body {
 }
 
 /* ogygia's router crossfades pages in place; a full load (a new tab, a reload, a browser without
-   the router) gets the same crossfade from the browser. the pinned header is its own layer and
-   holds still, so only the page under it changes. */
+   the router) gets the same crossfade from the browser. the pinned header is the same on both pages,
+   so it reads as still. (it was once its own layer: safari draws that layer as a black bar.) */
 @view-transition {
 	navigation: auto;
 }
@@ -170,17 +170,9 @@ body {
 ::view-transition-old(root) {
 	animation: none;
 }
-/* behind the layers is paper, never the browser's black: where a header is its own layer and the
-   next page has none, it leaves a hole in the old page */
+/* behind the layers is paper, never the browser's black */
 ::view-transition {
 	background: var(--paper);
-}
-/* a pinned header only one of the two pages has goes and comes with its page, at the page's pace */
-::view-transition-old(top):only-child {
-	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1) reverse both;
-}
-::view-transition-new(top):only-child {
-	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 ::view-transition-new(root) {
 	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1);
