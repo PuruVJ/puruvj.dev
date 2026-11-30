@@ -64,4 +64,26 @@
 			visibility: visible;
 		}
 	}
+	/* a look between two hours (the chip being dragged, or an hour kept between two): the two
+	   pictures it lies between, by --theme-x (0 sunrise, 1 day, 2 sunset, 3 night; under 0 or over 3
+	   is the night turning to sunrise). the one lower in the page is whole and the upper one fades in
+	   over it, so the paper never shows through mid-way */
+	.oil {
+		--x: var(--theme-x, 1);
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) picture {
+		visibility: visible;
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) .sunrise {
+		opacity: calc(clamp(0, (1 - max(var(--x), -1 * var(--x))) * 1000, 1) + clamp(0, (var(--x) - 3) * 1000, 1));
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) .light {
+		opacity: clamp(0, min(var(--x), (2 - var(--x)) * 1000), 1);
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) .sunset {
+		opacity: clamp(0, min(var(--x) - 1, (3 - var(--x)) * 1000), 1);
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) .dark {
+		opacity: max(clamp(0, min(var(--x) - 2, 4 - var(--x)), 1), clamp(0, -1 * var(--x), 1));
+	}
 </style>

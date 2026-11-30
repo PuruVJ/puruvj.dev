@@ -455,6 +455,22 @@
 		--dusk-hi: #150c0e;
 		--dusk-lo: #3a1c19;
 	}
+	/* a look between two hours (the chip being dragged, or an hour kept between two): these tones
+	   are mixed from the four hours by --theme-x (0 sunrise, 1 day, 2 sunset, 3 night; under 0 or over
+	   3 is the night turning to sunrise), the way the page's own tokens are */
+	:global(:root:is(.theme-move, [data-pref-hour]):has(.life)) {
+		--x: var(--theme-x, 1);
+		--print: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #232321, #f7f8fa calc(clamp(0, var(--x) + 1, 1) * 100%)), #fbfaf7 calc(clamp(0, var(--x), 1) * 100%)), #2f2021 calc(clamp(0, var(--x) - 1, 1) * 100%)), #232321 calc(clamp(0, var(--x) - 2, 1) * 100%)), #f7f8fa calc(clamp(0, var(--x) - 3, 1) * 100%));
+		--swash: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #26251f, #ebd1bc calc(clamp(0, var(--x) + 1, 1) * 100%)), #d9d6cd calc(clamp(0, var(--x), 1) * 100%)), #45272a calc(clamp(0, var(--x) - 1, 1) * 100%)), #26251f calc(clamp(0, var(--x) - 2, 1) * 100%)), #ebd1bc calc(clamp(0, var(--x) - 3, 1) * 100%));
+		--dusk-hi: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #0a0b0d, #dde2e9 calc(clamp(0, var(--x) + 1, 1) * 100%)), #e4e3e1 calc(clamp(0, var(--x), 1) * 100%)), #150c0e calc(clamp(0, var(--x) - 1, 1) * 100%)), #0a0b0d calc(clamp(0, var(--x) - 2, 1) * 100%)), #dde2e9 calc(clamp(0, var(--x) - 3, 1) * 100%));
+		--dusk-lo: color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, color-mix(in srgb, #211c16, #efdcca calc(clamp(0, var(--x) + 1, 1) * 100%)), #ebe3d8 calc(clamp(0, var(--x), 1) * 100%)), #3a1c19 calc(clamp(0, var(--x) - 1, 1) * 100%)), #211c16 calc(clamp(0, var(--x) - 2, 1) * 100%)), #efdcca calc(clamp(0, var(--x) - 3, 1) * 100%));
+	}
+	:global(:root:is(.theme-move, [data-pref-hour])) .life {
+		--print: inherit;
+		--swash: inherit;
+		--dusk-hi: inherit;
+		--dusk-lo: inherit;
+	}
 	:global(body:has(.life)) {
 		background: linear-gradient(
 			to top,
