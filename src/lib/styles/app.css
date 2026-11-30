@@ -20,7 +20,7 @@
 	--sans: 'Instrument Sans Variable', 'Instrument Sans', 'Instrument Sans Fallback', Arial, sans-serif;
 	--mono: 'IBM Plex Mono', 'Plex Mono Fallback', 'Plex Mono Fallback 2', ui-monospace, monospace;
 	--pad: 28px;
-	--sheet: 16px;
+	--sheet: 0px;
 	/* height of the pinned header (Shell.svelte), so things that stick or scroll to a heading
 	   land below it */
 	--top-h: 63px;
@@ -452,7 +452,6 @@ a.ext::after {
 @media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
 	:root {
 		--pad: 20px;
-		--sheet: 10px;
 		--top-h: 98px;
 	}
 }
