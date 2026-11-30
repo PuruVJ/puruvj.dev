@@ -14,10 +14,7 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 <section class="sec four">
 	<time class="when">2025.06.28</time>
 	<h1 class="big"><T title /></h1>
-	<p><T q="This tweet of mine" /></p>
-	{@html '<p class="tweet"><a href="https://x.com/i/status/1938263236656164877">view the post on x ↗</a></p>'}
 	<p><T q="For years, people have" /> <T q="And honestly? With" to="honestly?" /> <T q="With Svelte 4, they weren't" /></p>
-	<h3 class="big">The Svelte 4 Era: When Magic Was Actually Magic</h3>
 	<p class="lead"><T q="Take this innocent-looking" to="component" />:</p>
 	<b class="tag">you write</b>
 	<Code n={0} lines="1-8" />
@@ -25,15 +22,11 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<b class="tag">svelte 4 makes it into</b>
 	<div class="wall"><Code n={1} lines="15-44" /><Code n={1} lines="46-59" mark="$$invalidate" /></div>
 	<p class="lead"><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
-	<p><T q="Here's the key part" to="'Hello')`." /></p>
 	<p><T q="The compiler was essentially" /> <T q="Sometimes it got it" /></p>
-	<p><T q="Essentially giving birth" to="hack" />:</p>
-	<Code n={2} />
 	<Prop name="tophat" />
 </section>
 <section class="sec five">
 	<h2 class="big"><T q={`Svelte 5's "magic"`} /></h2>
-	<h3 class="big">Enter Svelte 5: The Great Demystification</h3>
 	<p class="lead"><T q="Now, let's look at the exact" to="Svelte 5" />:</p>
 	<b class="tag">you write</b>
 	<Code n={3} lines="1-8" mark="$state" />
@@ -41,12 +34,6 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<b class="tag">svelte 5 makes it into</b>
 	<Code n={4} lines="4-20" mark="$" />
 	<p class="lead"><T q="Hold up." /> <T q="That's... actually" to="readable?" /></p>
-	<div class="what">
-		<p><T q="**State Declaration**" to="signal" /></p>
-		<p><T q="**State Updates**" to="calls" /></p>
-		<p><T q="**State Access**" to="getter function calls" /></p>
-		<p><T q="**Reactivity**: `$.template" to="DOM updates" /></p>
-	</div>
 	<p><T q="Here's the beautiful part" to="by hand." /></p>
 	<div class="turn">
 		<p class="lead"><T q="When you write:" to="write" />:</p>
@@ -58,7 +45,6 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 	<p><T q="No complex dependency" /> <T q="Just a simple, predictable" /></p>
 </section>
 <section class="sec same">
-	<h3 class="big">The Familiar Faces: This Isn't New</h3>
 	<p class="lead"><T q="This is essentially the same" to="for years" />.</p>
 	<div class="club">
 		<b class="tag">react</b><Code n={5} lines="1" />
@@ -67,13 +53,6 @@ rule: 'every piece of code says which side of the compiler it is on. the last pa
 		<b class="tag">svelte 5</b><Code n={3} lines="2" hot={[2]} />
 	</div>
 	<p><T q="Svelte 5 has simply joined" /></p>
-	<h3 class="big">The Svelte 4 vs Svelte 5 Reactivity Showdown</h3>
-	<div class="show">
-		<div><b class="tag">svelte 4</b><p><T q="Compiler analyzes your" to="calls" /></p><p><T q="Uses compile-time" to="tracking" /></p><p><T q="Runtime uses bitwise" to="detection" /></p><p><T q="Sometimes surprising" to="edge cases" /></p><p><T q="Hard to reason about" to="code" /></p></div>
-		<div><b class="tag">svelte 5</b><p><T q="You explicitly mark" to="`$state()`" /></p><p><T q="Compiler transforms" to="calls" /></p><p><T q="Runtime reactivity" to="primitives" /></p><p><T q="Predictable behavior" to="frameworks" /></p><p><T q="Generated code is" to="debuggable" /></p></div>
-	</div>
-	<h3 class="big">The Bottom Line</h3>
-	<p><T q="You get the developer" /></p>
 	<h2 class="big"><T q="The magic isn't in" /></h2>
 	<p><T q="That's the best kind" /></p>
 </section>
@@ -165,51 +144,6 @@ h2 {
 		position: absolute;
 		right: var(--m);
 		bottom: -40px;
-	}
-}
-h3 {
-	margin-top: 60px;
-	font-size: clamp(30px, 3.5cqi, 44px);
-	line-height: 1 !important;
-}
-.four h3,
-.same > h3 {
-	margin-top: 60px !important;
-}
-.same > h3:first-child {
-	margin-top: 0 !important;
-}
-.five h2 + h3 {
-	margin-top: 40px !important;
-}
-h3 + .lead {
-	margin-top: 18px;
-}
-.four :global(.xpost) {
-	margin-top: 20px;
-}
-.what {
-	margin-top: 24px;
-}
-.what p,
-.show p {
-	margin-top: 8px;
-	max-width: 44em;
-}
-.show {
-	display: grid;
-	gap: 26px 48px;
-	margin-top: 18px;
-}
-@container (min-width: 1000px) {
-	.show {
-		grid-template-columns: 1fr 1fr;
-	}
-}
-@container (min-width: 1000px) {
-	.four :global(.cut-prop) {
-		bottom: -250px;
-		z-index: 1;
 	}
 }
 </style>

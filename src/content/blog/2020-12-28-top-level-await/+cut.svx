@@ -15,13 +15,10 @@ rule: 'the dark times are printed between the opening and the closing bracket, b
 	<time class="when">2020.12.28</time>
 	<Code n={1} lines="1" />
 	<div class="inn">
-		<h3 class="big">The Dark Times...</h3>
 		<p><T q="There was an era" to="function)" /></p>
 		<Code n={0} />
 		<p><T q="JS would scream" to="function`" /></p>
 		<p><T q="It was super frustrating." /> <T q="But what could" to="then?" /></p>
-		<h3 class="big">The Hack</h3>
-		<p><T q="**Wrap it in IIFE**" /></p>
 		<p class="lead"><T q="Just look at the" /> <T q="So many brackets" /></p>
 		<p><T q="The last line with" /> <T q="So many weird" to="brackets!!" /></p>
 		<Code n={2} lines="2-9" />
@@ -31,8 +28,6 @@ rule: 'the dark times are printed between the opening and the closing bracket, b
 </section>
 <section class="sec hope">
 	<h1 class="big"><T title /></h1>
-	<h2 class="big new">A New Hope</h2>
-	<p><T q="In comes Top Level await" /></p>
 	<p><T q="Using it is as simple" to="on top" />.</p>
 	<Code n={3} />
 	<p><T q="And it will work" /> <T q="And that second snippet" to="this" />.</p>
@@ -41,46 +36,17 @@ rule: 'the dark times are printed between the opening and the closing bracket, b
 	<Prop name="summit" />
 </section>
 <section class="sec uses">
-	<h2 class="big">Requirements</h2>
-	<p><T q="It can be used only" /></p>
-	<h3 class="big">Browser</h3>
-	<Code n={5} hot={[1]} />
-	<p><T q={'`type="module"` is necessary'} /></p>
-	<h3 class="big">NodeJS</h3>
-	<p><T q="You need to have minimum" /></p>
-	<h4>Step 0</h4>
-	<p><T q="Have npm installed." /></p>
-	<Code n={6} />
-	<Code n={7} />
-	<p><T q="npm should be higher" /> <T q="I recommend you to install `nvm`" /></p>
-	<h4>Step 1</h4>
-	<p><T q="Create `package.json`" /></p>
-	<Code n={8} />
-	<h4>Step 2</h4>
-	<p><T q={'Add `"type": module"`'} to="JSON file" />.</p>
+	<p><T q="It can be used only" /> <T q="You need to have minimum" /></p>
 	<Code n={10} lines="6" hot={[6]} />
-	<h2 class="big">Use Cases</h2>
-	<h3 class="big">Timer</h3>
 	<p><T q="One such utility functions" /></p>
-	<Code n={11} lines="4-6" />
-	<p><T q="I can use it directly" /></p>
-	<Code n={13} mark="await" />
-	<h3 class="big">Dependency fallbacks</h3>
-	<p><T q="So you come with a clever" to="<mark>unpkg</mark>" />. <T q="Seems smart." /></p>
-	<Code n={14} fold="from " />
-	<p><T q="This code is invalid." /> <T q="You can't use `import" /></p>
-	<p><T q="Luckily, we can use" /></p>
+	<Code n={13} lines="1-6" mark="await" />
+	<p><T q="So you come with a clever" to="<mark>unpkg</mark>" />. <T q="Seems smart." /> <T q="You can't use `import" /></p>
 	<Code n={15} mark="await" fold="import(" />
 	<p><T q="That's it! See" to="it!" /> <T q="See, we used await" /> <T q="It's on the top-most" /></p>
-	<h3 class="big">Internationalization (i18n)</h3>
-	<p><T q="Say you have some JS" /></p>
 	<p><T q="Now you wish to access" /></p>
 	<Code n={16} mark="await" />
-	<p><T q="And most bundlers like" /></p>
-	<h3 class="big">Resource initialization</h3>
-	<p><T q="Well, you'd need to initialize" /></p>
 	<p><T q="So you initialize it" to="initialize it" />.</p>
-	<Code n={17} lines="1-6" mark="await" />
+	<Code n={17} lines="1-3" mark="await" />
 	<h2 class="big"><T q="Heck, even Darth" to="agrees" />.</h2>
 </section>
 </Cut>
@@ -155,35 +121,5 @@ h2 {
 		right: var(--m);
 		bottom: 0;
 	}
-}
-h3 {
-	margin-top: 40px;
-	font-size: clamp(30px, 3.4cqi, 42px);
-	line-height: 1 !important;
-}
-.inn h3:first-child {
-	margin-top: 0;
-}
-.hope .new {
-	margin-top: 44px !important;
-	font-size: clamp(36px, 4.4cqi, 52px);
-}
-.uses h2 {
-	font-size: clamp(36px, 4.4cqi, 52px);
-}
-.uses > h2:last-child {
-	font-size: clamp(39px, 5.3cqi, 66px);
-}
-h4 {
-	margin: 28px 0 0;
-	font: 600 22px/1.2 var(--sans);
-	letter-spacing: -0.02em;
-}
-.uses h4 + p,
-.uses h3 + p {
-	margin-top: 8px;
-}
-.uses :global(.cut-code + .cut-code) {
-	margin-top: -26px;
 }
 </style>

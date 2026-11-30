@@ -8,7 +8,6 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
-	import goku from './goku-meme.gif?url';
 </script>
 
 <Cut slug="promisify-callbacks-in-nodejs">
@@ -16,8 +15,6 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 	<time class="when">2021.01.25</time>
 	<h1 class="big"><T title /></h1>
 	<p><T q="And callbacks were cool." /> <T q="This model was groundbreaking" /></p>
-	<p><T q="Callbacks follow this" to="pattern" />:</p>
-	<div class="pat"><Code n={0} /></div>
 	<p><T q="But there's a funny" /></p>
 	<p class="flaw big"><T q="**YoU fInD oUt ItS fLaWs.**" to="fLaWs.**" /></p>
 </section>
@@ -51,7 +48,7 @@ rule: 'the deeper a line is, the smaller it is set, so the callback goes down a 
 <div style="--code: 28px"><Code n={1} lines="28" /></div>
 <div style="--code: 32px"><Code n={1} lines="29" /></div>
 <div style="--code: 38px"><Code n={1} lines="30" /></div>
-<div style="--code: 46px"><Code n={1} lines="31" /></div><p class="eyes big"><T q="Oh boy, my eyes" /></p><img src={goku} alt="Goku pushing callbacks" width="396" height="288" loading="lazy" /></section>
+<div style="--code: 46px"><Code n={1} lines="31" /></div><p class="eyes big"><T q="Oh boy, my eyes" /></p></section>
 <section class="sec flat">
 	<p><T q="Promises radicalized" /> <T q="No need for all that" /></p>
 	<Code n={2} />
@@ -149,14 +146,5 @@ p {
 		white-space: pre-wrap;
 		white-space: pre-wrap !important;
 	}
-}
-.pat {
-	margin-top: 14px;
-}
-img {
-	display: block;
-	width: min(100%, 396px);
-	height: auto;
-	margin: 26px auto 0;
 }
 </style>

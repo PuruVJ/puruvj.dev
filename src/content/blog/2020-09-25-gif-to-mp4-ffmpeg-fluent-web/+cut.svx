@@ -8,7 +8,6 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
-	import meme from './dev-automation-10-min.jpg?url';
 </script>
 
 <Cut slug="gif-to-mp4-ffmpeg-fluent-web">
@@ -24,22 +23,8 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	<Code n={0} fold="libx264 " />
 	<p><T q="What are those weird" /> <T q="I'll explain later." /></p>
 	<p><T q="However, you'll have to" /> <T q="But we, the developers" /> <T q="So let's automate" /></p>
-	<img src={meme} alt="Programmer meme about automation" width="666" height="500" loading="lazy" />
-	<h3 class="big">Install dependencies</h3>
-	<p><T q="But thank the NPM Gods" /> <T q="And there's also an amazing" /></p>
-	<Code n={1} />
-	<h3 class="big">Code</h3>
-	<p><T q="First, let's set up FFMPEG" /></p>
-	<Code n={2} />
-	<p><T q="Not having this config" /></p>
-	<p><T q="Now, the code to convert" /></p>
 	<Code n={3} />
 	<p><T q={"`.noAudio()` will"} to="file" />. <T q="Makes sense. GIFs" /> <T q={"`.run()` is the most"} to="line here" />. <T q="Without it, the process" /></p>
-	<p><T q="It'll be much smaller in" /> <T q="Just replace" to="replace" /></p>
-	<Code n={4} />
-	<span class="tag">with</span>
-	<Code n={5} />
-	<p><T q="`playsinline` is" /></p>
 	<Prop name="cupcake" />
 </section>
 <section class="sec blank">
@@ -53,10 +38,7 @@ rule: '15% of the headline is inked in, the rest is what is saved. the hole in t
 	<Code n={7} lines="5" hot={[5]} /><p><T q="output mp4 is encoded" to="iOS." /></p>
 	<Code n={7} lines="6" hot={[6]} /><p><T q="`-movflags +faststart` flags" to="browser" /></p>
 	<Code n={7} lines="7" hot={[7]} fold="crop=" /><p><T q="yuv420p only support" to="required" /></p>
-	<p><T q="note that if original" /></p>
 	<p class="lead"><T q="This code snippet works perfectly." /> <T q="The output.mp4 here" /></p>
-	<h3 class="big">Complete Code</h3>
-	<div class="full"><span class="tag">JS</span><Code n={8} /><span class="tag">HTML</span><Code n={9} /></div>
 </section>
 </Cut>
 
@@ -145,33 +127,5 @@ h1 :global(strong) {
 		right: var(--m);
 		bottom: 60px;
 	}
-}
-h3 {
-	margin-top: 46px !important;
-	font-size: clamp(30px, 3.6cqi, 44px);
-	line-height: 1 !important;
-}
-.auto h3 + p {
-	margin-top: 14px;
-}
-img {
-	display: block;
-	width: min(100%, 520px);
-	height: auto;
-	margin-top: 22px;
-}
-.opts > p + .lead {
-	margin-top: 40px;
-}
-.opts h3 {
-	margin-top: 70px !important;
-}
-.full :global(.cut-code) {
-	--code: 18px;
-	margin-top: 0;
-	line-height: 1.7;
-}
-.full .tag {
-	margin-top: 20px;
 }
 </style>

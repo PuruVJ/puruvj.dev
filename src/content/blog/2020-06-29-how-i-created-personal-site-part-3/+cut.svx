@@ -20,14 +20,8 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	<h2 class="big"><T q="I wanted to get my hands" /></h2>
 	<p><T q="Before I ever worked" /> <T q="I had done image" /> <T q="I made 4 different" /> <T q="I myself made" /></p>
 	<p class="all big"><T q="I was going to do it" to="it" />. <T q="ALL. BY. MYSELF." to="MYSELF." /></p>
-	<p><T q="If you're a company" /> <T q="Cloudinary optimized images" /></p>
 </section>
 <section class="sec four">
-	<h2 class="big">Expectations</h2>
-	<h3 class="big">Next gen formats</h3>
-	<p><T q="WebP is a relatively newer" /> <T q="But WebP doesn't has universal" to="IE 11)" />.</p>
-	<p><T q="Show WebP for browsers" /></p>
-	<h3 class="big">Responsive images</h3>
 	<p><T q="Say you are visiting" /> <T q="But then you visit it" /> <T q="The image still looks" /></p>
 	<p><T q="That image would be half" /></p>
 	<p><T q="The pipeline would generate" /> <T q="And then my algorithm" /></p>
@@ -36,43 +30,16 @@ rule: 'the four file names are as wide as the pictures: large is the width of th
 	<p class="f s"><T q="`small.jpg` of" to="`small.jpg`" /></p>
 	<p class="f s w"><T q={"`small.webp`, which"} to="`small.webp`" /></p>
 	<p><T q="So finally, I would end up" /></p>
-	<h3 class="big">Lazy-loading</h3>
-	<p><T q="Lazy loading is a technique" /> <T q="If a user doesn't read" /></p>
-	<h2 class="big proc">Process</h2>
-	<p><T q="Beware though!" to="Beware though!" /> <T q="The code is messy and" /></p>
-	<h3 class="big">Get the image referenced in the markdown</h3>
-	<p><T q="`markdown-it`(The tool" to="html" />) <T q="has hooks which give" /></p>
 </section>
 <section class="sec once">
-	<h3 class="big">Check whether this image has already been processed</h3>
 	<h2 class="big"><T q="In the beginning, the build times" /></h2>
 	<p><T q="Just process the new" /></p>
 	<p><T q="If my image is, say" /> <T q="If the folder exists" /></p>
-	<h3 class="big">Generating images of different sizes</h3>
-	<p><T q="It doesn't make any sense to serve" to="2 sizes" />:</p>
-	<p class="px px1"><T q="`1000px` for desktops" to="tablets" /></p>
-	<p class="px px2"><T q="`600px` for mobiles" to="mobiles" /></p>
-	<p><T q="These images are only" /></p>
-	<h3 class="big">Converting to webp, optimizing the JPEGs</h3>
 	<p><T q="<mark>Note</mark>: The" to="aweful." /></p>
 	<Code n={0} lines="6-13" mark="webp" />
 	<Code n={1} lines="6-13" mark="mozjpeg" />
-	<p><T q="For those who don't know what" /></p>
-	<h3 class="big">Graceful</h3>
 	<p><T q="What I do **not**" /> <T q="A graceful image showing" /></p>
-	<h3 class="big">Metadata</h3>
-	<p><T q="**Dominant Color**: The" to="placeholder." /> <T q="You could calculate" /></p>
 	<Code n={2} />
-	<h3 class="big">Returning the markup</h3>
-	<p><T q="The `picture` and the `source`" /> <T q="For browsers that support" /></p>
-	<Code n={3} lines="1-5" mark="padding-top" />
-	<Code n={3} lines="7-11" />
-	<div class="half"><Code n={3} lines="12-16" /></div>
-	<Code n={3} lines="17-21" />
-	<div class="half"><Code n={3} lines="22-26" /></div>
-	<h3 class="big">Lazyloading</h3>
-	<p><T q="These attributes alone will" /> <T q="When you scroll down to the image" /></p>
-	<Code n={3} lines="27-31" hot={[29]} />
 	<p class="g big"><T q="It's a graceful image!" /></p>
 </section>
 </Cut>
@@ -179,42 +146,5 @@ h2 {
 	.why {
 		margin-top: 44px !important;
 	}
-}
-h3 {
-	margin-top: 46px !important;
-	font-size: clamp(28px, 3.2cqi, 40px);
-	line-height: 1 !important;
-}
-.four h2 {
-	margin-top: 0 !important;
-}
-.four h2 + h3 {
-	margin-top: 22px !important;
-}
-.once .px {
-	max-width: none;
-	font-size: 22px;
-}
-.px :global(code) {
-	display: block;
-	font: 500 calc(var(--fw) / 3.4) / 1 var(--mono);
-	letter-spacing: -0.06em;
-}
-.once .px1 {
-	--fw: min(var(--w), 700px);
-}
-.once .px2 {
-	--fw: min(var(--w) * 0.6, 420px);
-}
-.once .half {
-	--cw: calc(var(--w) / 2);
-	width: 50%;
-	min-width: min(100%, 300px);
-}
-.four .proc {
-	margin-top: 70px !important;
-}
-.once h3:first-child {
-	margin-top: 0 !important;
 }
 </style>

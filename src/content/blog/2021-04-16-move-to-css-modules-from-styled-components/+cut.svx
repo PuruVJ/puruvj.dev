@@ -8,9 +8,6 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
-	import js from './optimised-js.png?url';
-	import css from './optimised-css-modules.png?url';
-	import unmin from './unmin-styled-comps-code.png?url';
 </script>
 
 <Cut slug="move-to-css-modules-from-styled-components">
@@ -21,59 +18,31 @@ rule: 'first the css is red inside the js. then js is down one side and css down
 	<Code n={0} hot={[6, 7]} />
 	<p><T q="Need dynamic prop based" /> <T q="No worries, just pass" to="in there" />.</p>
 	<Code n={1} lines="5-8" hot={[6, 7]} />
-	<p><T q="And yes, it automatically does" /></p>
-	<p><T q="But this is where it starts" /></p>
-	<h3 class="big">The app in question</h3>
-	<p><T q="Let me introduce you to my" /></p>
-	<p><T q="Anyways, this whole app was" /></p>
 </section>
 <section class="sec heavy">
-	<h3 class="big">Why? 🧐 CSS not minified</h3>
-	<p><T q="This the main production" /> <T q="As you can see, it's minified" /></p>
-	<img src={unmin} alt="Unmodified Styled Components" width="1920" height="1080" loading="lazy" />
-	<h3 class="big">Why not use the babel plugin? 🤨</h3>
-	<p><T q="But it wasn't working" /> <T q="The plugin was working" /></p>
-	<h3 class="big">CSS injected by JS</h3>
 	<p><T q="All of this CSS still" /></p>
 	<h2 class="big"><T q="<mark>JavaScript is HEAVY!!!</mark>" to="</mark>" /></h2>
 	<p><T q="It takes quite some CPU" /> <T q="That's way too much" /></p>
 	<p><T q="As these aren't CSS to" /> <T q="Make them as small" to="smaller" />.</p>
-	<h3 class="big">Performance had become important</h3>
-	<p><T q="But this project is different" /></p>
 	<p><T q="The dock animation was" /> <T q="So I had to finally" /> <T q="And the most obvious" /></p>
 	<Prop name="scissors" />
 </section>
 <section class="sec apart">
-	<h3 class="big wide">What are CSS Modules?</h3>
 	<p class="wide"><T q="CSS Modules are a slightly-less" /> <T q="Its basically separate CSS" /></p>
 	<div><Code n={3} /></div>
 	<div><Code n={4} hot={[4, 5]} /></div>
-	<p class="wide"><T q="Its a <mark>Convention over" /></p>
-	<div><Code n={2} /></div>
-	<div><Code n={5} /></div>
-	<p class="wide"><T q="The className is mangled" /></p>
-	<h3 class="big wide">Did it work?</h3>
-	<p class="wide"><T q="The performance increased" /> <T q="Both runtime as well" /></p>
-	<img src={js} alt="Optimised JavaScript" width="1919" height="1009" loading="lazy" />
-	<img src={css} alt="Optimized CSS Module file" width="1920" height="1080" loading="lazy" />
 	<p class="wide say big"><T q="JS lives in js files" to="its own file" />.</p>
 	<p class="wide"><T q="Only the classes are applied" /></p>
 </section>
 <section class="sec cost">
 	<h2 class="big"><T q="This total maneuver" to="bundles" />.</h2>
-	<p><T q="I removed `styled-components`," /></p>
 	<p><T q="If you have been coding for" /></p>
 	<h2 class="big">What did it cost?</h2>
 	<p class="lead"><T q="I lost something" to="design." /></p>
 	<p><T q="Writing styles in Styled" /> <T q="The API design is" /> <T q="If you aren't using a style" /></p>
-	<p><T q="No more dead styles!!" /></p>
-	<p><T q="Plus, compare the component" /></p>
-	<Code n={6} lines="36-58" hot={[49, 50, 51, 53, 54, 55, 56, 57]} />
-	<p><T q="And now look at the new CSS" to="version:" /> <T q="As you can see, the prop values" /></p>
+	<p><T q="As you can see, the prop values" /></p>
 	<Code n={7} lines="18-28" />
-	<Code n={8} lines="16-19" hot={[18, 19]} />
 	<p><T q="This method is good too" /></p>
-	<p><T q="In future, I might try" /></p>
 </section>
 </Cut>
 
@@ -155,30 +124,5 @@ h2 {
 	.apart .wide {
 		grid-column: 1 / -1;
 	}
-}
-h3 {
-	margin-top: 46px !important;
-	font-size: clamp(30px, 3.6cqi, 44px);
-	line-height: 1 !important;
-}
-.heavy h3:first-child,
-.apart h3:first-child {
-	margin-top: 0 !important;
-}
-h3 + p {
-	margin-top: 14px;
-}
-img {
-	display: block;
-	width: 100%;
-	height: auto;
-}
-.heavy img {
-	margin-top: 22px;
-}
-.apart img {
-	aspect-ratio: 1.9;
-	object-fit: cover;
-	object-position: top;
 }
 </style>

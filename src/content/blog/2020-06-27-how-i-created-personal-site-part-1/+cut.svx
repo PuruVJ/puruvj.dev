@@ -8,7 +8,6 @@ rule: 'every size on the page is the one above it divided by 1.618, and every sp
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
-	import spiral from './golden-spiral.jpg?url';
 </script>
 
 <Cut slug="how-i-created-personal-site-part-1">
@@ -23,47 +22,16 @@ rule: 'every size on the page is the one above it divided by 1.618, and every sp
 	<Code n={0} hot={[1]} />
 </section>
 <section class="sec split">
-	<div><h2 class="big">Why</h2><p><T q="Having a personal site" /> <T q="Not only does your online" /></p></div>
-	<div class="small"><p><T q="Plus it allows you" /> <T q="What better excuse" /></p></div>
-</section>
-<section class="sec req">
-	<h2 class="big">Requirements</h2>
-	<div class="r r1"><b class="big">Looks good.</b><p><T q="If you have an ugly" /> <T q="And most of all" /></p></div>
-	<div class="r r2"><b class="big">Blazing Fast</b><p><T q="A fast site is a good" /> <T q="A slow site is no" /></p></div>
-	<div class="r r3"><b class="big">Prerendered</b><p><T q="For the posts to show up" /></p></div>
-	<div class="r r4"><b class="big">PWA</b><p><T q="If you aren't familiar with these" /></p></div>
-</section>
-<section class="sec split">
-	<div><h2 class="big">Tech Stack</h2><p><T q="[StencilJS](https://stenciljs.com) as the framework" to="as the framework" /><br /><T q="[Vercel(formerly" to="for the hosting" /><br /><T q="[ShikiJS]" to="at build-time" /></p><p><T q="No design library!" /> <T q="No bootstrap, no" to="nada!" /></p></div>
-	<div class="small"><p><T q="Right now (at the time" /></p><p><T q="There also Static" /></p></div>
-</section>
-<section class="sec split">
-	<div><h2 class="big"><T q="Why Stencil?" /></h2><p><T q="**First**, Stencil" /></p><p><T q="**Thirdly**, Prerendering" /> <T q="Stencil `v1.13`" /></p><p><T q="I still need interactivity" /></p></div>
+	<div><h2 class="big"><T q="Why Stencil?" /></h2><p><T q="**First**, Stencil" /></p><p><T q="**Thirdly**, Prerendering" /> <T q="Stencil `v1.13`" /></p></div>
 	<div class="small"><p><T q="The Stencil **Hello" /> <T q="Not 87 kilobites" /></p><p><T q="Next and Gatsby, pull" /></p></div>
 </section>
 <section class="sec split flip">
 	<div><h2 class="big"><T q="There is a running joke" /></h2></div>
-	<div class="small"><b class="lab">Color Palette</b><p><T q="It's a little exaggerated" /></p><p><T q="So after 3 hours" /> <T q="Mostly white background" to="#6002ee</mark>" />.</p><p><T q="For **dark mode**" /></p><p><T q="So after 1 more hour" to="best fonts" /></p></div>
-</section>
-<section class="sec req">
-	<b class="lab">Fonts</b>
-	<div class="r r1"><b class="big">Comfortaa</b><p><T q="for headings" to="headings" /></p></div>
-	<div class="r r2"><b class="big">Quicksand</b><p><T q="for blog body" to="body" /></p></div>
-	<div class="r r3"><b class="big">JetBrains Mono</b><p><T q="for code snippets" to="navbar" /></p></div>
-</section>
-<section class="sec split">
-	<div><h2 class="big">Finally designing site</h2></div>
-	<div class="small"><p><T q="Writing about how to design" /> <T q="You have to get" /> <T q="No other way" /></p></div>
+	<div class="small"><p><T q="It's a little exaggerated" /></p><p><T q="So after 3 hours" /> <T q="Mostly white background" to="#6002ee</mark>" />.</p><p><T q="So after 1 more hour" to="best fonts" /></p></div>
 </section>
 <section class="sec end">
-	<b class="lab">Keep it minimalistic</b>
-	<p class="n1 big min"><T q="Not only that, a minimalist" /></p>
-	<figure><img src={spiral} alt="Golden spiral staircase" width="1280" height="850" loading="lazy" /><section><b class="lab">Use the golden ratio</b><p><T q="I love Math" /> <T q="You don't have to be" /></p></section></figure>
-	<div><section><b class="lab">Use animations</b><p><T q="Use animations, like fade-in" /> <T q="In nature, nothing" /></p></section><section><b class="lab">Style Scrollbars</b><p><T q="Scrollbars occupy" /> <T q="A well designed site with" /></p></section></div>
-</section>
-<section class="sec split flip last">
-	<div><h2 class="big">Use what is good for you</h2></div>
-	<div class="small"><p><T q="Top bars reduces the" /> <T q="No one likes small and" /></p><p><T q="Rather, use a sidebar" /> <T q="And a narrow one if" /></p><p><T q="I've moved over from sidebar" /></p></div>
+	<p class="n1 big"><T q="Not only that, a minimalist" /></p>
+	<div><p><T q="Use animations, like fade-in" /> <T q="In nature, nothing" /></p><p><T q="Scrollbars occupy" /></p></div>
 </section>
 </Cut>
 
@@ -180,99 +148,6 @@ h2 {
 		display: grid;
 		grid-template-columns: 38.2fr 61.8fr;
 		gap: 56px;
-	}
-}
-.req {
-	padding-block: 50px;
-}
-.req h2 {
-	margin-bottom: 30px !important;
-}
-.r {
-	display: grid;
-	gap: 8px;
-	margin-top: 26px;
-}
-.r p {
-	max-width: none;
-	font-size: var(--s5, 22px);
-}
-.req {
-	--s0: min(29cqi, 288px);
-	--s1: calc(var(--s0) / 1.618);
-	--s2: calc(var(--s1) / 1.618);
-	--s3: calc(var(--s2) / 1.618);
-	--s5: 22px;
-}
-.r b {
-	font-size: var(--rs);
-	line-height: 0.9;
-}
-.r1 {
-	--rs: max(56px, var(--s2));
-}
-.r2 {
-	--rs: max(42px, var(--s3));
-}
-.r3 {
-	--rs: max(32px, var(--s3) / 1.618);
-}
-.r4 {
-	--rs: max(26px, var(--s3) / 2.618);
-}
-figure {
-	display: grid;
-	gap: 18px;
-	margin: 34px 0 44px;
-}
-.end figure p {
-	margin-top: 0;
-}
-figure img {
-	width: 100%;
-	height: auto;
-}
-.end {
-	padding-bottom: 40px;
-}
-.last {
-	padding-bottom: 96px;
-}
-@container (min-width: 1000px) {
-	.r {
-		grid-template-columns: 38.2fr 61.8fr;
-		gap: 56px;
-		align-items: baseline;
-	}
-	.last {
-		align-items: start;
-	}
-	figure {
-		grid-template-columns: 61.8fr 38.2fr;
-		gap: 56px;
-		align-items: end;
-	}
-}
-.lab {
-	display: block;
-	font: 600 22px/1.2 var(--sans);
-	letter-spacing: -0.02em;
-}
-.lab + p {
-	margin-top: 8px !important;
-}
-.small > .lab + p {
-	margin-top: 8px !important;
-}
-.end .min {
-	margin-top: 10px !important;
-}
-.end section + section {
-	margin-top: 34px;
-}
-@container (min-width: 1000px) {
-	.end section + section {
-		margin-top: 0;
 	}
 }
 </style>

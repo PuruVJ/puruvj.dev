@@ -18,29 +18,20 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	<Prop name="house" />
 </section>
 <section class="size"><div class="react">React <span>42KB</span></div><div class="preact">Preact 3KB</div></section>
-<section class="four obs">
-	<div><h3 class="big">Written in TypeScript, but not quite...</h3><p><T q="The main files with the functionality" /></p><p><T q="Avoid development time tooling" /></p></div>
-	<div><Code n={0} /><Code n={1} mark="import" /></div>
-	<div><h3 class="big">Very well written code</h3><p><T q="I don't need to say this" /></p></div>
-</section>
 <section class="why">
 	<h2 class="big"><T q="It reuses itself a lot" /></h2>
 	<p><T q="One of the reasons Preact is so small" /> <T q="A LOTT!!" to="A LOTT!!" /></p>
-	<p class="dis"><T q="This is not gonna be" /></p>
 </section>
 <section class="four">
-	<div class="wide"><h3 class="big">index.js</h3><p><T q="`h`, which is Preact's" /> <T q="But is exported as" to="(Without JSX)" />.</p><div class="ab"><Code n={2} hot={[4]} /><Code n={3} mark="h" fold={'34 }, '} /></div></div>
 	<div><h3 class="big">createRef</h3><Code n={5} /><p><T q="A ref is just an object" /> <T q="It's always advertised as that" /></p></div>
 	<div><h3 class="big">Fragment</h3><Code n={6} /><p><T q="Fragment, just returns" /> <T q="That's all! 🤯🤯" to="🤯🤯" /></p></div>
-	<div><h3 class="big">isValidElement</h3><Code n={7} mark="isValidElement" /><p><T q="The code is basically using" /> <T q="Right in the JSDoc." /></p></div>
-	<div><h3 class="big">render</h3><div class="parts"><Code n={9} lines="22" /><Code n={9} lines="23" /><Code n={9} lines="47-48" /></div><p><T q="`render` function is basically" /> <T q="All you have to know" /></p></div>
 	<div><h3 class="big">hydrate</h3><Code n={9} lines="51-53" mark="hydrate" /><p><T q="But something even more interesting" /> <T q="These people are way too smart" /></p></div>
-	<div><h3 class="big">Consumer</h3><Code n={13} /><p><T q="Its expecting its `children`" /></p><h3 class="big sub">Provider</h3><p><T q="As for `Provider`" /></p></div>
+	<div><h3 class="big">Consumer</h3><Code n={13} /><p><T q="Its expecting its `children`" /></p></div>
 </section>
-<section class="hooks"><h2 class="big"><T q="HOOKS!!" to="HOOKS!!" /></h2><div><p><T q="Unlike React, everything" /></p><p><T q="But Beware, a twist" to="😈" /></p></div></section>
+<section class="hooks"><h2 class="big"><T q="HOOKS!!" to="HOOKS!!" /></h2><p><T q="But Beware, a twist" to="😈" /></p></section>
 <section class="up">
 	<h3 class="big">useState</h3>
-	<div><Code n={14} mark="useReducer" /><p><T q="See the `currentHook = 1`" to="expression?" /> <T q="Guess what: It's not needed" /> <T q="It exists solely for" /></p><Code n={15} fold="=> " /></div>
+	<div><Code n={14} mark="useReducer" /><p><T q="See the `currentHook = 1`" to="expression?" /> <T q="Guess what: It's not needed" /> <T q="It exists solely for" /></p></div>
 </section>
 <section class="floor one">
 	<h3 class="big">useReducer</h3>
@@ -69,10 +60,6 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 <section class="up ctx">
 	<div><h3 class="big">useContext</h3><p><T q="Lots of comments here" /></p><p><T q="Are you kidding me!?!?" /> <T q="Just 7 lines in the body" /> <T q="What sorcery is this" to="😑😑" /></p></div>
 	<Code n={29} dim={[3, 4, 5, 6, 8, 9, 10, 13]} mark="getHookState" />
-</section>
-<section class="up err">
-	<div><h3 class="big">useErrorBoundary</h3><p><T q="In React, if you want error" /> <T q="Whereas it ships by default" /></p><p><T q="Its more or less same" to="nest anything here" />.</p><p><T q="I didn't cover" to="unsafe to use" />.</p></div>
-	<Code n={31} mark="getHookState,useState" />
 </section>
 <section class="whole">
 	<p><T q="The architecture is so damn well done" /></p>
@@ -461,73 +448,5 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 		.house b {
 			font-size: 19px;
 		}
-	}
-	.four.obs {
-		padding-bottom: 0;
-		row-gap: 40px;
-	}
-	.obs p {
-		margin-top: 14px;
-	}
-	.obs :global(.cut-code) {
-		margin-top: 4px;
-	}
-	.obs :global(.cut-code + .cut-code) {
-		margin-top: 22px;
-	}
-	.obs > div:last-child p {
-		max-width: 34em;
-	}
-	.why .dis {
-		margin-top: 18px;
-	}
-	.four .sub {
-		margin-top: 34px;
-		font-size: clamp(28px, 3cqi, 40px) !important;
-	}
-	.parts :global(.cut-code) {
-		margin-top: 2px;
-	}
-	.parts :global(.cut-code:first-child) {
-		margin-top: 16px;
-	}
-	.parts :global(.cut-code:nth-child(2)) {
-		margin-bottom: 8px;
-	}
-	.hooks div p + p {
-		margin-top: 14px;
-	}
-	.err p {
-		margin-top: 14px;
-	}
-	.up.err {
-		padding-top: 0;
-	}
-	@container (min-width: 1000px) {
-		.wide {
-			grid-column: 1 / -1;
-		}
-		.wide p {
-			max-width: 40em;
-		}
-		.ab {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			column-gap: var(--gap);
-		}
-		.obs > div:last-child {
-			grid-column: 1 / -1;
-		}
-		.why .dis {
-			grid-column: 2;
-			margin-top: 18px;
-		}
-		.err > :global(.cut-code) {
-			margin-top: 4px;
-		}
-	}
-	.four > div,
-	.ab > :global(*) {
-		min-width: 0;
 	}
 </style>

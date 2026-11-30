@@ -30,7 +30,6 @@ rule: 'the page is one lane, down the middle, until another lane is made. from t
 	<div class="l"><p><T q="The `postMessage` method" /></p><Code n={2} hot={[1]} /></div>
 	<div class="r"><p><T q="Now let's recieve" /></p><Code n={3} lines="2-3" hot={[3]} /></div>
 	<div class="r"><p><T q="And surely, the output" /></p><Code n={5} /></div>
-	<p class="wide"><T q="There is no `window`" /> <T q="Everything is available" /></p>
 </section>
 <section class="sec what">
 	<h2 class="big"><T q="What values can I pass" /></h2>

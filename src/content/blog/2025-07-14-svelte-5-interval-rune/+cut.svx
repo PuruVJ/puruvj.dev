@@ -19,18 +19,13 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<Prop name="metronome" />
 </section>
 <section class="sec steps">
-	<h2 class="big first">The Wrong Way: Using $effect</h2>
 	<p><T q="Your first instinct might" to="interval" />.</p>
 	<Code n={0} lines="11-14" mark="$effect" />
 	<p><T q="This approach has problems." /></p>
 	<h2 class="big"><T q="Step 1: Basic" to="Version" /></h2>
 	<Code n={1} lines="10-13" mark="createSubscriber" />
 	<p><T q="The `createSubscriber` sets up" /></p>
-	<Code n={2} />
 	<h2 class="big"><T q="Step 2: Making" to="Flexible" /></h2>
-	<p><T q="Now let's allow both" /></p>
-	<Code n={3} lines="8-16" mark="#duration_fn" />
-	<p><T q="This lets us pass" /></p>
 	<Code n={4} lines="2-3" hot={[3]} />
 	<h2 class="big"><T q="The Problem: No" to="createSubscriber" /></h2>
 	<p><T q={"`createSubscriber` runs once when"} /> <T q="Even if `speed` changes" /></p>
@@ -38,9 +33,7 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<h2 class="big"><T q="Step 3: Making" to="Reactive" /></h2>
 	<p><T q="We need the interval to" /></p>
 	<Code n={5} lines="8-16" mark="$derived,clearInterval" />
-	<Code n={5} lines="18-31" hot={[28]} />
 	<h2 class="big"><T q="Step 4: Clean" to="Derived" /></h2>
-	<p><T q="Let's clean this up" /></p>
 	<Code n={6} lines="9-17" mark="$derived" />
 </section>
 <section class="sec chain">
@@ -48,20 +41,7 @@ rule: 'the same stretch of time is drawn at each speed: three ticks at 2000ms, s
 	<div class="big3"><Code mine="#duration_input" lang="text" /><Code mine="→ #duration" lang="text" /><Code mine="→ #interval" lang="text" hot={[1]} /></div>
 	<p><T q={"**`#duration` resolves"} /> <T q="Uses `$derived` to" to="numbers" />.</p>
 	<p><T q="Depends on `#duration` and" to="changes" />.</p>
-	<p><T q="**`createSubscriber` handles updates**" to="cleanup" />. <T q="**`get current` triggers" to="derived chain" />. <T q="**`set duration` enables" to="the rest" />.</p>
-	<h2 class="big">Live Example</h2>
-	<Code n={7} mark="duration" />
-	<h2 class="big">The Magic in Action</h2>
-	<p><T q="**Reactive mode**: Duration" to="`speed` changes" />.</p>
-	<p><T q="**Fixed mode**: Set" to="constant" />.</p>
-	<p><T q="**Dynamic switching**: Change" to="anytime" /></p>
-	<h2 class="big">More Dynamic Examples</h2>
-	<Code n={8} lines="2" />
 	<Code n={8} lines="5" /><Code n={8} lines="8" /><Code n={8} lines="11" />
-	<h2 class="big">Why This Approach Works</h2>
-	<p><T q="**`$derived` handles reactivity**" to="dependencies change" />.</p>
-	<p><T q="**`createSubscriber` manages lifecycle**" to="unmount" />.</p>
-	<p><T q="**Explicit control**: The" to="duration changes" />. <T q="**Performance**: Only" to="needed" />.</p>
 	<h2 class="big"><T q="The result is an interval" /></h2>
 </section>
 </Cut>
@@ -142,11 +122,5 @@ h2 {
 		display: block;
 		margin-left: auto;
 	}
-}
-.steps .first {
-	margin-top: 0 !important;
-}
-.chain > :global(.cut-code.pane) {
-	--code: 18px;
 }
 </style>

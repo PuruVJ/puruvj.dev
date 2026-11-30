@@ -20,8 +20,6 @@ rule: 'what runs at the same time is side by side on one line. what waits is und
 	<p><T q="All these are promises." /> <T q="The solution here is" /></p>
 	<p><T q="`Promise.all` takes in an" /></p>
 	<Code n={4} lines="3-5" hot={[5]} />
-	<p><T q="That would output us" /></p>
-	<Code n={5} />
 </section>
 <section class="sec tricky">
 	<h2 class="big"><T q="The trick above works" /></h2>

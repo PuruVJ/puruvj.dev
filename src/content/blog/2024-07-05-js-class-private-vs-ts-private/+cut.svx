@@ -15,10 +15,6 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 <section class="sec q">
 	<span class="when kick">2024.07.05&ensp;<T title /></span>
 	<h1 class="big"><T q="Which one is faster" to="`#count`?" /></h1>
-	<p><T q="JavaScript only had public" /></p>
-	<Code n={0} mark="#name" />
-	<p><T q="TypeScript has had public" /></p>
-	<Code n={1} mark="private" />
 </section>
 <section class="sec lies">
 	<h2 class="big"><T q="TypeScript lies to" /></h2>
@@ -26,18 +22,12 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	<p class="inv big">It's <b>invisible,</b> not inaccessible</p>
 	<p><T q="TypeScript will mark" /></p>
 	<Code n={2} lines="1-3" mark="private" />
-	<span class="tag">JS Output</span>
 	<Code n={3} lines="2-6" />
-	<span class="tag">Declaration(d.ts) output</span>
-	<Code n={4} mark="private" />
 	<p><T q="There is nothing stopping" /> <T q="Sure there will be" /></p>
 	<p class="snape"><T q="Snape’s eyes were" /> <T q="His nostrils" /> <T q="Harry held his breath" /></p>
 	<Prop name="padlock" />
 </section>
 <section class="sec bench">
-	<h3 class="big">What is the actual performance difference?</h3>
-	<p><T q="How are you going" /> <T q="Easy: TypeScript private properties" to="properties." /></p>
-	<p><T q="In fact, I also lied" /> <T q="It is a difference between" /></p>
 	<p><T q="We're just creating a class" /></p>
 	<b class="tag">private</b>
 	<Code n={5} lines="9-13" mark="#a,#b" />
@@ -47,12 +37,7 @@ rule: 'what typescript hides is hollow on the page: there, and you can still rea
 	<p><T q="So private property access" /> <T q="It may seem a lot but" /></p>
 	<p><T q="If I run it for only" to="most of the time" />.</p>
 	<div class="ms"><Code n={8} lines="1" hot={[1]} /><Code n={8} lines="2" /></div>
-	<p class="fast"><T q="It's so fast there's no" /></p>
 	<Bench />
-	<h3 class="big">There's more: Caching</h3>
-	<p><T q="But what if we run it a few" /></p>
-	<Code n={10} lines="1-11" />
-	<p><T q="The very first time, the" /></p>
 	<p><T q="Private properties are always" /></p>
 	<p><T q="I bet this is because" /></p>
 	<h2 class="big"><T q="TLDR: There is no" to="Literally none." /></h2>
@@ -127,23 +112,5 @@ h2 {
 		right: var(--m);
 		bottom: 0;
 	}
-}
-.q :global(.cut-code) {
-	--code: 27px;
-	margin-top: 18px;
-}
-h3 {
-	margin-top: 60px !important;
-	font-size: clamp(30px, 3.5cqi, 44px);
-	line-height: 1 !important;
-}
-.bench h3:first-child {
-	margin-top: 0 !important;
-}
-.lies .tag + :global(.cut-code) {
-	margin-top: 0;
-}
-.bench .fast {
-	margin-bottom: 24px;
 }
 </style>
