@@ -15,26 +15,37 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 <section class="sec bit">
 	<time class="when">2025.06.14</time>
 	<h1 class="big"><T title /></h1>
-	<p><T q="When developers are choosing a library" /></p>
+	<p><T q="Neodrag is a TypeScript" to="drag-and-drop library" />. <T q="When developers are choosing a library" /></p>
 	<p><T q="Since I only have 14 plugins" /></p>
 	<Bits names={['transform', 'touchAction', 'threshold', 'stateMarker', 'scrollLock', 'position', 'ignoreMultitouch', 'grid', 'events', 'disabled', 'controls', 'bounds', 'axis', 'applyUserSelectHack']} />
-	<p><T q="So instead of storing" to="efficient!" /></p>
+	<h2 class="sub">The Breakthrough: Bitmasks for Efficiency</h2>
+	<Code mine={'"0,2,4,5,7": 4299'} /><Code mine={'"181": 4299'} hot={[1]} />
+	<p><T q="**Memory**: 78%" to="smaller keys" />. <T q="**Performance**: O(1)" to="string parsing" />.</p>
 </section>
 <section class="sec all">
 	<h2 class="big"><T q="That meant analyzing 2^14" /></h2>
 	<div class="dots" role="img" aria-label="16,384 dots, 128 by 128, one of them red"><i></i></div>
+	<h2 class="sub">For each combination, I need to</h2>
+	<div class="five"><p>1 <T q="**Generate a test file**" to="file**" /></p><p>2 <T q="**Set up a temporary" to="environment**" /></p><p>3 <T q="**Run the full build" to="pipeline**" /></p><p>4 <T q="**Measure the compressed" to="result**" /></p><p>5 <T q="**Clean up**" to="files" /></p></div>
 	<p><T q="That's a lot of work for" /> <T q="Each combination takes" /></p>
 	<p><T q="Now multiply that" /></p>
+	<h2 class="sub">The Combination Generator</h2>
 	<Code n={1} lines="5-13" mark="i,j" />
-	<p><T q="The full analysis completes" /> <T q="My laptop's fans do" /></p>
+	<h2 class="sub">The Reality of 16,384 Builds</h2>
+	<Code n={3} lines="20-23" />
+	<p><T q="The full analysis completes" /></p>
 	<Prop name="switches" />
 </section>
 <section class="sec why">
 	<p class="lead"><T q="But here's what bothers me" to="one number" />. <T q="But what if you're" /> <T q="Are you still paying" /></p>
 	<p><T q="Now when someone asks" to="compressed" />.</p>
 	<p class="exact big"><T q="4,291 bytes compressed." /> <T q={'Not "around 4KB"'} /> The actual number.</p>
+	<h2 class="sub">The Results: Transparency in Action</h2>
+	<p><T q="**Base size**" to="3,564 bytes" /></p>
 	<Code n={7} />
-	<p><T q="**Memory**: 78%" to="smaller keys" />. <T q="**Performance**: O(1)" to="string parsing" />.</p>
+	<h2 class="sub">The Lookup Implementation</h2>
+	<Code n={8} lines="24" fold="; " mark="find_combination_size" />
+	<h2 class="sub">Why This Matters</h2>
 	<p><T q="It's about respect" /> <T q="They deserve to know" /></p>
 	<p class="exact big"><T q="No more guessing" /> <T q="Just honest, precise" /></p>
 </section>
@@ -116,5 +127,10 @@ h2 {
 		right: var(--m);
 		bottom: 10px;
 	}
+}
+.five p {
+	margin-top: 4px;
+	font-size: clamp(20px, 2.4cqi, 28px);
+	line-height: 1.25;
 }
 </style>

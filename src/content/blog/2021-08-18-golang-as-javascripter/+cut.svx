@@ -14,36 +14,42 @@ rule: 'every thing he found is written the way go writes it, a name, :=, and wha
 <section class="sec go">
 	<time class="when">2021.08.18</time>
 	<h1 class="big"><T title /></h1>
+	<h2 class="sub">The lazy undergraduate</h2>
+	<p><T q="Believe me or not, this process" /> <T q="EVERY. SINGLE. TIME!" to="TIME!" /></p>
 	<p><T q="I created a script that" /></p>
-	<p><T q="The executable's size was" /> <T q="But it kept nagging" /></p>
-	<p><T q="But oh boy, Rust" /> <T q="Extremely hard!!" /> <T q="I gave up after" /></p>
+	<h2 class="sub">In comes Deno</h2>
+	<p><T q="The executable's size was" /></p>
+	<p><T q="But oh boy, Rust" /> <T q="I gave up after" /></p>
 	<p class="then big"><T q="Then, I finally turned" /></p>
 	<Prop name="alarm" />
-	<p><T q="I sat down at night" /> <T q="I created the project" to="opened up the Go Tutorial" />.</p>
+	<h2 class="sub">Learning Go</h2>
+	<p><T q="Initialize a project, and" /></p>
+	<h2 class="sub">Results</h2>
 	<p class="size"><T q="showing Deno generated" to="**57 - 90MB**" />, <T q="whereas with Go" to="**2.6 - 2.9MB**" />.</p>
 	<p class="then big"><T q="The Go version is straight" /></p>
 </section>
 <section class="sec colon">
 	<h2 class="big"><T q="Variables are Pythonic" /></h2>
-	<p><T q="Can you the declaration" /> <T q="There's no difference." /> <T q="No way to know" /></p>
+	<b class="tag">javascript</b>
+	<Code n={0} lines="2-3" bare mark="let" />
 	<b class="tag">python</b>
 	<Code n={2} bare />
+	<p><T q="No way to know" /></p>
 	<p><T q="they have one extra character" to="introduce." /></p>
 	<b class="tag">go</b>
 	<Code n={3} bare mark=":=" />
-	<p><T q="1st time, I'm declaring" /> <T q="But when setting its" /></p>
 	<p><T q="This is a small thing" /> <T q="It is cleaner, but not" /></p>
 </section>
 <section class="sec defs">
-<h2><T q="Not very different" to="different" /></h2><i aria-hidden="true">:=</i><div><p><T q="It isn't much different" /> <T q="It combines all the" /></p></div>
-<h2>Types</h2><i aria-hidden="true">:=</i><div><p><T q="`x` is inferred" /> <T q="Having types only where" /></p><Code n={7} /></div>
-<h2>Nested types</h2><i aria-hidden="true">:=</i><div><p><T q="But in Golang, you can't" /> <T q="So yeah, I had to" /></p><Code n={9} /></div>
-<h2>Standard library</h2><i aria-hidden="true">:=</i><div><p><T q="JavaScript doesn't have a standard" /> <T q="This is really shocking" /></p></div>
+<h2><T q="Not very different" to="different" /></h2><i aria-hidden="true">:=</i><div><p><T q="It combines all the" /></p></div>
+<h2>Types</h2><i aria-hidden="true">:=</i><div><p><T q="Having types only where" /></p><Code n={7} /></div>
+<h2>Nested types</h2><i aria-hidden="true">:=</i><div><Code n={8} lines="3-6" /><p><T q="But in Golang, you can't" /> <T q="So yeah, I had to" /></p><Code n={9} /></div>
+<h2>Standard library</h2><i aria-hidden="true">:=</i><div><Code mine={'bytes  context  database\nembed  time  flag'} lang="text" /><p><T q="This is really shocking" /></p></div>
 <h2>go:embed</h2><i aria-hidden="true">:=</i><div><p><T q="With this, Go will" /></p><Code n={10} lines="3-4" hot={[3]} /></div>
 <h2>VSCode</h2><i aria-hidden="true">:=</i><div><p><T q="It's extremely well crafted" /></p></div>
 <h2>.map .filter .every</h2><i aria-hidden="true">:=</i><div><p><T q="Which means I have to" /> <T q="Loops aren't bad" /></p></div>
-<h2>+</h2><i aria-hidden="true">:=</i><div><p><T q="Sadly, Go doesn't" /></p><Code n={13} /><p><T q="This isn't much more" /></p></div>
-<h2>Modules</h2><i aria-hidden="true">:=</i><div><p><T q="Import and export from" /> <T q="Other files in your project" to="not good." /></p></div>
+<h2>+</h2><i aria-hidden="true">:=</i><div><Code n={12} lines="2" /><Code n={13} /><p><T q="This isn't much more" /></p></div>
+<h2>Modules</h2><i aria-hidden="true">:=</i><div><p><T q="Other files in your project" to="not good." /></p></div>
 </section>
 <section class="sec bye"><p class="then big"><T q="Don't let the last few" to="positive result" />.</p></section>
 </Cut>
