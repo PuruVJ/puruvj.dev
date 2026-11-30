@@ -59,11 +59,13 @@
 		:global(:root.js) .graph:not(:global(.in)) path {
 			clip-path: inset(0 100% 0 0);
 		}
+		/* drawn the way a hand draws: off quickly, then slowing as it comes to rest. no slow start,
+		   no machine ease-in-out */
 		:global(.graph.in) .line {
-			animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+			animation: draw 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 		:global(.graph.in) .area {
-			animation: draw 1.2s 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+			animation: draw 1.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 		}
 	}
 	@keyframes draw {
