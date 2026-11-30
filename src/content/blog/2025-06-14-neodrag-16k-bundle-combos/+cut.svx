@@ -20,23 +20,62 @@ rule: 'the number 181 is the width of the page, and each plugin hangs from its b
 	<Bits names={['transform', 'touchAction', 'threshold', 'stateMarker', 'scrollLock', 'position', 'ignoreMultitouch', 'grid', 'events', 'disabled', 'controls', 'bounds', 'axis', 'applyUserSelectHack']} />
 	<p><T q="So instead of storing" to="efficient!" /></p>
 </section>
+<section class="sec parts">
+	<h3 class="big">What is Neodrag?</h3>
+	<p><T q="Unlike other drag libraries" /></p>
+	<p><T q="Want bounds checking?" /> <T q="Add the `bounds`" /> <T q="Need grid snapping?" /> <T q="Include `grid`." /></p>
+	<h3 class="big">The v3 Architecture Challenge</h3>
+	<p><T q="Instead of cramming everything" /></p>
+	<ol><li class="on"><i>0</i><span><T q="`applyUserSelectHack` - " to="drag" /></span></li><li><i>1</i><span><T q="`axis` - " to="Y axis" /></span></li><li class="on"><i>2</i><span><T q="`bounds` - " to="boundaries" /></span></li><li><i>3</i><span><T q="`controls` - " to="zones" /></span></li><li class="on"><i>4</i><span><T q="`disabled` - " to="dragging" /></span></li><li class="on"><i>5</i><span><T q="`events` - " to="lifecycle events" /></span></li><li><i>6</i><span><T q="`grid` - " to="a grid" /></span></li><li class="on"><i>7</i><span><T q="`ignoreMultitouch` - " to="scenarios" /></span></li><li><i>8</i><span><T q="`position` - " to="control" /></span></li><li><i>9</i><span><T q="`scrollLock` - " to="during drag" /></span></li><li><i>10</i><span><T q="`stateMarker` - " to="styling" /></span></li><li><i>11</i><span><T q="`threshold` - " to="drags" /></span></li><li><i>12</i><span><T q="`touchAction` - " to="behavior" /></span></li><li><i>13</i><span><T q="`transform` - " to="transformations" /></span></li></ol>
+	<p><T q="But here's the challenge" to="combinations." /> <T q="How do I tell developers" /></p>
+	<h3 class="big">Why Bundle Size Transparency Matters</h3>
+	<p class="lead"><T q="But here's what bothers me" to="one number" />. <T q="But what if you're" /> <T q="Are you still paying" /></p>
+	<p><T q="**tsup** for bundling" to="tree-shaking" />. <T q="**rollup** under" to="optimization" />. <T q="**terser** for" to="minification" />. <T q="**brotli-size** to" to="compressed size" />.</p>
+	<p><T q="If you use `transform`" /> <T q="Not an estimate, not" /></p>
+</section>
 <section class="sec all">
 	<h2 class="big"><T q="That meant analyzing 2^14" /></h2>
 	<div class="dots" role="img" aria-label="16,384 dots, 128 by 128, one of them red"><i></i></div>
+	<h3 class="big">The Technical Challenge: Understanding the Process</h3>
+	<p><T q="**Generate a test file**" to="imports" />. <T q="**Set up a temporary" to="modules" />. <T q="**Run the full build" to="minification)" />. <T q="**Measure the compressed" to="brotli compression" />. <T q="**Clean up**" to="files" />.</p>
+	<Code n={0} lines="35-65" />
 	<p><T q="That's a lot of work for" /> <T q="Each combination takes" /></p>
 	<p><T q="Now multiply that" /></p>
+	<h3 class="big">Scaling to 16,384: The Combination Generator</h3>
+	<p><T q="Fortunately, this maps" /></p>
 	<Code n={1} lines="5-13" mark="i,j" />
+	<p><T q="`[]` (no plugins)" to="= 0`" />. <T q="`['applyUserSelectHack']` for" to="= 1`" />. <T q="`['axis']` for" to="= 2`" />. <T q="`['applyUserSelectHack', 'axis']`" to="= 3`" />.</p>
+	<p><T q="Then I run the full" /></p>
+	<Code n={2} lines="10-38" />
+	<h3 class="big">The Reality of 16,384 Builds</h3>
+	<Code n={3} />
 	<p><T q="The full analysis completes" /> <T q="My laptop's fans do" /></p>
 	<Prop name="switches" />
 </section>
+<section class="sec mask">
+	<p><T q="Initially, I was storing" /></p>
+	<Code n={4} />
+	<p><T q="This worked, but I" /></p>
+	<h3 class="big">The Breakthrough: Bitmasks for Efficiency</h3>
+	<Code n={5} mark="bitmask" />
+	<p><T q={'The combination `"0,2,4,5,7"`'} /></p>
+	<Code n={6} />
+</section>
 <section class="sec why">
-	<p class="lead"><T q="But here's what bothers me" to="one number" />. <T q="But what if you're" /> <T q="Are you still paying" /></p>
+	<h3 class="big">The Results: Transparency in Action</h3>
+	<p class="dist"><T q="**Base size** (no" to="bytes" /><br /><T q="**Single plugin average**" to="bytes)" /><br /><T q="**Two plugins average**" to="bytes" /><br /><T q="**Complex combinations**" to="setups" /></p>
 	<p><T q="Now when someone asks" to="compressed" />.</p>
 	<p class="exact big"><T q="4,291 bytes compressed." /> <T q={'Not "around 4KB"'} /> The actual number.</p>
 	<Code n={7} />
+	<h3 class="big">The Lookup Implementation</h3>
+	<p><T q="I needed to maintain" /></p>
+	<Code n={8} />
+	<h3 class="big">Why This Matters</h3>
 	<p><T q="**Memory**: 78%" to="smaller keys" />. <T q="**Performance**: O(1)" to="string parsing" />.</p>
 	<p><T q="It's about respect" /> <T q="They deserve to know" /></p>
 	<p class="exact big"><T q="No more guessing" /> <T q="Just honest, precise" /></p>
+	<h3 class="big">The Bigger Picture</h3>
+	<p><T q="Users on mobile networks" /></p>
 </section>
 </Cut>
 
@@ -116,5 +155,52 @@ h2 {
 		right: var(--m);
 		bottom: 10px;
 	}
+}
+h3 {
+	margin-top: 60px !important;
+	font-size: clamp(30px, 3.5cqi, 44px);
+	line-height: 1 !important;
+}
+.parts {
+	padding-block: 10px 30px;
+}
+.parts h3:first-child,
+.why h3:first-child {
+	margin-top: 0 !important;
+}
+.mask {
+	padding-block: 10px 30px;
+}
+.mask :global(.cut-code) {
+	margin-top: 18px;
+}
+ol {
+	margin: 24px 0;
+	padding: 0;
+	list-style: none;
+}
+li {
+	display: grid;
+	grid-template-columns: 3ch minmax(0, 1fr);
+	padding-block: 4px;
+	font-size: clamp(19px, 2cqi, 23px);
+	line-height: 1.35;
+	letter-spacing: -0.02em;
+}
+li i {
+	font: 500 1em/1.35 var(--mono);
+	color: var(--ink-3);
+}
+.on i {
+	color: var(--st-hot);
+}
+li :global(code) {
+	font: 500 0.95em var(--mono);
+	letter-spacing: -0.04em;
+}
+.dist {
+	font-size: clamp(20px, 2.2cqi, 25px);
+	line-height: 1.5;
+	max-width: none;
 }
 </style>

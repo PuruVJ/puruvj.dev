@@ -8,6 +8,8 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import always from './always-has-been-meme.jpg?url';
+	import screen from './macos-screenshot.png?url';
 </script>
 
 <Cut slug="moving-macos-from-react-to-preact-vite">
@@ -19,20 +21,37 @@ rule: 'each of the four files is one row, react on the left and preact on the ri
 	<p><T q="I put 10 minutes in" /></p>
 	<Prop name="stopwatch" />
 </section>
+<section class="sec app">
+	<h2 class="big">What is this app?</h2>
+	<p><T q="As you can see in the screenshot" /></p>
+	<img src={screen} alt="MacOS Web screenshot" width="1920" height="1080" loading="lazy" />
+	<p><T q="Then just a few days" /> <T q="I just made a new" /> <T q="And surprisingly, this" /></p>
+	<h2 class="big">Process</h2>
+</section>
 <section class="sec files">
-<div class="f"><h2>package.json</h2><div class="say"><p><T q="So all I did was delete" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
-<div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><b class="tag">before</b><Code n={2} lines="5-10" /></div><div><b class="tag">after</b><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
+<div class="f"><h2>package.json</h2><div class="say"><p><T q="Notice that there's no" /> <T q="So all I did was delete" /></p></div><div><b class="tag">before</b><Code n={0} lines="2-11" mark="" /></div><div><b class="tag">after</b><Code n={1} lines="2-8" /></div></div>
+<div class="why"><p><T q="Well, We needed" to="shooting in the dark" />. <T q="It ships its own TypeScript" /></p></div>
+<div class="f"><h2>vite.config.ts</h2><div class="say"><p><T q="The `jsxInject` here is" /></p><p><T q="In this project, I'm using 15+" /> <T q="In this case, I'm pointing" /></p></div><div><b class="tag">before</b><Code n={2} lines="5-10" /></div><div><b class="tag">after</b><Code n={3} lines="5-15" hot={[12, 13, 14]} /></div></div>
 <div class="f"><h2>tsconfig.json</h2><div class="say"><p><T q="We are using TypeScript with" /></p></div><div></div><div><b class="tag">after</b><Code n={4} lines="3-5" /></div></div>
 <div class="f"><h2>index.tsx</h2><div class="say"><p><T q="Here we are doing a" /> <T q="But preact itself has" /></p></div><div><b class="tag">before</b><Code n={5} fold="document" /></div><div><b class="tag">after</b><Code n={6} fold="document" /></div></div>
 </section>
 <section class="sec bam">
 	<h2 class="big"><T q="And BAM!! That's it." to="That's it." /></h2>
 	<p><T q="Only these 4 files" /></p>
+	<h3 class="big">No need to change imports</h3>
+	<p><T q="There are over 30+" /> <T q="Only difference is that" /> <T q="I didn't have to go" /></p>
+	<img class="meme" src={always} alt="It's preact underneath? Always has been" width="888" height="499" loading="lazy" />
+	<h3 class="big">Reduced bundle size</h3>
 	<p><T q="Both of these combined" /> <T q="`preact` is just" /></p>
-	<p><T q="There are over 30+" /> <T q="Only difference is that" /></p>
+	<h3 class="big">Runtime performance</h3>
+	<p><T q="But in macOS Web, I realized" /> <T q="The whole app was" /></p>
+	<p><T q="So when I was done" /></p>
 	<p class="gone big"><T q="Literally **GONE**." /></p>
 	<p><T q="When I hovered over the" /> <T q="When I open" /> <T q="When I switched" /></p>
+	<h3 class="big">Unsung hero</h3>
 	<p><T q="Until now I've been" /> <T q="If I had initialized" /></p>
+	<p><T q="`vite` does everything" /> <T q="It transpiles typescript" /></p>
+	<p><T q="But with vite, it was" /> <T q="And its not just for" /></p>
 </section>
 </Cut>
 
@@ -119,5 +138,41 @@ p {
 	.f > div:nth-child(3):empty {
 		display: block;
 	}
+}
+.app {
+	padding-block: 30px 0;
+}
+.app h2 {
+	font-size: clamp(34px, 4.2cqi, 50px);
+	line-height: 1 !important;
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-top: 24px;
+}
+.meme {
+	width: min(100%, 640px);
+}
+.app h2 ~ h2 {
+	margin-top: 60px;
+}
+.files {
+	padding-top: 0;
+}
+.files > .f:first-child {
+	margin-top: 26px;
+}
+.say p + p {
+	margin-top: 12px;
+}
+h3 {
+	margin-top: 56px;
+	font-size: clamp(30px, 3.6cqi, 44px);
+	line-height: 1 !important;
+}
+h3 + p {
+	margin-top: 14px;
 }
 </style>

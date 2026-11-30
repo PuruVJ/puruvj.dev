@@ -7,6 +7,9 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	import Cut from '#lib/story/Cut.svelte';
 	import T from '#lib/story/T.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import toddler from './toddler-wants.png?url';
+	import tap from './baby-tap.png?url';
+	import baby from './baby.png?url';
 </script>
 
 <Cut slug="life-buckets-water">
@@ -16,15 +19,19 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	<h2 class="big" style="--h: 100%"><span><T q="The one full bucket" /></span></h2>
 	<p><T q="When you are born, you already" /> <T q="That is the time when" /></p>
 	<p><T q="Love, care and" /> <T q="That's it." /></p>
+	<div class="pics"><img src={baby} alt="Full single bucket" width="1034" height="917" loading="lazy" /><img src={tap} alt="Full single bucket with tap dripping there" width="1436" height="1076" loading="lazy" /></div>
+	<p><T q="When you are born, the tap" /></p>
 </section>
 <section class="sec st">
 	<h2 class="big" style="--h: 66%"><span><T q="Two buckets" /></span></h2>
 	<p><T q="Then we start to get" /> <T q="This is when we add" /></p>
+	<div class="pics"><img src={toddler} alt="Somewhat full 2 buckets of Care and Wants" width="1328" height="1043" loading="lazy" /></div>
 	<p><T q="They have plenty of" /> <T q="An average toddler" /> <T q="I do 😄" to="😄" /></p>
 </section>
 <section class="sec st">
 	<h2 class="big" style="--h: 44%"><span><T q="More buckets" /></span></h2>
 	<p><T q="Now you are 12" /> <T q="Suddenly you care" /></p>
+	<p><T q="It splits up into some" /> <T q="You also get 1-2 extra" to="etc." /></p>
 	<p><T q="Every bucket has enough" /></p>
 </section>
 <section class="sec st">
@@ -32,20 +39,39 @@ rule: 'the words are the buckets. they are filled as high as he says: one to the
 	<p><T q="Now you are 20" /> <T q="Now you have a lotttttt" /></p>
 	<p><T q="The tap is now giving" /> <T q="If one of them dries" /></p>
 	<p><T q="So at this point, you are" /> <T q="While the reality is" /></p>
+	<p><T q="This is also the paradox" /></p>
 	<Prop name="bucket" />
 </section>
 <section class="sec st">
+	<h3 class="big">Rule 1: One bucket at a time</h3>
 	<p><T q="If you can manage" /> <T q="It's like genie" /></p>
+	<h3 class="big">Rule 2: More water!!</h3>
+	<p><T q="For every bucket you fill" /> <T q="This makes the next" /></p>
+	<h3 class="big">The secret</h3>
+	<p><T q="Cut down on the non-essential" /> <T q="Just one, even if it" /></p>
 	<h2 class="big pick" style="--h: 6%"><span><T q="Pick one bucket to focus on, and" to="Pick" /> </span><em><T q="one bucket to focus on, and" to="one" /></em><span> <T q="bucket to focus on, and direct" /></span></h2>
 	<p><T q="It'll take a long time" /></p>
 	<p><T q="However, once the one" /> <T q="The tap starts giving" /></p>
-	<p><T q="For every bucket you fill" /> <T q="This makes the next" /></p>
+</section>
+<section class="sec st">
+	<h2 class="big whole"><T q="Choosing to make the bucket" /></h2>
+	<p><T q="You have more water now" /></p>
+	<p><T q="But beware, the buckets have" /></p>
+	<h2 class="big whole"><T q="When the bucket overflows first" /></h2>
+	<p><T q="This is called a balanced" /> <T q="They may never ever" /></p>
+	<p><T q="And now life grants you another" /> <T q="Now you can make sure to keep" /></p>
+	<p><T q="Most people aren't even" /></p>
+	<h2 class="big whole"><T q="Success comes with" /></h2>
 </section>
 <section class="sec st last">
-	<h2 class="big whole"><T q="Choosing to make the bucket" /></h2>
-	<p><T q="eventually you have a giant" /></p>
-	<p><T q="This is called a balanced" /> <T q="They may never ever" /></p>
-	<h2 class="big whole"><T q="Success comes with" /></h2>
+	<h3 class="big">Beginners in programming</h3>
+	<p><T q="They tend to focus on learning" /></p>
+	<div class="hrs"><p><T q="After first 100 hours" to="100 hours" /></p><h2 class="big dom" style="--h: 18%"><span><T q="3 domains maximum" to="3 domains" /></span></h2></div>
+	<div class="hrs"><p><T q="And after 500 hours" to="500 hours" /></p><h2 class="big dom" style="--h: 48%"><span><T q="2 domains maximum" to="2 domains" /></span></h2></div>
+	<div class="hrs"><p><T q="After 1000 hours" to="1000 hours" /></p><h2 class="big dom" style="--h: 100%"><span><T q="1 domain maximum" to="1 domain" /></span></h2></div>
+	<p><T q="This is when you start the journey" /></p>
+	<h3 class="big">Conclusion</h3>
+	<p><T q="It's not the only way, and" /> <T q="But it's a good way" /></p>
 </section>
 </Cut>
 
@@ -113,5 +139,34 @@ em {
 	.st:has(:global(.cut-prop)) {
 		padding-bottom: 60px;
 	}
+}
+h3 {
+	margin-top: 44px !important;
+	font-size: clamp(30px, 3.8cqi, 46px);
+	line-height: 1 !important;
+}
+.st > h3:first-child {
+	margin-top: 0 !important;
+}
+h3 + p {
+	margin-top: 12px;
+}
+.pics {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	margin-top: 24px;
+}
+.pics img {
+	height: clamp(200px, 30cqi, 340px);
+	width: auto;
+	max-width: 100%;
+	object-fit: contain;
+}
+.hrs p {
+	margin-top: 26px;
+}
+.dom {
+	font-size: min(15cqi, 168px);
 }
 </style>

@@ -8,6 +8,10 @@ rule: 'a giant styles with its dot. everything you have to do hangs from the dot
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import three from './photo-3.png?url';
+	import two from './photo-2.png?url';
+	import one from './photo-1.png?url';
+	import demo from './intellisense-demo.gif?url';
 </script>
 
 <Cut slug="css-modules-typescript-intellisense">
@@ -16,24 +20,50 @@ rule: 'a giant styles with its dot. everything you have to do hangs from the dot
 	<h1><T q="Are you a TypeScript user" /></h1>
 	<p class="word"><T q="`styles.` and expect" to="`styles.`" /></p>
 	<div class="list">
+		<Prop name="candy" />
+		<h3>Prerequisites</h3>
+		<p><T q="VSCode has TypeScript built in" /></p>
+		<p><T q="There must be TypeScript" /></p>
+		<p><T q="Well, it is a prerequisite" /></p>
+		<h3>The Best Way</h3>
 		<p><T q="This is the best and most" /> <T q="It is really fast" /> <T q="It just works!!" /></p>
+		<p><T q="No need for them to download" /></p>
 		<Code n={0} lines="1" fold="--save-dev " />
 		<p><T q="Install this little npm" /></p>
 		<Code n={1} fold={'"plugins": [{ '} />
 		<p><T q={"Open up your `tsconfig.json`, and"} to="one liner" />.</p>
+		<h3>Set VSCode TypeScript version</h3>
 		<p class="im"><T q="This one is superrrrrr" /></p>
 		<p><T q="The TypeScript version your VSCode" /></p>
-		<p><T q="Click on <mark>Select TypeScript" /> <T q="Click on <mark>Use Workspace" /></p>
+		<p><T q="Open a `.ts` or" to="option" />:</p>
+		<img src={one} alt="TypeScript version number in VSCode" width="1201" height="174" loading="lazy" />
+		<p><T q="Click on it, and a list" to="very top" />:</p>
+		<img src={two} alt="The list popup" width="1209" height="338" loading="lazy" />
+		<p><T q="Click on <mark>Select TypeScript" /></p>
+		<img src={three} alt="Version choosing list" width="1206" height="261" loading="lazy" />
+		<p><T q="Click on <mark>Use Workspace" /></p>
 		<p class="done big"><T q="In less than 5 minutes." /> <T q="Super simple, right?" /></p>
+		<p><T q="Oh, and in case you were" /></p>
 	</div>
-	<Prop name="candy" />
+	<img class="res" src={demo} alt="Demo of CSS Modules autocompletion" width="1412" height="660" loading="lazy" />
 </section>
 <section class="sec else">
+	<h2 class="big">Honorable Mentions</h2>
 	<p><T q="Here are some more methods" to="guess 😅" />.</p>
-	<p><T q="They were a little slower" to="slower" />. <T q="I am an extreme minimalist." /></p>
+	<h3>VSCode extension</h3>
+	<p><T q="Notice I used the word" to="not same" />.</p>
+	<p><T q="They were a little slower" to="slower" />. <T q="The intellisense wasn't always" /> <T q="I am an extreme minimalist." /></p>
+	<p><T q="But still, this extension" /></p>
+	<h3>typings-for-css-modules-loader</h3>
+	<p><T q="This is a <mark>Webpack" /> <T q="This will do the" /></p>
+	<h3>The CLI</h3>
+	<p><T q="There's a CLI out there" /> <T q="Though OFC, it only" /></p>
+	<h3>For Sass</h3>
+	<p><T q="Its again a CLI" to="(https://github.com/skovy/typed-scss-modules)" />.</p>
 	<p><T q="This approach is good, but" /></p>
+	<h3>Manually</h3>
 	<p class="god big"><T q="God forbid if you have" /></p>
-	<p><T q="If you change something" /></p>
+	<p><T q="It involves making a" /> <T q="If you change something" /></p>
 </section>
 </Cut>
 
@@ -117,6 +147,55 @@ h1 {
 		position: relative;
 		left: 0;
 		bottom: 0;
+	}
+}
+h3 {
+	margin: 34px 0 12px;
+	font: 500 clamp(22px, 2.3cqi, 27px) / 1.15 var(--mono);
+	letter-spacing: -0.06em;
+	overflow-wrap: anywhere;
+}
+h3::before {
+	content: '.';
+	color: var(--st-hot);
+}
+.list {
+	position: relative;
+}
+.list h3:first-of-type {
+	margin-top: 0;
+}
+.ask .list :global(.cut-prop) {
+	left: calc(40px - var(--in));
+	bottom: auto;
+	top: 20px;
+	position: absolute;
+}
+img {
+	display: block;
+	width: calc(100% + var(--in, 0px));
+	height: auto;
+	margin: 0 0 26px calc(-1 * var(--in, 0px));
+}
+.ask > .res {
+	--in: 0px;
+	margin-top: 20px;
+}
+.else h2 {
+	font-size: clamp(34px, 4.2cqi, 50px);
+	line-height: 1 !important;
+}
+.else h3 {
+	margin-bottom: 0;
+}
+.else h3 + p {
+	margin-top: 8px;
+}
+@container (max-width: 999px) {
+	.ask .list :global(.cut-prop) {
+		position: relative;
+		left: 0;
+		top: 0;
 	}
 }
 </style>

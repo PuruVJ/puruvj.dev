@@ -8,6 +8,8 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import phobia from './bundlephobia-framer-motion.png?url';
+	import unmin from '../2021-04-16-move-to-css-modules-from-styled-components/unmin-styled-comps-code.png?url';
 </script>
 
 <Cut slug="macos-react-to-svelte">
@@ -19,19 +21,39 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 </section>
 <section class="sec era">
 	<div class="n" style="--kb: 146"><small>React</small>146KB</div>
+	<h3 class="big">Early days (React)!</h3>
 	<p><T q="It loaded <mark>146KB" /> <T q="So much stuff for so" /></p>
+	<Code n={0} />
 	<p><T q="Then I had an accident" /> <T q="I was so bored out of" /></p>
 	<div class="n" style="--kb: 120"><small>React, on Vite</small>120KB</div>
+	<p><T q="I replaced Snowpack(Bundler" /> <T q="I replaced the existing JSS" /></p>
 	<p><T q="That brings us to" to="JS." /> <T q="I was still not" /> <T q="The app felt slow" /></p>
 	<p><T q="Then, I did something" to="**Preact**" />. <T q="The site got fast." /> <T q="Animations lost" /> <T q="Menus opened" /></p>
+	<h3 class="big">The era of Preact</h3>
+	<p><T q="I just had to install" /> <T q="It just worked." /></p>
+	<p><T q="React + React DOM is" /> <T q="Preact Core + Compat" /></p>
+	<p><T q="This was great, but" to="dependencies." /></p>
+	<Code n={1} />
 	<div class="n" style="--kb: 85"><small>Preact, CSS Modules</small>85KB</div>
+	<h3 class="big">Goodbye styled-components 🏳️</h3>
+	<p><T q="Well, first thing, CSS-in-JS" to="raw CSS" />. <T q="2nd, `styled-components` added" /></p>
+	<p><T q="But with styled-components, because" /></p>
+	<img src={unmin} alt="Unminified Styled components output" width="1920" height="1080" loading="lazy" />
 	<p><T q="And the most important one" to="minify." /> <T q="So it was then that I" to="CSS Modules**" />. <T q="It took the JS size" /></p>
+	<Code n={2} />
+	<p><T q="That's a lot of reduction" /></p>
 	<div class="n" style="--kb: 62"><small>Preact, code splitting</small>62KB</div>
-	<p><T q="The components that aren't" /> <T q="This brought the initial" /></p>
+	<h3 class="big">Go Code splitting!</h3>
+	<p><T q="The components that aren't" /> </p>
+	<Code n={3} lines="9-21" mark="lazy" />
+	<p><T q="This brought the initial" /></p>
 	<p><T q="Until 12th August" /></p>
+	<h3 class="big">Svelte: The golden age</h3>
+	<p><T q="I began migrating on" /> <T q="Finally completed by" /></p>
 	<div class="n hot" style="--kb: 28.5"><small>Svelte</small>28.5KB</div>
 	<p><T q="Initial bundle size went" /> <T q="That's less than half" /></p>
 	<p><T q="For reference, the current" to="November version" />.</p>
+	<p><T q="With the previous version, the dock" /> <T q="After I moved to Svelte" /> <T q="**Fully gone!**" /></p>
 </section>
 <section class="sec proc">
 	<p class="lie big"><T q="The process of migrating" /></p>
@@ -40,12 +62,38 @@ rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
 	<Code n={4} />
 	<p><T q="became this in" to="svelte" />.</p>
 	<Code n={5} />
+	<p><T q="Literally got rid of" /></p>
+	<h3 class="big">But what about Global state?</h3>
+	<p><T q="After searching long" to="😍😍**" /></p>
+	<Code n={6} />
 	<p><T q="I copied the `atom`s" /></p>
+	<h3 class="big">What about Styles?</h3>
+	<p><T q="Because Styles were just" /></p>
+	<p><T q="This whole process was so" /></p>
+	<h2 class="big">Observations</h2>
+	<h3 class="big">Svelte Code is much simpler</h3>
+	<p><T q="I tweeted a little part" to="of it" />.</p>
+	{@html '<p class="tweet"><a href="https://x.com/i/status/1425866919853260800">view the post on x ↗</a></p>'}
+	<p><T q="Every single component in" /> <T q="The number of files" /></p>
+	<h3 class="big">Svelte Motion = 🔥</h3>
+	<p><T q="Previously I was using Framer" /> <T q="But there's just one" to="small 🥲" /></p>
+	<div class="n" style="--kb: 32"><small>Framer Motion, gzip</small>32KB</div>
+	<img src={phobia} alt="Framer Motion bundlephobia size. Gzip size = 32KB" width="1376" height="760" loading="lazy" />
+	<p><T q="There's only the **right" /></p>
+	<p><T q="Animating that with Framer" to="like this" />.</p>
+	<Code n={7} />
+	<p><T q="All these can be condensed" to="declarative." /></p>
 	<h2 class="big"><T q="I'm a JS guy" /></h2>
 	<p><T q="I see the world as cause" /> <T q="You click, something" /></p>
+	<p><T q="Doing the same thing" to="programmatic" />.</p>
 	<Code n={8} lines="8-16" mark="await" />
 	<p><T q="I **tell** the program" /></p>
+	<h3 class="big">Those transitions 😍</h3>
+	<p><T q="This is nearly impossible" /> <T q="Now, when you close" /></p>
+	<Code n={9} />
+	<p><T q="Now there's a really nice" /> <T q="I see this as an absolute" to="Professor Hulk" />.</p>
 	<h2 class="big"><T q="A lot of React developers" /></h2>
+	<p><T q="Yes, less control" /></p>
 </section>
 </Cut>
 
@@ -122,5 +170,31 @@ h2 {
 	.start p {
 		max-width: 26em;
 	}
+}
+h3 {
+	margin-top: 40px;
+	font-size: clamp(28px, 3.2cqi, 40px);
+	line-height: 1 !important;
+}
+.n + h3 {
+	margin-top: 26px;
+}
+.era :global(.cut-code) {
+	margin-top: 18px;
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-top: 20px;
+}
+.proc h2 + h3 {
+	margin-top: 20px;
+}
+.proc :global(.xpost) {
+	margin-top: 22px;
+}
+.proc img {
+	width: min(100%, 760px);
 }
 </style>
