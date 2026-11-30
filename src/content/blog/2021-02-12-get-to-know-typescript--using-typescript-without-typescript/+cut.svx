@@ -222,6 +222,7 @@ img.demo {
 }
 .doc :global(.xpost) {
 	margin: 26px 0 0 var(--in);
-	max-width: calc(100% - var(--in) - 6px);
+	max-width: calc(100% - var(--in) - 6px) !important;
+	box-sizing: border-box;
 }
 </style>

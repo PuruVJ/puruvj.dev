@@ -17,14 +17,17 @@ rule: 'every other trick is small print, three across. then the one to take away
 	<p><T q="The level of this article" /> <T q="You only have to copy" /></p>
 </section>
 <section class="sec small">
-	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div><div><Code n={0} lines="8" /></div>
-	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div><div><Code n={1} lines="8" /></div>
-	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div><div><Code n={2} lines="8" /></div>
-	<div class="words"><h2>Record</h2><p><T q="It's simply a way to" /></p></div><div><Code n={3} lines="13-14" /></div>
-	<div class="words"><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p></div><div><Code n={6} fold="= " /></div>
-	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div><div><Code n={8} fold="=> " /></div>
-	<div class="words"><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p></div><div><Code n={12} /></div>
-	<div class="words"><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p></div><div><Code n={17} /></div>
+	<h3 class="big all">In-built types 🥱</h3>
+	<div class="words"><h2>Pick</h2><p><T q="It allows to pick" to="brand new type" />.</p></div><div><Code n={0} lines="8-14" /></div>
+	<div class="words"><h2>Partial</h2><p><T q="If you have a type/interface" to="this is it" />.</p></div><div><Code n={1} lines="8-16" /></div>
+	<div class="words"><h2>Readonly</h2><p><T q="Think of it as a `const`" /></p></div><div><Code n={2} lines="8-13" /><p><T q="Trying to modify any" /></p></div>
+	<div class="words"><h2>Record</h2><p><T q="I also wanted to be presented" /> <T q="It's simply a way to" /></p></div><div><Code n={3} /></div>
+	<h3 class="big all">Juicy stuff 😋</h3>
+	<div class="words"><h2>ArrayElement</h2><p><T q="Suppose you have an" /></p></div><div><Code n={4} /><p><T q="Here's how to use it" to="it" />:</p><Code n={5} /><p><T q="There's a bit simpler" /></p><Code n={6} fold="= " /></div>
+	<div class="words"><h2>UnwrapPromise</h2><p><T q="Ever wanted to retrieve" /></p></div><div><Code n={7} /><p><T q="The solution is to once" to="infer`" />.</p><Code n={8} fold="=> " /><Code n={9} /></div>
+	<div class="words"><h2>UnionFromTuple</h2><p><T q="We can automate the" to="generation" />.</p></div><div><Code n={11} /><p><T q="The whole codebase breaks" /></p><Code n={12} /><p><T q="And here's the universal" to="helper" />:</p><Code n={13} /><Code n={14} /></div>
+	<div class="words"><h2>KeysOfObject</h2><p><T q="If I add an extra key-value" /></p></div><div><Code n={16} fold="= " /><Code n={17} /><p><T q="This will be equal" to="to" />:</p><Code n={18} /></div>
+	<div class="words"><h2>PromiseLike</h2></div><div><p><T q="`Promise` interface comes" /> <T q="But sometimes, you wanna create" /></p></div>
 	<div class="words"><h2>BreakPromise</h2><p><T q="You could rename" /> <T q="Doesn't affect the code" /></p></div><div></div>
 </section>
 <section class="sec huge">
@@ -119,6 +122,24 @@ h1 {
 		position: absolute;
 		right: var(--m);
 		top: -70px;
+	}
+}
+.small h3 {
+	margin-top: 14px !important;
+	font-size: clamp(30px, 3.4cqi, 42px);
+}
+.small :global(.cut-code + .cut-code) {
+	margin-top: 12px;
+}
+.small .words + div p {
+	margin: 12px 0 8px;
+}
+.small .words + div p:first-child {
+	margin-top: 0;
+}
+@container (min-width: 1000px) {
+	.all {
+		grid-column: 1 / -1;
 	}
 }
 </style>

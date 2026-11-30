@@ -30,6 +30,7 @@ rule: 'a list of twelve is one long line. a chunk is a line as tall as it is ful
 	<div class="step"><p><T q="`.fill()` simply fills" /> <T q="The example above would" /></p><Code n={3} lines="8" hot={[8]} /></div>
 	<div class="step"><p><T q="`.map()` We're" /> <T q="`splice` removes a chunk" to="`.map`" /></p><Code n={3} lines="9" hot={[9]} /></div>
 	<div class="step"><p><T q="Lastly, notice we're" /> <T q="This is required to" /></p><Code n={3} lines="6" hot={[6]} /></div>
+	<div class="step ex"><p><T q="Let's see how `splice`" /></p><Code n={4} /><p><T q="`splice` mutated" /> <T q="That's what would happen" /></p><Code n={5} hot={[5]} /><p><T q="`chunks` would remove" /> <T q="However due to cloning" /></p></div>
 </section>
 <section class="sec go"><h2 class="big"><T q="Go chunk it up" /></h2></section>
 </Cut>
@@ -103,5 +104,10 @@ h1 :global(code) {
 	.rows {
 		padding-bottom: 190px;
 	}
+}
+.ex :global(.cut-code) {
+	--code: 18px;
+	line-height: 1.7;
+	margin-bottom: 22px;
 }
 </style>

@@ -15,6 +15,7 @@ rule: 'the three lines fill the screen, and the only red is the braces with noth
 	<time class="when">2021.01.18</time>
 	<h1><T title /></h1>
 	<p><T q="Here's a very simple trick" /></p>
+	<p><T q="NodeJS >= v10" to="LTS." /> <T q="Working knowledge of" to="`async await`." /></p>
 	<div class="code"><Code n={0} lines="3-4" /><Code n={0} lines="5" hot={[5]} /></div>
 	<Prop name="folder" />
 	<div class="why"><p><T q="That means there's a fair" /> <T q="We don't want that" to="do we?" /></p><p><T q="So if `mkdir` works" /></p><p><T q="But if it throws" /> <T q="Simple!" to="Simple!" /></p></div>

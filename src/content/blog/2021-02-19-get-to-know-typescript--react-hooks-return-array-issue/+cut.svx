@@ -8,6 +8,7 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import err from './error-array-type.gif?url';
 </script>
 
 <Cut slug="get-to-know-typescript--react-hooks-return-array-issue">
@@ -17,8 +18,11 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	<Code n={0} />
 	<p><T q="It's clearly visible" /></p>
 	<p class="until big"><T q="**Until you try to use" to="hook 😈**" /></p>
+	<Code n={1} lines="3-10" hot={[9]} />
+	<p><T q="You create a function to" to="this hook" />.</p>
 	<Code n={2} />
 	<p><T q="And you run into a weird" to="error" />.</p>
+	<img src={err} alt="Array type weird error" width="1368" height="246" loading="lazy" />
 	<Code n={3} lines="1-2" />
 	<h1 class="big"><T q="That's weird. Why" /> <T q="Why is that happening?" /></h1>
 	<p><T q="If you see closely, the" to="showed as" />.</p>
@@ -35,10 +39,17 @@ rule: 'two that look the same, one under the other, set huge. only their types, 
 	<Code n={9} />
 	<Code mine="[number, string, boolean]" lang="ts" hot={[1]} />
 	<p><T q="Tuples, on the other" /> <T q="That means, in the order" /></p>
+	<h2 class="big">Defining a tuple type</h2>
+	<p><T q="Just specify the types" /></p>
+	<div class="def"><Code n={10} fold=": " /></div>
 </section>
 <section class="sec fix">
+	<h2 class="big">(TLDR) Solution</h2>
+	<h3 class="big">Option 1</h3>
 	<p><T q="Make this function's" to="Tuple</mark>" />.</p>
 	<Code n={4} lines="5" mark="string" />
+	<p><T q="This will return a Tuple" /></p>
+	<h3 class="big">Option 2</h3>
 	<p><T q="This is the less verbose" /></p>
 	<Code n={5} lines="8" mark="as,const" />
 	<p><T q="In this case, it makes" /> <T q="This will work perfectly." /></p>
@@ -107,5 +118,31 @@ h1 {
 		right: var(--m);
 		bottom: -70px;
 	}
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-block: 18px;
+}
+h2 {
+	margin-top: 60px !important;
+	font-size: clamp(34px, 4.2cqi, 50px);
+	line-height: 1 !important;
+}
+.fix h2 {
+	margin-top: 0 !important;
+}
+h3 {
+	margin-top: 26px !important;
+	font-size: clamp(26px, 2.9cqi, 36px);
+	line-height: 1 !important;
+}
+h2 + p,
+h3 + p {
+	margin-top: 12px;
+}
+.def :global(.cut-code) {
+	--code: 60px;
 }
 </style>

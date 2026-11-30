@@ -25,6 +25,8 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<Code n={4} hot={[2, 3, 4]} />
 </section>
 <section class="sec tear">
+	<h3>Processing the data</h3>
+	<p><T q="[front-matter]" to="the metadata" />. <T q="[markdown-it]" to="into html" />.</p>
 	<p><T q={"`front-matter` takes in"} /></p>
 	<Code n={5} fold="description: " hot={[3, 4, 5]} />
 	<p><T q="And the `body` is the" /></p>
@@ -34,6 +36,8 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<p><T q="Now we can use markdown-it" /></p>
 	<Code n={6} hot={[3]} />
 	<h2 class="big">This is a heading</h2>
+	<p><T q="Now we have the rendered html" to="JSON file" />:</p>
+	<Code n={7} mark="body" />
 	<p><T q="Then in our main Stencil" /> <T q="Easy Peasy." to="Easy Peasy." /></p>
 </section>
 <section class="sec wait">
@@ -42,6 +46,16 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 	<p><T q="These are good libraries." /> <T q="They just lack one" to="consistency." /> <T q="Nothing beats VS Code" /></p>
 	<p><T q="Aha! There is" to="There is a way." /> <T q="Take my word, this" /> <T q="It's syntax highlighting" to="Config files." /></p>
 	<Code n={8} lines="5-15" mark="codeToHtml" />
+	<h3>Structure</h3>
+	<div class="sk">
+		<b>---</b>
+		<p><T q="**title**: The" to="🙄)" /></p>
+		<p><T q="**description**: The" to="blog post." /></p>
+		<p><T q="**date**: The" to="written." /></p>
+		<p><T q="**cover_image**: This" to="blog post." /> <T q="It is used for social" to="cards." /></p>
+		<p><T q="**published**: If" to="to `true`" /></p>
+		<b>---</b>
+	</div>
 	<p><T q="There is some more dark" /></p>
 </section>
 </Cut>
@@ -149,5 +163,39 @@ rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mo
 		right: var(--m);
 		bottom: 20px;
 	}
+}
+h3 {
+	margin: 30px 0 0;
+	font: 600 clamp(26px, 3.2cqi, 40px) / 1 var(--sans);
+	letter-spacing: -0.04em;
+}
+.tear h3 {
+	margin: 0 0 14px;
+}
+.tear p + p {
+	margin-top: 14px;
+}
+.cooked :global(.cut-code.pane) {
+	--code: 18px;
+}
+.wait h3 {
+	margin-top: 60px;
+}
+.sk {
+	margin-block: 22px 34px;
+}
+.sk b {
+	display: block;
+	font: 400 20px/1.5 var(--mono);
+	color: var(--ink-3);
+}
+.wait .sk p {
+	margin-top: 8px;
+	max-width: 40em;
+	font: 400 19px/1.5 var(--mono);
+	letter-spacing: -0.045em;
+}
+.sk p :global(strong) {
+	color: var(--st-hot);
 }
 </style>
