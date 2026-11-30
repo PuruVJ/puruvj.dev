@@ -1,50 +1,49 @@
 {
 	"name": "puruvj.dev",
 	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
 	"version": "0.0.1",
+	"private": true,
 	"scripts": {
-		"dev": "astro dev",
-		"start": "astro dev",
-		"build": "astro build",
-		"preview": "astro preview",
-		"astro": "astro"
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"stats": "node scripts/stats.ts",
+		"stats:seed": "node scripts/stats.ts && cp node_modules/.cache/puru-stats/stats.json src/lib/stats/seed.json",
+		"resume": "node scripts/resume/build.ts"
 	},
 	"dependencies": {
-		"@fontsource-variable/comfortaa": "^5.2.8",
-		"@fontsource-variable/jetbrains-mono": "^5.2.8",
-		"@fontsource/atkinson-hyperlegible": "^5.2.8",
-		"@mdi/js": "^7.4.47",
-		"astro-og-canvas": "^0.11.1",
-		"astro-tweet": "^0.0.6"
+		"@dimforge/rapier3d": "0.19.3",
+		"@fontsource-variable/instrument-sans": "^5.3.0",
+		"@fontsource/ibm-plex-mono": "^5.3.0",
+		"@ogygia/content": "0.16.1",
+		"@ogygia/image": "0.16.1",
+		"ogygia": "0.16.1",
+		"sharp": "^0.35.5",
+		"three": "0.187.0",
+		"valibot": "^1.5.0"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.9",
-		"@astrojs/markdown-remark": "7.2.0",
-		"@astrojs/mdx": "^6.0.2",
-		"@astrojs/rss": "^4.0.18",
-		"@astrojs/svelte": "^8.1.2",
-		"astro": "^6.4.4",
-		"canvaskit-wasm": "^0.41.1",
-		"hastscript": "^9.0.1",
-		"lightningcss": "^1.32.0",
-		"rehype-autolink-headings": "^7.1.0",
-		"rehype-external-links": "^3.0.0",
-		"rehype-slug": "^6.0.0",
-		"sharp": "^0.34.5",
-		"svelte": "^5.56.2",
-		"typescript": "^6.0.3"
+		"@resvg/resvg-js": "^2.6.2",
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@types/node": "^26.6.11",
+		"@types/three": "0.187.0",
+		"satori": "^0.63.2",
+		"shiki": "^4.6.0",
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.0"
 	},
 	"pnpm": {
-		"overrides": {
-			"sharp": "^0.34.0"
-		},
 		"onlyBuiltDependencies": [
-			"esbuild",
-			"sharp"
-		],
-		"patchedDependencies": {
-			"astro-tweet@0.0.6": "patches/astro-tweet@0.0.6.patch"
-		}
+			"esbuild"
+		]
 	},
 	"packageManager": "pnpm@10.22.0+sha512.bf049efe995b28f527fd2b41ae0474ce29186f7edcb3bf545087bd61fbbebb2bf75362d1307fda09c2d288e1e499787ac12d4fcb617a974718a6051f2eee741c"
 }

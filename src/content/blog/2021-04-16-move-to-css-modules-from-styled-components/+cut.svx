@@ -1,0 +1,142 @@
+---
+idea: 'the css was living inside the javascript. pulled out, the bundle lost 60KB, and it cost a great api'
+rule: 'first the css is red inside the js. then js is down one side and css down the other'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="move-to-css-modules-from-styled-components">
+<section class="sec mix">
+	<time class="when">2021.04.16</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="Styled Components is a radical" to="React components" />. <T q="All your CSS lives" /></p>
+	<Code n={0} hot={[6, 7]} />
+	<p><T q="Need dynamic prop based" /></p>
+	<Code n={1} lines="5-8" hot={[6, 7]} />
+	<p class="lead"><T q="But this is where it starts" /></p>
+</section>
+<section class="sec heavy">
+	<h2 class="sub">CSS injected by JS</h2>
+	<p><T q="All of this CSS still" /></p>
+	<h2 class="big"><T q="<mark>JavaScript is HEAVY!!!</mark>" to="</mark>" /></h2>
+	<p><T q="It takes quite some CPU" /> <T q="That's way too much" /></p>
+	<h3 class="sub">CSS not minified</h3>
+	<p><T q="As these aren't CSS to" /> <T q="Make them as small" to="smaller" />.</p>
+	<h3 class="sub">Why not use the babel plugin? 🤨</h3>
+	<p><T q="But it wasn't working for me" /></p>
+	<h3 class="sub">Performance had become important</h3>
+	<p><T q="The dock animation was" /> <T q="And the most obvious" /></p>
+	<Prop name="scissors" />
+</section>
+<section class="sec apart">
+	<h2 class="sub wide">CSS Modules</h2>
+	<p class="wide"><T q="CSS Modules are a slightly-less" /> <T q="Its basically separate CSS" /></p>
+	<div><Code n={3} /></div>
+	<div><Code n={4} hot={[4, 5]} />
+		<b class="tag">generated</b>
+		<Code n={5} lines="3-6" /></div>
+	<h2 class="sub wide">Did it work? Absolutely!!</h2>
+	<p class="wide say big"><T q="JS lives in js files" to="its own file" />.</p>
+	<p class="wide"><T q="Only the classes are applied" /></p>
+</section>
+<section class="sec cost">
+	<h2 class="big"><T q="This total maneuver" to="bundles" />.</h2>
+	<p><T q="If you have been coding for" /></p>
+	<h2 class="big">What did it cost?</h2>
+	<p class="lead"><T q="I lost something" to="design." /></p>
+	<p><T q="Writing styles in Styled" /> <T q="The API design is" /> <T q="If you aren't using a style" /></p>
+	<p><T q="As you can see, the prop values" /></p>
+	<b class="tag">styled components</b>
+	<Code n={6} lines="14-20" />
+	<b class="tag">css modules</b>
+	<Code n={7} lines="18-28" />
+	<p><T q="This method is good too" /></p>
+	<p><T q="In future, I might try" to="(https://linaria.dev/)" />.</p>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 32em;
+	margin-top: 20px;
+}
+.mix {
+	padding-block: 60px 20px;
+}
+h1 {
+	margin-top: 22px !important;
+	max-width: 8em;
+	font-size: clamp(39px, 5.8cqi, 72px);
+}
+.mix :global(.cut-code) {
+	--code: 26px;
+	margin-top: 16px;
+}
+.heavy {
+	padding-block: 40px;
+}
+h2 {
+	margin-top: 40px !important;
+	font-size: clamp(36px, 5.3cqi, 67px);
+}
+.heavy h2 {
+	font-size: min(13.6cqi, 150px);
+	margin-left: -0.03em !important;
+}
+.heavy h2 :global(mark) {
+	background: none;
+	padding: 0;
+	margin: 0;
+}
+.heavy :global(.cut-prop) {
+	--prop: clamp(240px, 34cqi, 420px);
+	position: relative;
+	margin-left: auto;
+}
+.apart {
+	display: grid;
+	gap: 26px;
+	padding-block: 30px;
+}
+.apart :global(.cut-code) {
+	--code: 21px;
+}
+.apart .wide {
+	margin: 0;
+}
+.say {
+	max-width: none;
+	font-size: clamp(31px, 4.4cqi, 53px) !important;
+	line-height: 0.92 !important;
+}
+.cost {
+	padding-block: 20px 96px;
+}
+.lead {
+	font-size: clamp(26px, 3.4cqi, 39px);
+	line-height: 1.05;
+}
+.cost :global(.cut-code) {
+	--code: 22px;
+	margin-block: 16px 20px;
+}
+@container (min-width: 1000px) {
+	.heavy :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: 20px;
+	}
+	.apart {
+		grid-template-columns: 1fr 1fr;
+		--cw: calc((var(--w) - 26px) / 2);
+	}
+	.apart .wide {
+		grid-column: 1 / -1;
+	}
+}
+</style>

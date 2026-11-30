@@ -1,0 +1,163 @@
+---
+idea: 'what you write and what it compiles to are the same line, but for a dot'
+rule: 'every piece of code says which side of the compiler it is on. the last pair is letter over letter, and what was added is red'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="svelte-5-magic-debunked">
+<section class="sec four">
+	<time class="when">2025.06.28</time>
+	<h1 class="big"><T title /></h1>
+	{@html '<p class="tweet"><a href="https://x.com/i/status/1938263236656164877">view the post on x ↗</a></p>'}
+	<p><T q="For years, people have" /> <T q="And honestly? With" to="honestly?" /> <T q="With Svelte 4, they weren't" /></p>
+	<p class="lead"><T q="Take this innocent-looking" to="component" />:</p>
+	<b class="tag">you write</b>
+	<Code n={0} lines="1-8" />
+	<p class="lead"><T q="Now brace yourself for" to="spits out" />:</p>
+	<b class="tag">svelte 4 makes it into</b>
+	<div class="wall"><Code n={1} lines="15-44" /><Code n={1} lines="46-59" mark="$$invalidate" /></div>
+	<p class="lead"><T q="What in the Sam" /> <T q="The compiler has essentially" /></p>
+	<p><T q="The compiler was essentially" /></p>
+	<h2 class="sub"><T q="Essentially giving birth" to="hack" /></h2>
+	<Code n={2} lines="3-4" hot={[4]} />
+	<Prop name="tophat" />
+</section>
+<section class="sec five">
+	<h2 class="big"><T q={`Svelte 5's "magic"`} /></h2>
+	<p class="lead"><T q="Now, let's look at the exact" to="Svelte 5" />:</p>
+	<b class="tag">you write</b>
+	<Code n={3} lines="1-8" mark="$state" />
+	<p class="lead"><T q="And here's what it compiles" to="compiles to" />:</p>
+	<b class="tag">svelte 5 makes it into</b>
+	<Code n={4} lines="4-20" mark="$" />
+	<p class="lead"><T q="Hold up." /> <T q="That's... actually" to="readable?" /></p>
+	<p><T q="Here's the beautiful part" to="by hand." /></p>
+	<div class="turn">
+		<p class="lead"><T q="When you write:" to="write" />:</p>
+		<Code n={8} lines="1-2" />
+		<p class="lead"><T q="The compiler performs a" to="transformation" />:</p>
+		<Code n={9} lines="1-2" mark="$,set" />
+	</div>
+	<h2 class="big"><T q="That's it. No complex" to="That's it." /></h2>
+	<p><T q="No complex dependency" /> <T q="Just a simple, predictable" /></p>
+</section>
+<section class="sec same">
+	<h2 class="sub">The Familiar Faces: This Isn't New</h2>
+	<p class="lead"><T q="This is essentially the same" to="for years" />.</p>
+	<div class="club">
+		<b class="tag">react</b><Code n={5} lines="1" />
+		<b class="tag">solid</b><Code n={6} lines="1" />
+		<b class="tag">angular</b><Code n={7} lines="1" />
+		<b class="tag">svelte 5</b><Code n={3} lines="2" hot={[2]} />
+	</div>
+	<h2 class="sub">The Svelte 4 vs Svelte 5 Reactivity Showdown</h2>
+	<div class="vs"><b class="tag">svelte 4</b><b class="tag">svelte 5</b><p><T q="Uses compile-time" to="tracking" /></p><p><T q="Runtime reactivity" to="primitives" /></p><p><T q="Sometimes surprising" to="edge cases" /></p><p><T q="Predictable behavior" to="frameworks" /></p><p><T q="Hard to reason about" to="code" /></p><p><T q="Generated code is" to="debuggable" /></p></div>
+	<h2 class="big"><T q="The magic isn't in" /></h2>
+	<p><T q="That's the best kind" /></p>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 34em;
+	margin-top: 18px;
+}
+.lead {
+	margin-top: 40px;
+}
+.four {
+	padding-block: 60px 30px;
+}
+h1 {
+	margin-top: 22px !important;
+	max-width: 11em;
+	font-size: clamp(44px, 6.4cqi, 80px);
+}
+/* which side of the compiler the code under it is on */
+.tag {
+	display: block;
+	margin: 14px 0 8px;
+	font: 400 14px var(--mono);
+	color: var(--ink-2);
+}
+.wall {
+	display: grid;
+	gap: 16px;
+	--code: 15px;
+}
+.four :global(.cut-prop) {
+	--prop: clamp(240px, 30cqi, 380px);
+	position: relative;
+	display: block;
+	margin: 20px 0 0 auto;
+}
+.five {
+	padding-block: 40px 30px;
+}
+h2 {
+	margin-block: 20px !important;
+	max-width: 13em;
+	font-size: clamp(38px, 5cqi, 62px);
+	line-height: 0.95 !important;
+}
+.turn {
+	margin-block: 60px 50px;
+}
+/* both pairs at one size, the longer one's, so letter stands over letter */
+.turn :global(.cut-code) {
+	--n: 29 !important;
+	--code: 46px;
+	margin-top: 10px;
+	line-height: 1.5;
+	white-space: pre !important;
+	font-size: min(46px, calc(var(--w) / 17.6)) !important;
+}
+.same {
+	padding-block: 30px 96px;
+}
+.club {
+	display: grid;
+	grid-template-columns: 1fr;
+	margin-block: 20px 30px;
+	--code: 26px;
+}
+.club :global(.cut-code) {
+	line-height: 1.5;
+}
+@container (min-width: 1000px) {
+	.wall {
+		--cw: calc(var(--w) / 2 - 8px);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		align-items: start;
+	}
+	.club {
+		grid-template-columns: 160px 1fr;
+		align-items: baseline;
+		row-gap: 10px;
+		--cw: calc(var(--w) - 160px);
+	}
+	.club .tag {
+		margin: 0;
+	}
+	.four :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: -40px;
+	}
+}
+.vs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px clamp(16px, 4cqi, 56px);
+	margin-block: 14px 60px;
+}
+.vs p {
+	margin: 0;
+}
+</style>

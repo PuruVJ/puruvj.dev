@@ -1,0 +1,147 @@
+---
+idea: 'fonts can come late: the page works without them, and puts them on when they arrive'
+rule: 'the page is in the system fonts until the line that swaps rel to stylesheet, and in its own fonts after it'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="google-fonts-prefetch">
+<section class="sec comic">
+	<span class="when kick">2020.06.05&ensp;<T title /></span>
+	<p class="c1"><T q="You. Yes you" /> <T q="Yes you, who" /></p>
+	<h1><T q="Use Comic Sans" /></h1>
+	<p class="sys"><T q="Just Kidding." /> <T q="Use as many fonts" /></p>
+</section>
+<section class="sec sys prob">
+	<p class="lead"><T q="but the prebuilt system" to="decade ago." /></p>
+	<Prop name="type" />
+	<div><p><T q="But, if you look at stats" /></p><p><T q="In US, 60KB" /></p></div>
+</section>
+<section class="sec sys hint">
+	<p><T q="We are going to use the amazing" /></p>
+	<Code n={0} />
+	<p><T q="This tag simply loads" /> <T q="This loading happens" /></p>
+	<p class="lead"><T q="If the browser's data saver" /></p>
+</section>
+<section class="sec sys swap">
+	<p><T q="Instead of loading them" to="way" /></p>
+	<Code n={2} fold="googleapis.com/" />
+	<p><T q="We do it like this" to="this" /></p>
+	<Code n={3} fold="googleapis.com/" hot={[5]} />
+</section>
+<section class="sec on">
+	<h2 class="big"><T q="The `onload` will fire when" /></h2>
+	<div><p><T q="If somehow, due to" /></p><p><T q="Doesn't load the fonts if" /></p><p><T q="They will thank you" /></p></div>
+</section>
+</Cut>
+
+<style>
+.comic {
+	padding-block: 64px 30px;
+}
+.c1,
+h1 {
+	font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', 'Comic Neue', cursive;
+}
+.c1 {
+	margin-top: 22px !important;
+	font-size: clamp(22px, 2.6cqi, 30px);
+	max-width: 22em;
+}
+h1 {
+	margin: 18px 0 0;
+	font-size: clamp(48px, 8.6cqi, 108px);
+	line-height: 0.98;
+	font-weight: 400;
+	letter-spacing: -0.02em;
+}
+.sys,
+.sys :global(code) {
+	font-family: Arial, Helvetica, sans-serif !important;
+	letter-spacing: 0 !important;
+}
+.sys p {
+	letter-spacing: 0;
+}
+.sys :global(.cut-code),
+.sys :global(.cut-code code) {
+	font-family: 'Courier New', Courier, monospace !important;
+	letter-spacing: -0.02em;
+}
+.sys :global(.cut-code) {
+	--code: 20px;
+	font-size: max(13px, min(var(--code), calc(var(--cw) / (var(--n) * 0.6)))) !important;
+}
+.comic .sys {
+	margin-top: 26px;
+	max-width: 30em;
+}
+.prob {
+	padding-block: 60px 20px;
+}
+.lead {
+	font-size: clamp(26px, 3.4cqi, 39px);
+	line-height: 1.08;
+	max-width: 17em;
+}
+.prob :global(.cut-prop) {
+	--prop: clamp(230px, 28cqi, 360px);
+	position: relative;
+	margin: 20px 0;
+}
+.prob p + p,
+.hint p,
+.on p {
+	margin-top: 16px;
+	max-width: 28em;
+}
+.hint {
+	padding-block: 50px;
+}
+.hint :global(.cut-code) {
+	--code: 52px;
+	margin-block: 20px;
+}
+.hint .lead {
+	margin-top: 30px;
+	max-width: 19em;
+}
+.swap :global(.cut-code) {
+	margin-block: 14px 34px;
+}
+.on {
+	padding-block: 24px 96px;
+}
+.on h2 {
+	font-size: clamp(31px, 4.9cqi, 64px);
+	line-height: 0.92;
+}
+.on h2 :global(code) {
+	font-size: 0.8em;
+}
+.on div {
+	margin-top: 34px;
+}
+@container (min-width: 1000px) {
+	.prob {
+		display: grid;
+		grid-template-columns: 380px 1fr;
+		column-gap: 60px;
+		align-items: center;
+	}
+	.prob .lead {
+		grid-column: 1 / -1;
+		max-width: 21em;
+	}
+	.on div {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 48px;
+	}
+}
+</style>

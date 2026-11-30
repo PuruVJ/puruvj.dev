@@ -1,0 +1,399 @@
+/* what every design has in common. everything else is the design's own (its +cut.svx) */
+.cut {
+	grid-column: 1 / -1;
+	background: var(--paper);
+	container-type: inline-size;
+	overflow: clip;
+	/* the paper, and three steps into the shade, in whichever hour it is */
+	--shade: var(--ink);
+	/* in the shade of a light page the code's colours are darkened, to stay readable */
+	--deep: brightness(0.62);
+	--p1: color-mix(in srgb, var(--paper), var(--shade) 5%);
+	--p2: color-mix(in srgb, var(--paper), var(--shade) 11%);
+	--p3: color-mix(in srgb, var(--paper), var(--shade) 19%);
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) .cut {
+	--shade: #000;
+	--deep: none;
+	--p1: color-mix(in srgb, var(--paper), var(--shade) 34%);
+	--p2: color-mix(in srgb, var(--paper), var(--shade) 60%);
+	--p3: color-mix(in srgb, var(--paper), var(--shade) 84%);
+}
+@media (prefers-color-scheme: dark) {
+	:root:is([data-pref-theme='auto'], :not([data-pref-theme])) .cut {
+		--shade: #000;
+		--deep: none;
+		--p1: color-mix(in srgb, var(--paper), var(--shade) 34%);
+		--p2: color-mix(in srgb, var(--paper), var(--shade) 60%);
+		--p3: color-mix(in srgb, var(--paper), var(--shade) 84%);
+	}
+}
+.cut-in {
+	--m: max(clamp(16px, 5cqi, 64px), (100cqi - 1080px) / 2);
+	--w: calc(100cqi - 2 * var(--m));
+	position: relative;
+	color: var(--ink);
+}
+.cut :where(p) {
+	margin: 0;
+	max-width: 19em;
+	font-size: 20px;
+	/* 1.5 at reading size, closing up as the words get big */
+	line-height: calc(0.83em + 13.4px);
+	letter-spacing: -0.008em;
+	text-wrap: pretty;
+}
+.cut :where(p, h1, h2, h3) code {
+	font: 0.84em var(--mono);
+	letter-spacing: -0.03em;
+}
+.cut p a:not([class*='nav']) {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.16em;
+}
+.cut :where(.big) {
+	margin: 0;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.05em;
+	line-height: 0.86;
+	text-wrap: balance;
+}
+.cut-code {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: var(--code, 18px) / 1.5 var(--mono);
+	letter-spacing: -0.035em;
+	white-space: pre;
+	color: var(--ink);
+}
+.cut-code code {
+	all: unset;
+}
+.cut-code .dim {
+	/* drawn back by losing its colour, not its ink, so it still reads at 4.5:1 */
+	filter: saturate(0.25);
+}
+.cut-code .mark,
+.cut-code .hot,
+.cut-code .hot span {
+	color: var(--st-hot) !important;
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) .cut-code span[style]:not(.l) {
+	color: var(--shiki-dark, inherit) !important;
+}
+@media (prefers-color-scheme: dark) {
+	:root:is([data-pref-theme='auto'], :not([data-pref-theme])) .cut-code span[style]:not(.l) {
+		color: var(--shiki-dark, inherit) !important;
+	}
+}
+.cut-prop {
+	width: var(--prop, 260px);
+	aspect-ratio: 504 / 414;
+	animation: none !important;
+}
+.cut .when {
+	font: 11px var(--mono);
+	color: var(--ink-3);
+}
+
+/* red wins over the code's own colours in every look */
+:root:root:root .cut-code .hot span[style],
+:root:root:root .cut-code span.mark[style] {
+	color: var(--st-hot) !important;
+	filter: none !important;
+}
+
+/* what most designs turned out to need: a section on the measure whose code always fits, the opening,
+   and two columns on a wide screen */
+:where(.cut) .sec {
+	--cw: var(--w);
+	--code: 18px;
+	position: relative;
+	padding-inline: var(--m);
+}
+.cut .sec .cut-code {
+	font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.6)));
+	letter-spacing: -0.01em;
+}
+/* a listing: the plain posts' pane, so a block of code is seen as one thing and reads easily */
+.cut .sec .cut-code.pane {
+	--pad: clamp(14px, 2cqi, 24px);
+	box-sizing: border-box;
+	padding: calc(var(--pad) * 0.85) var(--pad);
+	background: color-mix(in srgb, var(--ink) 4%, transparent);
+	border: 1px solid var(--hair);
+	font-size: min(var(--code), 18px, calc((var(--cw) - 2 * var(--pad) - 4px) / (var(--n) * 0.6)));
+	line-height: 1.7;
+}
+.cut .top {
+	padding-block: clamp(52px, 6cqi, 84px) clamp(44px, 5cqi, 72px);
+}
+.cut .top .when {
+	display: block;
+	margin-bottom: 22px;
+}
+.cut .top h1 {
+	font-size: clamp(54px, 7.4cqi, 96px);
+}
+.cut .top p {
+	margin-top: 28px;
+}
+.cut .top .cut-prop {
+	--prop: clamp(230px, 30cqi, 400px);
+	position: relative;
+	z-index: 0;
+	margin: 20px 0 0 auto;
+}
+@container (min-width: 1000px) {
+	:where(.cut) .duo {
+		--gap: 56px;
+		--cw: calc((var(--w) - var(--gap)) / 2);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		column-gap: var(--gap);
+		align-items: start;
+	}
+	.cut .top {
+		padding-right: calc(var(--m) + 420px);
+	}
+	.cut .top .cut-prop {
+		position: absolute;
+		margin: 0;
+		right: var(--m);
+		bottom: 20px;
+	}
+}
+/* the date, and the post's name where the page opens on something else */
+.cut .kick {
+	display: block;
+	font: 500 clamp(17px, 1.9cqi, 22px) / 1.3 var(--sans);
+	letter-spacing: -0.02em;
+	color: var(--ink-2);
+}
+/* a small label: which of two things the code under it is */
+.cut .tag {
+	display: block;
+	margin: 12px 0 8px;
+	font: 400 14px/1.2 var(--mono);
+	color: var(--ink-2);
+}
+/* something to play with. it is part of the page: plain type, and buttons that are only a line */
+.cut .play .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	font-size: 16px;
+}
+.cut .play code {
+	font-family: var(--mono);
+	letter-spacing: -0.02em;
+}
+.cut .play button {
+	all: unset;
+	box-sizing: border-box;
+	min-height: 42px;
+	padding: 8px 16px;
+	font: 500 16px/1.5 var(--sans);
+	letter-spacing: -0.01em;
+	border: 1px solid currentColor;
+	cursor: pointer;
+}
+.cut .play button:is(:hover, [aria-pressed='true']) {
+	background: var(--ink);
+	color: var(--paper);
+}
+.cut .play button:focus-visible {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+.cut .play button:disabled {
+	cursor: default;
+}
+.cut .play label {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+/* a fader off a mixing desk: a ruled track with ticks, and a square ink cap with a notch that
+   turns hot while it is held or focused */
+.cut .play input[type='range'] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: min(240px, 40vw);
+	height: 42px;
+	margin: 0;
+	background: none;
+	cursor: grab;
+	--tick: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px calc(10% - 0.1px));
+}
+.cut .play input[type='range']:active {
+	cursor: grabbing;
+}
+.cut .play input[type='range']:focus-visible {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+.cut .play input[type='range']::-webkit-slider-runnable-track {
+	height: 14px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+		var(--tick) 0 0 / calc(100% + 1px) 5px no-repeat,
+		var(--tick) 0 100% / calc(100% + 1px) 5px no-repeat;
+	opacity: 1;
+}
+.cut .play input[type='range']::-moz-range-track {
+	height: 14px;
+	background:
+		linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat,
+		var(--tick) 0 0 / calc(100% + 1px) 5px no-repeat,
+		var(--tick) 0 100% / calc(100% + 1px) 5px no-repeat;
+}
+.cut .play input[type='range']::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 14px;
+	height: 28px;
+	margin-top: -7px;
+	border: 1px solid var(--paper);
+	border-radius: 2px;
+	background: linear-gradient(var(--paper), var(--paper)) 50% 50% / 8px 2px no-repeat, var(--ink);
+	transition: background-color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cut .play input[type='range']::-moz-range-thumb {
+	width: 14px;
+	height: 28px;
+	border: 1px solid var(--paper);
+	border-radius: 2px;
+	background: linear-gradient(var(--paper), var(--paper)) 50% 50% / 8px 2px no-repeat, var(--ink);
+	transition: background-color 0.15s, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cut .play input[type='range']:is(:active, :focus-visible)::-webkit-slider-thumb {
+	background-color: var(--st-hot);
+	transform: scaleY(1.15);
+}
+.cut .play input[type='range']:is(:active, :focus-visible)::-moz-range-thumb {
+	background-color: var(--st-hot);
+	transform: scaleY(1.15);
+}
+/* a small screen: code is never too small to read, it wraps instead */
+@container (max-width: 720px) {
+	.cut .sec .cut-code {
+		font-size: max(13px, min(var(--code), calc(var(--cw) / (var(--n) * 0.6))));
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.cut .sec .cut-code.pane {
+		font-size: max(13px, min(15px, calc((var(--cw) - 2 * var(--pad) - 4px) / (var(--n) * 0.6))));
+		white-space: pre-wrap;
+	}
+	/* what wraps hangs two letters in from where its line began */
+	.cut .sec .cut-code.pane .l {
+		display: inline-block;
+		width: 100%;
+		box-sizing: border-box;
+		padding-left: calc((var(--in) + 2) * 1ch);
+		text-indent: calc((var(--in) + 2) * -1ch);
+	}
+}
+/* nothing in a grid is wider than its column: a long listing scrolls inside its pane */
+.cut .sec :where(div, p, .cut-code) {
+	min-width: 0;
+}
+.cut .sec .cut-code.pane {
+	max-width: 100%;
+}
+/* code is never too small to read: where it would be, the line wraps, and a listing scrolls (on a phone it wraps) */
+@container (min-width: 721px) {
+	.cut .sec .cut-code {
+		font-size: max(15px, min(var(--code), calc(var(--cw) / (var(--n) * 0.6))));
+		white-space: pre-wrap;
+	}
+	.cut .sec .cut-code.pane {
+		font-size: max(15px, min(var(--code), 18px, calc((var(--cw) - 2 * var(--pad) - 4px) / (var(--n) * 0.6))));
+		white-space: pre;
+		overflow-x: auto;
+	}
+}
+/* on a wide screen the words that explain are bigger and wider, so they hold the page with the code */
+@container (min-width: 1000px) {
+	.cut :where(.sec p) {
+		font-size: 21px;
+	}
+}
+
+/* the one colour, and a live panel (the setTimeout post runs its code) */
+:root {
+	--st-hot: #a93018;
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) {
+	--st-hot: #ff7a5c;
+}
+@media (prefers-color-scheme: dark) {
+	:root:is([data-pref-theme='auto'], :not([data-pref-theme])) {
+		--st-hot: #ff7a5c;
+	}
+}
+/* a live panel: what the code does, measured on the reader's own machine */
+.st-live {
+	border: 1px solid var(--rule);
+	padding: 14px 16px 16px;
+	font: 12px/1.5 var(--mono);
+	letter-spacing: 0;
+	color: var(--ink-2);
+}
+.st-live button {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+	padding: 9px 12px;
+	min-height: 38px;
+	border: 1px solid var(--rule);
+	font: 12px/1.5 var(--mono);
+	color: var(--ink);
+}
+.st-live button:focus-visible,
+.st-live input:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
+}
+.st-live button[aria-pressed='true'],
+.st-live button:active {
+	background: var(--ink);
+	color: var(--paper);
+}
+.st-live input[type='range'] {
+	accent-color: var(--ink);
+	width: 150px;
+	touch-action: pan-y;
+}
+.st-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+.st-out {
+	margin-top: 10px;
+	min-height: 1.5em;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color: var(--ink);
+}
+.st-hot {
+	color: var(--st-hot);
+}
+/* the name of a part of the post, where the design has no heading of its own for it */
+.cut .sub {
+	margin: 56px 0 0;
+	font: 600 clamp(27px, 3.3cqi, 42px) / 1 var(--sans);
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+.cut .sub + :where(p, .cut-code) {
+	margin-top: 14px;
+}

@@ -1,0 +1,134 @@
+---
+idea: 'await had to live inside a function made only to hold it. now it stands at the top'
+rule: 'the dark times are printed between the opening and the closing bracket, both huge. after them everything stands at the top level, at the edge'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="top-level-await">
+<section class="sec dark">
+	<time class="when">2020.12.28</time>
+	<Code n={1} lines="1" />
+	<div class="inn">
+		<p><T q="There was an era" to="function)" /></p>
+		<Code n={0} />
+		<p><T q="JS would scream" to="function`" /></p>
+		<p><T q="It was super frustrating." /></p>
+		<p class="lead"><T q="**Wrap it in IIFE**" to="IIFE**" /></p>
+		<p class="lead"><T q="Just look at the" /> <T q="So many brackets" /></p>
+		<p><T q="The last line with" /> <T q="So many weird" to="brackets!!" /></p>
+		<Code n={2} lines="2-9" />
+		<p><T q="This code gets messier." /> <T q="It's gonna get outright" /></p>
+	</div>
+	<Code n={1} lines="3" hot={[3]} />
+</section>
+<section class="sec hope">
+	<h1 class="big"><T title /></h1>
+	<p><T q="Using it is as simple" to="on top" />.</p>
+	<Code n={3} />
+	<p><T q="And it will work" /> <T q="And that second snippet" to="this" />.</p>
+	<Code n={4} />
+	<h2 class="big"><T q="Perfection 👌." /></h2>
+	<Prop name="summit" />
+</section>
+<section class="sec uses">
+	<h2 class="sub">Requirements</h2>
+	<b class="tag">browser</b>
+	<Code n={5} mark="module" />
+	<b class="tag">node</b>
+	<p><T q="You need to have minimum" /></p>
+	<Code n={10} lines="6" hot={[6]} />
+	<h2 class="sub">Timer</h2>
+	<p><T q="One such utility functions" /></p>
+	<Code n={13} lines="1-6" mark="await" />
+	<h2 class="sub">Dependency fallbacks</h2>
+	<p><T q="So you come with a clever" to="<mark>unpkg</mark>" />. <T q="You can't use `import" /></p>
+	<Code n={15} mark="await" fold="import(" />
+	<p><T q="That's it! See" to="it!" /> <T q="See, we used await" /></p>
+	<h2 class="sub">Internationalization (i18n)</h2>
+	<p><T q="Now you wish to access" /></p>
+	<Code n={16} mark="await" />
+	<h2 class="sub">Resource initialization</h2>
+	<p><T q="So you initialize it" to="initialize it" />.</p>
+	<Code n={17} lines="1-3" mark="await" />
+	<h2 class="big"><T q="Heck, even Darth" to="agrees" />.</h2>
+</section>
+</Cut>
+
+<style>
+.dark {
+	padding-block: 60px 20px;
+}
+.dark > :global(.cut-code) {
+	--code: 136px;
+	margin: 18px 0 0 -0.04em;
+	line-height: 1.1;
+	letter-spacing: -0.07em;
+}
+.inn {
+	padding-left: clamp(20px, 14cqi, 190px);
+	padding-block: 30px 24px;
+	--cw: calc(var(--w) - clamp(20px, 14cqi, 190px));
+}
+.inn p,
+.hope p,
+.uses p {
+	max-width: 34em;
+	margin-top: 20px;
+}
+.inn .lead {
+	font-size: clamp(26px, 3.4cqi, 39px);
+	line-height: 1.05;
+	max-width: 17em;
+	margin-top: 30px;
+}
+.inn :global(.cut-code) {
+	--code: 24px;
+	margin-top: 16px;
+}
+.hope {
+	padding-block: 70px 30px;
+}
+h1 {
+	margin-left: -0.03em !important;
+	font-size: min(14.6cqi, 164px);
+	max-width: 6em;
+}
+.hope > :global(.cut-code) {
+	--code: 60px;
+	margin-top: 16px;
+	line-height: 1.2;
+}
+.hope > :global(.cut-code ~ .cut-code) {
+	--code: 26px;
+	line-height: 1.5;
+}
+h2 {
+	margin-top: 36px !important;
+	font-size: clamp(39px, 5.3cqi, 66px);
+}
+.hope :global(.cut-prop) {
+	--prop: clamp(240px, 32cqi, 420px);
+	position: relative;
+	margin-left: auto;
+}
+.uses {
+	padding-block: 20px 96px;
+}
+.uses :global(.cut-code) {
+	--code: 26px;
+	margin: 14px 0 40px;
+}
+@container (min-width: 1000px) {
+	.hope :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: 0;
+	}
+}
+</style>

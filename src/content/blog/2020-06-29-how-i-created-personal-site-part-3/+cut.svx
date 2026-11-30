@@ -1,0 +1,164 @@
+---
+idea: 'one image becomes four, and nobody downloads more than the one they need'
+rule: 'the four file names are as wide as the pictures: large is the width of the page, small is half of it'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="how-i-created-personal-site-part-3">
+<section class="sec hands">
+	<span class="when kick">2020.06.29&ensp;<T title /></span>
+	<h1 class="big"><T q="**REMOVE ALL THE IMAGES!**" to="!**" /></h1>
+	<p><T q="Just kidding. Don't" to="Don't remove images." /> <T q="They breathe life" /></p>
+	<div class="money"><Prop name="camera" /><div><p><T q="For example, in India" to="ON 3G!" /> <T q="And now, it's" to="4G data!" /></p><p><T q="So you see, image" /></p></div></div>
+	<p class="why"><T q="That's a valid question." /> <T q="The reason is simple:" /></p>
+	<h2 class="big"><T q="I wanted to get my hands" /></h2>
+	<p><T q="I had done image" /> <T q="I made 4 different" /> <T q="I myself made" /></p>
+	<p class="all big"><T q="I was going to do it" to="it" />. <T q="ALL. BY. MYSELF." to="MYSELF." /></p>
+</section>
+<section class="sec four">
+	<h2 class="sub">Next gen formats</h2>
+	<p><T q="<mark>WebP</mark> to the" /> <T q="WebP is a relatively" /></p>
+	<h2 class="sub">Responsive images</h2>
+	<p><T q="Say you are visiting" /> <T q="But then you visit it" /> <T q="The image still looks" /></p>
+	<p><T q="That image would be half" /></p>
+	<p><T q="The pipeline would generate" /></p>
+	<p class="f l"><T q="`large.jpg` of" to="`large.jpg`" /></p>
+	<p class="f l w"><T q={"`large.webp` and `small.webp`, which"} to="`large.webp`" /></p>
+	<p class="f s"><T q="`small.jpg` of" to="`small.jpg`" /></p>
+	<p class="f s w"><T q={"`small.webp`, which"} to="`small.webp`" /></p>
+	<p><T q="So finally, I would end up" /></p>
+	<h2 class="sub">Lazy-loading</h2>
+	<p><T q="Lazy loading is a technique" /></p>
+	<h2 class="sub">Graceful</h2>
+	<p><T q="What I do **not**" /></p>
+</section>
+<section class="sec once">
+	<h2 class="big"><T q="In the beginning, the build times" /></h2>
+	<p><T q="Just process the new" /></p>
+	<p><T q="If my image is, say" /></p>
+	<p><T q="<mark>Note</mark>: The" to="aweful." /></p>
+	<h2 class="sub">Converting to webp</h2>
+	<Code n={0} lines="6-13" mark="webp" />
+	<h2 class="sub">Optimizing the JPEGs</h2>
+	<Code n={1} lines="6-13" mark="mozjpeg" />
+	<h2 class="sub">Metadata</h2>
+	<p><T q="A graceful image showing" /></p>
+	<Code n={2} />
+	<h2 class="sub">Returning the markup</h2>
+	<Code n={3} lines="7-11" hot={[10]} />
+	<h2 class="sub">Lazyloading</h2>
+	<p><T q="When you scroll down to the image" /></p>
+	<p class="g big"><T q="It's a graceful image!" /></p>
+</section>
+</Cut>
+
+<style>
+.hands {
+	padding-block: 60px 30px;
+}
+h1 {
+	margin: 18px 0 0 -0.03em !important;
+	font-size: min(19cqi, 190px);
+	line-height: 0.8 !important;
+}
+h1 :global(strong),
+.all :global(strong) {
+	font-weight: inherit;
+}
+.hands p {
+	margin-top: 26px;
+	max-width: 32em;
+}
+.money {
+	display: grid;
+	margin-top: 30px;
+}
+.money :global(.cut-prop) {
+	--prop: clamp(250px, 32cqi, 400px);
+	position: static;
+}
+.money p + p {
+	margin-top: 14px;
+}
+h2 {
+	margin-top: 16px !important;
+	font-size: clamp(39px, 5.3cqi, 66px);
+}
+.hands .all {
+	max-width: none;
+	font-size: clamp(39px, 5.3cqi, 66px);
+	color: var(--st-hot);
+}
+.four {
+	padding-block: 60px 40px;
+}
+.four p {
+	max-width: 34em;
+	margin-top: 16px;
+}
+.four .f {
+	max-width: none;
+	margin: 0;
+	line-height: 1 !important;
+	font-size: 0;
+}
+.f :global(code) {
+	/* mono: nine letters are 9 x .56em wide, ten are 10 x */
+	font: 500 calc(var(--fw) / (var(--c) * 0.567)) / 1.02 var(--mono) !important;
+	letter-spacing: -0.035em !important;
+}
+.f.l {
+	--fw: var(--w);
+	--c: 9;
+}
+.f.s {
+	--fw: calc(var(--w) / 2);
+	--c: 9;
+}
+.f.w {
+	--c: 10;
+	color: var(--st-hot);
+}
+.four .f:nth-of-type(4) {
+	margin-top: 40px;
+}
+.four .f + p:not(.f) {
+	margin-top: 40px;
+}
+.once {
+	padding-block: 40px 96px;
+}
+.once h2 {
+	font-size: clamp(28px, 3.8cqi, 47px);
+	line-height: 0.94;
+}
+.once p {
+	margin-top: 18px;
+	max-width: 34em;
+}
+.once :global(.cut-code) {
+	--code: 20px;
+	margin-top: 22px;
+}
+.once .g {
+	margin-top: 40px;
+	font-size: clamp(39px, 5.3cqi, 66px);
+	max-width: none;
+}
+@container (min-width: 1000px) {
+	.money {
+		grid-template-columns: auto 1fr;
+		gap: 60px;
+		align-items: center;
+	}
+	.why {
+		margin-top: 44px !important;
+	}
+}
+</style>

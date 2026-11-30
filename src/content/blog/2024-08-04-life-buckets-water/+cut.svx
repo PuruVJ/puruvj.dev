@@ -1,0 +1,151 @@
+---
+idea: 'the same tap into more and more buckets leaves them all nearly dry. fill one and the water grows'
+rule: 'the words are the buckets. they are filled as high as he says: one to the brim, two, more, too darn many, and then only one of them again, in red'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="life-buckets-water">
+<section class="sec st first">
+	<time class="when">2024.08.04</time>
+	<h1><T title /></h1>
+	<h2 class="big" style="--h: 100%"><span><T q="The one full bucket" /></span></h2>
+	<p><T q="When you are born, you already" /> <T q="That is the time when" /></p>
+	<p><T q="Love, care and" /> <T q="That's it." /></p>
+</section>
+<section class="sec st">
+	<h2 class="big" style="--h: 66%"><span><T q="Two buckets" /></span></h2>
+	<p><T q="Then we start to get" /> <T q="This is when we add" /></p>
+	<p><T q="They have plenty of" /> <T q="An average toddler" /> <T q="I do 😄" to="😄" /></p>
+</section>
+<section class="sec st">
+	<h2 class="big" style="--h: 44%"><span><T q="More buckets" /></span></h2>
+	<p><T q="Now you are 12" /> <T q="Suddenly you care" /></p>
+	<p><T q="Every bucket has enough" /></p>
+</section>
+<section class="sec st">
+	<h2 class="big" style="--h: 18%"><span><T q="TOO DARN MANY BUCKETS" /></span></h2>
+	<p><T q="Now you are 20" /> <T q="Now you have a lotttttt" /></p>
+	<p><T q="The tap is now giving" /> <T q="If one of them dries" /></p>
+	<p><T q="So at this point, you are" /> <T q="While the reality is" /></p>
+	<Prop name="bucket" />
+</section>
+<section class="sec st">
+	<h3 class="sub">Rule 1: One bucket at a time</h3>
+	<p><T q="If you can manage" /></p>
+	<h3 class="sub">Rule 2: More water!!</h3>
+	<p><T q="For every bucket you fill" /></p>
+	<h3 class="sub">The secret</h3>
+	<p><T q="Cut down on the non-essential" /></p>
+	<h2 class="big pick" style="--h: 6%"><span><T q="Pick one bucket to focus on, and" to="Pick" /> </span><em><T q="one bucket to focus on, and" to="one" /></em><span> <T q="bucket to focus on, and direct" /></span></h2>
+	<p><T q="It'll take a long time" /></p>
+	<p><T q="However, once the one" /> <T q="The tap starts giving" /></p>
+</section>
+<section class="sec st last">
+	<h2 class="big whole"><T q="Choosing to make the bucket" /></h2>
+	<p><T q="eventually you have a giant" /></p>
+	<p><T q="When the bucket overflows first time" /> <T q="This is called a balanced" /></p>
+	<p><T q="Most people aren't even capable" /></p>
+	<h2 class="big whole"><T q="Success comes with" /></h2>
+	<h3 class="sub">Beginners in programming</h3>
+	<div class="hrs"><p><b>100</b> hours <span>▮▮▮</span> 3 domains</p><p><b>500</b> hours <span>▮▮</span> 2 domains</p><p><b>1000</b> hours <span class="r">▮</span> 1 domain</p></div>
+	<p><T q="This is when you start the journey" /></p>
+	<h3 class="sub">Conclusion</h3>
+	<p><T q="This is a very simple and naive" /> <T q="But it's a good way to start" /></p>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 32em;
+	margin-top: 20px;
+}
+.st {
+	padding-block: 40px 30px;
+}
+.first {
+	padding-top: 60px;
+}
+h1 {
+	margin: 18px 0 20px;
+	font-size: clamp(26px, 3.4cqi, 39px);
+	line-height: 1;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}
+h2 {
+	margin-left: -0.03em !important;
+	font-size: min(21cqi, 236px);
+	line-height: 0.92 !important;
+}
+/* each line is a vessel: what is full of water is inked, the rest is only its glass */
+h2 span {
+	color: transparent;
+	background: linear-gradient(to top, var(--ink) calc(14% + var(--h) * 0.7), color-mix(in srgb, var(--paper), var(--ink) 15%) calc(14% + var(--h) * 0.7 + 0.5px));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding-right: 0.06em;
+}
+.pick {
+	margin-top: 34px !important;
+	font-size: min(16cqi, 168px);
+}
+em {
+	font-style: normal;
+	color: var(--st-hot);
+	margin-right: 0.16em;
+}
+.whole {
+	margin-top: 44px !important;
+	font-size: clamp(33px, 4.9cqi, 59px);
+}
+.last {
+	padding-bottom: 96px;
+}
+.st :global(.cut-prop) {
+	--prop: clamp(260px, 40cqi, 480px);
+	position: relative;
+	display: block;
+	margin-left: auto;
+}
+@container (min-width: 1000px) {
+	.st :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: -90px;
+	}
+	.st:has(:global(.cut-prop)) {
+		padding-bottom: 60px;
+	}
+}
+.hrs {
+	margin-block: 14px 24px;
+}
+.hrs p {
+	margin-top: 4px;
+	font-size: 22px;
+	max-width: none;
+}
+.hrs b {
+	display: inline-block;
+	min-width: 2.3em;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	font-size: clamp(38px, 5cqi, 60px);
+	letter-spacing: -0.05em;
+	line-height: 1;
+}
+.hrs span {
+	letter-spacing: 0.1em;
+	margin-inline: 0.5em;
+}
+.hrs .r {
+	color: var(--st-hot);
+}
+</style>

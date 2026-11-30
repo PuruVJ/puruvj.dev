@@ -1,0 +1,8 @@
+---
+title: "ogygia: ssr islands and lakes in sveltekit"
+event: "This Week in Svelte"
+url: https://youtu.be/K8J7pwR8cIo?t=2254
+date: 2026-08-07
+lines: [talks, ogygia]
+cover_image: ./image.png
+---

@@ -1,0 +1,335 @@
+---
+idea: the page indents with the code. every callback is one step right and one shade deeper, for the code, the words and the page. the brackets walk back out, and everything after them is flat
+rule: one step of indentation (--in), everywhere. beside each line is its number in the list he started from. nested, they read 1 3 5 7 6 4 2, every wait under what it makes wait, in red; flat, they read 1 2 3 4 5
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+	import Race from './Race.svelte';
+
+</script>
+
+<Cut slug="flatten-settimeout">
+<section class="open">
+	<time class="when">2020.09.28</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="Recently, when I was" /></p>
+	<div class="list">
+		<Code n={0} hot={[2, 4]} />
+		<p><T q="Notice `#2`" to="😖." /></p>
+	</div>
+</section>
+<section class="down">
+	<div class="step"><Code n={1} lines="1" /><Code n={0} lines="1" /></div>
+	<Code n={1} lines="3" />
+	<div class="in one">
+		<p><T q="`setTimeout` takes in a callback" /></p>
+		<div class="step"><Code n={1} lines="4" /><Code n={0} lines="3" /></div>
+		<Code n={1} lines="6" />
+		<div class="in two">
+			<p><T q="Whenever those appear" /></p>
+			<div class="step"><Code n={1} lines="7" /><Code n={0} lines="5" /></div>
+			<h2 class="big smell"><small><T q="Now you can see for yourself" to="this code" /></small><T q="SMELLS. BAD." to="BAD." /></h2>
+			<p><T q="The moment I wrote it" /></p>
+			<p><T q="What if I needed" /> <T q="Or rearranging the order" /></p>
+			<div class="four"><Code mine={'setTimeout(() => {'} /></div>
+			<div class="in three"><div class="step"><Code mine="doTask4();" /><Code mine="#7 Do Task 4" lang="text" /></div><Prop name="thread" /></div>
+			<div class="step wait"><Code mine={'}, 200);'} /><Code mine="#6 Wait for 200ms" lang="text" /></div>
+		</div>
+		<div class="step wait"><Code n={1} lines="8" /><Code n={0} lines="4" hot={[4]} /></div>
+	</div>
+	<div class="step wait"><Code n={1} lines="9" /><Code n={0} lines="2" hot={[2]} /></div>
+</section>
+<section class="turn">
+	<Prop name="hourglass" lead={false} />
+	<h2 class="big"><T q="So, I declared a utility function" /></h2>
+	<div class="fn"><Code n={2} lines="4-6" fold="=> " /><p><T q="Here we're returning a `Promise`" /></p></div>
+</section>
+<section class="same">
+	<p><T q="So the spaghetti code above" /></p>
+	<div class="rows"><Code n={4} lines="1-9" /><Code n={0} hot={[2, 4]} /></div>
+</section>
+<section class="end">
+	<div><h2 class="big"><T q="See how simple it became?" /></h2>
+	<p><T q="It reads exactly like" /> <T q="It's very idiomatic" /></p></div>
+	<div class="race"><Race /></div>
+</section>
+</Cut>
+
+<style>
+	section {
+		--in: clamp(24px, 5cqi, 64px);
+		--code: clamp(19px, 2.1cqi, 25px);
+		--gap: clamp(24px, 2.6cqi, 36px);
+		padding-inline: var(--m);
+	}
+	.open {
+		padding-top: clamp(52px, 6cqi, 84px);
+	}
+	.when {
+		display: block;
+		margin-bottom: 22px;
+	}
+	h1 {
+		font-size: clamp(56px, 7.2cqi, 96px);
+		max-width: 7.2em;
+	}
+	.open > p {
+		margin-top: 40px;
+	}
+	.list {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 56px;
+		align-items: center;
+		margin-top: 28px;
+	}
+
+	/* the way down. each step runs off the right edge */
+	.down {
+		padding-top: 64px;
+		padding-right: 0;
+	}
+	.in {
+		position: relative;
+		margin-left: var(--in);
+		padding-block: var(--gap);
+	}
+	.in::before {
+		content: '';
+		position: absolute;
+		inset: 0 -100cqi 0 calc(var(--in) * -0.36);
+		background: var(--bg);
+	}
+	.in > :global(*) {
+		position: relative;
+	}
+	.one {
+		--bg: var(--p1);
+	}
+	.two {
+		--bg: var(--p2);
+	}
+	.three {
+		--bg: var(--p3);
+	}
+	.in :global(.cut-code span[style]:not(.l)) {
+		filter: var(--deep);
+	}
+	.in > p {
+		padding-right: 16px;
+	}
+	.in > p + :global(.cut-code) {
+		margin-top: 20px;
+	}
+	.step {
+		position: relative;
+	}
+	.step > :global(.cut-code:last-child) {
+		--code: clamp(13px, 1.5cqi, 19px);
+		position: absolute;
+		right: var(--num, 14px);
+		top: 0;
+		width: var(--num-w, 9.1em);
+		line-height: calc(clamp(19px, 2.1cqi, 25px) * 1.5);
+		color: var(--ink-2);
+	}
+	.step > :global(.cut-code:last-child span) {
+		color: inherit !important;
+		filter: none !important;
+	}
+	.wait > :global(.cut-code:last-child) {
+		color: color-mix(in srgb, var(--st-hot), var(--ink) 12%);
+	}
+	.down .step + :global(.cut-code) {
+		margin-top: 14px;
+	}
+	.in > p + .step {
+		margin-top: 20px;
+	}
+	.in > p + p {
+		margin-top: 14px;
+	}
+	.fn p {
+		margin-top: 22px;
+	}
+	.smell {
+		margin: 44px 0 44px -0.03em;
+		padding-right: 12px;
+		font-size: clamp(48px, 8.6cqi, 116px);
+	}
+	.smell small {
+		display: block;
+		margin-bottom: 0.22em;
+		font-size: 0.36em;
+		line-height: 1;
+		letter-spacing: -0.04em;
+	}
+	.four {
+		margin-top: 30px;
+	}
+	.three > :global(.cut-prop) {
+		--prop: clamp(110px, 15cqi, 210px);
+		position: absolute;
+		right: 8px;
+		top: -46px;
+	}
+
+	/* out: flush left, where the brackets end */
+	.turn {
+		position: relative;
+		padding-top: 92px;
+	}
+	.turn .big {
+		max-width: 8.6em;
+		font-size: clamp(44px, 5cqi, 68px);
+		line-height: 0.92;
+	}
+	.turn > :global(.cut-prop) {
+		--prop: clamp(140px, 15cqi, 210px);
+		right: var(--m);
+		top: 78px;
+	}
+	.fn {
+		--code: min(calc(var(--w) / (34 * 0.565)), 23px);
+		margin-top: 38px;
+	}
+	.same {
+		padding-top: 92px;
+	}
+	/* the code, and the list it began as, line for line */
+	.rows {
+		display: grid;
+		grid-template-columns: auto auto;
+		justify-content: start;
+		column-gap: clamp(8px, 7cqi, 96px);
+		margin-top: 30px;
+	}
+	.rows > :global(.cut-code) {
+		line-height: 1;
+	}
+	.rows :global(.cut-code code) {
+		display: grid;
+		white-space: normal;
+	}
+	.rows :global(.cut-code span:not([style])) {
+		display: block;
+		white-space: pre;
+		height: calc(var(--code) * 0.94);
+		line-height: calc(var(--code) * 0.94);
+	}
+	.rows > :global(.cut-code:last-child span:not([style])) {
+		height: calc(var(--code) * 1.88);
+		line-height: calc(var(--code) * 0.94);
+		font-size: 14px;
+		color: var(--ink-2);
+	}
+	.end {
+		padding-block: 76px 84px;
+	}
+	.end .big {
+		font-size: clamp(62px, 8.4cqi, 112px);
+	}
+	.end p {
+		margin-top: 26px;
+	}
+	.race {
+		max-width: 640px;
+		margin-top: 50px;
+	}
+	@container (max-width: 999px) {
+		.three > :global(.cut-prop) {
+			top: calc(-28px - var(--prop) * 0.42);
+		}
+	}
+	@container (max-width: 720px) {
+		.list {
+			display: block;
+		}
+		.list p {
+			margin-top: 26px;
+		}
+		.turn > :global(.cut-prop) {
+			top: -6px;
+			right: 4px;
+		}
+		.rows {
+			--code: 17px;
+			column-gap: 8px;
+			justify-content: space-between;
+		}
+		.rows > :global(.cut-code:last-child span:not([style])) {
+			font-size: 11px;
+		}
+	}
+	/* wide: what belongs together stands beside it, on one line down the middle (--mid) */
+	@container (min-width: 1000px) {
+		section {
+			--mid: 600px;
+		}
+		.open,
+		.turn,
+		.end {
+			display: grid;
+			grid-template-columns: var(--mid) minmax(0, 1fr);
+		}
+		.open > * {
+			grid-column: 1;
+		}
+		.open > p {
+			margin-top: 34px;
+		}
+		.open .list {
+			display: block;
+			grid-column: 2;
+			grid-row: 2 / 4;
+			align-self: end;
+			margin: 0;
+		}
+		.open .list p {
+			margin-top: 24px;
+		}
+		.down {
+			--num-w: 240px;
+			--num: calc(100cqi - var(--m) - var(--mid) - var(--num-w));
+		}
+		.in p {
+			max-width: 24em;
+		}
+		.turn {
+			align-items: end;
+		}
+		.turn .big {
+			max-width: 8.2em;
+		}
+		.turn > :global(.cut-prop) {
+			right: auto;
+			left: calc(var(--m) + var(--mid) + 290px);
+			top: -22px;
+		}
+		.turn .fn {
+			margin: 0;
+		}
+		.same {
+			display: grid;
+			grid-template-columns: var(--mid) minmax(0, 1fr);
+			align-items: center;
+		}
+		.same .rows {
+			margin: 0;
+			column-gap: 44px;
+		}
+		.end {
+			align-items: start;
+		}
+		.end .big {
+			max-width: 4.4em;
+		}
+		.end .race {
+			margin: 0;
+		}
+	}
+</style>

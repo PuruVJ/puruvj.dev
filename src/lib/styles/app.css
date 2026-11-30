@@ -1,0 +1,524 @@
+@import '@fontsource-variable/instrument-sans/standard.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/400-italic.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+/* ---------- tokens: paper and ink ----------
+   ink-2 and ink-3 are the quiet text. both stay at or above 4.5:1 on paper and paper-2,
+   in light and dark, so small grey labels are still easy to read. */
+:root {
+	--paper: #f4f3ef;
+	--paper-2: #ebeae4;
+	--ink: #0d0d0c;
+	--ink-2: #4a4a47;
+	--ink-3: #62615a;
+	--rule: #0d0d0c;
+	--hair: rgba(13, 13, 12, 0.12);
+	--hill-2: #cfccc4;
+	--hill-3: #b0ada5;
+	--sans: 'Instrument Sans Variable', 'Instrument Sans', 'Instrument Sans Fallback', Arial, sans-serif;
+	--mono: 'IBM Plex Mono', 'Plex Mono Fallback', 'Plex Mono Fallback 2', ui-monospace, monospace;
+	--pad: 28px;
+	--sheet: 0px;
+	/* height of the pinned header (Shell.svelte), so things that stick or scroll to a heading
+	   land below it */
+	--top-h: 63px;
+	--glow: transparent;
+	--glow-blend: multiply;
+	color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-pref-theme='light'], [data-pref-theme='sunrise']) {
+		--paper: #0f0f0e;
+		--paper-2: #181817;
+		--ink: #ecebe6;
+		--ink-2: #c0bfb9;
+		--ink-3: #94938c;
+		--rule: #3a3a37;
+		--hair: rgba(236, 235, 230, 0.1);
+		--hill-2: #2e2e2b;
+		--hill-3: #4a4a46;
+		color-scheme: dark;
+	}
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) {
+	--paper: #0f0f0e;
+	--paper-2: #181817;
+	--ink: #ecebe6;
+	--ink-2: #c0bfb9;
+	--ink-3: #94938c;
+	--rule: #3a3a37;
+	--hair: rgba(236, 235, 230, 0.1);
+	--hill-2: #2e2e2b;
+	--hill-3: #4a4a46;
+	color-scheme: dark;
+}
+
+/* two themes of the hour, picked by hand (never by the device). each keeps the ink-on-paper feel:
+   the light is in the paper, never in the words.
+   sunrise: blue-grey paper, the cold of the hour before the sun, with a little orange coming up
+   from the foot of the page (--glow). a light theme.
+   sunset: the deep red after the sun has gone, warm cream ink. a dark theme: it is the door into
+   night, and a pink paper would read as sweets, not as evening. */
+:root[data-pref-theme='sunrise'] {
+	--paper: #e7eaee;
+	--paper-2: #dce1e7;
+	--ink: #10131a;
+	--ink-2: #3b4250;
+	--ink-3: #545b69;
+	--rule: #10131a;
+	--hair: rgba(16, 19, 26, 0.13);
+	--hill-2: #c6ccd5;
+	--hill-3: #a8b0bc;
+	--glow: rgba(240, 150, 90, 0.16);
+	--glow-c: #f0965a;
+	--glow-o: 1;
+	--glow-blend: multiply;
+	color-scheme: light;
+}
+:root[data-pref-theme='sunset'] {
+	--paper: #211416;
+	--paper-2: #2c1b1d;
+	--ink: #f2e5dc;
+	--ink-2: #d6c1b6;
+	--ink-3: #b19a90;
+	--rule: #4d3333;
+	--hair: rgba(242, 229, 220, 0.11);
+	--hill-2: #3b2527;
+	--hill-3: #5a3836;
+	--glow: rgba(214, 72, 48, 0.16);
+	--glow-c: #d64830;
+	--glow-o: 1;
+	--glow-blend: screen;
+	color-scheme: dark;
+}
+@property --glow {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: transparent;
+}
+/* the low light. it belongs to the page and scrolls with it: nothing at the top, two warm drifts on the
+   way down, one from each side, and the horizon at the very end, off to the right, where the sun is.
+   its shapes are parts of the page's height, so a short page and a long one both walk into it. it is
+   there in the two themes of the hour, and on the home page while someone holds the sun (the page
+   sets .glow and its own --glow then) */
+body {
+	position: relative;
+}
+:root:is([data-pref-theme='sunrise'], [data-pref-theme='sunset'], .glow) body::before {
+	/* drawn once in its hue at full strength, then only faded (--glow-o): a fade is the compositor's
+	   alone, so a look moving every frame (the chip dragged, the sun held) never redraws the glow */
+	--full: color-mix(in srgb, var(--glow-c) 16%, transparent);
+	--half: color-mix(in srgb, var(--glow-c) 8.3%, transparent);
+	--faint: color-mix(in srgb, var(--glow-c) 7.2%, transparent);
+	--fainter: color-mix(in srgb, var(--glow-c) 4.5%, transparent);
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 49;
+	pointer-events: none;
+	background:
+		radial-gradient(95% 44% at 76% 100%, var(--full), var(--half) 42%, transparent 100%),
+		radial-gradient(85% 30% at 0% 82%, var(--faint), transparent 100%),
+		radial-gradient(75% 26% at 100% 52%, var(--fainter), transparent 100%),
+		linear-gradient(to top, var(--faint), transparent 62%);
+	mix-blend-mode: var(--glow-blend);
+	opacity: var(--glow-o, 0);
+	will-change: opacity;
+	transition: opacity 0.34s ease-in-out;
+}
+:root:is(.theme-move, .theme-drag, .sun-led) body::before {
+	transition: none;
+}
+
+/* stand-ins sized like the real faces, so nothing moves when the web fonts swap in.
+   measured against arial / menlo / courier new over a line of the site's own text. */
+@font-face {
+	font-family: 'Instrument Sans Fallback';
+	src: local('Arial'), local('Helvetica'), local('Liberation Sans');
+	size-adjust: 101.83%;
+	ascent-override: 95.26%;
+	descent-override: 24.55%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Plex Mono Fallback';
+	src: local('Menlo');
+	size-adjust: 99.66%;
+	ascent-override: 102.35%;
+	descent-override: 27.09%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: 'Plex Mono Fallback 2';
+	src: local('Courier New');
+	size-adjust: 99.98%;
+	ascent-override: 102.02%;
+	descent-override: 27.01%;
+	line-gap-override: 0%;
+}
+
+/* hindi, on /life beside the english: gotu, a clean devanagari with a touch of the pen, cut down to
+   just the words on that page. declared for every page so any page can load it ahead (site.ts): coming
+   to /life from another page, the words are there with the page, never a beat after it */
+@font-face {
+	font-family: 'Hindi Words';
+	src: url('/fonts/hindi-words.woff2') format('woff2');
+	font-weight: 400;
+	/* a short invisible wait, not a flash of the wrong face: the file is preloaded and small */
+	font-display: block;
+	unicode-range: U+0900-097F, U+200C-200D, U+25CC;
+}
+
+/* ogygia's router crossfades pages in place; a full load (a new tab, a reload, a browser without
+   the router) gets the same crossfade from the browser. the pinned header is the same on both pages,
+   so it reads as still. (it was once its own layer: safari draws that layer as a black bar.) */
+@view-transition {
+	navigation: auto;
+}
+
+/* a page change crossfades the whole page */
+/* the old page holds still and the new one fades in over it, so text never shows twice */
+::view-transition-old(root) {
+	animation: none;
+}
+/* behind the layers is paper, never the browser's black */
+::view-transition {
+	background: var(--paper);
+}
+::view-transition-new(root) {
+	animation: theme-in 420ms cubic-bezier(0.4, 0, 0.2, 1);
+	mix-blend-mode: normal;
+}
+/* the copy of the page that fades as the look changes (see #lib/theme/melt.ts): it is a still */
+.melt,
+.melt * {
+	pointer-events: none !important;
+	transition: none !important;
+}
+.melt *:not(.hd) {
+	animation: none !important;
+}
+/* the copy of the words alone */
+.melt-ink text {
+	stroke: none !important;
+}
+.melt-ink,
+.melt-ink *,
+.melt-ink *::before,
+.melt-ink *::after {
+	background: none !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+	-webkit-text-stroke: 0 !important;
+	border-color: transparent !important;
+	outline-color: transparent !important;
+}
+.melt-ink :is(img, picture, canvas, video, .mtn, .chip, .oil, .clay, pre) {
+	visibility: hidden !important;
+}
+@keyframes theme-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	/* no grey flash over a link on tap on a phone; the link's own hover and focus styles show */
+	-webkit-tap-highlight-color: transparent;
+	background: var(--paper);
+}
+body {
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--sans);
+	font-size: 15px;
+	line-height: 1.35;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	font-feature-settings: 'ss01';
+}
+a {
+	color: inherit;
+	text-decoration: none;
+}
+ol,
+ul {
+	list-style: none;
+}
+::selection {
+	background: var(--ink);
+	color: var(--paper);
+}
+:focus-visible {
+	outline: 1.5px solid var(--ink);
+	outline-offset: 3px;
+}
+.vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* ---------- the sheet: blocks on a ruled grid ---------- */
+.sheet {
+	padding: var(--sheet);
+	display: grid;
+	gap: 1px;
+	background: var(--rule) content-box;
+}
+.b {
+	position: relative;
+	background: var(--paper);
+	padding: var(--pad);
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+/* numbered mono label at the top of every block */
+.h {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	font-family: var(--mono);
+	font-size: 11px;
+	letter-spacing: 0.02em;
+	color: var(--ink-3);
+	white-space: nowrap;
+}
+.h > span:first-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.h .n {
+	margin-right: 0.9em;
+}
+.h a:hover {
+	color: var(--ink);
+}
+.mono {
+	font-family: var(--mono);
+}
+.dim {
+	color: var(--ink-3);
+}
+.u,
+.hov:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+}
+
+/* nav and link lists: a hairline underline at rest says "link"; it goes solid on hover and on
+   the current page. keyboard focus gets the global ring above. */
+.ln {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.32em;
+	text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+	transition:
+		text-decoration-color 0.15s,
+		color 0.15s;
+}
+.ln:hover,
+.ln[aria-current] {
+	color: var(--ink);
+	text-decoration-color: currentColor;
+}
+
+/* a link that leaves the site: a small arrow after it (added by the server hook in hooks.server.ts).
+   inline-block keeps the underline from running under the arrow. */
+a.ext::after {
+	content: '↗';
+	display: inline-block;
+	margin-left: 0.15em;
+	font-size: 0.78em;
+	font-family: var(--mono);
+	text-decoration: none;
+	opacity: 0.7;
+}
+
+/* big display type, shared by every page title */
+.display {
+	font-size: clamp(56px, 6.4vw, 96px);
+	line-height: 0.86;
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	font-variation-settings: 'wdth' 80;
+}
+.lede {
+	font-size: 18px;
+	line-height: 1.3;
+	letter-spacing: -0.012em;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+/* tabular figures for every number */
+.num {
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: 'tnum';
+}
+
+/* ---------- clay objects: the only colour on the site ----------
+   each is a 4-frame boil strip, shot twice: in the room's daylight, and in a dark room with one
+   warm lamp. both carry their own shadow on the table, and the theme picks one (no js). */
+.clay {
+	position: absolute;
+	z-index: 3;
+	display: block;
+	background-image: var(--day);
+	background-repeat: no-repeat;
+	background-size: 400% 100%;
+	pointer-events: auto;
+	/* black and white until pointed at, like the shelf */
+	filter: grayscale(1);
+}
+.clay:hover,
+.clay:active {
+	filter: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.clay {
+		transition: filter 0.4s ease;
+	}
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-pref-theme='light'], [data-pref-theme='sunrise']) .clay {
+		background-image: var(--night);
+	}
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) .clay {
+	background-image: var(--night);
+}
+/* wiggle for ~2.5s after load, then rest until someone pokes it. never with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+	.clay {
+		animation: boil 0.3333s steps(4) 8;
+	}
+	.clay:hover,
+	.clay:active {
+		animation: boil 0.3333s steps(4) infinite;
+	}
+}
+@keyframes boil {
+	from {
+		background-position: 0 0;
+	}
+	to {
+		background-position: 133.333% 0;
+	}
+}
+.clay.computer {
+	width: 130px;
+	height: 98px;
+	--day: url(/clay/computer.webp);
+	--night: url(/clay/computer-dark.webp);
+}
+.clay.papers {
+	width: 123px;
+	height: 43px;
+	--day: url(/clay/papers.webp);
+	--night: url(/clay/papers-dark.webp);
+}
+.clay.duck {
+	width: 114px;
+	height: 80px;
+	--day: url(/clay/duck.webp);
+	--night: url(/clay/duck-dark.webp);
+}
+.clay.mic {
+	width: 67px;
+	height: 94px;
+	--day: url(/clay/mic.webp);
+	--night: url(/clay/mic-dark.webp);
+}
+.clay.dice {
+	width: 96px;
+	height: 51px;
+	--day: url(/clay/dice.webp);
+	--night: url(/clay/dice-dark.webp);
+}
+.clay.banana {
+	width: 134px;
+	height: 46px;
+	--day: url(/clay/banana.webp);
+	--night: url(/clay/banana-dark.webp);
+}
+
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+	:root {
+		--pad: 20px;
+		--top-h: 98px;
+	}
+}
+/* a phone on its side: the header is one row */
+@media (min-width: 620px) and (max-width: 1000px) and (max-height: 500px) {
+	:root {
+		--top-h: 49px;
+	}
+}
+@media (min-width: 761px) and (max-width: 1100px) and (min-height: 501px) {
+	:root {
+		--top-h: 110px;
+	}
+}
+
+/* reduced motion: nothing moves. every animation above is already opt-in behind
+   no-preference; this is the net under them, for anything added later. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0s !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0s !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+}
+/* its own rule: a browser that can't parse these would drop the whole list above */
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none !important;
+	}
+}
+
+/* island wrappers take no box, so flex and grid layouts reach the island's own elements */
+ogygia-region {
+	display: contents;
+}
+
+/* a marked word: a soft pencil band behind it in the page's own ink, not the browser's yellow */
+mark {
+	color: inherit;
+	padding: 0 0.14em;
+	margin: 0 -0.14em;
+	background: linear-gradient(
+		92deg,
+		color-mix(in srgb, var(--ink) 7%, transparent),
+		color-mix(in srgb, var(--ink) 17%, transparent) 12% 78%,
+		color-mix(in srgb, var(--ink) 9%, transparent)
+	) 0 88% / 100% 0.52em no-repeat;
+	border-radius: 0.5em 0.2em 0.4em 0.15em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}

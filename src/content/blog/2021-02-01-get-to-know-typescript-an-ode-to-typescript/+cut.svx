@@ -1,0 +1,109 @@
+---
+idea: 'an ode: one thing it is loved for after another, and the first is that it catches 2 + 8 = 28'
+rule: 'set like a poem, every verse on the middle line. the wrong answer is the biggest thing and the only red'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+	import Try from './Try.svelte';
+</script>
+
+<Cut slug="get-to-know-typescript-an-ode-to-typescript">
+<section class="sec ode">
+	<time class="when">2021.02.01</time>
+	<h1 class="big"><T title /></h1>
+	<Prop name="heart" />
+	<p><T q="In case you aren't familiar with TypeScript" /></p>
+	<Code n={0} lines="1-3" />
+	<p><T q="So when inputs are" /> <T q="When values are" /> <T q="Weird huh?" to="huh?" /></p>
+	<div class="wrong"><Try /></div>
+	<p><T q="Well, this happens because" /></p>
+	<p><T q="This saved us in the" /></p>
+	<p class="verse big"><T q="This where TypeScript comes" /></p>
+	<Code n={3} lines="1-3" mark="number" />
+	<p><T q="Typescript is giving us" /> <T q="It took the guessing" /></p>
+</section>
+<section class="sec ode">
+	<h2 class="big"><T q="Only specific values" /></h2>
+	<Code n={4} fold="'namaste'" />
+	<p><T q="You try to put any" /></p>
+	<Code n={6} lines="1" fold="| 400 " />
+	<h3 class="sub">Template Literal Types 💪</h3>
+	<p><T q="We already had to declare" /> <T q="Tailwind's actual palette" /> <T q="That's a whopping" /></p>
+	<Code n={9} />
+	<p><T q="Now `ColorPalette` contains" /> <T q="This here is pure" /></p>
+</section>
+<section class="sec ode">
+	<h2 class="big"><T q="Tuples FTW!" /></h2>
+	<Code n={10} lines="1" />
+	<p><T q="Now coords can only" /> <T q="No less than 2" /></p>
+	<h2 class="big"><T q="It is futuristic" /></h2>
+	<p><T q="Every feature that comes" /></p>
+	<h2 class="big"><T q="Intersection types save effort" to="effort" /></h2>
+	<Code n={17} lines="21" fold="= " mark="&" />
+	<p><T q="You can mix and match these types" /></p>
+	<h2 class="big"><T q="I <mark>Pick</mark> you" to="you" /></h2>
+	<Code n={19} />
+	<p><T q="Whenever you change the" /></p>
+</section>
+<section class="sec ode last">
+	<h2 class="big"><T q="And finally, the" /></h2>
+	<p><T q="In late 2015" /></p>
+	<p class="verse big"><T q="And boy, was I" /></p>
+	<p><T q="This was in mid-2016s." /> <T q="It's like it would read" /></p>
+	<p><T q="I just want it to catch" /> <T q="But instead, you get" /></p>
+	<p class="verse big"><T q="Just start writing, and" /></p>
+</section>
+</Cut>
+
+<style>
+.ode {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding-block: 50px 40px;
+}
+h1 {
+	margin-top: 22px !important;
+	font-size: min(19cqi, 214px);
+	line-height: 0.8 !important;
+	max-width: 5.4em;
+}
+h2 {
+	margin-top: 44px !important;
+	font-size: clamp(37px, 5.3cqi, 66px);
+}
+.ode p {
+	margin-top: 22px;
+	font-size: clamp(20px, 2.4cqi, 27px);
+	max-width: 29em;
+	text-wrap: balance;
+}
+.ode .verse {
+	margin-top: 36px;
+	max-width: 14em;
+	font-size: clamp(30px, 4.1cqi, 50px);
+	line-height: 0.94;
+}
+.ode :global(.cut-code) {
+	--code: 26px;
+	margin-top: 22px;
+	text-align: left;
+}
+.wrong :global(.cut-code) {
+	--code: 112px;
+	line-height: 1.1;
+}
+.ode :global(.cut-prop) {
+	--prop: clamp(240px, 30cqi, 380px);
+	position: relative;
+	margin: 6px 0 0 10%;
+}
+.last {
+	padding-bottom: 96px;
+}
+</style>

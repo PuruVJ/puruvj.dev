@@ -1,0 +1,135 @@
+/* ---------- flourishes: small, quiet extras on top of the grid ----------
+   a link underline that runs in, the clock's colon,
+   section labels that darken, paper grain, arrows that lean, finer typesetting. */
+
+/* wipe: links keep their hairline, and on hover a solid line runs in from the left over it */
+:root .ln {
+	text-decoration: none;
+	background:
+		linear-gradient(currentColor, currentColor) 0 calc(100% - 0.02em) / 0% 1px no-repeat,
+		linear-gradient(
+				color-mix(in srgb, currentColor 30%, transparent),
+				color-mix(in srgb, currentColor 30%, transparent)
+			)
+			0 calc(100% - 0.02em) / 100% 1px no-repeat;
+	padding-bottom: 0.18em;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+:root .ln:hover,
+:root .ln[aria-current] {
+	background-size:
+		100% 1px,
+		100% 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+	:root .ln {
+		transition:
+			background-size 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+			color 0.15s;
+	}
+}
+
+/* where the sun is in india, said in words where there is room for them */
+@media (max-width: 1360px) {
+	:root .clock .up {
+		display: none;
+	}
+}
+/* tick: the colon in the india clock breathes, once a second */
+@media (prefers-reduced-motion: no-preference) {
+	:root .clock .colon {
+		animation: colon 2s steps(1) infinite;
+	}
+}
+@keyframes colon {
+	50% {
+		opacity: 0.25;
+	}
+}
+
+/* (the blocks once settled in, one after another, on the first page of a visit. dropped: the page
+   showed dark through the fading blocks and was not finished until the last one arrived. the first
+   paint is the page now.) */
+
+/* label: point at a block and its label darkens a shade */
+:root .h {
+	transition: color 0.2s;
+}
+:root .b:hover > .h {
+	color: var(--ink-2);
+}
+
+/* grain: a faint paper tooth over everything. static, never animated */
+:root body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	pointer-events: none;
+	opacity: 0.05;
+	mix-blend-mode: multiply;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+/* on a phone or tablet it starts just below the top edge, fading in so there is no seam: safari
+   looks at what is pinned there to colour the strip behind the clock and battery, and has to find
+   the header, not the grain */
+@media (pointer: coarse) {
+	:root body::after {
+		top: 8px;
+		-webkit-mask-image: linear-gradient(transparent, #000 160px);
+		mask-image: linear-gradient(transparent, #000 160px);
+	}
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-pref-theme='light'], [data-pref-theme='sunrise']) body::after {
+		mix-blend-mode: screen;
+		opacity: 0.06;
+		filter: invert(1);
+	}
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) body::after {
+	mix-blend-mode: screen;
+	opacity: 0.06;
+	filter: invert(1);
+}
+
+/* nudge: every "→" leans forward a few pixels when its link is pointed at */
+:root .arr {
+	display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+	:root .arr {
+		transition: translate 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+	}
+}
+:root a:hover .arr {
+	translate: 3px 0;
+}
+:root a:hover .arr.ne {
+	translate: 2px -2px;
+}
+/* the arrow css adds after outside links leans the same way */
+@media (prefers-reduced-motion: no-preference) {
+	a.ext::after {
+		transition: translate 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+	}
+}
+a.ext:hover::after {
+	translate: 2px -2px;
+}
+
+/* type: balanced headings, no lonely last words, real hanging quotes, old-style figures in prose */
+:root :is(h1, h2, h3, .t, .display) {
+	text-wrap: balance;
+}
+:root :is(p, li, .lede) {
+	text-wrap: pretty;
+}
+:root .prose {
+	hanging-punctuation: first allow-end;
+}
+:root .prose p {
+	font-variant-numeric: oldstyle-nums proportional-nums;
+}
+

@@ -1,0 +1,97 @@
+/* ---------- paint: oil texture sprinkled on the header and footer ----------
+   the same brushwork as the home mountain, baked to one small grey tile (/paint/oil.jpg; the share cards use a finer copy, src/lib/og). the tile
+   is mid grey where the paint is flat; `hard-light` leaves that untouched and only shows the ridges
+   and troughs, so one tile works on light paper and dark paper alike.
+   it is a pinch, everywhere: one faint corner patch (the header's top right, the footer's bottom
+   left) and two small, faint flecks on each of the other blocks. the footer is marked exactly like
+   the header, mirrored. */
+
+:root {
+	--paint-dark: 1;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-pref-theme='light'], [data-pref-theme='sunrise']) {
+		--paint-dark: 0.72;
+	}
+}
+:root:is([data-pref-theme='dark'], [data-pref-theme='sunset']) {
+	--paint-dark: 0.72;
+}
+
+/* the tile is small (256px, 12kb, drawn at twice its size: at this faintness nobody sees the
+   softness), so it costs the first paint nothing. it is there from the start: laid on later, it
+   was the last big image to arrive, and on a page of text that is what the browser times */
+:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note) {
+	isolation: isolate;
+}
+:is(.top-meta, .foot-mail, .top-id, .top-nav, .foot-links, .foot-note)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: url(/paint/oil.jpg) 0 0 / 512px 512px;
+	mix-blend-mode: hard-light;
+	opacity: calc(var(--paint-a) * var(--paint-dark));
+	-webkit-mask: var(--paint-mask);
+	mask: var(--paint-mask);
+}
+
+/* the corners */
+.top-meta {
+	--paint-a: 0.22;
+	--paint-mask: radial-gradient(farthest-side at 100% 0, #000, transparent 85%) 100% 0 / 120px 70% no-repeat;
+}
+.foot-mail {
+	--paint-a: 0.22;
+	--paint-mask: radial-gradient(farthest-side at 0 100%, #000, transparent 85%) 0 100% / 120px 56px no-repeat;
+}
+/* the flecks, placed a little differently on each block so they don't repeat in a row */
+.top-id,
+.top-nav,
+.foot-links,
+.foot-note {
+	--paint-a: 0.24;
+}
+.top-id {
+	--paint-mask:
+		radial-gradient(closest-side, #000, transparent) 88% 30% / 64px 20px no-repeat,
+		radial-gradient(closest-side, #000, transparent) 62% 88% / 38px 14px no-repeat;
+}
+.top-nav {
+	--paint-mask:
+		radial-gradient(closest-side, #000, transparent) 94% 78% / 56px 18px no-repeat,
+		radial-gradient(closest-side, #000, transparent) 78% 14% / 34px 12px no-repeat;
+}
+.foot-links {
+	--paint-mask:
+		radial-gradient(closest-side, #000, transparent) 86% 72% / 60px 18px no-repeat,
+		radial-gradient(closest-side, #000, transparent) 58% 16% / 36px 12px no-repeat;
+}
+.foot-note {
+	--paint-mask:
+		radial-gradient(closest-side, #000, transparent) 12% 80% / 58px 18px no-repeat,
+		radial-gradient(closest-side, #000, transparent) 90% 22% / 34px 12px no-repeat;
+}
+
+/* phones: the same marks, smaller */
+@media (max-width: 760px), (max-width: 1000px) and (max-height: 500px) {
+	.top-meta {
+		--paint-mask: radial-gradient(farthest-side at 100% 0, #000, transparent 85%) 100% 0 / 60px 60% no-repeat;
+	}
+	.foot-mail {
+		--paint-mask: radial-gradient(farthest-side at 0 100%, #000, transparent 85%) 0 100% / 60px 60% no-repeat;
+	}
+	.top-id {
+		--paint-mask: radial-gradient(closest-side, #000, transparent) 92% 30% / 44px 14px no-repeat;
+	}
+	.top-nav {
+		--paint-mask: radial-gradient(closest-side, #000, transparent) 96% 80% / 40px 14px no-repeat;
+	}
+	.foot-links {
+		--paint-mask: radial-gradient(closest-side, #000, transparent) 90% 70% / 44px 14px no-repeat;
+	}
+	.foot-note {
+		--paint-mask: radial-gradient(closest-side, #000, transparent) 14% 76% / 40px 14px no-repeat;
+	}
+}

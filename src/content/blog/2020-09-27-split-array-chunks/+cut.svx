@@ -1,0 +1,110 @@
+---
+idea: 'twelve one after another, or five at a time'
+rule: 'a list of twelve is one long line. a chunk is a line as tall as it is full, and the last one is short'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+	import Chunks from './Chunks.svelte';
+</script>
+
+<Cut slug="split-array-chunks">
+<section class="sec line">
+	<span class="when kick">2020.09.27&ensp;<T title /></span>
+	<p><T q="I was passing it a URL" /> <T q="It was a very linear" /></p>
+	<Code n={0} />
+	<p><T q="But those servers being" /> <T q="So I decided to" /></p>
+	<h1 class="big"><T q="The times reduced to a" /></h1>
+</section>
+<section class="sec rows">
+	<p><T q="Now I want to split it" to="this" /></p>
+	<Chunks />
+	<Prop name="chocolate" />
+</section>
+<section class="sec how">
+	<Code n={3} lines="5-10" />
+	<div class="step"><p><T q="if `items.length` is 12" /> <T q="2 items(11, 12)" to="division" />.</p><Code n={3} lines="7" hot={[7]} /></div>
+	<div class="step"><p><T q="`.fill()` simply fills" /> <T q="The example above would" /></p><Code n={3} lines="8" hot={[8]} /></div>
+	<div class="step"><p><T q="`.map()` We're" /> <T q="`splice` removes a chunk" to="`.map`" /></p><Code n={3} lines="9" hot={[9]} /></div>
+	<div class="step"><p><T q="Lastly, notice we're" /> <T q="This is required to" /></p><Code n={3} lines="6" hot={[6]} /><p class="but"><T q="`splice` mutated the original" /></p><Code n={5} lines="5" hot={[5]} /></div>
+</section>
+<section class="sec go"><h2 class="big"><T q="Go chunk it up" /></h2></section>
+</Cut>
+
+<style>
+.line {
+	padding-block: 60px 40px;
+}
+.line p {
+	margin-top: 22px;
+	max-width: 34em;
+}
+.line :global(.cut-code) {
+	--code: 40px;
+	margin-block: 34px 12px;
+	line-height: 1.2;
+}
+h1 {
+	margin-top: 26px !important;
+	max-width: 8em;
+	font-size: clamp(42px, 6.5cqi, 81px);
+}
+h1 :global(code) {
+	font: inherit;
+	letter-spacing: inherit;
+	color: var(--st-hot);
+}
+.rows {
+	padding-block: 40px 60px;
+}
+.rows :global(.cut-code) {
+	font-size: min(9.6cqi, 112px) !important;
+	line-height: 1.16;
+	letter-spacing: -0.09em;
+	margin-left: -0.06em;
+}
+.rows p {
+	margin-bottom: 18px;
+}
+.rows :global(.cut-prop) {
+	--prop: clamp(200px, 36cqi, 420px);
+	position: absolute;
+	right: var(--m);
+	bottom: -44px;
+}
+.how {
+	padding-block: 70px 30px;
+}
+.how > :global(.cut-code) {
+	--code: 24px;
+}
+.step {
+	margin-top: 54px;
+}
+.step p {
+	max-width: 34em;
+}
+.step :global(.cut-code) {
+	--code: 38px;
+	margin-top: 12px;
+	line-height: 1.2;
+}
+.go {
+	padding-block: 40px 96px;
+}
+.go h2 {
+	font-size: min(15cqi, 168px);
+	margin-left: -0.03em;
+}
+@container (max-width: 720px) {
+	.rows {
+		padding-bottom: 190px;
+	}
+}
+.but {
+	margin-top: 24px;
+}
+</style>

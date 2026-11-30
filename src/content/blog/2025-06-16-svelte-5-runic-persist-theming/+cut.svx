@@ -1,0 +1,135 @@
+---
+idea: 'one preference, kept, and every tab turns with it'
+rule: 'the page is cut down the middle, one half light and one half dark, and the words run across the cut'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+	import Prefs from './Prefs.svelte' with { wake: 'visible' };
+</script>
+
+<Cut slug="svelte-5-runic-persist-theming">
+<section class="sec both">
+	<time class="when">2025.06.16</time>
+	<h1 class="big"><T title /></h1>
+	<p class="x"><T q="When localStorage changes in another tab" to="update our state" /></p>
+</section>
+<section class="sec mess">
+	<h2 class="sub">The localStorage Nightmare We All Know</h2>
+	<p><T q="You just want to save some" to="this mess" />.</p>
+	<Code n={0} lines="2-5" />
+	<p><T q="What if someone messes" to="localStorage manually?" /> (they will)</p>
+	<p><T q="It's way more complex" /></p>
+	<Prop name="jar" />
+</section>
+<section class="sec one">
+	<h2 class="sub">Enter the Persisted Utility</h2>
+	<p><T q="So here's what I came up" to="Zod v4 mini" />.</p>
+	<Code n={1} lines="1-8" />
+	<Prefs />
+	<h3 class="sub">Type Safety First</h3>
+	<p><T q="If someone manually edits" /></p>
+	<h3 class="sub">Cross-Tab Sync</h3>
+	<p><T q="The utility listens for" /></p>
+	<Code n={6} lines="65-75" mark="createSubscriber" />
+	<h3 class="sub">Automatic Cleanup</h3>
+	<Code n={8} lines="22" mark="onDestroy" />
+	<h3 class="sub">Flexible Serialization</h3>
+	<Code n={5} lines="2-3" />
+	<h3 class="sub">Avoiding the First-Run Problem</h3>
+	<p><T q="One annoying thing I had" to="first loads" />.</p>
+	<Code n={4} mark="is_first_run" />
+	<p><T q="This way we only write" /></p>
+	<h3 class="sub">Browser-Only Execution</h3>
+	<p><T q="On the server, they just" /></p>
+	<h3 class="sub">Why Zod v4 Mini?</h3>
+	<p><T q="I went with Zod v4 mini" to="full Zod" />.</p>
+</section>
+<section class="sec theme">
+	<h2 class="sub">Building an Automatic Theme System</h2>
+	<p><T q="With the Persisted utility" /></p>
+	<Code n={2} lines="1" hot={[1]} fold="(); " />
+	<p><T q="So when macOS switches to" to="works." /></p>
+	<Code n={3} />
+	<h3 class="sub">The Power of Runes</h3>
+	<p><T q="With runes, you just" to="happen" />.</p>
+	<h2 class="big"><T q={'"When the theme changes'} to={'the DOM"'} /></h2>
+	<h2 class="big"><T q={'"When the component unmounts'} /></h2>
+	<p><T q="These utilities feel like" /></p>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 34em;
+	margin-top: 18px;
+}
+.both {
+	--half: 50cqi;
+	padding-block: 60px 70px;
+	background: linear-gradient(90deg, var(--paper) var(--half), var(--ink) var(--half));
+}
+.both h1,
+.both .x {
+	max-width: none;
+	color: transparent;
+	/* the ink turns where the paper does: half a page from the edge, less the margin these start at */
+	background: linear-gradient(90deg, var(--ink) calc(50cqi - var(--m)), var(--paper) calc(50cqi - var(--m)));
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+h1 {
+	margin-top: 26px !important;
+	font-size: min(13.6cqi, 156px);
+	line-height: 0.86 !important;
+	padding-bottom: 0.1em;
+}
+.x {
+	margin-top: 20px;
+	font-size: clamp(22px, 2.9cqi, 33px);
+	line-height: 1.15;
+}
+.mess {
+	padding-block: 60px 20px;
+}
+.mess :global(.cut-code),
+.one :global(.cut-code),
+.theme :global(.cut-code) {
+	--code: 26px;
+	margin-block: 14px 26px;
+}
+.mess :global(.cut-prop) {
+	--prop: clamp(240px, 34cqi, 420px);
+	position: relative;
+	display: block;
+	margin-left: auto;
+}
+.one {
+	padding-block: 30px;
+}
+.one > :global(.cut-code:nth-of-type(2)) {
+	--code: 40px;
+}
+.theme {
+	padding-block: 30px 96px;
+}
+.theme > :global(.cut-code:nth-of-type(1)) {
+	--code: 64px;
+	line-height: 1.15;
+}
+h2 {
+	margin-top: 24px !important;
+	font-size: clamp(30px, 4.3cqi, 52px);
+	line-height: 0.92 !important;
+}
+@container (min-width: 1000px) {
+	.mess :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: -110px;
+	}
+}
+</style>

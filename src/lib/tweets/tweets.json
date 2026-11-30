@@ -1,0 +1,124 @@
+{
+	"1323758415504646144": {
+		"id": "1323758415504646144",
+		"name": "Rich Harris",
+		"handle": "Rich_Harris",
+		"face": {
+			"src": "/tweets/face-Rich_Harris.webp",
+			"w": 96,
+			"h": 96
+		},
+		"date": "2020-11-03",
+		"likes": 307,
+		"text": "i recently discovered the JSDoc comment form of TypeScript (typescriptlang.org/docs/handbook/…) and it is a goddamn revelation. i'm making last-minute refactors to election code so much more confidently than I otherwise could, but I'm not imposing TS on my coworkers",
+		"photos": [],
+		"quoted": null
+	},
+	"1323790213597061120": {
+		"id": "1323790213597061120",
+		"name": "Jason Miller 🦊⚛",
+		"handle": "_developit",
+		"face": {
+			"src": "/tweets/face-_developit.webp",
+			"w": 96,
+			"h": 96
+		},
+		"date": "2020-11-04",
+		"likes": 41,
+		"text": "@Rich_Harris We use this in most Preact projects and it's awesome. You can define complex interfaces in an external d.ts and then use/import them from JSDoc. Works super well. We basically write fully typed code, just it's valid runnable JS.",
+		"photos": [],
+		"quoted": null
+	},
+	"1425866919853260800": {
+		"id": "1425866919853260800",
+		"name": "{PuruVijay}.svelte",
+		"handle": "puruvjdev",
+		"face": {
+			"src": "/tweets/face-puruvjdev.webp",
+			"w": 96,
+			"h": 96
+		},
+		"date": "2021-08-12",
+		"likes": 51,
+		"text": "I love Svelte!! 😌😌 Same code, but so much more clean!!\n\nJSX Code                          Same Code in Svelte",
+		"photos": [
+			{
+				"src": "/tweets/1425866919853260800-0.webp",
+				"w": 1160,
+				"h": 921,
+				"video": false
+			},
+			{
+				"src": "/tweets/1425866919853260800-1.webp",
+				"w": 926,
+				"h": 684,
+				"video": false
+			}
+		],
+		"quoted": null
+	},
+	"1810805530706792930": {
+		"id": "1810805530706792930",
+		"name": "Passle",
+		"handle": "passle_",
+		"face": {
+			"src": "/tweets/face-passle_.webp",
+			"w": 96,
+			"h": 96
+		},
+		"date": "2024-07-09",
+		"likes": 1243,
+		"text": "The difference between traverse@0.6.8 and 0.6.9",
+		"photos": [
+			{
+				"src": "/tweets/1810805530706792930-0.webp",
+				"w": 1200,
+				"h": 859,
+				"video": false
+			},
+			{
+				"src": "/tweets/1810805530706792930-1.webp",
+				"w": 952,
+				"h": 1200,
+				"video": false
+			}
+		],
+		"quoted": null
+	},
+	"1938263236656164877": {
+		"id": "1938263236656164877",
+		"name": "{PuruVijay}.svelte",
+		"handle": "puruvjdev",
+		"face": {
+			"src": "/tweets/face-puruvjdev.webp",
+			"w": 96,
+			"h": 96
+		},
+		"date": "2025-06-26",
+		"likes": 332,
+		"text": "",
+		"photos": [
+			{
+				"src": "/tweets/1938263236656164877-0.webp",
+				"w": 800,
+				"h": 600,
+				"video": false
+			}
+		],
+		"quoted": {
+			"id": "1937979887815692465",
+			"name": "MJ",
+			"handle": "mjackson",
+			"face": {
+				"src": "/tweets/face-mjackson.webp",
+				"w": 96,
+				"h": 96
+			},
+			"date": "2025-06-25",
+			"likes": 1065,
+			"text": "I’m growing increasingly disillusioned with React hooks. Everything about them just seems so unnecessarily complex.\n\nIt’s just so funny because for a while there I thought they were great.\n\nStockholm syndrome.",
+			"photos": [],
+			"quoted": null
+		}
+	}
+}

@@ -1,0 +1,190 @@
+---
+idea: 'unformatted is a mess nobody wants to sit down in. one command and it is straight'
+rule: 'the first screen is not formatted: sentences start anywhere, in any size. from the line where prettier comes in, everything stands on one edge'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="setup-prettier-vscode">
+<section class="sec mess">
+	<span class="when kick">2020.12.14&ensp;<T title /></span>
+	<p class="a"><T q="This is the same situation" /></p>
+	<p class="b big"><T q="A total mess." /></p>
+	<p class="c"><T q="You simply can't" /></p>
+	<p class="d big"><T q="No good conversation" /></p>
+	<p class="e"><T q="Having written unformatted" /></p>
+	<p class="f"><T q="It's your child" to="say." /></p>
+	<p class="g big"><T q="But if you are in a team" to="formatted code" />.</p>
+	<label class="play fmt"><input type="checkbox" /><span>Format Document</span></label>
+</section>
+<section class="sec neat">
+	<h1 class="big"><T q="And this is where" /></h1>
+	<Prop name="comb" />
+	<p><T q="Prettier is basically a" to="you've written" />.</p>
+	<h2 class="sub">Setting up the VSCode extension</h2>
+	<p><T q="Hit `Ctrl+P`" to="MacOS)" />.</p>
+	<p><T q="Type `ext install" /></p>
+	<h2 class="sub">How to use it?</h2>
+	<p><T q="Right click anywhere" /> <T q="Click on it, and your" to="auto-formatted" />. <T q="Magic, right?" to="right?" /></p>
+	<h2 class="sub">Optional</h2>
+	<p><T q="You can modify your settings" /></p>
+	<h2 class="sub">Why should I bother with the NPM package?</h2>
+	<p><T q="VSCode extension is much" /> <T q="You need to <mark>bulk" /></p>
+	<h2 class="sub">Installing the CLI</h2>
+	<b class="tag">global</b>
+	<Code n={2} />
+	<b class="tag">local</b>
+	<Code n={3} />
+	<h2 class="sub">Running it</h2>
+	<Code n={4} />
+	<p><T q="You can tell it to run" to="directory" />.</p>
+	<Code n={6} />
+	<p><T q="Or recursively" to="in folders" />.</p>
+	<Code n={7} />
+	<p><T q="You can target multiple" to="too" />.</p>
+	<Code n={8} />
+	<h2 class="sub">.prettierrc</h2>
+	<p><T q="Lastly, you can add" /></p>
+	<Code n={9} />
+	<p><T q="And that's the best" /> <T q="Prettier comes with" to="config file" />.</p>
+</section>
+</Cut>
+
+<style>
+.mess {
+	padding-block: 60px 30px;
+	overflow: clip;
+}
+.mess .a {
+	margin: 22px 0 0 22%;
+	font-size: 31px;
+}
+.mess .b {
+	margin: 14px 0 0 -0.02em;
+	max-width: 7em;
+	font-size: clamp(47px, 8.6cqi, 115px);
+	line-height: 0.84;
+	rotate: -2.4deg;
+}
+.mess .c {
+	margin: -6px 0 0 46%;
+	font-size: 22px;
+	rotate: 1.5deg;
+}
+.mess .d {
+	margin: 50px 0 0 9%;
+	max-width: 11em;
+	font-size: clamp(30px, 4.6cqi, 59px);
+	line-height: 0.9;
+	rotate: 1.2deg;
+}
+.mess .e {
+	margin: 16px 0 0 58%;
+	font-size: 25px;
+	rotate: -1deg;
+}
+.mess .f {
+	margin: -14px 0 0 4%;
+	font-size: 26px;
+	rotate: 2deg;
+}
+.mess .g {
+	margin: 44px 0 0 17%;
+	max-width: 15em;
+	font-size: clamp(26px, 3.2cqi, 39px);
+	line-height: 0.96;
+	rotate: -0.7deg;
+}
+/* press it, and every line goes to the one edge */
+.mess p {
+	transition: margin 0.35s, rotate 0.35s;
+}
+.mess:has(input:checked) p {
+	margin-left: 0 !important;
+	margin-top: 22px !important;
+	rotate: none !important;
+}
+.fmt {
+	position: relative;
+	display: inline-block;
+	margin-top: 46px;
+	cursor: pointer;
+}
+.fmt input {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.fmt span {
+	display: block;
+	padding: 10px 18px;
+	font: 500 16px/1.4 var(--sans);
+	border: 1px solid currentColor;
+}
+.fmt:has(:checked) span,
+.fmt:hover span {
+	background: var(--ink);
+	color: var(--paper);
+}
+.fmt:has(:focus-visible) span {
+	outline: 2px solid var(--st-hot);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.mess p {
+		transition: none;
+	}
+}
+.neat {
+	padding-block: 70px 96px;
+	--code: 34px !important;
+}
+h1 {
+	font-size: clamp(42px, 6.5cqi, 81px);
+	color: var(--st-hot);
+}
+.neat p {
+	max-width: 34em;
+	margin-top: 20px;
+}
+.neat :global(.cut-code) {
+	--code: 30px;
+	margin-top: 14px;
+	line-height: 1.25;
+}
+.neat :global(.cut-prop) {
+	--prop: clamp(250px, 30cqi, 380px);
+	position: relative;
+}
+@container (min-width: 1000px) {
+	.neat :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		top: 170px;
+	}
+}
+@container (max-width: 720px) {
+	.mess .a {
+		margin-left: 8%;
+		font-size: 25px;
+	}
+	.mess .c {
+		margin: 12px 0 0 14%;
+	}
+	.mess .e {
+		margin-left: 10%;
+	}
+	.mess .f {
+		margin-top: 18px;
+	}
+	.mess .g {
+		margin-left: 5%;
+	}
+}
+</style>

@@ -1,0 +1,253 @@
+---
+title: 'neotraverse 1.0: lodash for objects'
+description: I set out to make one class faster. It ended up as about 50 small functions for objects, a security audit that found real bugs, and a second version that can walk objects 200,000 levels deep.
+cover_image: ./cover.png
+lines: [neo, js]
+---
+
+Heya friends! 👋 neotraverse 1.0 is out!! It's the biggest release I've done for it.
+
+If you haven't heard of it: [neotraverse](https://neotraverse.puruvj.dev) is my rewrite of [`traverse`](https://github.com/ljharb/js-traverse), a small library that goes through every value inside an object and lets you read or change it. Mine has zero dependencies and is written in TypeScript.
+
+I didn't plan for 1.0 to look like this. I wanted to do one small thing, halfway through I realised it was the wrong thing, and I ended up doing something much bigger. So let me tell you how that happened.
+
+## What I was going to do
+
+Until now, neotraverse gave you a class. You'd write `new Traverse(obj).map(...)`. My plan was simple: make that class safer, make it faster, and add a few more methods to it.
+
+And I did all of that. Then I looked at it and something bugged me.
+
+You can't chain it. You can't do `traverse(x).filter(...).map(...)` like you would in jQuery or lodash. You make the class, you call one method, and you throw it away. Every single time. So why is it a class?
+
+It was worse than useless, actually. All the methods live on that one class, so your bundler can't remove the ones you don't use. If all you want is `get`, you still ship everything.
+
+So I dropped the class and turned every method into a normal function. That's what you get in 1.0 when you import `neotraverse`.
+
+```js
+import { map, get, clone } from 'neotraverse';
+
+map(tree, (ctx, x) => { if (typeof x === 'number') ctx.update(x * 2); });
+get(obj, ['a', 'b', 0]);
+clone(deepThing);
+```
+
+If you import only `get`, only `get` ends up in your bundle.
+
+And once they were all just functions, adding one more was so easy that I kept adding more 😅
+
+## Lodash, but for objects
+
+It now has about 50 functions. They work on objects, arrays, Maps and Sets, nested however you like. Here are some of them.
+
+`forEach`, `map`, `reduce` and `walk` go through everything. There's also `breadthFirst` and `mapBfs`, if you want to go level by level.
+
+```js
+import { map, reduce } from 'neotraverse';
+
+map(config, (ctx, x) => (typeof x === 'string' ? ctx.update(x.trim()) : undefined));
+const total = reduce(invoice, (ctx, acc, x) => (ctx.isLeaf && typeof x === 'number' ? acc + x : acc), 0);
+```
+
+`find`, `filter`, `some`, `every`, `count` and `size` are like the array ones, but they look at every value in the whole object, however deep it is. The ones that can stop early do.
+
+```js
+import { find, filter, some } from 'neotraverse';
+
+find(tree, (ctx, x) => x === 2);     // first match, stops early
+filter(tree, (ctx) => ctx.isLeaf);   // every leaf
+some(tree, (ctx, x) => x > 2);       // boolean, short-circuits
+```
+
+`get`, `set` and `has` take you straight to one place. You can give them an array of keys, or use `getPath`, `setPath` and `hasPath` with a string. And `select` takes a pattern, if you want lots of places at once.
+
+```js
+import { getPath, setPath, select } from 'neotraverse';
+
+getPath(user, 'profile.address.city');
+setPath(state, 'items.0.done', true);
+select(data, 'users[*].email');      // [{ path: ['users', 0, 'email'], node: 'a@x.com' }, …]
+```
+
+Then come the ones that made me call it lodash: `clone`, `merge`, `deepEqual`, `diff`, `patch`, `groupBy`, `freeze`, `pruneDeep`, `deleteWhere`, `sanitize`, `toJSON`, `getType`. There's also `dereference`, which fills in every `$ref` in a JSON Schema or an OpenAPI file.
+
+```js
+import { merge, diff, patch, dereference } from 'neotraverse';
+
+merge({ a: { x: 1 } }, { a: { y: 2 } });        // { a: { x: 1, y: 2 } }
+const ops = diff(before, after);                // JSON Patch ops…
+patch(before, ops);                             // …apply them
+dereference(openApiDoc);                         // every #/components/... $ref resolved
+```
+
+`entries` and `values` hand you one value at a time, so you can `break` out of the loop whenever you want. And `forEachAsync` and `mapAsync` let you `await` inside. You can cancel those halfway with an `AbortSignal`.
+
+```js
+import { values, mapAsync } from 'neotraverse';
+
+for (const node of values(tree)) { /* depth-first, lazy, break-able */ }
+
+await mapAsync(doc, async (ctx, x) => {
+  if (typeof x === 'string') ctx.update(await translate(x));
+});
+```
+
+No class and no wrapper anywhere. You import the functions you want and call them.
+
+## Map and Set work now
+
+This one was a nasty bug. If you cloned a `Map`, you got back something that looked like a Map, but was empty. Same for a `Set`. The kind of thing you only find out in production 😬
+
+Now `clone` copies everything inside too, just like `structuredClone` does.
+
+```js
+const cloned = clone(new Map([['k', { n: 1 }]]));
+cloned instanceof Map; // true
+cloned.get('k');       // { n: 1 }, a deep copy
+```
+
+When you walk an object, it doesn't go inside Maps and Sets on its own, because their keys can be anything, and then what would the path be? If you do want it to go in, turn on `descendIntoMapSet`.
+
+One more small thing. The array positions in a path are real numbers now. It's `['users', 0, 'email']`, where it used to be `'0'`.
+
+## It got lotttt faster
+
+I honestly thought the safety checks would make it slower. They didn't!!
+
+On average it is about 5 times faster than `traverse`, and it uses about 5.5 times less memory. Some things are up to 10 times faster.
+
+It's faster mostly because it does less work. The old way made a bunch of new functions and a new array for every value it visited, even if you never used them. Now there's one small object per value, and the path only gets built if you ask for it. I did the same kind of thing in `clone`, `merge` and `dereference`, where a lot was being copied twice.
+
+Some numbers against `traverse`:
+
+- `clone` of a small object: 10 times faster
+- `clone` of a deep object: 9.3 times faster
+- `forEach` over a wide object: 7.6 times faster
+- `map` over a deep object: 7.3 times faster
+- `clone` of a real API response: 7.2 times faster
+
+And all 50 functions together are about 5.8 KB with brotli. You'll ship a lot less than that, since you only ship what you import.
+
+All the numbers are on the [benchmarks page](https://neotraverse.puruvj.dev/benchmarks).
+
+## Then I tried to break it
+
+Libraries like this are a favourite for a kind of attack called prototype pollution. Somebody sends you an object with a key called `__proto__`, your code copies it without looking, and now they've changed how objects behave in your app. They can make themselves an admin with it.
+
+So I went through everything, trying to break it myself. The obvious attack didn't work. I could've stopped there. I kept going, and I'm glad I did, because two others worked.
+
+The first one is plain JSON. If you parse `{"__proto__": {"isAdmin": true}}`, you get an object with a real key called `__proto__`. The old `clone` and `map` copied it like any other key, and that put the attacker's data on the clone's prototype.
+
+The second one is sneaky. Every check in the code asked whether the key is exactly the string `'__proto__'`. But you can pass something that isn't a string, like `new String('__proto__')`. It's not equal to the string, so it got past every check. Then JavaScript turned it into that string anyway when writing it 🤯 You could even make one that gives a different answer every time it's asked, so checking twice wouldn't help.
+
+Now the key is turned into a plain string once, before the check. What gets checked is what gets written. And a `__proto__` key that came in with your data stays there as normal data, and touches nothing.
+
+```js
+import { clone } from 'neotraverse';
+
+const evil = JSON.parse('{"user":"bob","__proto__":{"isAdmin":true}}');
+clone(evil).isAdmin; // undefined
+({}).isAdmin;        // undefined, global prototype untouched
+```
+
+I also found some ways to freeze or crash your app by giving it a nasty object. These are fixed too:
+
+- `merge` crashed if an object contained itself.
+- `diff` could take seconds on a small object, if the same piece showed up in it again and again. Now it's instant.
+- `dereference` crashed on a long chain of `$ref`s, and was very slow before it crashed.
+- `deepEqual` was slow on big Sets.
+- Objects from another window, or ones pretending to be a type they aren't, could crash `clone` or lose data.
+
+If you don't trust the object you're given, you can set how deep it's allowed to go. You'll get an error you can catch, and your app stays up.
+
+```js
+clone(untrusted, { maxDepth: 1000 }); // catchable RangeError instead of a stack overflow
+deepEqual(a, b, { maxDepth: 1000 });
+```
+
+Every one of these has a test now, and the tests run on every pull request. So if I break one by accident, I'll know before you do. What you should do with data you don't trust is written down in [`SECURITY.md`](https://github.com/PuruVJ/neotraverse/blob/main/SECURITY.md).
+
+## What if the object is really, really deep?
+
+`maxDepth` stops you from crashing, but it does it by giving up. And sometimes you actually need to get to the bottom of that thing.
+
+The normal neotraverse can't. It uses recursion, which is why it's so fast, but JavaScript only lets you go so deep before it throws. For this it's somewhere around 2,000 levels.
+
+I tried making a v2 that doesn't use recursion, hoping it'd be faster. I benchmarked it. It wasn't 😅
+
+But it could do something the fast one can't. It never runs out of stack, so it can go as deep as you want, and it uses very little memory if you stop early. So I stopped trying to make it fast, and put it in its own place: `neotraverse/safe`.
+
+```js
+import { visit } from 'neotraverse/safe';
+
+// a 200,000-level-deep linked tree
+let node = { v: 0 };
+const root = node;
+for (let i = 1; i < 200_000; i++) node = node.next = { v: i };
+
+// default neotraverse (recursive): 💥 RangeError past ~2,000 levels
+// neotraverse/safe (iterative): walks all 200,000, no overflow
+for (const v of visit(root)) { /* … */ }
+```
+
+`visit` gives you one value at a time, so you can stop as soon as you have what you need. Here it looks for five strings and then stops. It never even looks at the rest.
+
+```js
+import { visit } from 'neotraverse/safe';
+
+const firstFive = visit(huge)
+  .filter(v => typeof v.value === 'string')
+  .take(5)            // stops here; the rest of the tree is never visited
+  .toArray();
+```
+
+The normal `filter` can't do this. It has to find everything first, and then give you five. On an object with 100,000 values, that was 19 MB of memory. This takes 3 MB.
+
+And `transform` changes things without copying everything. Whatever you didn't change is shared with the original. If you changed nothing at all, you get the same object back.
+
+```js
+import { transform } from 'neotraverse/safe';
+
+const redacted = transform(payload, {
+  '**.{password,token,secret}': (v, { replace }) => replace('[redacted]'),
+});
+redacted === payload;                 // true if nothing matched
+redacted.profile === payload.profile; // true, untouched subtree shared
+```
+
+It isn't better at everything, though. If you go through the whole object, `/safe` runs at about 0.8 times the speed of the normal one (that's still about 4 times faster than `traverse`). If you keep everything it gives you, it uses a bit more memory too. Use it when the object is very deep, very big, not trusted, or when you only need a part of it. For everything else, use the normal one. The [`/safe` guide](https://neotraverse.puruvj.dev/guide/safe) has the full comparison.
+
+## Which one should I import?
+
+There are four, so let me make it easy:
+
+- `neotraverse` has all the functions. If you're starting something new, use this.
+- `neotraverse/safe` is for very deep, very big or untrusted objects.
+- `neotraverse/modern` is the old `Traverse` class. It's only there so your code doesn't break, and it goes away in v2.
+- `neotraverse/legacy` works exactly like the original `traverse`. If you're coming from there, change one line and you're done.
+
+## Will legacy get the security and speed work?
+
+Nope, and that's on purpose.
+
+People use `neotraverse/legacy` because they want it to do exactly what `traverse` does, even the weird parts. If I put the fixes in, it would change which keys get copied, when it throws, and in what order it walks. And then somebody's app breaks because they updated a library that promised it wouldn't.
+
+So legacy stays the way it is, and all the new work goes in the functions. If you're handling data you don't trust, please use those.
+
+## Upgrading
+
+```sh
+npm install neotraverse@latest
+```
+
+Coming from the original `traverse`? Change this one line:
+
+```diff
+-import traverse from 'traverse';
++import traverse from 'neotraverse/legacy';
+```
+
+If you're using the `Traverse` class from `neotraverse/modern`, it still works. It's going away in v2 though, so move to the functions when you get some time.
+
+That's it! Go try it out 💚
+
+Found a bug, or want something added? It's all [on GitHub](https://github.com/PuruVJ/neotraverse). See you in the next one!
