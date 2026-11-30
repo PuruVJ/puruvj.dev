@@ -18,20 +18,40 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	<Prop name="house" />
 </section>
 <section class="size"><div class="react">React <span>42KB</span></div><div class="preact">Preact 3KB</div></section>
+<section class="ts">
+	<h2 class="big"><T q="Written in TypeScript" to="quite..." /></h2>
+	<Code n={1} lines="2-3" hot={[2, 3]} />
+	<Code n={1} lines="6-8" />
+	<p><T q="Rather all type information" to="ignored completely" />.</p>
+</section>
 <section class="why">
 	<h2 class="big"><T q="It reuses itself a lot" /></h2>
 	<p><T q="One of the reasons Preact is so small" /> <T q="A LOTT!!" to="A LOTT!!" /></p>
 </section>
-<section class="four">
-	<div><h3 class="big">createRef</h3><Code n={5} /><p><T q="A ref is just an object" /> <T q="It's always advertised as that" /></p></div>
-	<div><h3 class="big">Fragment</h3><Code n={6} /><p><T q="Fragment, just returns" /> <T q="That's all! 🤯🤯" to="🤯🤯" /></p></div>
-	<div><h3 class="big">hydrate</h3><Code n={9} lines="51-53" mark="hydrate" /><p><T q="But something even more interesting" /> <T q="These people are way too smart" /></p></div>
-	<div><h3 class="big">Consumer</h3><Code n={13} /><p><T q="Its expecting its `children`" /></p></div>
+<section class="core">
+	<h2 class="big">Core module</h2>
+	<div class="h"><Code n={2} lines="4" mark="h" /></div>
+	<p><T q="Notable points: `h`" to="`createElement`" />.</p>
 </section>
-<section class="hooks"><h2 class="big"><T q="HOOKS!!" to="HOOKS!!" /></h2><p><T q="But Beware, a twist" to="😈" /></p></section>
+<section class="four">
+	<div><h3 class="big">createRef</h3><Code n={5} /><p><T q="A ref is just an object" /></p></div>
+	<div><h3 class="big">Fragment</h3><Code n={6} /><p><T q="Fragment, just returns" /> <T q="That's all! 🤯🤯" to="🤯🤯" /></p></div>
+	<div><h3 class="big">isValidElement</h3><Code n={7} lines="4" hot={[4]} /><Code n={7} lines="6-7" /><p><T q="The code is basically using type guards" /> <T q="Right in the JSDoc" /></p></div>
+	<div><h3 class="big">hydrate</h3><Code n={9} lines="51-53" mark="render" /><p><T q="But something even more interesting" /></p></div>
+</section>
+<section class="floor one render">
+	<h3 class="big">render</h3>
+	<div><Code n={9} lines="22" /><Code n={9} lines="23" /><Code n={9} lines="48" /></div>
+	<p><T q="Its just like how we do it in Database." /> <T q="We perform some operation in batch" /></p>
+</section>
+<section class="four ctx2">
+	<div><h3 class="big">Consumer</h3><Code n={13} /><p><T q="Its expecting its `children`" /></p></div>
+	<div><h3 class="big">Provider</h3><Code n={11} lines="24-28" mark="enqueueRender" /><p><T q="As for `Provider`" to="lifecycle hooks" />.</p></div>
+</section>
+<section class="hooks"><h2 class="big"><T q="HOOKS!!" to="HOOKS!!" /></h2><p><T q="Unlike React, everything is opt-in" to="in Preact" />. <T q="But Beware, a twist" to="😈" /></p></section>
 <section class="up">
 	<h3 class="big">useState</h3>
-	<div><Code n={14} mark="useReducer" /><p><T q="See the `currentHook = 1`" to="expression?" /> <T q="Guess what: It's not needed" /> <T q="It exists solely for" /></p></div>
+	<div><Code n={14} mark="useReducer" /><p><T q="See the `currentHook = 1`" to="expression?" /> <T q="It exists solely for" /></p><Code n={15} fold="=> " mark="useReducer" /><p class="after"><T q="Literally a one liner" /></p></div>
 </section>
 <section class="floor one">
 	<h3 class="big">useReducer</h3>
@@ -50,21 +70,25 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	<div class="t"><p><T q="From what I can tell, this function" /></p><p><T q="The cheapest function call" to="make" /></p></div>
 </section>
 <section class="up pair memo">
-	<div><h3 class="big">useRef</h3><Code n={25} lines="3" mark="useMemo" fold="useMemo(" /><p><T q="But when you look at this code and realise" /> <T q="The mental block" /></p></div>
+	<div><h3 class="big">useRef</h3><Code n={25} lines="3" mark="useMemo" fold="useMemo(" /><p><T q="But when you look at this code and realise" /></p></div>
 	<div><h3 class="big">useCallback</h3><Code n={27} lines="3" mark="useMemo" fold="useMemo(" /><p><T q="And here's another hook" /> <T q="This gives me the lols" to="😂😂" /></p></div>
 </section>
 <section class="floor three">
 	<h3 class="big">useMemo</h3>
-	<div><Code n={28} lines="3-8" mark="argsChanged,getHookState" /><p><T q="Get the state for this specific hook" /></p></div>
+	<div><Code n={28} lines="3-8" mark="argsChanged,getHookState" /></div>
 </section>
 <section class="up ctx">
-	<div><h3 class="big">useContext</h3><p><T q="Lots of comments here" /></p><p><T q="Are you kidding me!?!?" /> <T q="Just 7 lines in the body" /> <T q="What sorcery is this" to="😑😑" /></p></div>
+	<div><h3 class="big">useContext</h3><p><T q="Are you kidding me!?!?" /> <T q="Just 7 lines in the body" /> <T q="What sorcery is this" to="😑😑" /></p></div>
 	<Code n={29} dim={[3, 4, 5, 6, 8, 9, 10, 13]} mark="getHookState" />
+</section>
+<section class="up err">
+	<div><h3 class="big">useErrorBoundary</h3><p><T q="In React, if you want error boundaries" to="yourself" />. <T q="Whereas it ships by default" to="in Preact" />.</p></div>
+	<Code n={31} lines="3-11" mark="getHookState,useState" />
 </section>
 <section class="whole">
 	<p><T q="The architecture is so damn well done" /></p>
 	<div class="house">
-		<b class="t" style="grid-area:s">useState</b><b class="t" style="grid-area:e">useEffect</b><b class="t" style="grid-area:l">useLayout&shy;Effect</b><b class="t" style="grid-area:r">useRef</b><b class="t" style="grid-area:c">useCallback</b><b class="t" style="grid-area:x">useContext</b>
+		<b class="t" style="grid-area:b">useError&shy;Boundary</b><b class="t f1" style="grid-area:s">useState</b><b class="t" style="grid-area:e">useEffect</b><b class="t" style="grid-area:l">useLayout&shy;Effect</b><b class="t" style="grid-area:r">useRef</b><b class="t" style="grid-area:c">useCallback</b><b class="t" style="grid-area:x">useContext</b>
 		<b class="f1 t" style="grid-area:red">useReducer</b><b class="f1" style="grid-area:mem">useMemo</b>
 		<b class="f2" style="grid-area:arg">argsChanged</b>
 		<b class="f3" style="grid-area:get">getHookState</b>
@@ -72,7 +96,7 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 </section>
 <section class="end">
 	<h2 class="big"><T q="Subtraction is harder than addition" /></h2>
-	<div><p><T q="Well, it is super easy to read" /></p><p><T q="And making 3KB code" /></p><p><T q="Hats off to the Preact team" /></p><p><T q="Signing off!!" /></p></div>
+	<div><p><T q="Well, it is super easy to read" /></p><p><T q="And making 3KB code" /></p><p><T q="Hats off to the Preact team" /></p></div>
 </section>
 </Cut>
 
@@ -154,6 +178,9 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 		font-size: 18px;
 		max-width: 23em;
 	}
+	.four + .floor {
+		margin-top: 44px;
+	}
 	.four :global(.cut-code),
 	.up :global(.cut-code) {
 		margin-top: 16px;
@@ -172,6 +199,60 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	}
 	.hooks p {
 		margin-top: 26px;
+	}
+
+	/* the types are in the comments */
+	.ts {
+		padding-top: 92px;
+	}
+	.ts .big,
+	.core .big {
+		margin-bottom: 26px;
+		font-size: clamp(44px, 5.4cqi, 72px);
+	}
+	.ts :global(.cut-code) {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		line-height: 1.4;
+	}
+	.ts :global(.cut-code:first-of-type) {
+		font-size: clamp(15px, 2.9cqi, 34px);
+		letter-spacing: -0.05em;
+	}
+	.ts :global(.cut-code + .cut-code) {
+		margin-top: 12px;
+		font-size: clamp(15px, 1.6cqi, 18px);
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+	.ts p {
+		margin-top: 22px;
+		max-width: 26em;
+	}
+	.err p {
+		margin-top: 16px;
+	}
+	.four :global(.cut-code + .cut-code) {
+		margin-top: 2px;
+	}
+	.up p + :global(.cut-code) {
+		margin-top: 22px;
+	}
+	.core {
+		padding-top: 96px;
+	}
+	.core :global(.cut-code) {
+		font-size: min(64px, 7cqi);
+		letter-spacing: -0.06em;
+	}
+	.core p {
+		margin-top: 12px;
+		max-width: none;
+	}
+	.render :global(.cut-code) {
+		font-size: clamp(18px, 2.2cqi, 24px);
+		line-height: 1.7;
 	}
 
 	/* what stands on a floor, and the floor */
@@ -237,7 +318,8 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	.t p + p {
 		margin-top: 12px;
 	}
-	.ctx :global(.cut-code) {
+	.ctx :global(.cut-code),
+	.err :global(.cut-code) {
 		margin-top: 24px;
 	}
 	.ctx p {
@@ -254,11 +336,12 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	.house {
 		display: grid;
 		grid-template-areas:
+			'b e l r c x'
 			's e l r c x'
 			'red e l mem mem x'
 			'red arg arg arg arg x'
 			'get get get get get get';
-		grid-template-rows: 92px 64px 64px 64px;
+		grid-template-rows: 64px 64px 64px 64px 64px;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 		gap: 3px;
 		margin-top: 34px;
@@ -300,13 +383,17 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 	@container (max-width: 720px) {
 		section :global(.cut-code) {
 			font-size: max(13px, min(var(--code), calc(var(--cw) / (var(--n) * 0.568))));
-			overflow-x: auto;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
+		}
+		section :global(div) {
+			min-width: 0;
 		}
 		.stop :global(.cut-code) {
 			font-size: max(13px, calc(var(--w) / (var(--n) * 0.568))) !important;
 		}
 		.house {
-			grid-template-rows: 112px 104px 52px 52px;
+			grid-template-rows: 136px 84px 104px 52px 52px;
 		}
 		.house b {
 			padding: 8px;
@@ -370,7 +457,8 @@ rule: a floor is as wide as what stands on it, and one shade deeper. red is the 
 		}
 		.up:not(.pair, .same) > div:last-child > :global(.cut-code:first-child),
 		.floor > div > :global(.cut-code:first-child),
-		.ctx > :global(.cut-code) {
+		.ctx > :global(.cut-code),
+		.err > :global(.cut-code) {
 			margin-top: 4px;
 		}
 		.floor > :global(*) + :global(*) {
