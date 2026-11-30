@@ -1,0 +1,134 @@
+---
+idea: 'do not write typescript files. write the types in comments, and turn the checking on with one line'
+rule: 'the whole page is one jsdoc comment, from its opening to its close. only code is outside it. the line that turns everything on is the biggest'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="get-to-know-typescript--using-typescript-without-typescript">
+<section class="sec doc">
+	<time class="when">2021.02.12</time>
+	<b class="m">/**</b>
+	<h1 class="big"><T title /></h1>
+	<p><T q="Sure these are all really" /> <T q="But the problem that" /> <T q="That adds a boatload" /></p>
+	<p><T q="The problem comes when" /></p>
+	<p><T q="And this where one of" to="BROWSERS**" />.</p>
+	<p><T q="The main logic is just 2" /></p>
+	<div class="out"><Code n={3} lines="2-3" /></div>
+	<p><T q="And when you compile it" to="result" />.</p>
+	<div class="wall"><Code n={4} lines="2-44" /></div>
+	<p><T q="The function generated" /> <T q="1KB mayn't be" /></p>
+	<p class="say"><T q="**DON'T WRITE CODE" to="FILES**" /></p>
+	<p class="say"><T q="WHAT?!?!?!" /></p>
+	<p><T q="**Instead use TypeScript" to="files**" />. <T q="There's a way to use" to="is:" /> <T q="VSCode as the editor" to="editor" />, <T q="ESLint extension for" to="VSCode" />.</p>
+	<Prop name="shades" />
+	<p><T q="You can get same level" /></p>
+	<div class="out"><Code n={9} lines="1-7" hot={[2, 3]} /></div>
+	<p><T q="So if these are still strings" /> <T q="JavaScript is a very" /></p>
+	<p><T q="You can enable strict" /></p>
+	<div class="out check"><Code n={11} hot={[1]} /></div>
+	<p><T q="This is our signal to" /> <T q="Now your code will be" /> <T q="But without any extra" to="step" />.</p>
+	<p><T q="Yup. You can import TypeScript" to="Yup." /> <T q="You can import TypeScript types" /> <T q="Into your JSDoc." /></p>
+	<div class="out"><Code n={15} fold="import('./twitter.d')" mark="import" /></div>
+	<p><T q="That import works very" /></p>
+	<p><T q="You can create a JSDoc" /></p>
+	<div class="out"><Code n={17} fold="twitter.d)" /><Code n={18} lines="5-6" /></div>
+	<p><T q="We got entirely" /> <T q="Much cleaner." /></p>
+	<p><T q="So let's see how to do" to="this" />. <T q="To convert this to JSDoc" /></p>
+	<div class="out"><Code n={20} /></div>
+	<p><T q="This works. But" to="works." /> <T q="You can't specify a generic" /></p>
+	<b class="m">*/</b>
+</section>
+</Cut>
+
+<style>
+.doc {
+	--in: clamp(26px, 8cqi, 104px);
+	--cw: calc(var(--w));
+	padding-block: 56px 90px;
+}
+.m {
+	display: block;
+	font: 400 clamp(48px, 8cqi, 100px) / 1 var(--mono);
+	color: var(--ink-3);
+	letter-spacing: -0.08em;
+	margin-top: 14px;
+}
+.doc > p,
+h1 {
+	position: relative;
+	margin: 24px 0 0 var(--in) !important;
+}
+.doc > p {
+	max-width: 33em;
+}
+.doc > p::before,
+h1::before {
+	content: '*';
+	position: absolute;
+	left: calc(-1 * var(--in) * 0.62);
+	font: 400 1em/1.3 var(--mono);
+	color: var(--ink-3);
+}
+h1::before {
+	line-height: 1;
+}
+h1 {
+	font-size: clamp(37px, 5.8cqi, 75px);
+}
+.doc > .say {
+	max-width: none;
+	font-size: clamp(30px, 4.6cqi, 59px);
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.05em;
+	line-height: 0.9;
+	text-wrap: balance;
+}
+.say :global(strong) {
+	font-weight: inherit;
+}
+.out {
+	margin-top: 26px;
+}
+.out :global(.cut-code) {
+	--code: 26px;
+}
+.wall {
+	margin-top: 22px;
+	opacity: 0.75;
+}
+.wall :global(.cut-code) {
+	--code: 16px;
+	line-height: 1.3;
+}
+.check {
+	margin-block: 34px;
+}
+.check :global(.cut-code) {
+	--code: 160px;
+	line-height: 1.05;
+	letter-spacing: -0.07em;
+	margin-left: -0.03em;
+}
+.doc :global(.cut-prop) {
+	--prop: clamp(240px, 34cqi, 420px);
+	position: relative;
+	margin-left: auto;
+}
+@container (min-width: 1000px) {
+	.doc :global(.cut-prop) {
+		margin-top: -190px;
+	}
+	.wall {
+		--cw: calc(var(--w) / 2 - 24px);
+	}
+	.wall :global(.cut-code) {
+	}
+}
+</style>

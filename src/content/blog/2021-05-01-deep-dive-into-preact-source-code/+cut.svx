@@ -1,0 +1,452 @@
+---
+idea: a building. every name stands on what it calls, and whatever is shared is as wide as everything standing on it. that is why preact is 3KB
+rule: a floor is as wide as what stands on it, and one shade deeper. red is the thing that matters, what a function stands on, and the one line that differs. nothing is printed twice
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="deep-dive-into-preact-source-code">
+<section class="open">
+	<time class="when">2021.05.01</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="In case you're not familiar" to="by [Jason Miller](https://twitter.com/_developit)" /></p>
+	<Prop name="house" />
+</section>
+<section class="size"><div class="react">React <span>42KB</span></div><div class="preact">Preact 3KB</div></section>
+<section class="why">
+	<h2 class="big"><T q="It reuses itself a lot" /></h2>
+	<p><T q="One of the reasons Preact is so small" /> <T q="A LOTT!!" to="A LOTT!!" /></p>
+</section>
+<section class="four">
+	<div><h3 class="big">createRef</h3><Code n={5} /><p><T q="A ref is just an object" /> <T q="It's always advertised as that" /></p></div>
+	<div><h3 class="big">Fragment</h3><Code n={6} /><p><T q="Fragment, just returns" /> <T q="That's all! 🤯🤯" to="🤯🤯" /></p></div>
+	<div><h3 class="big">hydrate</h3><Code n={9} lines="51-53" mark="hydrate" /><p><T q="But something even more interesting" /> <T q="These people are way too smart" /></p></div>
+	<div><h3 class="big">Consumer</h3><Code n={13} /><p><T q="Its expecting its `children`" /></p></div>
+</section>
+<section class="hooks"><h2 class="big"><T q="HOOKS!!" to="HOOKS!!" /></h2><p><T q="But Beware, a twist" to="😈" /></p></section>
+<section class="up">
+	<h3 class="big">useState</h3>
+	<div><Code n={14} mark="useReducer" /><p><T q="See the `currentHook = 1`" to="expression?" /> <T q="Guess what: It's not needed" /> <T q="It exists solely for" /></p></div>
+</section>
+<section class="floor one">
+	<h3 class="big">useReducer</h3>
+	<div class="arr"><Code n={16} lines="6-9" fold=" : " /><b class="v1">state</b><b class="v2">setState</b></div>
+	<p><T q="Holy smokes!!!" to="Holy smokes!!!" /> <T q="Its the `[state, setState]`" /></p>
+</section>
+<section class="up same">
+	<div><h3 class="big">useEffect<br />useLayoutEffect</h3><p class="say"><T q="If you read the code of `useEffect`" /></p></div>
+	<Code n={18} lines="4-6" fold="&& " mark="argsChanged" />
+	<div class="last"><p><T q="In `useEffect`, the effects" /></p><Code n={23} hot={[1]} /></div>
+	<div class="last"><p><T q="Whereas in `useLayoutEffect`" /></p><Code n={24} hot={[1]} /></div>
+</section>
+<section class="floor two">
+	<h3 class="big">argsChanged</h3>
+	<div class="stop"><Code n={20} lines="3" /><Code n={20} lines="4" /><Code n={20} lines="5" /></div>
+	<div class="t"><p><T q="From what I can tell, this function" /></p><p><T q="The cheapest function call" to="make" /></p></div>
+</section>
+<section class="up pair memo">
+	<div><h3 class="big">useRef</h3><Code n={25} lines="3" mark="useMemo" fold="useMemo(" /><p><T q="But when you look at this code and realise" /> <T q="The mental block" /></p></div>
+	<div><h3 class="big">useCallback</h3><Code n={27} lines="3" mark="useMemo" fold="useMemo(" /><p><T q="And here's another hook" /> <T q="This gives me the lols" to="😂😂" /></p></div>
+</section>
+<section class="floor three">
+	<h3 class="big">useMemo</h3>
+	<div><Code n={28} lines="3-8" mark="argsChanged,getHookState" /><p><T q="Get the state for this specific hook" /></p></div>
+</section>
+<section class="up ctx">
+	<div><h3 class="big">useContext</h3><p><T q="Lots of comments here" /></p><p><T q="Are you kidding me!?!?" /> <T q="Just 7 lines in the body" /> <T q="What sorcery is this" to="😑😑" /></p></div>
+	<Code n={29} dim={[3, 4, 5, 6, 8, 9, 10, 13]} mark="getHookState" />
+</section>
+<section class="whole">
+	<p><T q="The architecture is so damn well done" /></p>
+	<div class="house">
+		<b class="t" style="grid-area:s">useState</b><b class="t" style="grid-area:e">useEffect</b><b class="t" style="grid-area:l">useLayout&shy;Effect</b><b class="t" style="grid-area:r">useRef</b><b class="t" style="grid-area:c">useCallback</b><b class="t" style="grid-area:x">useContext</b>
+		<b class="f1 t" style="grid-area:red">useReducer</b><b class="f1" style="grid-area:mem">useMemo</b>
+		<b class="f2" style="grid-area:arg">argsChanged</b>
+		<b class="f3" style="grid-area:get">getHookState</b>
+	</div>
+</section>
+<section class="end">
+	<h2 class="big"><T q="Subtraction is harder than addition" /></h2>
+	<div><p><T q="Well, it is super easy to read" /></p><p><T q="And making 3KB code" /></p><p><T q="Hats off to the Preact team" /></p><p><T q="Signing off!!" /></p></div>
+</section>
+</Cut>
+
+<style>
+	section {
+		--cw: var(--w);
+		--code: 18px;
+		padding-inline: var(--m);
+	}
+	section :global(.cut-code) {
+		font-size: min(var(--code), calc(var(--cw) / (var(--n) * 0.568)));
+	}
+	.open {
+		position: relative;
+		padding-block: clamp(52px, 6cqi, 84px) clamp(44px, 5cqi, 64px);
+	}
+	.when {
+		display: block;
+		margin-bottom: 22px;
+	}
+	h1 {
+		max-width: 5.6em;
+		font-size: clamp(56px, 7.2cqi, 96px);
+	}
+	.open p {
+		margin-top: 32px;
+	}
+	.open > :global(.cut-prop) {
+		--prop: clamp(210px, 28cqi, 400px);
+		position: absolute;
+		right: var(--m);
+		bottom: 8px;
+	}
+	/* the two names, to scale: 42 to 3 is 14 to 1 */
+	.size {
+		--react: min(46cqi, 252px);
+		padding-top: 20px;
+		font-family: var(--sans);
+		font-weight: 600;
+		font-variation-settings: 'wdth' 78;
+		letter-spacing: -0.05em;
+	}
+	.react {
+		margin-left: -0.05em;
+		font-size: var(--react);
+		line-height: 0.82;
+	}
+	.react span {
+		display: inline-block;
+	}
+	.preact {
+		margin-top: 18px;
+		font-size: calc(var(--react) / 14);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		color: var(--st-hot);
+	}
+	.why {
+		padding-top: 84px;
+	}
+	.why .big {
+		font-size: clamp(50px, 6.6cqi, 88px);
+	}
+	.why p {
+		margin-top: 22px;
+		max-width: 26em;
+	}
+	h3 {
+		font-size: clamp(40px, 4.4cqi, 60px) !important;
+	}
+	.four {
+		display: grid;
+		gap: 64px;
+		padding-top: 84px;
+	}
+	.four p,
+	.up p,
+	.floor p {
+		font-size: 18px;
+		max-width: 23em;
+	}
+	.four :global(.cut-code),
+	.up :global(.cut-code) {
+		margin-top: 16px;
+	}
+	.four p,
+	.up :global(.cut-code + p) {
+		margin-top: 14px;
+	}
+	.hooks {
+		padding-top: 100px;
+	}
+	.hooks .big {
+		margin-left: -0.03em;
+		font-size: min(31cqi, 250px);
+		line-height: 0.76;
+	}
+	.hooks p {
+		margin-top: 26px;
+	}
+
+	/* what stands on a floor, and the floor */
+	.up {
+		padding-block: 84px 44px;
+	}
+	.floor {
+		padding-block: 40px 48px;
+		background: var(--bg);
+	}
+	.floor h3 {
+		color: var(--st-hot);
+	}
+	.floor :global(.cut-code span[style]) {
+		filter: var(--deep);
+	}
+	.one {
+		--bg: var(--p1);
+	}
+	.two {
+		--bg: var(--p2);
+	}
+	.three {
+		--bg: var(--p2);
+	}
+	.floor :global(.cut-code + p) {
+		margin-top: 16px;
+	}
+	.floor > :global(*) + :global(*) {
+		margin-top: 18px;
+	}
+	.arr {
+		position: relative;
+	}
+	.arr b {
+		font-weight: 600;
+		font-variation-settings: 'wdth' 78;
+		letter-spacing: -0.045em;
+		font-size: 34px;
+		line-height: 1;
+		display: inline-block;
+		margin: 14px 22px 0 0;
+	}
+	.same .say {
+		margin-top: 22px;
+		font-size: 22px;
+		line-height: 1.35;
+	}
+	.last {
+		margin-top: 36px;
+	}
+	.pair {
+		display: grid;
+		gap: 34px;
+	}
+	.stop :global(.cut-code) {
+		font-size: calc(var(--w) / (var(--n) * 0.568)) !important;
+		line-height: 1.4;
+	}
+	.stop :global(.cut-code:first-child) {
+		font-size: min(40px, calc(var(--w) / 8)) !important;
+	}
+	.t p + p {
+		margin-top: 12px;
+	}
+	.ctx :global(.cut-code) {
+		margin-top: 24px;
+	}
+	.ctx p {
+		margin-top: 14px;
+	}
+
+	/* all of it at once */
+	.whole {
+		padding-top: 84px;
+	}
+	.whole p {
+		max-width: 27em;
+	}
+	.house {
+		display: grid;
+		grid-template-areas:
+			's e l r c x'
+			'red e l mem mem x'
+			'red arg arg arg arg x'
+			'get get get get get get';
+		grid-template-rows: 92px 64px 64px 64px;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 3px;
+		margin-top: 34px;
+	}
+	.house b {
+		display: flex;
+		align-items: end;
+		padding: 10px 12px;
+		font: 600 17px / 1.05 var(--sans);
+		font-variation-settings: 'wdth' 84;
+		letter-spacing: -0.02em;
+		background: var(--p1);
+		hyphens: manual;
+	}
+	.house .f1 {
+		background: var(--p2);
+	}
+	.house .f2 {
+		background: var(--p3);
+	}
+	.house .f3 {
+		background: var(--st-hot);
+		color: var(--paper);
+	}
+	.end {
+		padding-block: 92px 92px;
+	}
+	.end .big {
+		max-width: 8.4em;
+		font-size: clamp(44px, 5.4cqi, 72px);
+		line-height: 0.9;
+	}
+	.end p {
+		margin-top: 14px;
+	}
+	.end div {
+		margin-top: 28px;
+	}
+	@container (max-width: 720px) {
+		section :global(.cut-code) {
+			font-size: max(13px, min(var(--code), calc(var(--cw) / (var(--n) * 0.568))));
+			overflow-x: auto;
+		}
+		.stop :global(.cut-code) {
+			font-size: max(13px, calc(var(--w) / (var(--n) * 0.568))) !important;
+		}
+		.house {
+			grid-template-rows: 112px 104px 52px 52px;
+		}
+		.house b {
+			padding: 8px;
+			font-size: 14px;
+		}
+		.house .t {
+			writing-mode: vertical-rl;
+			align-items: center;
+			justify-content: end;
+		}
+		.open > :global(.cut-prop) {
+			--prop: 260px;
+			bottom: 2px;
+			right: 12px;
+		}
+		.open p {
+			padding-bottom: 176px;
+		}
+	}
+
+	/* wide: what stands side by side in the code stands side by side on the page */
+	@container (min-width: 1000px) {
+		.size {
+			--react: min(19.5cqi, 252px);
+		}
+		.react {
+			white-space: nowrap;
+		}
+		section {
+			--gap: 48px;
+			--half: calc((var(--w) - var(--gap)) / 2);
+		}
+		.why,
+		.hooks,
+		.end {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: var(--gap);
+			align-items: end;
+		}
+		.hooks {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		.why p,
+		.hooks p,
+		.end div {
+			margin: 0;
+		}
+		.four {
+			--cw: var(--half);
+			grid-template-columns: 1fr 1fr;
+			gap: 64px var(--gap);
+		}
+		.up:not(.pair),
+		.floor {
+			--cw: var(--half);
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: var(--gap);
+			align-items: start;
+		}
+		.up:not(.pair, .same) > div:last-child > :global(.cut-code:first-child),
+		.floor > div > :global(.cut-code:first-child),
+		.ctx > :global(.cut-code) {
+			margin-top: 4px;
+		}
+		.floor > :global(*) + :global(*) {
+			margin-top: 0;
+		}
+		.floor > p {
+			grid-column: 2;
+			margin-top: 18px !important;
+		}
+		.arr b {
+			margin: 0;
+			position: absolute;
+			right: 0;
+		}
+		.arr .v1 {
+			right: auto;
+			left: -190px;
+			top: 24px;
+		}
+		.arr .v2 {
+			right: auto;
+			left: -190px;
+			top: 92px;
+		}
+		.two {
+			grid-template-columns: 1fr;
+		}
+		.two h3 {
+			grid-row: 1;
+		}
+		.stop {
+			grid-row: 2;
+			margin-top: 18px !important;
+		}
+		.stop :global(.cut-code:first-child) {
+			font-size: 46px !important;
+		}
+		.stop :global(.cut-code:nth-child(2)) {
+			font-size: 31px !important;
+		}
+		.stop :global(.cut-code:nth-child(3)) {
+			font-size: 21px !important;
+		}
+		.two .t {
+			grid-row: 3;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: var(--gap);
+			margin-top: 18px !important;
+		}
+		.t p + p {
+			margin: 0;
+		}
+		.pair {
+			--cw: var(--half);
+			grid-template-columns: 1fr 1fr;
+			gap: 22px var(--gap);
+		}
+		.same {
+			row-gap: 0;
+		}
+		.same .last {
+			margin-top: 56px;
+		}
+		.up.same > :global(.cut-code) {
+			margin-top: 8px;
+			--code: 22px;
+		}
+		.last {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: 2 / 4;
+			row-gap: 0;
+		}
+		.house b {
+			font-size: 19px;
+		}
+	}
+</style>

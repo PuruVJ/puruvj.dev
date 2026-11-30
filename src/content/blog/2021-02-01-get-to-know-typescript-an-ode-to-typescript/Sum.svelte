@@ -12,8 +12,8 @@
 
 <style>
 	.sum {
-		margin-block: 26px; text-align: center;
-		font: 400 min(5.4cqi, 40px) / 1.2 var(--mono);
+		margin-block: 26px;
+		font: 400 min(6.6cqi, 70px) / 1.2 var(--mono);
 		letter-spacing: -0.05em;
 		color: var(--st-hot);
 		white-space: nowrap;

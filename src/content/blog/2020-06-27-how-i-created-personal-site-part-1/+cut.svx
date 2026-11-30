@@ -1,0 +1,153 @@
+---
+idea: 'the golden ratio is in every size of the site'
+rule: 'every size on the page is the one above it divided by 1.618, and every split is 61.8 to 38.2'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="how-i-created-personal-site-part-1">
+<section class="sec gold">
+	<div class="a"><time class="when">2020.06.27</time><h1 class="big"><T title /></h1></div>
+	<Prop name="shell" />
+	<p class="num big"><T q="`1.618`. Why" to="`1.618`" /></p>
+	<p class="n1 big"><T q="Our eyes find things" /></p>
+	<p class="n2"><T q="What the hell is" /> <T q="It's a lot of things in" /></p>
+	<p class="n3"><T q="Look closely at this blog" /> <T q="The ratio of width of" /> <T q="Meaning I just set" /></p>
+	<p class="n4"><T q="And nope, I'm" /></p>
+	<Code n={0} hot={[1]} />
+</section>
+<section class="sec split">
+	<div><h2 class="big"><T q="Why Stencil?" /></h2><p><T q="**First**, Stencil" /></p><p><T q="**Thirdly**, Prerendering" /> <T q="Stencil `v1.13`" /></p></div>
+	<div class="small"><p><T q="The Stencil **Hello" /> <T q="Not 87 kilobites" /></p><p><T q="Next and Gatsby, pull" /></p></div>
+</section>
+<section class="sec split flip">
+	<div><h2 class="big"><T q="There is a running joke" /></h2></div>
+	<div class="small"><p><T q="It's a little exaggerated" /></p><p><T q="So after 3 hours" /> <T q="Mostly white background" to="#6002ee</mark>" />.</p><p><T q="So after 1 more hour" to="best fonts" /></p></div>
+</section>
+<section class="sec end">
+	<p class="n1 big"><T q="Not only that, a minimalist" /></p>
+	<div><p><T q="Use animations, like fade-in" /> <T q="In nature, nothing" /></p><p><T q="Scrollbars occupy" /></p></div>
+</section>
+</Cut>
+
+<style>
+.gold,
+.split,
+.end {
+	--s0: min(29cqi, 288px);
+	--s1: calc(var(--s0) / 1.618);
+	--s2: calc(var(--s1) / 1.618);
+	--s3: calc(var(--s2) / 1.618);
+	--s4: max(22px, calc(var(--s3) / 1.618));
+	--s5: max(19px, calc(var(--s4) / 1.618));
+}
+.gold {
+	padding-block: 60px 40px;
+}
+h1 {
+	margin-top: 20px !important;
+	font-size: var(--s2);
+	max-width: 5em;
+}
+.num {
+	max-width: none;
+	margin: 44px 0 0 -0.03em;
+	font-size: var(--s0) !important;
+	line-height: 0.78 !important;
+	color: var(--st-hot);
+}
+.num :global(code) {
+	font: inherit;
+	letter-spacing: -0.06em;
+}
+.gold :global(.cut-prop) {
+	--prop: clamp(220px, 36cqi, 460px);
+	right: var(--m);
+	top: 20px;
+}
+.n1 {
+	max-width: none;
+	font-size: max(38px, var(--s2) * 0.618) !important;
+	line-height: 0.92 !important;
+	margin-top: 48px !important;
+}
+.n2,
+.n3 {
+	margin-top: 28px !important;
+	width: 61.8%;
+	max-width: none;
+	font-size: var(--s4);
+	line-height: 1.16;
+}
+.n3 {
+	font-size: var(--s5);
+	line-height: 1.3;
+}
+.n4 {
+	margin-top: 20px !important;
+}
+.gold :global(.cut-code) {
+	--code: var(--s3);
+	margin-top: 26px;
+	line-height: 1.2;
+}
+.split {
+	display: grid;
+	gap: 40px;
+	padding-block: 50px;
+}
+h2 {
+	font-size: max(50px, var(--s3));
+	line-height: 0.9 !important;
+}
+.split p,
+.end p {
+	max-width: 30em;
+	margin-top: 18px;
+	font-size: var(--s5);
+}
+.small p:first-child {
+	margin-top: 0;
+}
+.end {
+	padding-bottom: 96px;
+}
+.end div {
+	margin-top: 10px;
+}
+@container (max-width: 720px) {
+	.gold {
+		padding-top: 190px;
+	}
+	.n2,
+	.n3 {
+		width: auto;
+	}
+	.num {
+		font-size: 38cqi !important;
+	}
+}
+@container (min-width: 1000px) {
+	.split {
+		grid-template-columns: 61.8fr 38.2fr;
+		gap: 56px;
+		align-items: end;
+	}
+	.flip > div:first-child {
+		order: 2;
+	}
+	.flip {
+		grid-template-columns: 38.2fr 61.8fr;
+	}
+	.end div {
+		display: grid;
+		grid-template-columns: 38.2fr 61.8fr;
+		gap: 56px;
+	}
+}
+</style>

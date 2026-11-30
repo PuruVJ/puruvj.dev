@@ -12,7 +12,12 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - One page at a time. Puru looks at each before the next.
 
 ## Words and code
-- The words and the code are the post's own, whole and in order. A label is the only text of ours.
+- Nobody reads walls of text. The story is told by the design: the code, sizes, places, objects and clues, with a few of the
+  post's own sentences that are the spirit of each section. Not every word is here; the whole text is at /full.
+- But no section is skipped. Every heading of the post has its place, in order, down to the last one, and keeps its information
+  and its intent: what it shows, what it claims, what it warns of. A page that stops half way has failed.
+- The structure can be felt: the reader always knows which part they are in. The last part is designed as well as the first.
+- Sentences are the post's own, pointed at with <T>. A heading or a label may be typed.
 - Run the post's claims. What is wrong or stale is reported, never quietly fixed.
 
 ## Look
@@ -42,30 +47,10 @@ The rules for a post with its own page: `src/content/blog/<post>/+cut.svx`, besi
 - It is grey, and turns to its own colours when pointed at. It stands big enough to feel, and never over words.
 - How to make one: scripts/props/README.md. `W.userData.shadow` and `W.userData.key` set its shadow and its light.
 
-## The language
-A design is a stylesheet beside the post: `src/content/blog/<post>/+design.css`. The page is always the whole post in
-its own order (src/lib/story/compile.server.ts), already readable (post.css). A design only says how pieces of it look and what
-is put between them, so it can not lose or reorder a word. It is plain css (nesting too), plus:
-
-    pieces    title   :text("starts with")   :code(3)   :img(0)       anywhere in a selector; numbers from 0
-    inside    ::say("a sentence")   ::line(4)   ::lines(4-6)   ::word("useMemo")
-    @post { idea: "the one thing the reader must get"; }
-    @group name { from: <piece>; to: <piece>; }                    a run of pieces becomes <div class="name">
-    @place clay(egg) { after: title; }                              a clay object
-    @place Dock { before: :code(2); }                               Dock.svelte, beside the post
-    @copy name { of: <piece>::say("..."); after: <piece>; }         a line shown again, as <p class="name">
-    @label name { text: "before"; before: :code(2); }               a word or two of ours
-    a place (before, after)   a piece: next to it, inside its groups.   .name: next to that whole group
-    @loud;    in a rule: one of the few lines that are said loudly
-    @bare;    in a listing's rule: no pane. a line of code that is a headline
-    groups with a layout of their own from 1000px (post.css): .cols .pair .beside .along .hang .side
-
-In listings the colour of a line or word is `--c`. A pointer that finds nothing, or two things, stops the build. Use container
-queries (`cqi`, `@container (min-width: 1000px)`); `--m` is the page's margin, `--w` the width inside it, `--p1 --p2 --p3`
-its shades, `--st-hot` the red, `--cm` the smallest code may be (`clamp(var(--cm), 2cqi, 20px)`). A group's name is a class: never
-one the site has (`.b`, `.arr`, `.big`, `.num`). The css of a component that is not an island is lost: it stands in the design. A component is a small svelte file that imports its island `with { wake: 'visible' }`.
-What a stylesheet can not do may have a page of its own, `+cut.svx` (flatten-settimeout).
+## The files
+A page is `+cut.svx`, made of Cut, T (a sentence), Code (a listing, or lines of it) and Prop (the clay object), in src/lib/story. A
+stylesheet that points into the whole post was tried and dropped (branch `design-language`): it made walls of text.
 
 ## Building it
-- Write +design.css. `pnpm check; pnpm build`, then look at 360, 390, 820, 1010, 1440, 1920, light and dark.
+- Write +cut.svx. `pnpm check; pnpm build`, then look at 360, 390, 820, 1010, 1440, 1920, light and dark.
 - Before handing over, look at the real picture, not only the numbers.

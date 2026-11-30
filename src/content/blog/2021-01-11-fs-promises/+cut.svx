@@ -1,0 +1,199 @@
+---
+idea: 'the steps go one after another, and the callbacks put seven of them inside the first. with promises the code is the list again'
+rule: 'the list in plain english; the same list as callbacks, a staircase; then the three ways out of it, each shorter than the one before; then how to import it'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="fs-promises">
+<section class="sec open">
+	<time class="when">2021.01.11</time>
+	<h1 class="big"><T title /></h1>
+	<p><T q="So now, let's make a super-simple" /></p>
+	<Code n={0} bare />
+	<p><T q="Seems straightforward" /> <T q="So let's write it out" /></p>
+	<Code n={1} lines="3-22" hot={[4, 16]} />
+</section>
+<section class="sec inside">
+	<div>
+		<p><T q="Plain english steps look" /> <T q="Whereas the code we wrote" to="step 6" />.</p>
+		<p class="lead"><T q="How can I make the code" /></p>
+		<Prop name="floppy" />
+	</div>
+	<Code n={2} hot={[1, 6]} bare />
+</section>
+<section class="sec sol">
+	<h2 class="big">Solution(s)</h2>
+	<p><T q="Well, callback pattern can" /> <T q="But `await` works only" to="promises" />.</p>
+	<Code n={6} lines="3-19" />
+	<p class="lead"><T q="No indentation, no branching" /></p>
+	<div class="flat">
+	<div class="st"><Code mine="1." lang="text" /><Code n={6} lines="22" /></div>
+	<div class="st"><Code mine="3." lang="text" /><Code n={6} lines="25" /></div>
+	<div class="st"><Code mine="4." lang="text" /><Code n={6} lines="28" /></div>
+	<div class="st"><Code mine="5." lang="text" /><Code n={6} lines="30" /></div>
+	<div class="st"><Code mine="6." lang="text" /><Code n={6} lines="33" /></div>
+	<div class="st"><Code mine="8." lang="text" /><Code n={6} lines="35" /></div>
+	</div>
+</section>
+<section class="sec simpler">
+	<h2 class="big">Simpler way (utils.promisify)...</h2>
+	<p><T q="Our code above looks quite big" /></p>
+	<Code n={8} lines="1-5" bare />
+	<p class="lead"><T q="So much smaller" /></p>
+</section>
+<section class="sec simplest">
+	<h2 class="big">...Simplest Way!</h2>
+	<p><T q="Since version 10" /></p>
+	<Code n={9} lines="1" fold="} =" hot={[1]} />
+</section>
+<section class="sec conv">
+	<h2 class="big">Code Conventions</h2>
+	<div class="how">
+		<h3 class="big">Importing individual functions</h3>
+		<Code n={10} lines="1" />
+		<p><T q="it can get pretty confusing" to="coming from where" />.</p>
+	</div>
+	<div class="how">
+		<h3 class="big">Importing as namespace</h3>
+		<Code n={12} lines="2" />
+		<p><T q="This is my most preferred" /></p>
+	</div>
+	<div class="how">
+		<h3 class="big">ES Imports</h3>
+		<Code n={13} lines="1" hot={[1]} />
+		<p><T q="Also, if your node version" /></p>
+		<Code n={14} lines="1-17" />
+		<p class="lead"><T q="Even smaller!!!" /></p>
+	</div>
+</section>
+</Cut>
+
+<style>
+.sec {
+	--cw: var(--w);
+	position: relative;
+	padding: 0 var(--m) 84px;
+}
+.open {
+	padding-top: 60px;
+}
+h1 {
+	margin-block: 22px 10px !important;
+	font-size: clamp(39px, 5.5cqi, 72px);
+	max-width: 9em;
+}
+h2 {
+	margin-bottom: 24px !important;
+	font-size: clamp(36px, 4.6cqi, 56px);
+}
+h3 {
+	font-size: clamp(26px, 2.8cqi, 34px);
+	line-height: 1;
+}
+p {
+	margin-top: 18px;
+	max-width: 34em;
+}
+.lead {
+	font-size: clamp(27px, 3.2cqi, 37px);
+	font-weight: 600;
+	line-height: 1.08;
+	max-width: 19em;
+}
+.sec :global(.cut-code) {
+	--code: 18px;
+	margin-top: 20px;
+	font-size: clamp(13px, 1.6cqi, 18px);
+	line-height: 1.7;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
+.sec :global(.cut-code.pane) {
+	padding: 18px 22px;
+	border: 1px solid var(--hair);
+	background: color-mix(in srgb, var(--ink) 4%, transparent);
+	white-space: pre;
+	overflow-wrap: normal;
+	overflow-x: auto;
+}
+.open > :global(.cut-code:not(.pane)) {
+	font-size: clamp(15px, 2.2cqi, 24px);
+	line-height: 1.5;
+}
+.inside > :global(.cut-code),
+.st > :global(.cut-code:first-child) {
+	font-size: clamp(46px, 8.2cqi, 92px);
+	line-height: 1.04;
+	letter-spacing: 0.04em;
+	font-weight: 600;
+}
+.sol > :global(.pane) {
+	font-size: clamp(13px, 1.4cqi, 15px);
+	width: fit-content;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.sol .lead {
+	margin-top: 60px;
+	max-width: none;
+	font-size: clamp(34px, 5cqi, 60px);
+	letter-spacing: -0.04em;
+}
+.flat {
+	margin-top: 26px;
+}
+.st {
+	display: grid;
+	grid-template-columns: clamp(78px, 14cqi, 170px) minmax(0, 1fr);
+	align-items: center;
+}
+.st :global(.cut-code) {
+	margin: 0;
+}
+.st > :global(.cut-code:last-child) {
+	font-size: clamp(14px, 2.2cqi, 24px);
+	line-height: 1.35;
+}
+.simpler > :global(.cut-code) {
+	margin-block: 30px;
+	font-size: clamp(15px, 2.6cqi, 28px);
+	line-height: 1.5;
+}
+.simplest > :global(.cut-code) {
+	margin-top: 24px;
+	font-size: clamp(24px, 5.6cqi, 64px);
+	line-height: 1.15;
+	letter-spacing: -0.06em;
+}
+.how {
+	margin-top: 44px;
+}
+.how > :global(.cut-code:not(.pane)) {
+	margin: 12px 0 0;
+	font-size: clamp(16px, 2.55cqi, 28px);
+	line-height: 1.35;
+}
+
+.inside :global(.cut-prop) {
+	--prop: clamp(220px, 30cqi, 330px);
+	position: relative;
+	margin-top: 10px;
+}
+@container (min-width: 1000px) {
+	.inside {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 420px;
+		column-gap: 56px;
+	}
+	.inside > :global(.cut-code) {
+		margin: 0;
+	}
+}
+</style>

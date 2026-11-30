@@ -1,0 +1,126 @@
+---
+idea: 'the same app, smaller every time: 146KB, 120, 85, 62, 28.5, while it did more and more'
+rule: 'each era opens with its size, set to scale, two pixels a kilobyte'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="macos-react-to-svelte">
+<section class="sec start">
+	<time class="when">2021.08.24</time>
+	<h1><T title /></h1>
+	<p><T q="Unfortunately, I couldn't" to="couldn't not want it." /> <T q="Finally, when the craving" to="like" />, <T q={'"Screw it!'} to={'myself"'} /></p>
+	<Prop name="dolls" />
+</section>
+<section class="sec era">
+	<div class="n" style="--kb: 146"><small>React</small>146KB</div>
+	<p><T q="It loaded <mark>146KB" /> <T q="So much stuff for so" /></p>
+	<p><T q="Then I had an accident" /> <T q="I was so bored out of" /></p>
+	<div class="n" style="--kb: 120"><small>React, on Vite</small>120KB</div>
+	<p><T q="That brings us to" to="JS." /> <T q="I was still not" /> <T q="The app felt slow" /></p>
+	<p><T q="Then, I did something" to="**Preact**" />. <T q="The site got fast." /> <T q="Animations lost" /> <T q="Menus opened" /></p>
+	<div class="n" style="--kb: 85"><small>Preact, CSS Modules</small>85KB</div>
+	<p><T q="And the most important one" to="minify." /> <T q="So it was then that I" to="CSS Modules**" />. <T q="It took the JS size" /></p>
+	<div class="n" style="--kb: 62"><small>Preact, code splitting</small>62KB</div>
+	<p><T q="The components that aren't" /> <T q="This brought the initial" /></p>
+	<p><T q="Until 12th August" /></p>
+	<div class="n hot" style="--kb: 28.5"><small>Svelte</small>28.5KB</div>
+	<p><T q="Initial bundle size went" /> <T q="That's less than half" /></p>
+	<p><T q="For reference, the current" to="November version" />.</p>
+</section>
+<section class="sec proc">
+	<p class="lie big"><T q="The process of migrating" /></p>
+	<p><T q="**Ignore the line" to="🤣**" /></p>
+	<p><T q="It was literally copying" /> <T q="So this 👇" to="this" />.</p>
+	<Code n={4} />
+	<p><T q="became this in" to="svelte" />.</p>
+	<Code n={5} />
+	<p><T q="I copied the `atom`s" /></p>
+	<h2 class="big"><T q="I'm a JS guy" /></h2>
+	<p><T q="I see the world as cause" /> <T q="You click, something" /></p>
+	<Code n={8} lines="8-16" mark="await" />
+	<p><T q="I **tell** the program" /></p>
+	<h2 class="big"><T q="A lot of React developers" /></h2>
+</section>
+</Cut>
+
+<style>
+p {
+	max-width: 33em;
+	margin-top: 18px;
+}
+.start {
+	padding-block: 60px 10px;
+}
+h1 {
+	margin: 20px 0 0;
+	max-width: 9.6em;
+	font-size: clamp(27px, 3.8cqi, 46px);
+	line-height: 0.98;
+	font-weight: 600;
+	letter-spacing: -0.045em;
+}
+.start :global(.cut-prop) {
+	--prop: clamp(250px, 34cqi, 430px);
+	position: relative;
+	margin-left: auto;
+}
+.era {
+	padding-block: 10px 40px;
+}
+.n {
+	/* two pixels a kilobyte, less where the page is narrow */
+	font-size: calc(var(--kb) * min(2px, 0.26cqi));
+	margin: calc(34px + var(--kb) * 0.2px) 0 0 -0.04em;
+	font-weight: 600;
+	font-variation-settings: 'wdth' 78;
+	letter-spacing: -0.05em;
+	line-height: 0.82;
+}
+.n small {
+	display: block;
+	margin: 0 0 10px 0.3em;
+	font: 500 18px/1.2 var(--mono);
+	letter-spacing: -0.04em;
+	color: var(--ink-2);
+}
+.hot {
+	color: var(--st-hot);
+}
+.proc {
+	padding-block: 40px 96px;
+}
+.lie {
+	max-width: none;
+	font-size: clamp(30px, 4.1cqi, 50px) !important;
+	line-height: 0.92 !important;
+	margin-top: 0;
+}
+h2 {
+	margin-top: 54px !important;
+	font-size: clamp(30px, 4.1cqi, 50px);
+	line-height: 0.92 !important;
+}
+.proc :global(.cut-code) {
+	--code: 28px;
+	margin-top: 14px;
+}
+@container (min-width: 1000px) {
+	.start {
+		min-height: 420px;
+	}
+	.start :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		top: 40px;
+	}
+	.start p {
+		max-width: 26em;
+	}
+}
+</style>

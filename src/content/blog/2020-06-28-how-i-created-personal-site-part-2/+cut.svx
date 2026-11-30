@@ -1,0 +1,153 @@
+---
+idea: 'one markdown file is torn in two, the part about it and the part itself, and both end up in one json'
+rule: 'the page is itself a markdown file: frontmatter, marks and all, set in mono, until the line that renders it. after that the marks are gone'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="how-i-created-personal-site-part-2">
+<section class="sec raw">
+	<p class="m">---</p>
+	<p class="m">title: <b><T title /></b></p>
+	<p class="m">date: <time class="when">2020.06.28</time></p>
+	<p class="m">---</p>
+	<h1><i>#&nbsp;</i><T q="The problem was figuring" /></h1>
+	<p><T q="Do I create a Rich-text" /> <T q="No! Definitely No!" to="Definitely No!" /></p>
+	<p><T q="This left me with only" /> <i>**</i><b><T q="<mark>Markdown</mark>" to="</mark>" /></b><i>**</i>.</p>
+	<p class="q"><i>&gt;&nbsp;</i><T q="But how do I store" /></p>
+	<h2><i>##&nbsp;</i><T q="Write content in markdown" /></h2>
+	<p><i>*&nbsp;</i><T q="Now we'll adding metadata" /> <T q="Frontmatter is a" /></p>
+	<Code n={4} hot={[2, 3, 4]} />
+</section>
+<section class="sec tear">
+	<p><T q={"`front-matter` takes in"} /></p>
+	<Code n={5} fold="description: " hot={[3, 4, 5]} />
+	<p><T q="And the `body` is the" /></p>
+	<Prop name="nib" />
+</section>
+<section class="sec cooked">
+	<p><T q="Now we can use markdown-it" /></p>
+	<Code n={6} hot={[3]} />
+	<h2 class="big">This is a heading</h2>
+	<p><T q="Then in our main Stencil" /> <T q="Easy Peasy." to="Easy Peasy." /></p>
+</section>
+<section class="sec wait">
+	<h2 class="big"><T q="BUT WAIT!!!" /></h2>
+	<p><T q="But we have forgotten one" to="</mark>" /> <T q="There's no developer" /></p>
+	<p><T q="These are good libraries." /> <T q="They just lack one" to="consistency." /> <T q="Nothing beats VS Code" /></p>
+	<p><T q="Aha! There is" to="There is a way." /> <T q="Take my word, this" /> <T q="It's syntax highlighting" to="Config files." /></p>
+	<Code n={8} lines="5-15" mark="codeToHtml" />
+	<p><T q="There is some more dark" /></p>
+</section>
+</Cut>
+
+<style>
+.raw {
+	padding-block: 56px 40px;
+}
+.raw p,
+.raw h1,
+.raw h2 {
+	font-family: var(--mono);
+	letter-spacing: -0.045em;
+}
+.raw i {
+	font-style: normal;
+	font-weight: 400;
+	color: var(--ink-3);
+}
+.raw p {
+	max-width: 40em;
+	margin-top: 22px;
+	font-size: 19px;
+	line-height: 1.5;
+}
+.raw .m {
+	margin: 0;
+	color: var(--ink-3);
+}
+.m b {
+	font-weight: 600;
+	color: var(--ink);
+}
+.m :global(.when) {
+	font: inherit;
+}
+.raw h1 {
+	margin: 34px 0 0;
+	max-width: 17em;
+	font-size: clamp(26px, 3.8cqi, 46px);
+	line-height: 1.04;
+	font-weight: 600;
+	letter-spacing: -0.065em;
+}
+.raw h2 {
+	margin: 40px 0 0;
+	max-width: 26em;
+	font-size: clamp(25px, 3.2cqi, 37px);
+	line-height: 1.12;
+	font-weight: 600;
+	letter-spacing: -0.06em;
+}
+.raw :global(.cut-code) {
+	margin-top: 30px;
+	--code: 21px;
+}
+.tear {
+	padding-block: 24px 40px;
+}
+.tear p {
+	max-width: 30em;
+}
+.tear :global(.cut-code) {
+	--code: 21px;
+	margin-block: 18px;
+}
+.tear :global(.cut-prop) {
+	--prop: clamp(240px, 30cqi, 380px);
+	position: relative;
+	margin-left: auto;
+}
+.cooked {
+	padding-block: 20px 50px;
+}
+.cooked :global(.cut-code) {
+	--code: 24px;
+	margin-block: 18px 34px;
+}
+.cooked h2 {
+	margin-left: -0.04em;
+	font-size: min(17cqi, 176px);
+	line-height: 0.82;
+}
+.cooked h2 + p {
+	margin-top: 34px;
+	max-width: 30em;
+}
+.wait {
+	padding-block: 50px 96px;
+}
+.wait h2 {
+	font-size: clamp(42px, 5.8cqi, 72px);
+}
+.wait p {
+	margin-top: 20px;
+	max-width: 32em;
+}
+.wait :global(.cut-code) {
+	margin-top: 24px;
+	--code: 20px;
+}
+@container (min-width: 1000px) {
+	.tear :global(.cut-prop) {
+		position: absolute;
+		right: var(--m);
+		bottom: 20px;
+	}
+}
+</style>

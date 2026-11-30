@@ -1,0 +1,106 @@
+---
+idea: 'the page you open can quietly swap the page you came from, and you will not notice'
+rule: 'the two addresses, huge, one under the other, so you have to look to see it. the fix is as big as they are'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+</script>
+
+<Cut slug="link-noopener">
+<section class="sec swap">
+	<span class="when kick">2020.06.09&ensp;<T title /></span>
+	<h1><T q="Well, do you know that it" /></h1>
+	<p><T q="When you click a link with" /> <T q="But under the hood" /> <T q="One of these properties" /></p>
+	<p><T q="With the `window.opener` property" /></p>
+	<p class="url"><T q="`icici.com`" to="`icici.com`" /></p>
+	<p class="url hot"><T q="`1c1c1.com`" to="`1c1c1.com`" /></p>
+	<p><T q="and the user will almost" /></p>
+	<p class="scary big"><T q="A bit scary, huh?" /></p>
+</section>
+<section class="sec slow">
+	<Prop name="pin" />
+	<div><p><T q="And there is also the issue" /></p><p><T q="The page that opens up" /></p><p><T q="Don't link Youtube" /></p></div>
+</section>
+<section class="sec fix">
+	<p><T q="Just add this little" /></p>
+	<Code n={0} hot={[1]} />
+	<p><T q="Yup, this little" /> <T q="Every external link" /></p>
+</section>
+</Cut>
+
+<style>
+.swap {
+	padding-block: 60px 20px;
+}
+h1 {
+	margin: 22px 0 0;
+	max-width: 24em;
+	font-size: clamp(27px, 3.2cqi, 38px);
+	line-height: 1.06;
+	font-weight: 600;
+	letter-spacing: -0.035em;
+}
+.swap p {
+	margin-top: 20px;
+	max-width: 38em;
+}
+.swap .url {
+	max-width: none;
+	margin: 34px 0 0 -0.03em;
+	line-height: 0.86;
+}
+.url + .url {
+	margin-top: 0.06em !important;
+}
+.url :global(code) {
+	font: 500 min(17.2cqi, 206px) / 0.95 var(--mono) !important;
+	letter-spacing: -0.075em !important;
+}
+.url {
+	font-size: 0;
+}
+.hot {
+	color: var(--st-hot);
+}
+.swap .url + p:not(.url) {
+	margin-top: 36px;
+}
+.swap .scary {
+	font-size: clamp(39px, 5.3cqi, 67px);
+}
+.slow {
+	padding-block: 40px 50px;
+}
+.slow :global(.cut-prop) {
+	--prop: clamp(260px, 36cqi, 440px);
+	position: static;
+}
+.slow p + p {
+	margin-top: 14px;
+}
+.slow p {
+	max-width: 26em;
+}
+.fix {
+	padding-bottom: 96px;
+}
+.fix :global(.cut-code) {
+	--code: 124px;
+	margin: 12px 0 26px;
+	line-height: 1.15;
+}
+.fix p {
+	max-width: 34em;
+}
+@container (min-width: 1000px) {
+	.slow {
+		display: flex;
+		align-items: center;
+		gap: 80px;
+	}
+}
+</style>

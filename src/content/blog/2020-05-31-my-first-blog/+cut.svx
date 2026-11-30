@@ -1,0 +1,126 @@
+---
+idea: 'a first post by someone who says they will get better day by day'
+rule: 'every sentence is set bigger than the one before it. the last thing is the first code ever posted'
+---
+
+<script lang="ts">
+	import Cut from '#lib/story/Cut.svelte';
+	import T from '#lib/story/T.svelte';
+	import Code from '#lib/story/Code.svelte';
+	import Prop from '#lib/story/Prop.svelte';
+	import aang from './aang-sokka-banging-heads.gif?url';
+</script>
+
+<Cut slug="my-first-blog">
+<section class="sec grow">
+	<time class="when">2020.05.31</time>
+	<h1><T title /></h1>
+	<p class="s1"><T q="Hi I am Puru." /></p>
+	<p class="s2"><T q="This is my very first blog post." /></p>
+	<p class="s3"><T q="I will be writing all kinds" to="understanding of concepts" /></p>
+	<p class="s4"><T q="My writing and grammar" /></p>
+	<p class="s5 big"><T q="I'll be improving it day by day" /></p>
+	<p class="s6 big"><T q="THE VERY FIRST." /></p>
+	<Prop name="egg" />
+	<img class="aang" src={aang} alt="Aang and Sokka banging heads" width="320" height="240" loading="lazy" />
+</section>
+<section class="sec test">
+	<p><T q="Wait Wait Wait." /> <T q="Let me check if" /></p>
+	<Code n={0} fold={'url="/" '} />
+	<p><T q="Signing off!" to="off!" /></p>
+</section>
+</Cut>
+
+<style>
+.grow {
+	padding-block: 64px 0;
+}
+h1 {
+	margin: 18px 0 0;
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+}
+.grow p {
+	max-width: none;
+	letter-spacing: -0.03em;
+}
+.s1 {
+	margin-top: 10px !important;
+	font-size: 19px !important;
+}
+.s2 {
+	margin-top: 12px !important;
+	font-size: 25px !important;
+}
+.s3 {
+	max-width: 22em !important;
+	margin-top: 16px !important;
+	font-size: clamp(27px, 3.1cqi, 35px) !important;
+	line-height: 1.12 !important;
+}
+.s4 {
+	margin-top: 20px !important;
+	font-size: clamp(28px, 3.2cqi, 39px) !important;
+	line-height: 1.05 !important;
+	font-weight: 500;
+}
+.s5 {
+	margin-top: 26px !important;
+	font-size: clamp(36px, 4.7cqi, 61px) !important;
+	line-height: 0.92 !important;
+}
+.s6 {
+	margin: 34px 0 0 -0.04em !important;
+	font-size: min(26cqi, 268px) !important;
+	line-height: 0.8 !important;
+	color: var(--st-hot);
+}
+.grow :global(.cut-prop) {
+	--prop: clamp(190px, 25cqi, 340px);
+	right: var(--m);
+	top: 8px;
+}
+.test {
+	padding-block: 80px 90px;
+}
+.test :global(.cut-code) {
+	margin-block: 22px;
+	--code: 17px;
+}
+@container (max-width: 720px) {
+	.grow {
+		padding-top: 200px;
+	}
+	.s6 {
+		font-size: 31cqi !important;
+	}
+}
+@container (min-width: 1000px) {
+	.test {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+	.test p:last-child {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: end;
+	}
+	.test p:first-child {
+		grid-column: 1;
+		grid-row: 1;
+		align-self: start;
+	}
+	.test :global(.cut-code) {
+		grid-row: 1;
+		grid-column: 2;
+		margin: 0;
+	}
+}
+.aang {
+	display: block;
+	width: min(100%, 520px);
+	height: auto;
+	margin-top: 34px;
+}
+</style>
