@@ -687,7 +687,7 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		background: url(/paint/dry.jpg) 0 0 / 512px 512px;
+		background: url(/paint/oil.jpg) 0 0 / 512px 512px;
 		mix-blend-mode: hard-light;
 		opacity: var(--tex, 0.5);
 	}

@@ -120,7 +120,7 @@ const ground_of = () =>
 		const near = await faint(1000, 0, 860, 0.13);
 		const far = await faint(760, 140, 620, 0.07, true);
 		// the dry brush of the site's header, in its corner
-		const dry = await sharp(resolve('static/paint/dry.jpg')).resize({ width: 620, height: 190, fit: 'cover' }).greyscale().raw().toBuffer();
+		const dry = await sharp(resolve('static/paint/oil.jpg')).resize({ width: 620, height: 190, fit: 'cover' }).greyscale().raw().toBuffer();
 		const ink = Buffer.alloc(620 * 190 * 4);
 		for (let y = 0; y < 190; y++)
 			for (let x = 0; x < 620; x++) {

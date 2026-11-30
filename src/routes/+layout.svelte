@@ -2,7 +2,7 @@
 	import '#lib/styles/app.css';
 	import '#lib/styles/flourish.css';
 	import '#lib/styles/paint.css';
-	import { theme, js_flag, paint_lab } from '#lib/site.ts';
+	import { theme, js_flag } from '#lib/site.ts';
 	import { first_tap } from '#lib/audio.ts';
 	import { prepaint } from '#lib/theme/daylight.ts';
 	// the two faces every page paints first. the same files app.css pulls in, so vite gives them
@@ -20,7 +20,6 @@
 	{@html prepaint()}
 	{@html first_tap()}
 	{@html js_flag()}
-	{@html paint_lab()}
 </svelte:head>
 
 {@render children()}
