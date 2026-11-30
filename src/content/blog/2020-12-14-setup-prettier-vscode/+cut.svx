@@ -8,6 +8,8 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	import T from '#lib/story/T.svelte';
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
+	import onsave from './format-on-save.gif?url';
+	import menu from './format-option-vscode.gif?url';
 </script>
 
 <Cut slug="setup-prettier-vscode">
@@ -26,18 +28,45 @@ rule: 'the first screen is not formatted: sentences start anywhere, in any size.
 	<h1 class="big"><T q="And this is where" /></h1>
 	<Prop name="comb" />
 	<p><T q="Prettier is basically a" /></p>
+	<h2 class="big">So it's a VSCode extension?</h2>
+	<p><T q="But it's more than an extension." /> <T q="it's actually an" /></p>
+	<Code n={0} />
+	<p><T q="or, to format all kinds" to="at once" />.</p>
+	<Code n={1} />
+	<h2 class="big">Why should I bother with the NPM package?</h2>
+	<p><T q="VSCode extension is much" /> <T q="You need to <mark>bulk" /></p>
+	<p><T q="There's also the fact that" /> <T q="But if you have a slow" /></p>
+	<h2 class="big">Setting up the VSCode extension</h2>
 	<p><T q="Hit `Ctrl+P`" to="MacOS)" />.</p>
 	<p><T q="Type `ext install" /></p>
+	<h2 class="big">How to use it?</h2>
 	<p><T q="Right click anywhere" /> <T q="Click on it, and your" to="auto-formatted" />. <T q="Magic, right?" to="right?" /></p>
-	<p><T q="VSCode extension is much" /> <T q="You need to <mark>bulk" /></p>
+	<img src={menu} alt="VSCode right click to format" width="1002" height="528" loading="lazy" />
+	<h2 class="big">Shortcut keys</h2>
+	<p><T q="You see, the shortcut keys" /> <T q="You can the see the shortcut" /> <T q="It's <mark>Alt" /></p>
+	<h2 class="big">Optional</h2>
+	<p><T q="You can modify your settings" /> <T q="Just open up your" /></p>
+	<img src={onsave} alt="Format on Save" width="1390" height="802" loading="lazy" />
+	<p><T q="Note: If you have autosave" to="you're typing." /></p>
+	<h2 class="big">Using it with the CLI</h2>
+	<h3 class="big">Global</h3>
+	<Code n={2} />
+	<p><T q="However, if you're a new" /></p>
+	<h3 class="big">Local</h3>
+	<p><T q="Local here means you install" /> <T q="This is actually the recommended" to="in my opinion" />.</p>
 	<Code n={3} />
+	<h3 class="big">Running it</h3>
 	<Code n={4} />
+	<p><T q="This is for the locally" /> <T q="For global, remove" /></p>
+	<Code n={5} />
 	<p><T q="You can tell it to run" to="directory" />.</p>
 	<Code n={6} />
 	<p><T q="Or recursively" to="in folders" />.</p>
 	<Code n={7} />
 	<p><T q="You can target multiple" to="too" />.</p>
 	<Code n={8} />
+	<p><T q="The possibilities are" /></p>
+	<h2 class="big">.prettierrc</h2>
 	<p><T q="Lastly, you can add" /></p>
 	<Code n={9} />
 	<p><T q="And that's the best" /> <T q="Prettier comes with" to="config file" />.</p>
@@ -175,5 +204,27 @@ h1 {
 	.mess .g {
 		margin-left: 5%;
 	}
+}
+h2 {
+	margin-top: 60px !important;
+	font-size: clamp(32px, 3.8cqi, 48px);
+	line-height: 1 !important;
+}
+h3 {
+	margin-top: 36px !important;
+	font-size: clamp(25px, 2.6cqi, 32px);
+	line-height: 1 !important;
+}
+h2 + h3 {
+	margin-top: 20px !important;
+}
+.neat h2 + p {
+	margin-top: 14px;
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-top: 22px;
 }
 </style>

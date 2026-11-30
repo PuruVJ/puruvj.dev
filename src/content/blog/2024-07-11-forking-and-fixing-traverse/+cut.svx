@@ -19,21 +19,62 @@ rule: 'the three sizes are set to scale, 46px for 1.5KB: small, then swollen ove
 	<p class="lead"><T q="Recently, the author who" /></p>
 	<p class="kb"><small>traverse 0.6.9</small>18KB</p>
 	<p class="lead"><T q="However, 0.6.9 added 3" /> <T q="It may not seem a" /></p>
+	{@html '<p class="tweet"><a href="https://x.com/i/status/1810805530706792930">view the post on x ↗</a></p>'}
+	<p class="say"><T q="First graph is 0.6.8" /> <T q="It's like a Christopher" to="entertaining" />.</p>
 	<p class="lead"><T q="And what's messed up" /></p>
+	<h3 class="big">Deeper issue</h3>
+	<p class="say"><T q="Go to [index.js]" /> <T q="What you will see will" /></p>
 	<Code n={0} />
 	<p class="lead"><T q="6 comments, and 11" /> <T q="Means the author already" /> <T q="And these comments signify" /></p>
 	<Prop name="balloon" />
 </section>
 <section class="sec back">
 	<h2 class="big"><T q="So I decided to take" /></h2>
+	<h3 class="big">neotraverse</h3>
+	<div class="feat"><p><T q="Zero dependencies - 1.54KB" to="dependencies" /></p><p><T q="1.54KB min+brotli" to="brotli" /></p><p><T q="Built-in types." to="@types/traverse" /></p><p><T q="ESM-first" to="first" /></p><p><T q="Legacy mode for drop-in" to="replacement" /></p><p><T q="Aggressively modern" to="modern" /></p></div>
+	<Code n={1} />
+	<h3 class="big">Usage</h3>
+	<Code n={2} />
+	<p class="say"><T q="API is identical to" to="Traverse(obj)`." /></p>
+	<h3 class="big">Legacy mode</h3>
+	<p class="say"><T q="If you have too many" /></p>
+	<span class="tag">ESM</span>
+	<Code n={3} />
+	<span class="tag">CommonJS</span>
+	<Code n={4} lines="1" />
+	<h3 class="big">Behind the scenes</h3>
+	<p class="say"><T q="Fully TypeScript. That" to="tests" />. <T q="pnpm instead of npm" to="of npm" />. <T q="Vitest instead of tape" to="😅)" />. <T q="No build step before" to="multiple targets." /> <T q="Remove eslint." /> <T q="Not a fan of linters" to="another day" />.</p>
+	<h3 class="big">Attempt 1: Blindly converting to TypeScript</h3>
+	<p class="say"><T q="I tried converting the code" to="this plan" />. <T q="Your own assumptions" /></p>
+	<h3 class="big">Attempt 2: Test-driven development</h3>
+	<p class="say"><T q="After the first attempt" /> <T q="Which means, everytime" /></p>
+	<h3 class="big">Targeting the dependencies</h3>
+	<p class="say"><T q="The 3 dependencies responsible" to="`which-typed-array`." /></p>
 	<p class="say"><T q="I deleted them all" /></p>
 	<div class="swap"><p><T q="gopd ->" to="Descriptors`" /></p><p><T q="typedarray.prototype.slice ->" to="slice`" /></p><p><T q="which-typed-array ->" to="DataView);`" /></p></div>
-	<p class="say"><T q="I tried converting the code" to="this plan" />. <T q="Your own assumptions" /></p>
-	<p class="say"><T q="After the first attempt" /> <T q="Which means, everytime" /></p>
+	<p class="say"><T q="After this I noticed some" /></p>
+	<h3 class="big">Aggressively typescript</h3>
+	<p class="say"><T q="I added in types, started" /> <T q="This didn't cause any" /></p>
+	<h3 class="big">function constructor to Class</h3>
+	<p class="say"><T q="The code for `traverse`" /></p>
+	<Code n={5} />
+	<p class="say"><T q="I took this opportunity" /></p>
+	<Code n={6} mark="class" />
+	<p class="say"><T q="Top it off, I also" /></p>
+	<Code n={7} />
+	<p class="say"><T q="And ofc, traverse also" /></p>
+	<Code n={8} lines="3-5" />
+	<p class="say"><T q="Enabling this was" /></p>
+	<Code n={9} lines="1-11" />
+	<p class="say"><T q="As you can see, each method" /> <T q="Avoid using it" /></p>
+	<h3 class="big">Backwards compatibility</h3>
+	<p class="say"><T q="For this I have a legacy" /> <T q="Not even the types." /></p>
+	<Code n={10} />
+	<p class="say"><T q="All the compilation of new" /></p>
 </section>
 <section class="sec end duo">
 	<div><p class="kb hot"><small>neotraverse</small>1.54KB</p></div>
-	<div><p><T q="Zero dependencies -" to="dependencies" />. <T q="Introducing [neotraverse]" /></p><Code n={2} lines="20-22" /><p><T q="whereas I promise that" /></p></div>
+	<div><p><T q="Zero dependencies -" to="dependencies" />. <T q="Introducing [neotraverse]" /></p><Code n={2} lines="20-22" /><p><T q="This package will **always**" /> <T q="Period." to="Period." /></p><p><T q="whereas I promise that" /></p><p><T q="Lastly, I **intentionally**" to="took over `traverse`" />.</p></div>
 </section>
 </Cut>
 
@@ -139,5 +180,40 @@ h1 {
 		font-size: min(22px, 4.4cqi);
 		overflow-wrap: anywhere;
 	}
+}
+h3 {
+	margin-top: 60px;
+	font-size: clamp(32px, 3.9cqi, 48px);
+	line-height: 1 !important;
+}
+.back h3 {
+	margin-top: 60px !important;
+}
+.fat h3 {
+	margin-top: 64px !important;
+}
+.back :global(.cut-code) {
+	--code: 24px;
+	margin-top: 18px;
+}
+.back .tag + :global(.cut-code) {
+	margin-top: 0;
+}
+.feat {
+	margin-top: 22px;
+}
+.feat p {
+	max-width: none;
+	margin-top: 6px;
+	font-size: clamp(24px, 2.9cqi, 34px);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.03em;
+}
+.fat :global(.xpost) {
+	margin: 30px 0 10px;
+}
+.swap p :global(code) {
+	font-size: max(13px, 0.84em);
 }
 </style>

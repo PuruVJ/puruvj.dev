@@ -9,6 +9,9 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	import Code from '#lib/story/Code.svelte';
 	import Prop from '#lib/story/Prop.svelte';
 	import Dock from './Dock.svelte';
+	import wall from './scaffold-wallpaper.png?url';
+	import itself from './the-dock-itself.png?url';
+	import marked from './marked-dock-positions.jpg?url';
 </script>
 
 <Cut slug="macos-dock-animation-svelte">
@@ -20,11 +23,34 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	<Prop name="lens" />
 	<div class="real"><Dock /></div>
 </section>
+<section class="sec mouse set">
+	<h3 class="big">Tech Stack</h3>
+	<p class="row big"><b style="--k: 1"><T q="Svelte - popmotion" to="Svelte" /></b> <b style="--k: 0.618"><T q="popmotion library -" to="library" /></b> <b style="--k: 0.42"><T q="Typescript 4" to="4" /></b> <b style="--k: 0.382">Vite</b></p>
+	<p><T q="Its basically a bundler" /></p>
+	<p><T q="We don't really need the animation" /></p>
+	<Code n={0} />
+	<h3 class="big">Preliminary setup</h3>
+	<p><T q="Our demo won't look" /></p>
+	<Code n={2} lines="3-20" />
+	<img src={wall} alt="Basic MacOS colorful wallpaper" width="1920" height="1080" loading="lazy" />
+	<p><T q="Notice we're referencing" /> <T q="It's inside Vite's" /></p>
+	<h3 class="big">The Dock</h3>
+	<Code n={3} lines="1-32" mark="mouseX" />
+	<p><T q="Next here we have the" /></p>
+	<img src={itself} alt="The Dock itself" width="1204" height="124" loading="lazy" />
+</section>
 <section class="sec mouse">
 	<p><T q="And here we have a `mouseX`" to="screen)." /></p>
 	<Code n={6} />
 	<p><T q="It will be `null` when" /></p>
 	<Code n={7} />
+	<h3 class="big">The juicy stuff 😋</h3>
+	<p><T q="Then we have an `el`" /> <T q="This image element is" /></p>
+	<Code n={11} lines="3-6" mark="el" />
+	<p><T q="We're gonna build our whole" /></p>
+	<Code n={13} lines="3-5" mark="baseWidth" />
+	<img src={marked} alt="Boundaries" width="3838" height="2027" loading="lazy" />
+	<p><T q="As you can see, we are" /> <T q="Notice, that the farther" /></p>
 	<h2 class="big"><T q="We can assert from this" /></h2>
 	<p class="but big"><T q="But what is the function?" /></p>
 	<p><T q="Don't worry, we won't" /> <T q="We'll let a helper" /></p>
@@ -33,16 +59,27 @@ rule: 'a real dock, on the numbers in the post. then the widths in the code, set
 	<p><T q="Notice the pattern in here." /> <T q="First element is small" /> <T q="3rd is even" /> <T q="4th is the" /></p>
 	<div style="--code: 27px"><Code n={13} lines="16" /></div><div style="--code: 30px"><Code n={13} lines="17" /></div><div style="--code: 43px"><Code n={13} lines="18" /></div><div style="--code: 70px"><Code n={13} lines="19" hot={[19]} /></div><div style="--code: 43px"><Code n={13} lines="20" /></div><div style="--code: 30px"><Code n={13} lines="21" /></div><div style="--code: 27px"><Code n={13} lines="22" /></div>
 	<p><T q="You can see this symmetricity" /> <T q="So these arrays are related.Now" /></p>
+	<Code n={13} lines="6-14" />
 </section>
 <section class="sec tie">
+	<p><T q="It has a function" /></p>
 	<Code n={16} hot={[1]} />
 	<p><T q="We're using Svelte's reactive" /> <T q="As `widthPX` is a spring" /></p>
 	<Code n={15} lines="3-6" />
+	<p><T q="widthPX is in pixels." /> <T q="Pixels will work" /> <T q="I like all my" /></p>
+	<Code n={17} />
+	<p><T q="This is the explanation folks" /></p>
 	<p><T q="Next up, in the `if`" /></p>
 	<Code n={18} lines="5-21" dim={[9, 10, 13, 14]} />
 	<p><T q="If any of the conditions" /></p>
+	<Code n={18} lines="23" />
+	<p><T q="Note: Not assigning" to="some bugs." /></p>
+	<h3 class="big">Markup</h3>
 	<p><T q={'Lastly, `style="width: {width}"`'} to="magic here" />.</p>
-	<Code n={19} lines="7" />
+	<Code n={19} lines="7" hot={[7]} />
+	<Code n={19} />
+	<p><T q="This is an unstyled button" to="general use" />.</p>
+	<Code n={20} lines="1-3" />
 	<p class="but big"><T q="And the animation is" /></p>
 </section>
 </Cut>
@@ -128,5 +165,43 @@ h2 {
 	h1 {
 		margin-top: 22px;
 	}
+}
+h3 {
+	margin: 64px 0 18px;
+	font-size: clamp(32px, 4cqi, 50px);
+	line-height: 1 !important;
+}
+.set h3:first-child {
+	margin-top: 0;
+}
+.mouse .row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 0.3em;
+	max-width: none;
+	margin-block: 8px 30px;
+	font-size: clamp(56px, 8.6cqi, 110px);
+	line-height: 1;
+}
+.row b {
+	font-weight: inherit;
+	font-size: calc(var(--k) * 1em);
+}
+.mouse p + p {
+	margin-top: 16px;
+}
+img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-block: 16px 30px;
+}
+.wide > :global(.cut-code) {
+	--code: 18px;
+	margin-top: 22px;
+}
+.mouse h2 {
+	margin-top: 34px;
 }
 </style>

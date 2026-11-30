@@ -18,32 +18,73 @@ rule: 'the page is cut down the middle, one half light and one half dark, and th
 	<p class="x"><T q="When localStorage changes in another tab" to="update our state" /></p>
 </section>
 <section class="sec mess">
+	<h3 class="big">The localStorage Nightmare We All Know</h3>
 	<p><T q="You just want to save some" to="this mess" />.</p>
 	<Code n={0} lines="2-5" />
 	<p><T q="What if someone messes" to="localStorage manually?" /> (they will)</p>
+	<p><T q="Cross-tab synchronization" to="annoying)" /></p>
+	<p><T q="Making sure your state" to="updates" /></p>
+	<p><T q="Cleaning up listeners" to="unmount" /></p>
 	<p><T q="It's way more complex" /></p>
 	<Prop name="jar" />
 </section>
 <section class="sec one">
+	<h3 class="big">Enter the Persisted Utility</h3>
 	<p><T q="So here's what I came up" to="Zod v4 mini" />.</p>
 	<Code n={1} lines="1-8" />
 	<Prefs />
+	<Code n={1} lines="10-16" mark="current" />
+	<h3 class="big">What Makes This Special</h3>
 	<p><T q="If someone manually edits" /></p>
 	<p><T q="The utility listens for" /> <T q="This was actually way" /></p>
 	<Code n={6} lines="65-75" mark="createSubscriber" />
+	<p><T q="Using a custom" to="unmount." /> <T q="No memory leaks" /></p>
+	<p><T q="Defaults to JSON which" /></p>
+	<h3 class="big">Implementation Details</h3>
 	<p><T q="One annoying thing I had" to="first loads" />.</p>
 	<Code n={4} mark="is_first_run" />
 	<p><T q="This way we only write" /> <T q="Took me a bit" /></p>
+	<h4>Browser-Only Execution</h4>
+	<p><T q="The utilities handle SSR" /> <T q="On the server, they" /></p>
+	<h4>Custom Serialization</h4>
+	<p><T q="JSON works for most stuff" /></p>
+	<Code n={5} lines="1-4" fold="'complex:state', " />
+	<p><T q="Haven't needed this yet" /></p>
+	<h4>Why Zod v4 Mini?</h4>
+	<p><T q="I went with Zod v4 mini" /> <T q="Plus smaller bundle" /></p>
 </section>
 <section class="sec theme">
+	<h3 class="big">Building an Automatic Theme System</h3>
 	<p><T q="With the Persisted utility" /></p>
 	<Code n={2} lines="1" hot={[1]} fold="(); " />
+	<Code n={2} lines="3-9" />
+	<h3 class="big">The Magic Behind the Scenes</h3>
+	<div class="parts">
+		<p><T q="**Persisted preferences**" to="utility above" /></p>
+		<p><T q="**System preference detection**" to="rune" /></p>
+		<p><T q="**Derived state**" to="system themes" /></p>
+		<p><T q="**DOM updates with view" to="transitions**" /></p>
+	</div>
 	<p><T q="So when macOS switches to" to="works." /></p>
 	<Code n={3} />
+	<h3 class="big">The Power of Runes</h3>
 	<p><T q="With runes, you just" to="happen" />.</p>
 	<h2 class="big"><T q={'"When the theme changes'} to={'the DOM"'} /></h2>
 	<h2 class="big"><T q={'"When the component unmounts'} /></h2>
+	<p><T q="No thinking about timing" /></p>
 	<p><T q="These utilities feel like" /></p>
+</section>
+<section class="sec both foot">
+	<p class="x"><T q="The runes system really" /></p>
+</section>
+<section class="sec code">
+	<h3 class="big">Complete Code Reference</h3>
+	<span class="tag">persisted.svelte.ts</span>
+	<Code n={6} />
+	<span class="tag">theme.svelte.ts</span>
+	<Code n={7} />
+	<span class="tag">auto-destroy-effect-root.svelte.ts</span>
+	<Code n={8} />
 </section>
 </Cut>
 
@@ -116,5 +157,53 @@ h2 {
 		right: var(--m);
 		bottom: -110px;
 	}
+}
+h3 {
+	margin: 60px 0 0 !important;
+	font-size: clamp(30px, 3.7cqi, 46px);
+	line-height: 1 !important;
+}
+.mess > h3:first-child,
+.one > h3:first-child,
+.theme > h3:first-child,
+.code > h3 {
+	margin-top: 0 !important;
+}
+h4 {
+	margin: 40px 0 0;
+	font: 600 22px/1.2 var(--sans);
+	letter-spacing: -0.02em;
+}
+h4 + p {
+	margin-top: 8px;
+}
+.parts p {
+	margin-top: 10px;
+}
+.parts :global(strong) {
+	font-weight: 600;
+}
+.foot .x {
+	font-size: clamp(30px, 4.3cqi, 52px);
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.06;
+}
+.foot .x {
+	margin-top: 0;
+	padding-bottom: 0.12em;
+}
+.theme {
+	padding-bottom: 60px;
+}
+.foot {
+	padding-block: 64px;
+}
+.code {
+	padding-block: 60px 96px;
+}
+.code .tag {
+	margin: 34px 0 10px;
+	font-size: 16px;
 }
 </style>
