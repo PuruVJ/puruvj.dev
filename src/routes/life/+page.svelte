@@ -47,6 +47,8 @@
 		{ aspect: '1/1', r: 1.2, drop: 120, span: '5 / 8' },
 		{ aspect: '3/4', r: -0.8, drop: 54, span: '8 / 11' },
 	];
+	// how wide each trek's photo shows on a phone (see Photo.svelte)
+	const TREK_PHONE = ['calc(104vw - 90px)', 'calc(84vw - 75px)', 'calc(90vw - 77px)'];
 	const SUMMIT = ['12k ft', 'over new year', '+ an oxygen cylinder'];
 
 	// the hostels: three prints dropped on the table, overlapping a little
@@ -81,7 +83,7 @@
 			<p class="lede">{L.LIFE_LEDE}</p>
 			<figure class="me">
 				<div class="print" style="--r: 2.2deg">
-					<Photo of={PHOTOS.me} name="me" alt="me, in a dark jacket, smiling, with mountains behind" aspect="1/1" width={320} />
+					<Photo of={PHOTOS.me} name="me" alt="me, in a dark jacket, smiling, with mountains behind" aspect="1/1" width={320} phone="84px" />
 				</div>
 			</figure>
 			<nav class="route" aria-label="on this page">
@@ -128,7 +130,7 @@
 					</div>
 				</div>
 				<figure class="print lake" style="--r: 1.4deg">
-					<Photo of={PHOTOS.annecy} name="annecy" alt="lake annecy" aspect="4/5" width={640} />
+					<Photo of={PHOTOS.annecy} name="annecy" alt="lake annecy" aspect="4/5" width={640} phone="calc(103vw - 88px)" />
 					<figcaption class="mono">the lake, all the way round</figcaption>
 				</figure>
 			</section>
@@ -167,7 +169,7 @@
 					{@const s = TREK_SHAPE[i]}
 					<article class="trek" style="grid-column: {s.span}; --drop: {s.drop}px">
 						<div class="print" style="--r: {s.r}deg">
-							<Photo of={PHOTOS[t.name]} name={t.name} alt="{t.name}, {t.when}" aspect={s.aspect} width={560} />
+							<Photo of={PHOTOS[t.name]} name={t.name} alt="{t.name}, {t.when}" aspect={s.aspect} width={560} phone={TREK_PHONE[i]} />
 						</div>
 						<p class="tag">{t.when} · trek {i + 1}</p>
 						<h3>{t.name}</h3>
@@ -216,14 +218,14 @@
 					{#each PRINTS as p, i (p.name)}
 						{@const c = L.CITIES.find((x) => x.name === p.name)!}
 						<li class="print" style="{p.style}; --r: {p.r}deg; z-index: {i + 1}">
-							<Photo of={PHOTOS[c.name]} name={c.name} alt={c.name} aspect={i === 0 ? '4/5' : '3/4'} width={480} />
+							<Photo of={PHOTOS[c.name]} name={c.name} alt={c.name} aspect={i === 0 ? '4/5' : '3/4'} width={480} phone={i === 0 ? 'calc(90vw - 80px)' : 'calc(52vw - 61px)'} />
 							<span class="city"><b>{c.name}</b><span class="mono">{c.country}</span></span>
 						</li>
 					{/each}
 				</ul>
 				<figure class="grindel">
 					<div class="print" style="--r: 0.8deg">
-						<Photo of={PHOTOS.grindelwald} name="grindelwald" alt="a glacier between two dark ridges above grindelwald" aspect="3/4" width={560} />
+						<Photo of={PHOTOS.grindelwald} name="grindelwald" alt="a glacier between two dark ridges above grindelwald" aspect="3/4" width={560} phone="calc(102vw - 88px)" />
 					</div>
 					<figcaption>
 						<span class="tag">{L.GRINDELWALD[0]}</span>
@@ -244,7 +246,7 @@
 					<p class="lede">{L.DUNE}</p>
 					<figure class="arrakis">
 						<div class="print" style="--r: -1deg">
-							<Photo of={PHOTOS.dune} name="dune" alt="paul, seen from behind on a rock, watching an explosion over the desert" aspect="1400/736" width={640} />
+							<Photo of={PHOTOS.dune} name="dune" alt="paul, seen from behind on a rock, watching an explosion over the desert" aspect="1400/736" width={640} phone="calc(101vw - 87px)" />
 						</div>
 						<figcaption class="mono">dune: part two (2024) · legendary / warner bros.</figcaption>
 					</figure>
