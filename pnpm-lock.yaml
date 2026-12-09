@@ -18,14 +18,14 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@ogygia/content':
-        specifier: 0.19.3
-        version: 0.19.3(9823ec72cabca46c80a8cbb584eea1b5)
+        specifier: 0.19.4
+        version: 0.19.4(fad6d4cd39949e62b50cb9c626cf880e)
       '@ogygia/image':
-        specifier: 0.19.3
-        version: 0.19.3(1ba3deb140e050427001b78a9b040cbe)
+        specifier: 0.19.4
+        version: 0.19.4(656fb63c618153097d7c0e84dfb7e8d7)
       ogygia:
-        specifier: 0.19.3
-        version: 0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+        specifier: 0.19.4
+        version: 0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       sharp:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@26.6.11)
@@ -435,10 +435,10 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@ogygia/compiler@0.19.3':
-    resolution: {integrity: sha512-m09CYHlil5uH4//zfezBnzPP6P89NfXoYIn97/8RZdYD75SjSu+EAKTs5uat+I3akdzK+4xYDVyL0d8Ml1FEyA==}
+  '@ogygia/compiler@0.19.4':
+    resolution: {integrity: sha512-iyAFCgx2k8yY1U7NeRGKKNovIZDiDhGsFDC+NWRfC0AKnVzQ/Y3EWXAZTtGv0sXfuqjgViZiJm8UDOhd5nRurQ==}
     peerDependencies:
-      '@ogygia/core': ^0.19.3
+      '@ogygia/core': ^0.19.4
       '@sveltejs/kit': '>=2.70.2 <4'
       rolldown: '>=1.0.0'
       svelte: ^5.56.8
@@ -447,18 +447,18 @@ packages:
       rolldown:
         optional: true
 
-  '@ogygia/content@0.19.3':
-    resolution: {integrity: sha512-cBeLqBEKjMai0u00if1aWOpY7u7OH3KHSCoxgEbU6jXuXFkJOwm/7o9Me1EOASar+QqaOoFZpDPsl3GSc1veUw==}
+  '@ogygia/content@0.19.4':
+    resolution: {integrity: sha512-D9a/qd13o2XwMU6kMq0yUiQvcVF0SuHOnUjSU+/pvQegpC+aco4V3G9K0kSWmNh5djcFI1RiYZ/jyCTPxrM13g==}
     peerDependencies:
-      '@ogygia/compiler': ^0.19.3
-      '@ogygia/core': ^0.19.3
+      '@ogygia/compiler': ^0.19.4
+      '@ogygia/core': ^0.19.4
       '@sveltejs/kit': '>=2.70.2 <4'
       shiki: ^3.0.0 || ^4.0.0
       svelte: ^5.56.8
       vite: ^8.2.4
 
-  '@ogygia/core@0.19.3':
-    resolution: {integrity: sha512-R8yWeqXsg86cQEfG6oSGEasFY2KX1rXr/blM5wDbeL1nNAdNrYSs/9QlrM8O0s7knSWKf/KbcZx3zckqpymL4g==}
+  '@ogygia/core@0.19.4':
+    resolution: {integrity: sha512-bJ3btkD6x4mqUsLSTFziRW+UnqGG47uj2Ep9q4y+i6hyRIdF8zsGTECKF7a5eQWmZXRD2FnAc01/MIQRVDRi8g==}
     peerDependencies:
       '@sveltejs/kit': '>=2.70.2 <4'
       rolldown: '>=1.0.0'
@@ -468,11 +468,11 @@ packages:
       rolldown:
         optional: true
 
-  '@ogygia/image@0.19.3':
-    resolution: {integrity: sha512-/T5n4DvCxVjf/hzOmYQoN5tlLYjKHpxa+npWj3UvKtfv6Rwgfc/2nL9P4XlRAg4GhL6dxhfDVb8SkyrSRpgGjQ==}
+  '@ogygia/image@0.19.4':
+    resolution: {integrity: sha512-LgBV9V+7S57/QSm19vO2zwMMVOjIXCFl0vt5K3H8IHgZ9bk1AyCkPLKl5v3b1CqnY6tYa/GPGqRGGN3ZVqemNg==}
     peerDependencies:
-      '@ogygia/compiler': ^0.19.3
-      '@ogygia/core': ^0.19.3
+      '@ogygia/compiler': ^0.19.4
+      '@ogygia/core': ^0.19.4
       '@resvg/resvg-js': ^2.6.0
       satori: '>=0.33.0 <1'
       satori-html: ^0.3.0
@@ -487,8 +487,8 @@ packages:
       satori-html:
         optional: true
 
-  '@ogygia/machine@0.19.3':
-    resolution: {integrity: sha512-P5w/RokM0S9/gaIGUPNLu4JpBaO2K18yv3NBBJltMkGc5A8fBi+RGLNzIeZtuAXII+vjkjhjPPRUU6/LOusEnw==}
+  '@ogygia/machine@0.19.4':
+    resolution: {integrity: sha512-gCFCGZ201blGEFif/+rLCmtQt/s5qaM+xB2lg/g72rHcjxJJW/9KBIw9M9QD7nF4CUFZ2O+RZ09aOpc84Cs2lQ==}
 
   '@orama/orama@3.1.18':
     resolution: {integrity: sha512-a61ljmRVVyG5MC/698C8/FfFDw5a8LOIvyOLW5fztgUXqUpc1jOfQzOitSCbge657OgXXThmY3Tk8fpiDb4UcA==}
@@ -1391,8 +1391,8 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  ogygia@0.19.3:
-    resolution: {integrity: sha512-RrMYDXcOxrEJIQTiao+Yief5drdXzwaYb0K9qNmMrr641CQCrMFT6x4imgiKl9v0Ii5HUoE7UZk41TdOHqPiog==}
+  ogygia@0.19.4:
+    resolution: {integrity: sha512-uPjdhRCHoRXnqHEfYhLFK/Lp/JlZEotrOjJnog6biBNYX2/yUyP/0tsqZ4GQawu74DzxGahCntsDrID0lnZc/A==}
     peerDependencies:
       '@sveltejs/kit': '>=2.70.2 <4'
       rolldown: '>=1.0.0'
@@ -1953,11 +1953,11 @@ snapshots:
       - encoding
       - supports-color
 
-  '@ogygia/compiler@0.19.3(@ogygia/core@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))':
+  '@ogygia/compiler@0.19.4(@ogygia/core@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/remapping': 2.3.5
-      '@ogygia/core': 0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/machine': 0.19.3
+      '@ogygia/core': 0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/machine': 0.19.4
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       devalue: 5.9.4
       estree-walker: 3.0.3
@@ -1971,11 +1971,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ogygia/content@0.19.3(9823ec72cabca46c80a8cbb584eea1b5)':
+  '@ogygia/content@0.19.4(fad6d4cd39949e62b50cb9c626cf880e)':
     dependencies:
-      '@ogygia/compiler': 0.19.3(@ogygia/core@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/core': 0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/machine': 0.19.3
+      '@ogygia/compiler': 0.19.4(@ogygia/core@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/core': 0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/machine': 0.19.4
       '@orama/orama': 3.1.18
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       bits-ui: 2.22.0(@internationalized/date@3.12.4)(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)
@@ -1989,9 +1989,9 @@ snapshots:
       - '@internationalized/date'
       - supports-color
 
-  '@ogygia/core@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))':
+  '@ogygia/core@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))':
     dependencies:
-      '@ogygia/machine': 0.19.3
+      '@ogygia/machine': 0.19.4
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       devalue: 5.9.4
       esm-env: 1.2.2
@@ -2000,11 +2000,11 @@ snapshots:
     optionalDependencies:
       rolldown: 1.3.4
 
-  '@ogygia/image@0.19.3(1ba3deb140e050427001b78a9b040cbe)':
+  '@ogygia/image@0.19.4(656fb63c618153097d7c0e84dfb7e8d7)':
     dependencies:
-      '@ogygia/compiler': 0.19.3(@ogygia/core@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/core': 0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/machine': 0.19.3
+      '@ogygia/compiler': 0.19.4(@ogygia/core@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/core': 0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/machine': 0.19.4
       sharp: 0.35.5(@types/node@26.6.11)
       svelte: 5.59.2
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)
@@ -2012,7 +2012,7 @@ snapshots:
       '@resvg/resvg-js': 2.6.2
       satori: 0.63.2
 
-  '@ogygia/machine@0.19.3':
+  '@ogygia/machine@0.19.4':
     dependencies:
       esm-env: 1.2.2
 
@@ -2852,10 +2852,10 @@ snapshots:
 
   obug@3.0.0: {}
 
-  ogygia@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)):
+  ogygia@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)):
     dependencies:
-      '@ogygia/compiler': 0.19.3(@ogygia/core@0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
-      '@ogygia/core': 0.19.3(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/compiler': 0.19.4(@ogygia/core@0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
+      '@ogygia/core': 0.19.4(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(rolldown@1.3.4)(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       '@sveltejs/kit': 3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0))
       svelte: 5.59.2
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(yaml@2.9.0)
