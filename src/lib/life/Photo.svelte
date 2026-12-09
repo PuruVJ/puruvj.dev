@@ -9,18 +9,25 @@
 		alt = '',
 		aspect = '4/5',
 		width = 480,
+		phone,
 	}: {
 		of?: ImageDescriptor | null;
 		name: string;
 		alt?: string;
 		aspect?: string;
 		width?: number;
+		/** how wide it shows on a phone (up to 500px wide), as a css length: '84px', 'calc(103vw - 88px)' */
+		phone?: string;
 	} = $props();
+
+	// a phone is told the photo's real width there, and a 3x phone two thirds of it: it gets a 2x
+	// file, which looks the same at arm's length and is about half the bytes
+	const sizes = $derived(phone && `(max-width: 500px) and (min-resolution: 2.5dppx) calc(${phone} * 2 / 3), (max-width: 500px) ${phone}, (min-width: ${width}px) ${width}px, 100vw`);
 </script>
 
 <figure class="photo" style:aspect-ratio={aspect.replace('/', ' / ')}>
 	{#if of}
-		<Img {of} {alt} {aspect} {width} layout="constrained" />
+		<Img {of} {alt} {aspect} {width} {sizes} layout="constrained" />
 	{:else}
 		<div class="slot" aria-hidden="true"><span>photo · {name}</span></div>
 	{/if}

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { Img, type ImageDescriptor } from '@ogygia/image';
+	// a print is about a quarter of a phone's width: a 3x phone gets a 2x file (see Photo.svelte)
+	const SIZES = '(max-width: 500px) and (min-resolution: 2.5dppx) calc(28vw * 2 / 3), (max-width: 500px) 28vw, (min-width: 300px) 300px, 100vw';
 	import { clothesline } from './clothesline.ts';
 	import { needs_tap, wake_audio } from '../audio.ts';
 	import { MUTE_KEY } from './line-sound.ts';
@@ -96,7 +98,7 @@
 				<li style="left: {x * 100}%; top: {f(6 + sag(row, x))}px; --r: {tilt(i)}deg; --drop: {Math.round(drop(i) * row.drop)}px; --w: {f(size(i) * row.w)}%; z-index: {1 + Math.round(rnd(i, 5) * 6)}">
 					<span class="peg" aria-hidden="true"></span>
 					<span class="string" aria-hidden="true"></span>
-					<div class="print"><Img of={p.of} alt={p.alt} aspect="3/4" width={300} layout="constrained" /></div>
+					<div class="print"><Img of={p.of} alt={p.alt} aspect="3/4" width={300} sizes={SIZES} layout="constrained" /></div>
 				</li>
 			{/each}
 		</ul>

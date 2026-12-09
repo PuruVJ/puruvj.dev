@@ -364,8 +364,9 @@
 {/snippet}
 
 <div class="chip" role="radiogroup" aria-label="theme, by time of day" {@attach chip}>
-	<button type="button" class="peek" aria-label="theme" aria-expanded="false">
-		{#each STOPS as s (s)}<span class={s}>{@render icon(s)}</span>{/each}
+	<!-- on a phone: the hour in use, said like a nav link. its name is "theme: day" -->
+	<button type="button" class="peek" aria-expanded="false">
+		<span class="vh">theme: </span>{#each STOPS as s (s)}<span class={s}>{@render icon(s)}<span class="word">{LABEL[s]}</span></span>{/each}
 	</button>
 	<div class="pane">
 	<svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12.5 100Q50 -100 87.5 100" /></svg>
@@ -562,37 +563,80 @@
 	}
 	/* a finger: one big button, that opens into a sky */
 	@media (pointer: coarse) and (max-width: 1100px) {
+		/* no box: the hour's icon and its name, in the nav's type, with the nav's hairline under the
+		   word. the button is 44px tall, the header row's own height, so a thumb can't miss it */
 		.chip {
 			position: relative;
 			height: 44px;
-			width: 64px;
 			margin-block: -14px;
+			margin-right: -8px;
 			border: 0;
 			background: none;
 		}
 		.peek {
-			display: grid;
-			place-items: center;
-			width: 64px;
+			display: flex;
+			align-items: center;
 			height: 44px;
-			border: 1px solid color-mix(in srgb, var(--rule), var(--ink) 30%);
-			background: var(--paper);
-			color: var(--ink);
+			padding-inline: 8px;
+			font-family: var(--sans);
+			font-size: 15px;
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			line-height: 1;
+			color: var(--ink-2);
 			touch-action: none;
+			transition: color 0.15s;
 		}
-		.peek span {
+		.peek > span:not(.vh) {
 			display: none;
-			grid-area: 1 / 1;
+			align-items: center;
+			gap: 6px;
 		}
 		.peek :global(svg) {
-			width: 24px;
-			height: 24px;
+			width: 16px;
+			height: 16px;
+			flex: none;
+		}
+		.word {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.32em;
+			text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+		}
+		.peek:hover,
+		.chip:global(.open) .peek {
+			color: var(--ink);
+		}
+		.chip:global(.open) .word {
+			text-decoration-color: currentColor;
+		}
+		/* on the home page it sits in a row of small mono labels: it takes their type */
+		:global(.hd) .peek {
+			font: inherit;
+			letter-spacing: inherit;
+			color: inherit;
+		}
+		:global(.hd) .peek :global(svg) {
+			width: 13px;
+			height: 13px;
+		}
+		.peek:focus-visible {
+			outline: 1.5px solid var(--ink);
+			outline-offset: -4px;
 		}
 		:global(:root[data-pref-theme='sunrise']) .peek .sunrise,
 		:global(:root:is([data-pref-theme='light'], [data-pref-theme='auto'], :not([data-pref-theme]))) .peek .light,
 		:global(:root[data-pref-theme='sunset']) .peek .sunset,
 		:global(:root[data-pref-theme='dark']) .peek .dark {
-			display: block;
+			display: flex;
+		}
+		@media (prefers-color-scheme: dark) {
+			:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .peek .light {
+				display: none;
+			}
+			:global(:root:is([data-pref-theme='auto'], :not([data-pref-theme]))) .peek .dark {
+				display: flex;
+			}
 		}
 		.pane {
 			--c: calc((100vw - 20px - 68px) / 4);
