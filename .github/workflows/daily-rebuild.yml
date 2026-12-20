@@ -1,0 +1,20 @@
+# the site is prerendered, so the npm/github/code numbers only change when it builds.
+# this asks cloudflare workers builds for a fresh build of main once a day.
+# CF_DEPLOY_HOOK: the url from the worker's Settings > Builds > Deploy Hooks (branch: main).
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # 03:17 utc, off the top of the hour when github's cron queue is busiest
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the deploy hook
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning::CF_DEPLOY_HOOK is not set, so nothing was rebuilt"; exit 0; fi
+          curl -fsS -X POST "$HOOK"
