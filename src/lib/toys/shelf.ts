@@ -34,7 +34,7 @@ const DEFS: Def[] = [
 	{ id: 'banana', label: 'just a banana.', build: T.banana, at: 0.23, turn: 0.2, phone: true, scale: 1.35 },
 	{ id: 'soap', label: 'neosanitize, it cleans html →', href: 'https://neosanitize.puruvj.dev', build: T.soap, at: 0.31, turn: 0.35, scale: 1.5 },
 	{ id: 'mic', label: 'talks →', href: '/speaking', build: T.mic, at: 0.39, turn: 0.4, com: 0.1, scale: 1.05 },
-	{ id: 'abacus', label: 'heisenbench, it counts work →', href: 'https://npm.im/heisenbench', build: T.abacus, at: 0.47, turn: -0.2, com: 0.3, scale: 1.15 },
+	{ id: 'abacus', label: 'heisenbench, it counts work →', href: 'https://heisenbench.puruvj.dev', build: T.abacus, at: 0.47, turn: -0.2, com: 0.3, scale: 1.15 },
 	{ id: 'computer', label: 'macos web →', href: 'https://macos-web.app', build: T.computer, at: 0.55, turn: -0.35, phone: true, com: 0.42, scale: 0.95 },
 	{ id: 'papers', label: 'career →', href: '/work#career', build: T.papers, at: 0.63, turn: 0.15, scale: 1.25 },
 	{ id: 'cylinder', label: 'oxygen i carried up a mountain →', href: '/life', build: T.cylinder, at: 0.71, turn: -0.3, com: 0.35, scale: 1.3 },
