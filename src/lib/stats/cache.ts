@@ -6,7 +6,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { compute, type Stats } from './compute.ts';
 
-export const TTL = 24 * 60 * 60 * 1000;
+/** under a day on purpose: the daily rebuild lands at about the same time each day, and a result
+ *  from 23h59m ago would still count as fresh and skip a day. */
+export const TTL = 20 * 60 * 60 * 1000;
 const KEY = 'stats/stats.json';
 const FILE = resolve('node_modules/.cache/puru-stats/stats.json');
 /** a checked-in snapshot (refresh it with `pnpm stats:seed`). a build with no cache starts from
@@ -84,7 +86,7 @@ async function read_any(log: (m: string) => void): Promise<Stats | null> {
 }
 
 /**
- * The stats for this build: the cached result if it is under a day old, else a fresh one.
+ * The stats for this build: the cached result if it is under 20 hours old, else a fresh one.
  * Sections that fail now keep their last good value. `force` skips the cache.
  */
 export async function get_stats(
@@ -95,7 +97,7 @@ export async function get_stats(
 		const cached = await read_any(log);
 		if (!opts.force && fresh(cached)) return cached;
 		if (opts.readOnly || process.env.PURU_STATS === 'off') return cached;
-		log('stats: older than a day, counting again');
+		log('stats: older than 20 hours, counting again');
 		// npm downloads only add the days since the last count, unless `full` asks for the whole history
 		const next = await compute(log, opts.full ? null : cached);
 		// a section that failed is retried on the next build, so only a full result counts as fresh
