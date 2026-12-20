@@ -1,6 +1,6 @@
 ---
 title: heisenbench
-url: https://npm.im/heisenbench
+url: https://heisenbench.puruvj.dev
 stack: typescript, node
 repo:
   url: https://github.com/ogygiajs/bench/tree/main/packages/heisenbench
